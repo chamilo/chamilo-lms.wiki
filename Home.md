@@ -1,0 +1,1 @@
+Welcome to the chamilo-lms wiki!
