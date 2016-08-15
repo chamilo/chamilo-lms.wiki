@@ -1,4 +1,4 @@
-For English, click here: [[How to report bugs]]
+For English, click here: [[How to report issues]]
 
 ## Creación de cuenta
 
