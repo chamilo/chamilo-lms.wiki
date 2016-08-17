@@ -1,0 +1,1 @@
+This article is only available in Spanish for now: [[Estrategia de soporte comunitario]]
