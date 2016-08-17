@@ -28,7 +28,7 @@ Es por eso que, muchas veces, cuando uno reporta un error sobre una versión de 
 En consecuencia, descargar la última versión menor de su "rama" (una serie de versiones que contienen los mismos primeros 2 números) asegura que una buena cantidad de problemas fueron arreglados.
 También proveemos mecanismos relativamente sencillos para actualizar Chamilo a una versión superior. Si ha instalado Chamilo antes, actualizar es un paso más complicado. No dos, ni tres. Simplemente requiere tomar un backup y poder restaurarlo si algo no funciona bien durante la actualización.
 
-Finalmente, ocasionalmente algunos grupos de seguridad hacen auditoría sobre Chamilo y nos reportan posibles fallas. Estas se publican en [[Security_issues| nuestra página de seguridad]] y se arreglan en la versión siguiente de Chamilo (y se publican los cambios de código que tienen que ser aplicados a sus portales para cubrir las fallas sin actualizar). Por eso *también* es importante mantener una versión reciente de Chamilo.
+Finalmente, ocasionalmente algunos grupos de seguridad hacen auditoría sobre Chamilo y nos reportan posibles fallas. Estas se publican en [nuestra página de seguridad](https://support.chamilo.org/projects/chamilo-18/wiki/Security_issues) y se arreglan en la versión siguiente de Chamilo (y se publican los cambios de código que tienen que ser aplicados a sus portales para cubrir las fallas sin actualizar). Por eso *también* es importante mantener una versión reciente de Chamilo.
 
 Hoy en día (2016), una versión 1.9 de Chamilo tiene más de 2 años de antiguedad. En estos 24 meses nacieron nuevos navegadores, nuevas funcionalidades de protocolos que pueden mejorar su experiencia en internet, etc. Es importante actualizar, y realmente no es tan complicado.
 
