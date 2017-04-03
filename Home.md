@@ -3,4 +3,5 @@ The main wiki for the Chamilo LMS project is located here: https://support.chami
 
 - [[How to report issues]]
 - [[Community support strategy]]
+- [[Coding conventions]]
 - [Security issues and reporting procedure](https://support.chamilo.org/projects/chamilo-18/wiki/Security_issues)
