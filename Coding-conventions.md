@@ -207,7 +207,7 @@ Due to a certain level of freedom added to the platform settings in the database
 
 For this reason, these coding conventions include the fact that, when calling api_get_setting() on a boolean value, you compare it directly to the strings 'true' or 'false', and you do NOT use the if(api_get_setting('X')) form. Explicit, not implicit.
 
-If a variable is available in configuration.php instead of the database, use api_get_configuration_setting('X') to get it.
+If a variable is available in configuration.php instead of the database, use api_get_configuration_value('X') to get it. This function also supports acess-urls, if you use them, if the setting in configuration.php uses a sub-array with the access-url ID (check the function comments for more details/examples).
 
 ### Variables naming
 
