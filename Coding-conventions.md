@@ -20,7 +20,7 @@ All page- or block-level code documentation should be generated respecting [PHPD
 
 All files in the Chamilo code should always show the following second line (after the PHP opening tag):
  
-  /* For licensing terms, see /license.txt */
+`/* For licensing terms, see /license.txt */`
 
 All code in Chamilo must be written and shared under the GNU/GPLv3+ license or a compatible license (in the exclusive case of including external libraries which already have their own license). No software that has a license incompatible with GNU/GPLv3+ will be accepted in the Chamilo code.
 
@@ -32,15 +32,15 @@ All code in Chamilo must be written and shared under the GNU/GPLv3+ license or a
 
 Please use:
 
-  require 'main/inc/global.inc.php';
+`require 'main/inc/global.inc.php';`
 
 or
 
-  require __DIR__.'/../../main/inc/global.inc.php';
+`require __DIR__.'/../../main/inc/global.inc.php';`
 
 **don't use**:
 
-  require('main/inc/global.inc.php');
+`require('main/inc/global.inc.php');`
 
 When you get a chance to safely fix these in some script you are modifying, please do so.
 
@@ -73,18 +73,15 @@ For example,
 // Comment.
 $var = 123;
 ?>
-
-
 ```
 
 This code will send headers to the user although we are not at the end of the PHP process (there are still more scripts to be loaded in this chain), and consequently trigger the apparition of strange warning message, and the loss of the user's session.
 If you intentionally omit the closing tag (which in turn could trigger problems for parsing the PHP code through XML, but who does that?), then you ensure nothing will send blank lines to the user's browser, because the blank lines are considered as part of the PHP code and, as such, are ignored.
+
 ```
 <?php
 // Comment.
 $var = 123; 
-
-
 ```
 
 Note that PHP itself will automatically ignore *one* blank line after the closing PHP tag. Just one.
@@ -139,6 +136,7 @@ echo '<div class="tool-name-something tool-name-something-else generic-modifier"
 #### Include in header
 
 JavaScript and CSS *must* be added in the header. To do this, prepare your CSS or JS as strings, then inject them into the $httpHeadXtra variable:
+
 ```
 global $httpHeadXtra;
 $css = '<style type="text/css" media="screen">/*<![CDATA[*/
@@ -373,12 +371,12 @@ When using the `@` symbol to obfuscate errors, make sure you check $php_errormsg
 See [http://www.php.net/manual/en/reserved.variables.phperrormsg.php the php documentation page] for more info about this variable.
 
 For example:
-
+`
   $res = @rmdir('/var/www/chamilo/archive/ABC');
   if ($res === false) {
     error_log(__FILE__.' line '.__LINE__.': '.(ini_get('track_errors')!=false?$php_errormsg:'error not recorded because track_errors is off in your php.ini'));
   }
-
+`
 ### Fatal, Warning and Notice -level error messages
 
 We assume that any code you add to Chamilo will not generate Fatal nor Warning errors. You can try that by putting your portal in "test mode" in the configuration page. 
