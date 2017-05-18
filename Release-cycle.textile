@@ -2,15 +2,15 @@ h2. In short
 
 h3. Versioning
 
-We release major and minor versions.
-Major versions can contain database and files structure changes.
-Minor versions cannot contain database or files structure changes. 
-Major version usually contain numerous new features but due to their high variability of structure, they might bring new bugs too and definitely make upgrades more complex.
-Minor versions mostly bring fixes between major versions. Upgrade from a major to a minor version or from a minor to another minor of the same major version is usually much easier (overwrite files... Done!).
+* We release major and minor versions.
+* Major versions can contain database and files structure changes.
+* Minor versions cannot contain database or files structure changes. 
+* Major version usually contain numerous new features but due to their high variability of structure, they might bring new bugs too and definitely make upgrades more complex.
+* Minor versions mostly bring fixes between major versions. Upgrade from a major to a minor version or from a minor to another minor of the same major version is usually much easier (overwrite files... Done!).
 
 We are currently working on 3-numbers version: 1.11.0, 1.11.2, 1.11.4
-1.11, or 1.11.0, is a MAJOR version.
-1.11.2, 1.11.4, 1.11.6 are MINOR versions.
+* 1.11, or 1.11.0, is a MAJOR version.
+* 1.11.2, 1.11.4, 1.11.6 are MINOR versions.
 
 In the future, we will go back to 2-numbers versions: 2.0, 2.2, 2.4, 2.6...
 We only use even final numbers for the minor versions (2, 4, 6, 8, 10, ...) because it is a general agreement in versions numbering that even numbers add stability while odd numbers add new features (and so... some degree of unstability).
