@@ -57,7 +57,7 @@ The procedure thus becomes something like this (assuming you are preparing 1.10.
 <pre>
 git checkout -b 1.11.0-releases
 vim .gitignore //(and remove the 3 last lines with vendor and composer)
-composer update
+composer update -o //to "optimize autoload classes"
 composer install
 //The following command is not always necessary but it might fix submodule issues immediately - see section below
 find vendor -name ".git" -type d -print0 | xargs -0 -I {} rm -rf {}   
