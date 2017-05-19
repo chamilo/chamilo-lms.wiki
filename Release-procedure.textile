@@ -65,6 +65,7 @@ git add composer.lock vendor web
 git rm -r tests
 git commit -m "Add static resources and remove tests dir for release"
 git push origin 1.11.0-releases
+</pre>
 
 h3. Submodules issues
 
