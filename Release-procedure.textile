@@ -67,6 +67,9 @@ git commit -m "Add static resources and remove tests dir for release"
 git push origin 1.11.0-releases
 </pre>
 
+Because Chamilo is relatively conservative in terms of PHP support, you must use the `composer update` command on a configuration that uses the lowest-accepted version of PHP.
+This might be tricky and might require the use, for example, of Docker, to load a previous Ubuntu distribution (for example, Ubuntu 14.04 still offers PHP 5.5, but 5.4 is already impossible to find in May 2017 - although you could still find PHP 5.3 on Ubuntu 12.04).
+
 h3. Submodules issues
 
 When including "dev" stability modules through Composer, if a Git repo is available for the library, Composer will download it from Git (including the .git folder) instead of downloading a simple package of files.
