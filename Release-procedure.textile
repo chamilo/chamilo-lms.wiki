@@ -54,20 +54,19 @@ As such, the release procedure requires something special, as we want Github to 
 We (@ywarnier & @jmontoyaa) decided that, to solve this issue, we should release a new branch, with the vendor folder included, for each release. These branches remain static (one branch *just* before adding the vendor folder with its contents) after the release, and are deleted once the stable release is public.
 
 The procedure thus becomes something like this (assuming you are preparing 1.10.0 alpha):
-<pre>
-git checkout -b 1.11.0-releases
+<pre>git checkout -b 1.11.0-releases
 vim .gitignore //(and remove the 3 last lines with vendor and composer)
 composer update -o //to "optimize autoload classes" - see https://getcomposer.org/doc/articles/autoloader-optimization.md
 composer install
 //The following command is not always necessary but it might fix submodule issues immediately - see section below
-find vendor -name ".git" -type d -print0 | xargs -0 -I {} rm -rf {}   
+find vendor -name '.git' -type d -print0 | xargs -0 -I {} rm -rf {}   
 git add composer.lock vendor web
 git rm -r tests
-git commit -m "Add static resources and remove tests dir for release"
+git commit -m 'Add static resources and remove tests dir for release'
 git push origin 1.11.0-releases
 </pre>
 
-Because Chamilo is relatively conservative in terms of PHP support, you must use the `composer update` command on a configuration that uses the lowest-accepted version of PHP.
+Because Chamilo is relatively conservative in terms of PHP support, you must use the <pre>composer update</pre> command on a configuration that uses the lowest-accepted version of PHP.
 This might be tricky and might require the use, for example, of Docker, to load a previous Ubuntu distribution (for example, Ubuntu 14.04 still offers PHP 5.5, but 5.4 is already impossible to find in May 2017 - although you could still find PHP 5.3 on Ubuntu 12.04).
 
 h3. Submodules issues
