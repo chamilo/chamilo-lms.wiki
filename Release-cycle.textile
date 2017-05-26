@@ -41,7 +41,7 @@ A _release_ is the publication of a specific version of the software as a _packa
 
 h3. Development lifecycle
 
-Although anyone can contribute to Chamilo LMS, eventually the code will be checked by one of the [[Official Developers]], before it is integrated into Chamilo's core codebase.
+Although anyone can contribute to Chamilo LMS, eventually the code will be checked by one of the "Official Developers":https://github.com/orgs/chamilo/teams/chamilo-lms-developers, before it is integrated into Chamilo's core codebase.
 Code review will ensure the following:
 * Code conventions are respected
 * No new bug is introduced
@@ -54,7 +54,7 @@ Plugins are also integrated to the Chamilo Core, so they must be verified with t
 Security of the code and the development lifecycle is ensured by the following measures:
 * Public availability of all code changes, allowing for public scrutiny
 * SSL-based authentication procedures, preventing the introduction of malicious code by third parties
-* Strict limitation of write access to the official code by only a restrictive list of [[Official Developers]]
+* Strict limitation of write access to the official code by only a restrictive list of "Official Developers":https://github.com/orgs/chamilo/teams/chamilo-lms-developers
 
 h3. Releases
 
@@ -73,12 +73,11 @@ Details below of what each step means...
 
 h4. Roadmap availability
 
-Our roadmap is very dynamic, so there's never a fixed roadmap for a release. Usually, the roadmap is updated at least once every 3 months. Roadmaps are all available here https://support.chamilo.org/projects/chamilo-18/roadmap, each in a subsection of its own.
+Our roadmap is very dynamic, so there's never a fixed roadmap for a release. Usually, the roadmap is updated at least once every 3 months. Legacy roadmaps are available "here":https://support.chamilo.org/projects/chamilo-18/roadmap, each in a subsection of its own. New roadmaps are available as Milestones in the Issues tab of this project.
 
 h4. Testing
 
 Although not covering the entire Chamilo code, automated testing is run on a regular basis through an integration with Travis-CI: https://travis-ci.org/chamilo/chamilo-lms/builds and local tests.
-Note for version 1.10.x: the current installation procedure for Chamilo 1.10.x is not possible to execute through Travis-CI. As a consequence, tests have to be run manually on developers installations until a solution is found (very tricky as the current base images for Travis do not include the possibility to have CLI PHP launched in version 5.4 or superior).
 
 h4. Major versions
 
@@ -129,7 +128,7 @@ h4. Beta releases
 * Can be used in production: NO
 
 After a series of _alpha_ releases, the time comes to _freeze_ the structure of this version to focus on *stabilizing* it. 
-This means that we start reviewing *all* bug reports from all users, that have been reported on our tracking system (http://support.chamilo.org). 
+This means that we start reviewing *all* bug reports from all users, that have been reported on our tracking system (see "Issues" tab in this project). 
 
 *We* remove all major or medium issues, and try to reach a point where *all previously known issues have been solved*, to the possible exception of some that we cannot reproduce, or that we think would unnecessarily delay the release of the stable version.
 
@@ -152,7 +151,7 @@ h4. Stable releases
 
 This is the achievement of months of work (generally thousands of hours of work), where we finally release the new stable version to the world. If you have servers running the previous version, this is the time to upgrade. If you are installing new portals, you will see that we will have removed the previous versions from our listings and placed this new version online for you to download.
 
-Note: to accomodate the need for exceptional last change life-saving fixes or features, we sometimes use an hidden underground hide-out trick: we add variables that should normally reside in the settings_current table as one-line variables in the configuration.php script. This way, anyone wanting to benefit from this feature before the next release can just enable that setting manually. These variables are later moved into the settings_current table for the following major release. This is true for beta, RC and stable releases.
+Note: to accommodate the need for exceptional last change life-saving fixes or features, we sometimes use an hidden underground hide-out trick: we add variables that should normally reside in the settings_current table as one-line variables in the configuration.php script. This way, anyone wanting to benefit from this feature before the next release can just enable that setting manually. These variables are later moved into the settings_current table for the following major release. This is true for beta, RC and stable releases.
 
 h4. Promotion cycle
 
@@ -160,4 +159,4 @@ Right after the stable release, we will generally spend a few months (some devel
 
 h4. A new full development cycle begins
 
-Pretty much at the same time as people start to promote the new version, we start preparing the plans for the next one. This is a period where we have a few meetings, talk to users and customers, listen (more) to conference speakers talking about the future of education... and stuff. Our community inspires us and this is how we can release a better software. "Speak to us":http://www.chamilo.org/irc right after a new version has been released. You will be surprised on how much you can influence the project.
+Pretty much at the same time as people start to promote the new version, we start preparing the plans for the next one. This is a period where we have a few meetings, talk to users and customers, listen (more) to conference speakers talking about the future of education... and stuff. Our community inspires us and this is how we can release a better software. "Speak to us":https://chamilo.org/irc right after a new version has been released. You will be surprised on how much you can influence the project.
