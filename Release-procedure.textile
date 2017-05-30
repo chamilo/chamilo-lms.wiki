@@ -80,8 +80,7 @@ To fix this, follow this procedure (preferably):
 * if the repo of the library has a stable release (or a tag) that matches your need, make composer.json depend on this tag instead of "dev".
 * if the repo doesn't have a stable release, and they don't want to add one ("like the guys at iCalcreator":https://github.com/iCalcreator/iCalcreator/issues/21), then you'll have to fork their repository, add a tag (without the "v" in the version number) by yourself (in the same branch as the "dev" you were depending upon) and add a hack in the repositories section of your composer.json, like this:
 
-bc.
-    "repositories": [
+bc. "repositories": [
         {
             "type": "vcs",
             "url": "https://github.com/ywarnier/essence"
