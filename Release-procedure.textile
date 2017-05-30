@@ -31,7 +31,7 @@ Don't forget to commit the latest language files from the Chamilo translation to
 '''Do not''' first create the release package and then add the DLTT, this will cause problems (having a release tag that doesn't include new language files is one of them). 
 
 You can check the validity of the PHP in language files with the following command: 
-<pre>find . -name "*.inc.php" -type f -print0 | xargs -0 -I {} php5 -l {}</pre>
+<pre>find . -name '*.inc.php' -type f -print0 | xargs -0 -I {} php -l {}</pre>
 
 h2. Minified JS (major versions only)
 
