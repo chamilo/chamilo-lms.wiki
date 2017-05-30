@@ -30,8 +30,9 @@ Don't forget to commit the latest language files from the Chamilo translation to
 
 '''Do not''' first create the release package and then add the DLTT, this will cause problems (having a release tag that doesn't include new language files is one of them). 
 
-You can check the validity of the PHP in language files with the following command: 
-<pre>find . -name '*.inc.php' -type f -print0 | xargs -0 -I {} php -l {}</pre>
+You can check the validity of the PHP in language files with the following command:
+ 
+bc. find . -name '*.inc.php' -type f -print0 | xargs -0 -I {} php -l {}
 
 h2. Minified JS (major versions only)
 
@@ -54,7 +55,8 @@ As such, the release procedure requires something special, as we want Github to 
 We (@ywarnier & @jmontoyaa) decided that, to solve this issue, we should release a new branch, with the vendor folder included, for each release. These branches remain static (one branch *just* before adding the vendor folder with its contents) after the release, and are deleted once the stable release is public.
 
 The procedure thus becomes something like this (assuming you are preparing 1.10.0 alpha):
-<pre>git checkout -b 1.11.0-releases
+
+bc. git checkout -b 1.11.0-releases
 vim .gitignore //(and remove the 3 last lines with vendor and composer)
 composer update -o //to "optimize autoload classes" - see https://getcomposer.org/doc/articles/autoloader-optimization.md
 composer install
@@ -64,9 +66,8 @@ git add composer.lock vendor web
 git rm -r tests
 git commit -m 'Add static resources and remove tests dir for release'
 git push origin 1.11.0-releases
-</pre>
 
-Because Chamilo is relatively conservative in terms of PHP support, you must use the <pre>composer update</pre> command on a configuration that uses the lowest-accepted version of PHP.
+Because Chamilo is relatively conservative in terms of PHP support, you must use the @composer update@ command on a configuration that uses the lowest-accepted version of PHP.
 This might be tricky and might require the use, for example, of Docker, to load a previous Ubuntu distribution (for example, Ubuntu 14.04 still offers PHP 5.5, but 5.4 is already impossible to find in May 2017 - although you could still find PHP 5.3 on Ubuntu 12.04).
 
 h3. Submodules issues
@@ -78,7 +79,8 @@ This is really bad... not only does it mean you are packaging a stable software 
 To fix this, follow this procedure (preferably):
 * if the repo of the library has a stable release (or a tag) that matches your need, make composer.json depend on this tag instead of "dev".
 * if the repo doesn't have a stable release, and they don't want to add one ("like the guys at iCalcreator":https://github.com/iCalcreator/iCalcreator/issues/21), then you'll have to fork their repository, add a tag (without the "v" in the version number) by yourself (in the same branch as the "dev" you were depending upon) and add a hack in the repositories section of your composer.json, like this:
-<pre>
+
+bc.
     "repositories": [
         {
             "type": "vcs",
@@ -94,11 +96,10 @@ To fix this, follow this procedure (preferably):
         "essence/essence": "2.5.3",
         "kigkonsult/icalcreator" : "0.1.0"
     };
-</pre>
 
 To avoid that, we simply delete the .git subdirs from vendor/:
-<pre>
-find vendor -name ".git"
+
+bc. find vendor -name ".git"
 # and for each of them:
 git ls-tree HEAD vendor/essence/essence
 git rm --cached vendor/essence/essence
@@ -107,17 +108,17 @@ rm -rf vendor/essence/essence/.git*
 git add vendor/essence/essence
 git commit -m "Add essence lib manually" vendor/essence/essence
 git push origin 1.11.0-releases
-</pre>
 
 h3. Bower assets
 
 Additionally, to update the external JavaScript librarys located in @app/Resources/public/assets@ the procedure (which is generally executed once in a while during development and doesn't have to be executed at the moment of packaging anymore) is like this:
-* @vim bower.json@ (update version, or add a new library)
-* @bower update --force@
-* @composer install@
-* @git add app/Resources/public/assets/@
-* @git commit -m "Update bower assets"@
-* @git push origin 1.11.0-alpha@
+
+bc. vim bower.json (update version, or add a new library)
+bower update --force
+composer install
+git add app/Resources/public/assets/
+git commit -m "Update bower assets"
+git push origin 1.11.0-alpha
 
 h2. Release date
 
@@ -125,20 +126,21 @@ Try not to *officially* announce a release on a Monday or a Friday. Monday is th
 
 h2. Git tagging
 
-* git tag (to see all tags)
-* git tag -a v1.11.0-rc.1 -m "Tagging 1.11.0 code - creating RC 1"
+bc. git tag (to see all tags)
+git tag -a v1.11.0-rc.1 -m "Tagging 1.11.0 code - creating RC 1"
+
 Tags in git are local, so if you don't push them, they won't be on the server
-* git push origin v1.11.0-rc.1
+
+bc. git push origin v1.11.0-rc.1
 
 h4. Deleting a tag
 
-* git tag -d v1.11.0-rc.1
-* git push origin :refs/tags/v1.11.0-rc.1
+bc. git tag -d v1.11.0-rc.1
+git push origin :refs/tags/v1.11.0-rc.1
 
 h4. Renaming a tag
 
-"git tag NEW OLD" 
-
+bc. git tag NEW OLD
 git tag v1.11.0 CHAMILO_1_11_0_STABLE
 git push origin v1.11.0
 git push origin :refs/tags/CHAMILO_1_11_0
@@ -164,10 +166,8 @@ For example, if releasing v10."something" and starting to work on the next major
 
 To create a new branch (let's say 1.10.x when 1.9.x is finished):
 
-<pre>
-git checkout -b 1.10.x
+bc. git checkout -b 1.10.x
 git push origin 1.10.x
-</pre>
 
 Just in case you would like to switch branches from master to something else (like it was done for 2.0 with the 1.10.x branch), you can refer to this solution: http://stackoverflow.com/a/2862938/1406662
 
