@@ -8,15 +8,15 @@ h2. Step 0: Quality assurance
 
 Before preparing the release, a few things have to be taken care of:
 * Updated changelog
-* WAI/WCAG AAA level approval, at least for the public pages (use http://achecker.ca/checker/index.php to check)
-** Optionally, check that WAI/ATAG and WAI/UAAG are also respected
-*** http://www.w3.org/WAI/intro/atag.php
-*** http://www.w3.org/WAI/intro/uaag.php
-* Verify that there are more automated tests than in the previous version, and that they return positive results (see behat command here: https://github.com/chamilo/chamilo-lms/blob/master/.travis.yml#L80 )
+* WAI/WCAG AAA level approval, at least for the public pages (use "AChecker.ca":http://achecker.ca/checker/index.php to check)
+** Optionally, check that WAI/ATAG and WAI/ARIA are also respected
+*** "ATAG":http://www.w3.org/WAI/intro/atag.php
+*** "ARIA":https://www.w3.org/WAI/intro/aria
+* Verify that there are more automated tests than in the previous version, and that they return positive results (see "behat results on Travis-CI":https://travis-ci.org/chamilo/chamilo-lms )
 
 h2. Version numbering
 
-Version number specification: http://semver.org/
+Version number specification: "SemVer":http://semver.org/
 
 Making sure the correct version number *and stability* is used in:
 * the upgrade/install script main/install/index.php ($new_version = ...)
