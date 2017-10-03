@@ -191,14 +191,14 @@ h3. Promotion/Announcements
 * announce on Xing
 * Press release to the "eLearning Guild":http://www.elearningguild.com/content.cfm?selection=doc.1152
 * Press release to "PCWorld":http://pcworld.pe/contacto/
-* info at americasistemas.com.pe
+* info at americasistemas dot com dot pe
 * Also notify these bloggers: 
 * http://pipwerks.com/2010/01/19/not-so-crazy-about-moodle-try-chamilo/
 * http://ojulearning.wordpress.com/2010/11/17/la-plataforma-mas-opensource-de-las-opensource-chamilo-org/
 * http://www.rtvciplima.com/2011/07/05/marketeando-e-–-learning-ensenanza-a-distancia/
 * [http://osmoney.com/education/chamilo/ Review: Chamilo one of the best e-learning collaboration platforms]
-* http://www.awt.be/ info@awt.be
-* la liste Interlug de l'AFUL <interlug@aful.org> (français)
+* http://www.awt.be/ info at awt dot be
+* la liste Interlug de l'AFUL <interlug at aful dot org> (français)
 * LinuxFR: http://linuxfr.org/
 * Bsoco
 * G2Crowd
