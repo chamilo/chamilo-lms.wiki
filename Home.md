@@ -7,3 +7,4 @@ The main wiki for the Chamilo LMS project is located here: https://support.chami
 - [Security issues and reporting procedure](https://support.chamilo.org/projects/chamilo-18/wiki/Security_issues)
 - [[Release cycle]]
 - [[Release procedure]]
+- [Installation guide](https://11.chamilo.org/documentation/installation_guide.html)
