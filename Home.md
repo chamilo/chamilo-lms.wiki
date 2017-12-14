@@ -8,3 +8,4 @@ The main wiki for the Chamilo LMS project is located here: https://support.chami
 - [[Release cycle]]
 - [[Release procedure]]
 - [Installation guide](https://11.chamilo.org/documentation/installation_guide.html)
+- [[Database structure]]
