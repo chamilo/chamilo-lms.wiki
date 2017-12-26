@@ -240,6 +240,23 @@ To know more about date and time management in Chamilo, click on [[Date and time
 
 ## Database
 
+### Entities
+
+Since Chamilo 1.10, we have been using entities more and more. These can be found in the src/chamilo/[Some]Bundle/Entity/ directories.
+
+Using entities generates a series of new requirements in terms of development.
+
+To avoid using the automated naming of indexes by Doctrine, we require any developer to name its indexes. Adding indexes to a table with a name is done the following way:
+
+https://github.com/chamilo/chamilo-lms/blob/7621d9e42e7ca2d7537196bd4fcb21af7b827fb6/src/Chamilo/CourseBundle/Entity/CAnnouncementAttachment.php#L8-L19
+
+However the name of the index has to follow a certain set of rules (not like "course" in this example):
+ - start with 'idx_'
+ - contain a shortened version of the table name (ex: 'cannattach_')
+ - contain a shortened version of the indexed row(s) (ex: 'cid')
+
+For Foreign Keys, Doctrine doesn't support naming at the moment, so we let Doctrine manage the naming. This can cause some differences in the database structure as reflected by `php bin/doctrine.php orm:schema-tool:update --dump-sql`
+
 ### Use of backticks
 
 Backticks ( ` ) are a very bad MySQL-only habit. `Don't use backticks at all`. This will improve your respect of the SQL standard and make you find meaningful names for your tables and your fields, that will avoid them being misunderstood for a MySQL reserved keyword.
