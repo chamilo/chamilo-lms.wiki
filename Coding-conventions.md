@@ -11,9 +11,14 @@ The following rules define additional elements, not defined in PSR-2 (which incl
 
 ## Language
 
+ - Use English for comments and variables/function names.
+
 The code, comments and developer instructions you write should be in **English**, no matter what your native language is. It's great if manuals are available in many languages, but code with comments and variables in English, French and Spanish is hard to understand. For feature requests and bug reports, English, French and Spanish are accepted, although English is preferred.
 
 ## Code documentation
+
+ - Document your code using PHPDoc or one-liners
+ - Add licensing terms link to all new files
 
 For many reasons, it is important to write good documentation. 
 All page- or block-level code documentation should be generated respecting [PHPDoc](http://phpdoc.org/docs/latest/getting-started/your-first-set-of-documentation.html). Adding comments with ======= or ///////// separators is a deprecated syntax and is not accepted for new comments. Please remove these on sight.
@@ -28,8 +33,6 @@ All code in Chamilo must be written and shared under the GNU/GPLv3+ license or a
 
 ### require vs include
 
-`include` and `require` are language constructs, not functions. Although they *do* work with parenthesis, the fact of adding the parenthesis actually makes PHP believe it is a function, and as such go through the additional process of trying to find the function reference.
-
 Please use:
 
 `require 'main/inc/global.inc.php';`
@@ -42,6 +45,9 @@ or
 
 `require('main/inc/global.inc.php');`
 
+
+`include` and `require` are language constructs, not functions. Although they *do* work with parenthesis, the fact of adding the parenthesis actually makes PHP believe it is a function, and as such go through the additional process of trying to find the function reference.
+
 When you get a chance to safely fix these in some script you are modifying, please do so.
 
 An **include** in PHP is the same as a **require**, except that **require** is stricter, meaning that if you try to include a file that does not exist, **include** will generate a warning message, while **require** will generate a fatal error.
@@ -51,6 +57,8 @@ Unless you want to try out inclusion of some files, and you actually catch the w
 *Don't use **include** or **include_once**, use **require** or **require_once** instead!*
 
 ### Short PHP tags
+
+ - Do not use `<?`
 
 Use the correct, complete php tags: start with <code><?php</code> and end with <code>?></code> (except at the end of a file). Do **not** use short tags like <code><?</code>, <code><?=</code> or ASP-style tags <code><%</code>, <code><%=</code> as these rely on php.ini configuration settings [short_open_tag](http://www.php.net/manual/en/ini.core.php#ini.short-open-tag) and [asp_tags](http://www.php.net/manual/en/ini.core.php#ini.asp-tags). These settings can cause errors when they are off and Chamilo code assumes that they are set to on.
 
@@ -64,6 +72,8 @@ The php.ini comments advise not to use short tags or ASP-style tags:
 ```
 
 ### Closing PHP tags
+
+ - Do not using file-level closing PHP tags `?>`
 
 As per PSR-2, we ask **not to use** the closing `?>` tag at the end of a script. This is due to the fact that, if there are too many blank lines at the end of a script (more than one), after the closing tag, then your script will trigger the sending of HTTP headers to the user, preventing the system to send the appropriate redirect headers or other headers bound to the session (sending of cookies).
 
@@ -121,6 +131,8 @@ See <http://twig.sensiolabs.org/doc/coding_standards.html>
 
 #### Classes
 
+ - Use `generic-css-class-names`, NOT `GenericCSSClass-Names`
+
 All CSS classes and IDs should be expressed in lowercase letters separated by hyphen (-).
 
 ```
@@ -171,23 +183,23 @@ Please note that control structures should have their opening brackets on the sa
 
 ### Don't use single-line conditions without brackets
 
-Using a condition on a single line is not a good idea, and [[https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md PSR-2]] kind of implicitly forbids it: "Opening braces for control structures MUST go on the same line, and closing braces MUST go on the next line after the body.", so the logic in Chamilo is to *always* define the body of a condition on a separate line.
-
-To remain flexible and more quickly readable, the code MUST always include brackets, and should not include single-line conditional statements.
-
-This helps delimiting clearly the boundaries of the condition even if the indentation is broken, without requiring the 1-second brain loop to figure out if that's really the single statement included and whether it should be more indented or not.
-
-Incorrect example:
+Do NOT use:
 ```
 if ($hello) echo 'goodbye';
 ```
 
-Correct example:
+Use:
 ```
 if ($hello) {
     echo 'goodbye';
 }
 ```
+
+Using a condition on a single line is not a good idea, and [[https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md PSR-2]] kind of implicitly forbids it: "Opening braces for control structures MUST go on the same line, and closing braces MUST go on the next line after the body.", so the logic in Chamilo is to *always* define the body of a condition on a separate line.
+
+To remain flexible and more quickly readable, the code MUST always include brackets, and should not include single-line conditional statements.
+
+This helps delimiting clearly the boundaries of the condition even if the indentation is broken, without requiring the 1-second brain loop to figure out if that's really the single statement included and whether it should be more indented or not.
 
 ### Use of internal functions
 
@@ -215,7 +227,7 @@ Although you might find a lot of $lower-case-variables, these are remains of an 
 
 `Language variables` should all use camel-case and start with an upper-case character. However, these are used literally through the get_lang() function, so there should be no confusion about their usage.
 
-`CONSTANTS` should always be in all-upper-case letters
+`CONSTANTS` names MUST be in all-upper-case letters
 
 ## Date and time management
 
@@ -235,6 +247,8 @@ When copy-pasting some code from phpMyAdmin, make sure you remove all backticks.
 
 ### time(), not NOW()
 
+ - Use Chamilo's date functions, do NOT use MySQL's `NOW()` (ever)
+
 `time()` is a PHP function that generates a UNIX timestamp (the number of seconds from 1/1/1970 00:00:00 until now).
 `NOW()` is a MySQL function that generates a timestamp to the required format to fill the field it is put in.
 
@@ -243,6 +257,8 @@ Combining the two functions can lead to time matching problems, because time() d
 Because the process in Chamilo is based on PHP interpretation, time() must be used instead of NOW(), even when simply filling database logs fields. This will ensure that time-based values are all based on the same time source, and will make reliable statistical queries possible.
 
 ### Database: INT, not INT (11)
+
+ - Do NOT use the useless MySQL syntax `INT (11)`. Only use `INT`.
 
 INT (11) is a markup created by phpMyAdmin in the automated table creation query generation, but is actually useless in the sense of PHP + MySQL. To be truly portable, declare INT fields as INT, not INT (11).
 
