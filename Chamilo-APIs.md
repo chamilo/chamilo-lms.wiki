@@ -557,9 +557,3 @@ Unsubscribes one course from one session
 
 ```
 ```
-
-
-
-h2. Chamilo <= 1.8.7: registration.soap.php
-
-The following documentation gives a complete description of the behaviour of the Chamilo Web Services. These 
