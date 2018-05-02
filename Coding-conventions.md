@@ -316,7 +316,7 @@ Note:
  - api_get_setting() should *not* be called from entities. Entities should remain independent of specific library code of Chamilo
  - the QueryBuilder (see below) should *not* be called from entities. Any requirement for QueryBuilder inside an entity demonstrates a bad definition of the entity. QueryBuilder can be called from Repositories. Ideally, it should *only* be called from repository objects.
 
-[This commit](https://github.com/chamilo/chamilo-lms/commit/1eb8e256ddd80ecc33b0366c07a4613bc0b01cdf#diff-c4aee3d1435f9eea4e3baf1aef07c282] is a good example of how things should be cleaned up if they do not match the rules above.
+[This commit](https://github.com/chamilo/chamilo-lms/commit/1eb8e256ddd80ecc33b0366c07a4613bc0b01cdf#diff-c4aee3d1435f9eea4e3baf1aef07c282) is a good example of how things should be cleaned up if they do not match the rules above.
 
 #### Default entity fetching
 
@@ -341,7 +341,7 @@ $user = $repository->find(56);
 
 #### Getting related items/entities
 
-Normally, entities define all the relationships they have with others. They do that through th entity definition. For example, in src/Chamilo/UserBundle/Entity/User.php, you will find this:
+Normally, entities define all the [relationships](https://www.doctrine-project.org/projects/doctrine-orm/en/latest/reference/association-mapping.html) they have with others. They do that through th entity definition. For example, in src/Chamilo/UserBundle/Entity/User.php, you will find this:
 ```php
     /**
      * @ORM\OneToMany(targetEntity="Chamilo\CoreBundle\Entity\SkillRelUser", mappedBy="user", cascade={"persist"})
@@ -477,7 +477,7 @@ Please help us move these to the correct forms described above.
 
 ### Use of backticks
 
-Backticks ( ` ) are a very bad MySQL-only habit. `Don't use backticks at all`. This will improve your respect of the SQL standard and make you find meaningful names for your tables and your fields, that will avoid them being misunderstood for a MySQL reserved keyword.
+Backticks ( \` ) are a very bad MySQL-only habit. `Don't use backticks at all`. This will improve your respect of the SQL standard and make you find meaningful names for your tables and your fields, that will avoid them being misunderstood for a MySQL reserved keyword.
 When copy-pasting some code from phpMyAdmin, make sure you remove all backticks.
 
 ### time(), not NOW()
