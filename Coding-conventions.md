@@ -315,18 +315,20 @@ Since Chamilo 1.11.0, pretty much every type of object can be considered an Enti
 #### Default entity fetching
 
 Getting the items through entities will take the following form:
-```
+```php
 // Initialize the entity manager (only once per script)
 $entityManager = Database::getManager();
 
-// Generate a repository object of the type you need, using a @var header so that
-// your code editor can easily know what we're talking about and can auto-offer
-// the proper code completion (in this case all the methods available for this object).
+// Generate a repository object of the type you need, using a @var header so 
+// that your code editor can easily know what we're talking about and can 
+// auto-offer the proper code completion (in this case all the methods 
+// available for this object).
 /** @var UserRepository $repository */
 $repository = $entityManager->getRepository('ChamiloUserBundle:User');
 
-// Find one specific item in this repository (by its primary key as defined in the 
-// entity, by default). Again, the @var line helps your IDE give you auto-complete
+// Find one specific item in this repository (by its primary key as defined 
+// in the entity, by default). Again, the @var line helps your IDE give you
+// auto-complete
 /** @var User $user */
 $user = $repository->find(56);
 ```
@@ -334,7 +336,7 @@ $user = $repository->find(56);
 #### Getting related items/entities
 
 Normally, entities define all the relationships they have with others. They do that through th entity definition. For example, in src/Chamilo/UserBundle/Entity/User.php, you will find this:
-```
+```php
     /**
      * @ORM\OneToMany(targetEntity="Chamilo\CoreBundle\Entity\SkillRelUser", mappedBy="user", cascade={"persist"})
      */
@@ -342,7 +344,7 @@ Normally, entities define all the relationships they have with others. They do t
 ```
 This actually defines the exact JOIN that Doctrine has to make to get all elements from the SkillRelUser table. 
 And then a bit further in the entity, you'll find:
-```
+```php
     /**
      * Get achievedSkills.
      *
@@ -355,7 +357,7 @@ And then a bit further in the entity, you'll find:
 ```
 
 So if you want the SkillRelUser table elements for the user you fetched in the section above, you could just continue the code snippet of the previous section with:
-```
+```php
 // $user = $repository->find(56);
 
 $skillRelUserList = $user->getAchievedSkills();
@@ -369,7 +371,7 @@ foreach ($skillRelUserList as $skillRelUser) {
 Of course, in this case, getSkill() and getName() are defined in the matching entities.
 
 You could even extend this one step further and get specific comments on skills (so joining the tables user, skill_rel_user, skill and skill_rel_comment:
-```
+```php
 foreach ($skillRelUserList as $skillRelUser) {
     echo $skillRelUser->getSkill()->getName();
     $comments = $skillRelUser->getComments();
@@ -386,7 +388,7 @@ Also know that Doctrine comes with many possibilities of caching that balance th
 
 In many cases, getting a list of entities in the default order (by primary key) will not be an option. You want to be able to order your results with specific parameters. Do that with criteria:
 
-```
+```php
 // Instantiate your repository here
 /** @var User $user */
 $user = $repository->find(56);
@@ -405,7 +407,7 @@ foreach ($skillRelUserList as $skillRelUser) {
 }
 ```
 Criteria can be extended with "where" conditions, like this:
-```
+```php
 $criteria->where(Criteria::expr()->contains('argumentation', 'text))
      ->andWhere(Criteria::expr()->eq('argumentation', '1'))
      ->orWhere(Criteria::expr()->....('...','...'));
@@ -416,7 +418,7 @@ $criteria->where(Criteria::expr()->contains('argumentation', 'text))
 In some other cases, your queries will be much more complicated, making it impractical to go through normal entities, repositories and criteria.
 However, you cannot use direct SQL queries, because these are often not portable between database environments.
 Using the query builder is the solution to that:
-```
+```php
 $repository = $entityManager->getRepository('ChamiloCoreBundle:Course');
 $queryBuilder = $repository->createQueryBuilder('c');
 $courses = $queryBuilder
@@ -446,13 +448,13 @@ Try to only var_dump() one item at a time, and if possible not an entity related
 #### Deprecated query formats
 
 Queries formatted like this:
-```
+```php
     $sql = "UPDATE $tbl_admin_languages SET original_name='{$_POST['txt_name']}'
             WHERE id='{$_POST['edit_id']}'";
     $result = Database::query($sql);
 ```
 or like this:
-```
+```php
             $resultData = Database::select(
             'COUNT(1) AS count',
             Database::get_main_table(TABLE_MAIN_USER),
@@ -524,12 +526,12 @@ Although the new object-oriented architecture of Chamilo 2.0 might improve this,
 To do this, always filter your data inside the function which is calling the database query. This way, you ensure your database is safe, no matter where the variables came from.
 
 For strings, use
-```
+```php
 $filteredString = Database::escape_string($unfilteredString);
 ```
 
 For integer values (or other numerical values) use the corresponding converter:
-```
+```php
 $filteredInt = intval($unfilteredInt);
 $filteredFloat = floatval($unfilteredFloat);
 ```
@@ -580,7 +582,7 @@ This is because, in other languages, the order of the sentences may not be exact
 
 When using Twig, instead of preparing the translated variable inside PHP and for Twig, you should use the Twig filter "get_lang" and give the appropriate variable (without the $ sign), like this:
 
-```
+```php
   <div class="salutation">{{ "Hello" | get_lang }}</div>
 ```
 
@@ -588,7 +590,7 @@ This will automatically translate the message to the current language.
 
 If, as suggested above, you use a composed language variable (using %s signs), then you can call the get_lang filter as well, but you need an extra step (and you need the replacement of "%s" to have been assigned to a Twig variable:
 
-```
+```php
   <div class="salutation">{{ "HelloX" | get_lang | format(show_user_info.user_info.complete_name) }}</div>
 ```
 
@@ -612,12 +614,12 @@ When using the `@` symbol to obfuscate errors, make sure you check $php_errormsg
 See [http://www.php.net/manual/en/reserved.variables.phperrormsg.php the php documentation page] for more info about this variable.
 
 For example:
-`
+```php
   $res = @rmdir('/var/www/chamilo/archive/ABC');
   if ($res === false) {
     error_log(__FILE__.' line '.__LINE__.': '.(ini_get('track_errors')!=false?$php_errormsg:'error not recorded because track_errors is off in your php.ini'));
   }
-`
+```
 ### Fatal, Warning and Notice -level error messages
 
 We assume that any code you add to Chamilo will not generate Fatal nor Warning errors. You can try that by putting your portal in "test mode" in the configuration page. 
