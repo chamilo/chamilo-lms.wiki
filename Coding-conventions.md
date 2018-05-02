@@ -408,7 +408,7 @@ foreach ($skillRelUserList as $skillRelUser) {
 ```
 Criteria can be extended with "where" conditions, like this:
 ```php
-$criteria->where(Criteria::expr()->contains('argumentation', 'text))
+$criteria->where(Criteria::expr()->contains('argumentation', 'text'))
      ->andWhere(Criteria::expr()->eq('argumentation', '1'))
      ->orWhere(Criteria::expr()->....('...','...'));
 ```
