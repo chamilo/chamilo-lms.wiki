@@ -311,6 +311,11 @@ For Foreign Keys, Doctrine doesn't support naming at the moment, so we let Doctr
 
 Since Chamilo 1.11.0, pretty much every type of object can be considered an Entity. As such, their queries should use simple entity getters/setters.
 
+Note:
+ - Database::getManager() should *not* be used in entities or repositories of any kind. Instead, this call should occur before referring to a repository or entity, from the calling script
+ - api_get_setting() should *not* be called from entities. Entities should remain independent of specific library code of Chamilo
+ - the QueryBuilder (see below) should *not* be called from entities. Any requirement for QueryBuilder inside an entity demonstrates a bad definition of the entity. QueryBuilder can be called from Repositories. Ideally, it should *only* be called from repository objects.
+
 
 #### Default entity fetching
 
@@ -416,7 +421,9 @@ $criteria->where(Criteria::expr()->contains('argumentation', 'text'))
 #### Using queryBuilder for complex queries
 
 In some other cases, your queries will be much more complicated, making it impractical to go through normal entities, repositories and criteria.
+
 However, you cannot use direct SQL queries, because these are often not portable between database environments.
+
 Using the query builder is the solution to that:
 ```php
 $repository = $entityManager->getRepository('ChamiloCoreBundle:Course');
