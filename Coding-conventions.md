@@ -316,6 +316,7 @@ Note:
  - api_get_setting() should *not* be called from entities. Entities should remain independent of specific library code of Chamilo
  - the QueryBuilder (see below) should *not* be called from entities. Any requirement for QueryBuilder inside an entity demonstrates a bad definition of the entity. QueryBuilder can be called from Repositories. Ideally, it should *only* be called from repository objects.
 
+[This commit](https://github.com/chamilo/chamilo-lms/commit/1eb8e256ddd80ecc33b0366c07a4613bc0b01cdf#diff-c4aee3d1435f9eea4e3baf1aef07c282] is a good example of how things should be cleaned up if they do not match the rules above.
 
 #### Default entity fetching
 
