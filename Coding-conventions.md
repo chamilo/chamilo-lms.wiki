@@ -1,6 +1,6 @@
 # Coding conventions
 
-**[Table of Contents]**
+**Table of Contents**
 - [Coding conventions](#coding-conventions)
   - [Default conventions](#default-conventions)
   - [Language](#language)
@@ -284,11 +284,11 @@ To know more about date and time management in Chamilo, click on [[Date and time
 
 ### Entities
 
-Since Chamilo 1.10, we have been using entities more and more. These can be found in the src/chamilo/[Some]Bundle/Entity/ directories.
+Since Chamilo 1.10, we have been using entities more and more. These can be found in the src/chamilo/[Some]Bundle/Entity/ directories. In Chamilo 1.11 and later, you should always use entities unless it makes real sense to use something else.
 
 Using entities generates a series of new requirements in terms of development.
 
-To avoid using the automated naming of indexes by Doctrine, we require any developer to name its indexes. Adding indexes to a table with a name is done the following way:
+To avoid using the automated naming of indexes by Doctrine, we require any developer to name their indexes. Adding indexes to a table with a name is done the following way:
 
 https://github.com/chamilo/chamilo-lms/blob/7621d9e42e7ca2d7537196bd4fcb21af7b827fb6/src/Chamilo/CourseBundle/Entity/CAnnouncementAttachment.php#L8-L19
 
@@ -298,6 +298,164 @@ However the name of the index has to follow a certain set of rules (not like "co
  - contain a shortened version of the indexed row(s) (ex: 'cid')
 
 For Foreign Keys, Doctrine doesn't support naming at the moment, so we let Doctrine manage the naming. This can cause some differences in the database structure as reflected by `php bin/doctrine.php orm:schema-tool:update --dump-sql`
+
+### Queries format
+
+Since Chamilo 1.11.0, pretty much every type of object can be considered an Entity. As such, their queries should use simple entity getters/setters.
+
+
+#### Default entity fetching
+
+Getting the items through entities will take the following form:
+```
+// Initialize the entity manager (only once per script)
+$entityManager = Database::getManager();
+
+// Generate a repository object of the type you need, using a @var header so that
+// your code editor can easily know what we're talking about and can auto-offer
+// the proper code completion (in this case all the methods available for this object).
+/** @var UserRepository $repository */
+$repository = $entityManager->getRepository('ChamiloUserBundle:User');
+
+// Find one specific item in this repository (by its primary key as defined in the 
+// entity, by default). Again, the @var line helps your IDE give you auto-complete
+/** @var User $user */
+$user = $repository->find(56);
+```
+
+#### Getting related items/entities
+
+Normally, entities define all the relationships they have with others. They do that through th entity definition. For example, in src/Chamilo/UserBundle/Entity/User.php, you will find this:
+```
+    /**
+     * @ORM\OneToMany(targetEntity="Chamilo\CoreBundle\Entity\SkillRelUser", mappedBy="user", cascade={"persist"})
+     */
+    protected $achievedSkills;
+```
+This actually defines the exact JOIN that Doctrine has to make to get all elements from the SkillRelUser table. 
+And then a bit further in the entity, you'll find:
+```
+    /**
+     * Get achievedSkills.
+     *
+     * @return ArrayCollection
+     */
+    public function getAchievedSkills()
+    {
+        return $this->achievedSkills;
+    }
+```
+
+So if you want the SkillRelUser table elements for the user you fetched in the section above, you could just continue the code snippet of the previous section with:
+```
+// $user = $repository->find(56);
+
+$skillRelUserList = $user->getAchievedSkills();
+
+// and then you can browse through each skill like this:
+/** @var SkillRelUser $skillRelUser */
+foreach ($skillRelUserList as $skillRelUser) {
+    echo $skillRelUser->getSkill()->getName();
+}
+```
+Of course, in this case, getSkill() and getName() are defined in the matching entities.
+
+You could even extend this one step further and get specific comments on skills (so joining the tables user, skill_rel_user, skill and skill_rel_comment:
+```
+foreach ($skillRelUserList as $skillRelUser) {
+    echo $skillRelUser->getSkill()->getName();
+    $comments = $skillRelUser->getComments();
+    /** @var SkillrelComment $comment */
+    foreach ($comments as $comment) {
+        // ... echo ...
+    }
+}
+```
+If you are worried about performance, know that the default mechanism in Doctrine is to be "lazy". That is, it will not fetch the related resources unless called. An additional setting (under implementation in Chamilo) is called "EXTRA LAZY" and still reduces the probability of auto-fetching.
+Also know that Doctrine comes with many possibilities of caching that balance the extra weight some entity-based queries can take.
+
+#### Fetching in specific order
+
+In many cases, getting a list of entities in the default order (by primary key) will not be an option. You want to be able to order your results with specific parameters. Do that with criteria:
+
+```
+// Instantiate your repository here
+/** @var User $user */
+$user = $repository->find(56);
+$criteria = \Doctrine\Common\Collections\Criteria::create();
+$skillRelUserList = $user->getAchievedSkills();
+
+$criteria->orderBy(['id' => 'DESC']);
+$criteria->setFirstResult(1);
+$criteria->setMaxResults(5);
+
+$skillRelUserList->matching($criteria);
+
+/** @var SkillRelUser $skillRelUser */
+foreach ($skillRelUserList as $skillRelUser) {
+    // ...
+}
+```
+Criteria can be extended with "where" conditions, like this:
+```
+$criteria->where(Criteria::expr()->contains('argumentation', 'text))
+     ->andWhere(Criteria::expr()->eq('argumentation', '1'))
+     ->orWhere(Criteria::expr()->....('...','...'));
+```
+
+#### Using queryBuilder for complex queries
+
+In some other cases, your queries will be much more complicated, making it impractical to go through normal entities, repositories and criteria.
+However, you cannot use direct SQL queries, because these are often not portable between database environments.
+Using the query builder is the solution to that:
+```
+$repository = $entityManager->getRepository('ChamiloCoreBundle:Course');
+$queryBuilder = $repository->createQueryBuilder('c');
+$courses = $queryBuilder
+    ->select('c')
+    ->innerJoin('ChamiloCoreBundle:CourseRelUser', 'cu', Join::WITH, 'c.id = cu.course_id')
+    ->innerJoin('ChamiloUserBundle:User', 'u', Join::WITH, 'cu.user_id = u.id')
+    ->where('c.code = :code')
+    ->andWhere('u.firstname = :firstname')
+    ->setParameter('code', 'ABC')
+    ->setParameter('firstname', 'Yannick')
+    ->getQuery()
+    ->getResult()
+;
+/** @var Course $course */
+foreach ($courses as $course) {
+    // ...
+}
+```
+#### Using var_dump() with entities
+
+Although you might be tempted to print everything you got in your entity or repository object "just to make sure" you got everything you need, please remember that Doctrine objects can take large amounts of memory and that printing them with var_dump() (or print_r()) will actually trigger the fetching of all the related items that have not been fetched because they were not required.
+
+As such, when using var_dump() on some large entity, you might very often exhaust all the available memory for the execution of your PHP script and end up with a "Memory limit exceeded" error.
+
+Try to only var_dump() one item at a time, and if possible not an entity related to many other entities (like users).
+
+#### Deprecated query formats
+
+Queries formatted like this:
+```
+    $sql = "UPDATE $tbl_admin_languages SET original_name='{$_POST['txt_name']}'
+            WHERE id='{$_POST['edit_id']}'";
+    $result = Database::query($sql);
+```
+or like this:
+```
+            $resultData = Database::select(
+            'COUNT(1) AS count',
+            Database::get_main_table(TABLE_MAIN_USER),
+            [
+                'where' => ['id = ?' => intval($userId)],
+            ],
+            'first'
+        );
+```
+...are all transition forms of new queries that are getting deprecated progressively.
+Please help us move these to the correct forms described above.
 
 ### Use of backticks
 
