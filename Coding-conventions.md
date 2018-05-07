@@ -322,6 +322,10 @@ Note:
 
 Getting the items through entities will take the following form:
 ```php
+
+use Chamilo\UserBundle\Entity\User;
+use Chamilo\UserBundle\Repository\UserRepository;
+
 // Initialize the entity manager (only once per script)
 $entityManager = Database::getManager();
 
@@ -463,7 +467,7 @@ Queries formatted like this:
 ```
 or like this:
 ```php
-            $resultData = Database::select(
+        $resultData = Database::select(
             'COUNT(1) AS count',
             Database::get_main_table(TABLE_MAIN_USER),
             [
