@@ -342,8 +342,17 @@ $repository = $entityManager->getRepository('ChamiloUserBundle:User');
 /** @var User $user */
 $user = $repository->find(56);
 ```
-Likewise, if you'd like to check a list of all elements in the repository
-
+Likewise, if you'd like to check a list of all elements in the repository, you can simply do something like this:
+```
+/** @var UserRepository $repository */
+$repository = $entityManager->getRepository('ChamiloUserBundle:User');
+$users->findAll();
+/** @var User $user */
+foreach ($users as $user) {
+    echo $user->getId().PHP_EOL;
+}
+```
+Note that this particular example is really a bad idea on portals with a lot of users, as Doctrine will build a complex structure for every user, ending up in a very large amount of data being queried very slowly.
 
 #### Getting related items/entities
 
