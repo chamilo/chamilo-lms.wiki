@@ -342,6 +342,8 @@ $repository = $entityManager->getRepository('ChamiloUserBundle:User');
 /** @var User $user */
 $user = $repository->find(56);
 ```
+Likewise, if you'd like to check a list of all elements in the repository
+
 
 #### Getting related items/entities
 
@@ -391,7 +393,7 @@ foreach ($skillRelUserList as $skillRelUser) {
     }
 }
 ```
-If you are worried about performance, know that the default mechanism in Doctrine is to be "lazy". That is, it will not fetch the related resources unless called. An additional setting (under implementation in Chamilo) is called "EXTRA LAZY" and still reduces the probability of auto-fetching.
+If you are worried about performance, know that the default mechanism in Doctrine is to be "lazy". That is, it will not fetch the related resources unless called. An additional setting (under implementation in Chamilo) is called ["EXTRA LAZY"](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/tutorials/extra-lazy-associations.html) and still reduces the probability of auto-fetching.
 Also know that Doctrine comes with many possibilities of caching that balance the extra weight some entity-based queries can take.
 
 #### Fetching in specific order
