@@ -29,6 +29,7 @@
       - [Using queryBuilder for complex queries](#using-querybuilder-for-complex-queries)
       - [Using var_dump() with entities](#using-var_dump-with-entities)
       - [Deprecated query formats](#deprecated-query-formats)
+    - [Repositories](#repositories)
     - [Use of backticks](#use-of-backticks)
     - [time(), not NOW()](#time-not-now)
     - [Database: INT, not INT (11)](#database-int-not-int-11)
@@ -489,6 +490,15 @@ or like this:
 ```
 ...are all transition forms of new queries that are getting deprecated progressively.
 Please help us move these to the correct forms described above.
+
+### Repositories
+
+Defining repositories (referenced in the entities section above) must be done in a directory parallel to Entities:
+ - /src/Chamilo/UserBundle/Entity
+ - /src/Chamilo/UserBundle/Repository
+
+At some point in Chamilo, we used another strategy (putting the Repository directory *inside* the Entity directory), but this is a deprecated style that we are changing. See https://symfony.com/doc/3.4/doctrine/repository.html
+
 
 ### Use of backticks
 
