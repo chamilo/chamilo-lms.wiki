@@ -4,7 +4,7 @@ This page is meant as a checklist for the packager.
 
 h1. The 10 steps to release
 
-h2. Step 0: Quality assurance
+h2. Quality assurance
 
 Before preparing the release, a few things have to be taken care of:
 * Updated changelog
