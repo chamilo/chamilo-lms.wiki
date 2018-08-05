@@ -2,7 +2,7 @@ Note: To know more about *when* we decide to release, please check the [[Release
 
 This page is meant as a checklist for the packager.
 
-h1. The 10 steps to release
+h1. Steps to release
 
 h2. Quality assurance
 
