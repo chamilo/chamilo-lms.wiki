@@ -152,9 +152,37 @@ If this is not a stable release, tick the box at the end of this small form ("Th
 
 Ideally, the description of your release will contain the same text as your changelog introduction for this version, and the new features available.
 
-Github will take care of the zipping and taring of your package automatically (based on a tag). However, to enable the measurement of the number of downloads and their subsequent tracking here:
+Github will take care of basic zipping and taring of your package automatically (based on a tag). However, to enable the measurement of the number of downloads and their subsequent tracking here:
 https://api.github.com/repos/chamilo/chamilo-lms/releases
 You will need to upload these same files as "Assets". This is done by simply downloading the files and uploading them again, but you will need a high bandwidth to do so because Github closes the connection after a few minutes (5', we think).
+
+Also, because of the differences in PHP libraries between PHP 5 and 7, we started to package 1.11.6 and following for PHP 5 and 7 separately (on 5.6 and 7.0).
+This requires the packaging to be either made with the "platform" setting of composer.json, or by running composer on the corresponding platform.
+
+As an example, composer.json has a "config" section near the end. You should add the "platform" component, like so:
+```
+    "config": {
+        "component-dir": "web/assets",
+        "platfom": {
+            "php": "5.6"
+        }
+    }
+}
+```
+When generating PHP-version-specific packages, the procedure is the following:
+```
+git clone [...] 
+mv chamilo-lms chamilo-1.11.x
+cd chamilo-1.11.x
+vim composer.json  // add platform section here with PHP 7.0
+composer update
+vim .gitignore // remove last lines
+cd ..
+tar zcf chamilo-1.11.x-php7-.tar.gz chamilo-1.11.x
+zip -r -9 chamilo-1.11.x-php7.zip chamilo-1.11.x
+# repeat for PHP 5.6
+```
+(and upload manually as asset, as described above)
 
 h2. Lasting branches (major versions only)
 
