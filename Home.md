@@ -1,7 +1,11 @@
 Welcome to the chamilo-lms wiki!
-The main wiki for the Chamilo LMS project is located here: https://support.chamilo.org/projects/chamilo-18/wiki (you will also find all its legacy issues management, like tasks references with CT#1234)
+
+Chamilo LMS is, as of 2018, one of the 3 top Open Source LMS worldwide and one of the top 8 LMS in use for Higher Education worldwide, as reported by [ListEdTech](http://listedtech.com/lms-coverage-two-year-anniversary/).
+
+This is the technical wiki of Chamilo, meaning if you're looking for more user-side documentation, you should either be looking at [Chamilo's website](https://chamilo.org) or its online documentation (see below).
 
 ## Essentials
+- [Chamilo Teacher, Admin and Developers guides](https://docs.chamilo.org)
 - Chamilo's [Installation guide](https://11.chamilo.org/documentation/installation_guide.html) for versions 1.11.*
 - [[How to report issues]]
 - [[Coding conventions]]
@@ -14,3 +18,5 @@ The main wiki for the Chamilo LMS project is located here: https://support.chami
 - [[Release cycle]]
 - [[Translations management]]
 - [[Community support strategy]]
+
+The main wiki for the Chamilo LMS project is now here. Our wiki was previously kept on a separate tracking system: https://support.chamilo.org/projects/chamilo-18/wiki. Use it for legacy references, like tasks references in this form "CT#1234"
