@@ -6,14 +6,14 @@ Once the three years of support are completed, the major release reaches its end
 
 Legend:
  - P = Publication date, X = Full support, + = Extended support (only critical fixes)
- - '12H1 = First half of 2012.
+ - 18H1 = First half of 2018; 19H2 = Second half of 2019.
 
-| Version | 14H1 | H2 | 15H1 | H2 | 16H1 | H2 | 17H1 | H2 | 18H1 | H2 | 19H1 | H2 | 20H1 | H2 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1.9 | X | + | + | + |  |  |   |   |   |   |   |   |   |   |
-| 1.10 |   |   |   | P | X | X | X | X | + | + |   |   |   |   |
-| 1.11 |   |   |   |   |   | P | X | X | X | + | +  |   |   |   |
-| 2.0* |   |   |   |   |   |   |   |   |  | P | X | X | X | + |
+| Version | 15H1 | H2 | 16H1 | H2 | 17H1 | H2 | 18H1 | H2 | 19H1 | H2 | 20H1 | H2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1.9 | + | + |  |  |   |   |   |   |   |   |   |   |
+| 1.10 |   | P | X | X | X | X | + | + |   |   |   |   |
+| 1.11 |   |   |   | P | X | X | X | + | +  |   |   |   |
+| 2.0* |   |   |   |   |   |   |  | P | X | X | X | + |
 
 *: Subject to changes
 
