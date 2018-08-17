@@ -74,7 +74,7 @@ In Twig:
 
 **Be careful** with the value that it will return. The yes/no type returns a **string** so the possible values are the string: **"true"** or **"false"**, so for our example we have to change the code to validate with a string instead for a bool.
 
-See this change of this example:
+See the change of this example:
 
 https://github.com/chamilo/chamilo-lms/commit/46eb8c0ae7d634d1ba8ce9b0b6af98edb3439b32
 
