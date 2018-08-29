@@ -1,6 +1,6 @@
-In Chamilo v2 is more easy to add a new setting, you have to follow the next steps.
+In Chamilo v2, it's more easy to add a new setting, you have to follow the next steps.
 
-For this example, We want to convert a setting that appears originally in configuration.php in chamilo 1.11.x
+For this example, We want to convert a setting that appears originally in configuration.php in Chamilo 1.11.x
 
 ~~~~
 // Hide session link of course_block on index/userportal
@@ -13,7 +13,7 @@ Because this is an option located in configuration.php, it means it's a global s
 
 `src/CoreBundle/Settings`
 
-We find the class called "SessionSettingsSchema.php", in this Schema we add all the settings related to a chamilo session.
+We find the class called "SessionSettingsSchema.php", in this Schema we add all the settings related to a Chamilo session.
 
 ### 2. Add the new setting
 
@@ -40,9 +40,13 @@ public function buildForm(FormBuilderInterface $builder)
 }
 ~~~~
 
-Because we are using Symfony form components you can use different type form, for example:
+Because we are using the Symfony Form component, you can use different type form, for example:
 ChoiceType::class (select of options), TextType::class, etc. 
-In Chamilo we use a lot the "yes/no" option, so a new type of "select/menu" was created called "YesNoType::class".
+For the list of form types visit:
+
+http://symfony.com/doc/current/reference/forms/types.html
+
+In Chamilo we use a lot the "yes/no" option, so a new type form of "select/menu" was created for Chamilo called "YesNoType::class" (Chamilo\CoreBundle\Form\Type\YesNoType).
 
 ### 3. See the new added setting in the platform:
 
