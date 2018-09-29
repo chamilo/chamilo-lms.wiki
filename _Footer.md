@@ -1,0 +1,1 @@
+I don't know why when view video learning it very slow. Just video from youtube link.
