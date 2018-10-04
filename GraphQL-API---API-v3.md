@@ -1,0 +1,1 @@
+The current GraphQL is in development for Chamilo LMS v2.
