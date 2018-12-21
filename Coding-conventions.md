@@ -584,7 +584,18 @@ XSS attacks are always based on using JavaScript to the user. What is less known
 
 A Security class is provided inside Chamilo 1.8.x which allows for filtering of several kinds of attacks. We ask you to make use of Security::remove_XSS() on any content that might contain JavaScript to show to the user. This includes messages generated from third party sources.
 
-Generally speaking, displayable text has to be filtered just before displaying it.
+For example:
+```
+echo $_POST['username'];
+```
+should be escaped like so:
+```
+echo Security::remove_XSS($_POST['username']);
+```
+
+Displayable MUST be filtered just before displaying it, because we don't know exactly where we will show it, so maybe escaping JS and HTML code doesn't make sense because we are going to write the data to a file that will never execute in a browser. So the database might actually contain data that is tainted with XSS hacks. No worries. The important thing is to make sure that when it is printed for a browser to view, XSS is properly escaped.
+
+In Chamilo 2.0 and subsequent versions, Twig (the templating system) has the ability to auto-filter XSS. However, because we consider we should not depend on this mechanism to have secure filtering, we expect this feature to be turned off and the variables to be escaped before sending to the TPL.
 
 ### Security: CSRF
 
