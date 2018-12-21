@@ -550,9 +550,11 @@ An essential part of not using reserved keywords is to avoid using the special M
 
 ## Security
 
-Please also check our [[Secure_development_policy]] for high-level requirements in terms of security.
+We do our best effort to make Chamilo the most secure LMS around. This is kind of acknowledged by the number of CVEs and the time to fix.
+To maintain a high standard of security in Chamilo, we need all developers to be on track as to what is needed to maintain it that high.
+The following sections try o give you a short but important overview of what we expect from you.
 
-### Security: Filter close to the database
+### Security: Filter SQL close to the database
 
 Although the new object-oriented architecture of Chamilo 2.0 might improve this, there is no way to always be 100% sure that the variables entering one of your functions have been pre-filtered. It is thus mandatory to always make sure the data is filtered properly before being put in the database.
 
@@ -570,6 +572,11 @@ $filteredFloat = floatval($unfilteredFloat);
 ```
 
 This is *very* important, as using the string filter on integers might open the way for an SQL injection (refs #7440)
+
+In Chamilo 1.11.x and up, 3 methods commonly used will auto-filter the contents of the queries, provided you use them correctly:
+- SomeEntity->merge() and SomeEntity->flush() will make sure that the data getting into the database is filtered SQL-wise, because they use entities, and entities contain a definition of the data type that is expected in the database, so it can do the proper filter. So no need to filter data in your entities themselves.
+- DatabaseManager->SomeResource->find() will automatically filter the ID you give to find(). Once again, this is because we are using entities behind that, so Doctrine (our Object Relational Mapping framework) knows what type of data it should be and what filtering to apply
+- Database::insert() uses an SQL statement prepare() method, which also escapes the whole query before executing it, providing you passed all the parameters as an array, as expected
 
 ### Security: Filter user input that has a chance to get on screen
 
