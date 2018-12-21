@@ -578,6 +578,8 @@ In Chamilo 1.11.x and up, 3 methods commonly used will auto-filter the contents 
 - DatabaseManager->SomeResource->find() will automatically filter the ID you give to find(). Once again, this is because we are using entities behind that, so Doctrine (our Object Relational Mapping framework) knows what type of data it should be and what filtering to apply
 - Database::insert() uses an SQL statement prepare() method, which also escapes the whole query before executing it, providing you passed all the parameters as an array, as expected
 
+You can find more information on Doctrine security here: https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/security.html
+
 ### Security: Filter user input that has a chance to get on screen
 
 XSS attacks are always based on using JavaScript to the user. What is less known is that a user can be directed to your site with a URL that includes JavaScript. In this case, the JavaScript can be executed with increased access due to the user's session. Although the effects are often damaging the user's experience rather than the website's safety, it is best to avoid the problem as much as possible.
