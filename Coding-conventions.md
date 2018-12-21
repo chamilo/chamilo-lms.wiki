@@ -37,7 +37,7 @@
     - [Database: Foreign keys implicit declaration](#database-foreign-keys-implicit-declaration)
     - [Database: SQL reserved keywords](#database-sql-reserved-keywords)
   - [Security](#security)
-    - [Security: Filter close to the database](#security-filter-close-to-the-database)
+    - [Security: Filter close to the database](#security-filter-sql-close-to-the-database)
     - [Security: Filter user input that has a chance to get on screen](#security-filter-user-input-that-has-a-chance-to-get-on-screen)
     - [Security: CSRF](#security-csrf)
   - [Translations management](#translations-management)
