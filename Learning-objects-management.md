@@ -11,6 +11,6 @@ What was once c_item_property is now divided between these tables:
 - resource_node_audit
 - resource_right
 - resource_right_audit
-- resource_type                |
+- resource_type
 - resource_type_audit
 
