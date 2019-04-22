@@ -19,6 +19,6 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Translations management]]
 - [[Community support strategy]]
 - [[Tools and sessions]]
-- [[Visual design]]
+- [[Visual design|visual]]
 
 The main wiki for the Chamilo LMS project is now here. Our wiki was previously kept on a separate tracking system: https://support.chamilo.org/projects/chamilo-18/wiki. Use it for legacy references, like tasks references in this form "CT#1234"
