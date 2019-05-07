@@ -2,6 +2,8 @@
 
 * [Home](https://github.com/chamilo/chamilo-lms/wiki)
   * [Tools and sessions](https://github.com/chamilo/chamilo-lms/wiki/Tools-and-sessions)
+  * Quiz: Import
+    * [IMS/QTI](https://github.com/chamilo/chamilo-lms/wiki/Importing-ims-qti)
 * Releases
   * [Supported versions](https://github.com/chamilo/chamilo-lms/wiki/Supported-versions)
   * [Release cycle](https://github.com/chamilo/chamilo-lms/wiki/Release-cycle)
