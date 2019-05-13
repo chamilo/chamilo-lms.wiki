@@ -1,5 +1,29 @@
 # History
 
+## How to translate Chamilo
+
+Starting from the alpha version of Chamilo 2.0, you can help translating at https://crowdin.com/project/chamilo-lms
+
+## Internal: creating new strings
+
+In Chamilo 2.0 (and later), we use Gettext. This means you will always have to indicate the variable names as the full English sentence. For example, if you want to create some code that uses the text "Please type you code here:", then inside the PHP code or the template file, your variable will look like this:
+```
+get_lang('Please type your code here:')
+```
+
+## Internal: importing new strings to CrowdIn
+
+This process is not completely finished yet, but we will have a script that pulls all gettext strings from the Chamilo code and adds them to a english.pot file, which will be manually imported to CrowdIn to enable the new terms there.
+
+## Internal: exporting strings from CrowdIn
+
+From CrowdIn, we export strings regultarly in the gettext format, and import them to the language folder in Chamilo 2.0+: translations/
+Then the folder is submitted to Git with the command:
+```
+git commit -m "Update language terms" translations/
+```
+
+
 ## First language files
 
 Chamilo is a fork of Dokeos, which is a fork of Claroline.
