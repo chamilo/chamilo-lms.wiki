@@ -46,11 +46,13 @@ Some others have more than 600K student directories, meaning that (if it wasn't 
 As such, we need a strategy that will allow us to have an ideal spread of files so as not to clutter the filesystem. Using hashed is a practical way to do that, as files will can be distributed randomly (and thus ideally) on the basis of the first characters of their hashes.
 However, we know for a fact that many Chamilo administrators still get onto the filesystem manually from time to time to find files or clean things up, and that having files replaced by hashes make it very complicated to find them based on what their name shows in Chamilo. This would suggest keeping part of the name inside the final converted filename.
 
-As such, having a naming convention that contains both a hash and a file name would be even better.
+So having a naming convention that contains both a hash and a file name would be even better.
 
 Also, we want to avoid special characters in the original file name that would make it less manageable (Windows has some invisible spaces that are not the default ASCII invisible space, for example, and we've already had issues with several crazy stuff like that).
 
 And this is exactly what [VichUploaderBundle's SmartUniqueNamer namer](https://github.com/dustin10/VichUploaderBundle/blob/master/Resources/doc/namers.md) offers.
+
+So in Chamilo we're using the SmartUniqueNamer for files and the SubdirDirectoryNamer for some directories. The latter is only active when there is a potential for many files in a same directory. For example, for the user files (/app/upload/users/). The rest is natively spread enough to not be requiring any special subdirectorization. For example, if tasks ("student_publication" in Chamilo) can store many files in the context of sessions, they are already split by directories that contain the name of the task and the ID of the session, which highly reduces the probability of having a large number of files in the same directory.
 
 # Plugins as bundles
 
