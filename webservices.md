@@ -32,3 +32,7 @@ For the REST web services, the authentication is a bit more streamlined. You sen
 
 If you don't have an API key (which is specific to the username), don't worry, you can also use the user's password to call the "authenticate" web service, that will return an API key for you to use in subsequent web service calls (as "api_key" parameter).
 
+## Where can I find a list of web services and their responses ?
+
+For SOAP web services, check [SOAP Web Services](soap web services)
+For REST web services, check [REST Web Services](rest web services)
