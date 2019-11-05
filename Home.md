@@ -13,6 +13,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Coding conventions]]
 - [[Database structure]]
 - [Security issues and reporting procedure](https://support.chamilo.org/projects/chamilo-18/wiki/Security_issues)
+- [[Web services]]
 
 ### Chamilo 2.*
 - [[Technical design decisions]]
