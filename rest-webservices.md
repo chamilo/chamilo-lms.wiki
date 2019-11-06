@@ -18,7 +18,7 @@ You are expected to format your requests using JSON encode on a hash (called 'ha
 ## Responses
 
 Responses are sent in a JSON encoded array (with the PHP option "JSON_PRETTY_PRINT").
-If an error occured, the array will contain an 'error' entry set to true, and a 'message' entry containing the error message (not an error code) sent in the default platform language.
+If an error occured, the array will generally contain an 'error' entry set to true, and a 'message' entry containing the error message (not an error code) sent in the default platform language.
 If the call could be processed without error, then a 'data' entry containing another array of data is returned.
 
 ## Experimental services
