@@ -15,18 +15,50 @@ You are expected to format your requests using JSON encode on a hash (called 'ha
 <tr><td><i>other</i></td><td>Whatever that specific action requires as additional parameter</td></tr>
 </table>
 
+# Responses
+
+Responses are sent in a JSON encoded array (with the PHP option "JSON_PRETTY_PRINT").
+If an error occured, the array will contain an 'error' entry set to true, and a 'message' entry containing the error message (not an error code) sent in the default platform language.
+If the call could be processed without error, then a 'data' entry containing another array of data is returned.
+
 # Existing web services
+
+## authenticate
+
+This is the first service to be called when using Chamilo REST Web Services, as you need an api_key for the other services.
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>authenticate</td></tr>
+<tr><td>username</td><td>The username of the user launching the service (whom has the necessary permissions). Usually, that's you, i.e. <i>jperry</i></td></tr>
+<tr><td>password</td><td>Your password</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr>url<td></td><td>The official URL of the Chamilo installation, just in case (for subsequent calls)</td></tr>
+<tr>apiKey<td></td><td>The API key you will need for later calls. We're sorry we didn't name it api_key. It should have been.</td></tr>
+<tr><td>gcmSenderId</td><td>For mobile app notifications. Ignore if not on a mobile app.</td></tr>
+</table>
 
 ## gcm_id
 
-Google Cloud Messaging was the name of the Google service allowing for notifications to be sent to the user's mobile app. This is only useful for mobile devices and should be ignored otherwise.
+Google Cloud Messaging was the name of the Google service allowing for notifications to be sent to the user's mobile app. Send your GCM registration ID to save it in Chamilo. This is only useful for mobile devices and should be ignored otherwise.
 
+Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>gcm_id</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>registration_id</td><td></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr>status<td></td><td>true</td></tr>
 </table>
 
 ## user_messages
@@ -34,234 +66,630 @@ Google Cloud Messaging was the name of the Google service allowing for notificat
 <table>
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>last</td><td>The ID of the last user message that was read. Defaults to 0 to start from the first message.</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of messages details. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L194</td></tr>
 </table>
 
 ## user_message_read
 
+Mark a specific message (in the social network interface) as read.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>user_message_read</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>messages</td><td>A list of IDs for the messages to update</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array indexed on message ID with the status of the change (boolean true on success, false on failure)</td></tr>
 </table>
 
 ## user_message_unread
 
+Mark a specific message (in the social network interface) as "unread".
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>user_message_unread</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>messages</td><td>A list of IDs for the messages to update</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array indexed on message ID with the status of the change (boolean true on success, false on failure)</td></tr>
 </table>
 
 ## user_courses
 
+Get a list of courses of the user calling this service.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>user_courses</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of courses. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235</td></tr>
 </table>
 
 ## course_info
 
+Get information about one course in particular
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_info</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>The internal course ID of a course in Chamilo (which you can get through user_courses, for example)</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session from which we want the info (the available tools, mainly)</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of courses information. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L263</td></tr>
 </table>
 
 ## course_descriptions
 
+Get descriptions for a given course (from the "course description" tool).
+This service is not "session-aware" at this time.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_descriptions</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of course descriptions. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L294</td></tr>
 </table>
 
 ## course_documents
 
+Get the list of documents in the given course.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_documents</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session from which we want the documents</td></tr>
+<tr><td>dir_id</td><td>Optional: an ID of a specific directory to filter those documents</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of documents information. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L356</td></tr>
 </table>
 
 ## course_announcements
 
+Get the announcements published in the given course.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_announcements</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session from which we want the documents</td></tr></table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of announcements. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L408</td></tr>
 </table>
 
 ## course_announcement
 
+Get one specific course announcement
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_announcement</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+<tr><td>announcement</td><td>Internal ID of the announcement</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of information about the announcement. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L441</td></tr>
 </table>
 
 ## course_agenda
 
+Get the list of calendar events from inside the given course.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_agenda</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of events. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L501</td></tr>
 </table>
 
 ## course_notebooks
 
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_notebooks</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of notebooks. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L529</td></tr>
 </table>
 
 ## course_forumcategories
 
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_forumcategories</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>A list of forum categories. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L601</td></tr>
 </table>
 
 ## course_forum
 
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_forum</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+<tr><td>forum</td><td>The ID of a specific forum in the course</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>A mixed array with information about the forum and its threads. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L633 and following lines</td></tr>
 </table>
 
 ## course_forumthread
 
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_forumthread</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+<tr><td>forum</td><td>The internal ID of the forum</td></tr>
+<tr><td>thread</td><td>The internal ID of the thread</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>A mixed array with information about the thread and a list of posts inside that thread. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L670 and following lines</td></tr>
 </table>
 
 ## user_profile
 
+Get information about your user profile (not the right service to get information from another user).
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>user_profile</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of user profile information. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L702</td></tr>
 </table>
 
 ## course_learnpaths
 
+Get a list of learning paths inside a specific course.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_learnpaths</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>A list of learning paths categories from the course, containing lists of learning paths. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L811</td></tr>
 </table>
 
 ## course_learnpath
 
+Get redirected to a specific learning path (through a _Location_ header).
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>course_learnpath</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+<tr><td>lp_id</td><td>Internal ID of the learning path. If not defined, defaults to "1" (which doesn't really make sense for now)</td></tr>
 </table>
+
+Response:
+This service redirects the caller to the learning path (web).
 
 ## save_course
 
+Create a new empty course.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>save_course</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_campus</td><td>The ID of the URL if multi-URL campus. Defaults to 1 (which is the right one if not using multi-URL)</td></tr>
+<tr><td>title</td><td>(string) The title of the course</td></tr>
+<tr><td>wanted_code</td><td>(string) The code expected for the course (unique, so if a conflict occurs, Chamilo will try to generate a variation of that code)</td></tr>
+<tr><td>disk_quota</td><td>The maximum size of the course documents, expressed in *bytes*!!! (not MB)</td></tr>
+<tr><td>visibility</td><td>A visibility status (from 0 to 4). See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L61</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of results and course info. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
 </table>
 
 ## save_user
 
+Create a new user.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>save_user</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>firstname</td><td></td></tr>
+<tr><td>lastname</td><td></td></tr>
+<tr><td>status</td><td>See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</td><tr><td>email</td><td></td></tr>
+<tr><td>loginname</td><td>The desired username</td></tr>
+<tr><td>password</td><td></td></tr>
+<tr><td>original_user_id_name</td><td>If this user exists in the calling system, Chamilo can keep it as a field named with a given key. This is the name of the key.</td></tr>
+<tr><td>original_user_id_value</td><td>This is the value of the user ID in the external system (see previous line)</td></tr>
+<tr><td>extra</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
+<tr><td>language</td><td></td></tr>
+<tr><td>phone</td><td></td></tr>
+<tr><td>expiration_date</td><td></td></tr>
+</tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>The user ID (in an array) if successful. 0 (in an array) otherwise</td></tr>
 </table>
 
 ## subscribe_user_to_course
 
+Subscribe a given user to a given course.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>subscribe_user_to_course</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course_id</td><td>Internal ID of the course to subscribe to</td></tr>
+<tr><td>course_code</td><td>Optional: Code of the course (retrieved from the course ID if not provided)</td></tr>
+<tr><td>user_id</td><td>Internal ID of the user to subscribe</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
 </table>
 
 ## add_campus
 
+Add an additional URL to a multi-URL setup.
+
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td></td></tr>
-<tr><td>username</td><td></td></tr>
-<tr><td>api_key</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>action</td><td>add_campus</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>url</td><td>The desired URL for the new... URL</td></tr>
+<tr><td>description</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
+<tr><td>active</td><td>0 to create the new URL as "dormant", 1 to create it and make it active straight away</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array containing a success status and an 'id_campus' field with the ID of the new URL. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</tr>
 </table>
 
 ## edit_campus
 
+Edit the information for one existing URL in a multi-URL setup.
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>edit_campus</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id</td><td>The internal ID of the URL</td></tr>
+<tr><td>url</td><td>The new URL</td></tr>
+<tr><td>description</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
+<tr><td>active</td><td>0 to make the URL "dormant", 1 to make it active</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
+</table>
+
 ## delete_campus
+
+Delete an existing URL in a multi-URL setup. Very dangerous service to use!
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_campus</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id</td><td>The internal ID of the URL</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array with 'status' and 'message' entries. Status = boolean true on success, false on failure.</td></tr>
+</table>
 
 ## save_session
 
+Create a new session.
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>name</td><td></td></tr>
+<tr><td>coach_username</td><td></td></tr>
+<tr><td>access_start_date</td><td></td></tr>
+<tr><td>access_end_date</td><td></td></tr>
+<tr><td>description</td><td></td></tr>
+<tr><td>id_campus</td><td>Optional: internal ID of the URL, if in a multi-URL setup and we do not create the session in the default URL</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array of results. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
+</table>
+
 ## get_users
+
+Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if you prefer).
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_users</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_campus</td><td>Optional: Internal ID of the URL if in multi-URL setup</td></tr>
+<tr><td>status</td><td></td>Required: role of users you want. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>List of basic user info. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
+</table>
 
 ## get_courses
 
+Get a list of all the courses of the given URL (if multi-URL setup).
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_courses</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_campus</td><td>Internal ID of the URL (use "1" if you don't know)</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array of courses, very close to a pure image of a database row.</td></tr>
+</table>
+
 ## add_courses_session
+
+Add some courses to the given session. Warning: courses not given in the list and already present in the session will be *removed* from the session (with possibly dramatic consequences).
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_courses_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_session</td><td>The internal ID of the session to add the courses to</td></tr>
+<tr><td>list_courses</td><td>An array of internal course IDs that we want to add to the session.</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of results. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
+</table>
 
 ## add_users_session
 
+Subscribe users to the given session.
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_users_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_session</td><td></td></tr>
+<tr><td></td><td></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td></td></tr>
+</table>
+
 ## save_forum_post
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_forum_post</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td></td><td></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td></td></tr>
+</table>
 
 ## user_sessions
 
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>user_sessions</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td></td><td></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td></td></tr>
+</table>
+
 ## save_user_message
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_user_message</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td></td><td></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td></td></tr>
+</table>
 
 ## message_users
 
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>message_users</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td></td><td></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td></td></tr>
+</table>
+
 ## save_course_notebook
+
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_course_notebook</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td></td><td></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td></td></tr>
+</table>
 
 ## save_forum_thread
 
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_forum_thread</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+
+<tr><td></td><td></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td></td></tr>
+</table>
