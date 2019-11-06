@@ -80,7 +80,7 @@ Response:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of messages details. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L194</td></tr>
+<tr><td>data</td><td>An array of messages details. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L194">https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L194</a></td></tr>
 </table>
 
 ## user_message_read
@@ -133,7 +133,7 @@ Get a list of courses of the user calling this service.
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of courses. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235</td></tr>
+<tr><td>data</td><td>An array of courses. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235</a></td></tr>
 </table>
 
 ## course_info
@@ -152,7 +152,7 @@ Get information about one course in particular
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of courses information. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L263</td></tr>
+<tr><td>data</td><td>An array of courses information. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L263">https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L263</a></td></tr>
 </table>
 
 ## course_descriptions
@@ -171,7 +171,7 @@ This service is not "session-aware" at this time.
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of course descriptions. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L294</td></tr>
+<tr><td>data</td><td>An array of course descriptions. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L294">https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L294</a></td></tr>
 </table>
 
 ## course_documents
@@ -191,7 +191,7 @@ Get the list of documents in the given course.
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of documents information. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L356</td></tr>
+<tr><td>data</td><td>An array of documents information. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L356">https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L356</a></td></tr>
 </table>
 
 ## course_announcements
@@ -209,7 +209,7 @@ Get the announcements published in the given course.
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of announcements. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L408</td></tr>
+<tr><td>data</td><td>An array of announcements. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L408">https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L408</a></td></tr>
 </table>
 
 ## course_announcement
@@ -229,7 +229,7 @@ Get one specific course announcement
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of information about the announcement. See https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L441</td></tr>
+<tr><td>data</td><td>An array of information about the announcement. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L441">https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L441</a></td></tr>
 </table>
 
 ## course_agenda
@@ -248,7 +248,7 @@ Get the list of calendar events from inside the given course.
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of events. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L501</td></tr>
+<tr><td>data</td><td>An array of events. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L501">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L501</a></td></tr>
 </table>
 
 ## course_notebooks
@@ -265,7 +265,7 @@ Response:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of notebooks. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L529</td></tr>
+<tr><td>data</td><td>An array of notebooks. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L529">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L529</a></td></tr>
 </table>
 
 ## course_forumcategories
@@ -282,7 +282,7 @@ Response:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>A list of forum categories. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L601</td></tr>
+<tr><td>data</td><td>A list of forum categories. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L601">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L601</a></td></tr>
 </table>
 
 ## course_forum
@@ -300,7 +300,7 @@ Response:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>A mixed array with information about the forum and its threads. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L633 and following lines</td></tr>
+<tr><td>data</td><td>A mixed array with information about the forum and its threads. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L633">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L633</a> and following lines</td></tr>
 </table>
 
 ## course_forumthread
@@ -319,7 +319,7 @@ Response:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>A mixed array with information about the thread and a list of posts inside that thread. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L670 and following lines</td></tr>
+<tr><td>data</td><td>A mixed array with information about the thread and a list of posts inside that thread. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L670">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L670</a> and following lines</td></tr>
 </table>
 
 ## user_profile
@@ -336,7 +336,7 @@ Get information about your user profile (not the right service to get informatio
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of user profile information. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L702</td></tr>
+<tr><td>data</td><td>An array of user profile information. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L702">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L702</a></td></tr>
 </table>
 
 ## course_learnpaths
@@ -355,7 +355,7 @@ Get a list of learning paths inside a specific course.
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>A list of learning paths categories from the course, containing lists of learning paths. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L811</td></tr>
+<tr><td>data</td><td>A list of learning paths categories from the course, containing lists of learning paths. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L811">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L811</a></td></tr>
 </table>
 
 ## course_learnpath
@@ -408,7 +408,7 @@ Create a new user.
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>firstname (POST)</td><td></td></tr>
 <tr><td>lastname (POST)</td><td></td></tr>
-<tr><td>status (POST)</td><td>See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</td><tr><td>email</td><td></td></tr>
+<tr><td>status (POST)</td><td>See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</a></td><tr><td>email</td><td></td></tr>
 <tr><td>loginname (POST)</td><td>The desired username</td></tr>
 <tr><td>password (POST)</td><td></td></tr>
 <tr><td>original_user_id_name (POST)</td><td>If this user exists in the calling system, Chamilo can keep it as a field named with a given key. This is the name of the key.</td></tr>
@@ -463,7 +463,7 @@ Add an additional URL to a multi-URL setup.
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array containing a success status and an 'id_campus' field with the ID of the new URL. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</tr>
+<tr><td>data</td><td>Array containing a success status and an 'id_campus' field with the ID of the new URL. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</a></td></tr>
 </table>
 
 ## edit_campus (experimental)
@@ -525,7 +525,7 @@ Create a new session.
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array of results. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
+<tr><td>data</td><td>Array of results. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</a></td></tr>
 </table>
 
 ## get_users (experimental)
@@ -538,13 +538,13 @@ Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>id_campus (POST)</td><td>Optional: Internal (int) ID of the URL if in multi-URL setup</td></tr>
-<tr><td>status (POST)</td><td></td>Required: role of users you want. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</tr>
+<tr><td>status (POST)</td><td></td>Required: role of users you want. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</a></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>List of basic user info. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
+<tr><td>data</td><td>List of basic user info. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</a></td></tr>
 </table>
 
 ## get_courses (experimental)
@@ -581,7 +581,7 @@ Add some courses to the given session. Warning: courses not given in the list an
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of results. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
+<tr><td>data</td><td>An array of results. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</a></td></tr>
 </table>
 
 ## add_users_session (experimental)
@@ -640,7 +640,7 @@ Get the list of sessions of the current user
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of session categories, sessions and courses inside those sessions. See [https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180)</td></tr>
+<tr><td>data</td><td>An array of session categories, sessions and courses inside those sessions. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</a></td></tr>
 </table>
 
 ## save_user_message (experimental)
