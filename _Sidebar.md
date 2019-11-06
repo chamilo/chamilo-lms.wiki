@@ -21,4 +21,5 @@
   * [Date and time management](https://github.com/chamilo/chamilo-lms/wiki/Date-and-time-management)
 * Integration
   * [Chamilo APIs](https://github.com/chamilo/chamilo-lms/wiki/Chamilo-APIs)
+    * [Rest WebServices](https://github.com/chamilo/chamilo-lms/wiki/Rest-WebServices)
     * [GraphQL API / API v3](https://github.com/chamilo/chamilo-lms/wiki/GraphQL-API---API-v3)
