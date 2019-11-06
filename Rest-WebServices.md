@@ -15,6 +15,8 @@ You are expected to format your requests using JSON encode on a hash (called 'ha
 <tr><td><i>other</i></td><td>Whatever that specific action requires as additional parameter</td></tr>
 </table>
 
+Let it be noted, however, that additional parameters are usually sent directly as POST parameters rather than inside the REQUEST['hash']. We indicate below whenever a parameter has to be sent specifically through a particular HTTP method.
+
 ## Responses
 
 Responses are sent in a JSON encoded array (with the PHP option "JSON_PRETTY_PRINT").
@@ -72,7 +74,7 @@ Response:
 <tr><td>action</td><td></td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>last</td><td>The ID of the last user message that was read. Defaults to 0 to start from the first message.</td></tr>
+<tr><td>last (POST)</td><td>The ID of the last user message that was read. Defaults to 0 to start from the first message.</td></tr>
 </table>
 
 Response:
@@ -90,7 +92,7 @@ Mark a specific message (in the social network interface) as read.
 <tr><td>action</td><td>user_message_read</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>messages</td><td>A list of IDs for the messages to update</td></tr>
+<tr><td>messages (POST)</td><td>A list of IDs for the messages to update</td></tr>
 </table>
 
 Response:
@@ -108,7 +110,7 @@ Mark a specific message (in the social network interface) as "unread".
 <tr><td>action</td><td>user_message_unread</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>messages</td><td>A list of IDs for the messages to update</td></tr>
+<tr><td>messages (POST)</td><td>A list of IDs for the messages to update</td></tr>
 </table>
 
 Response:
@@ -183,7 +185,7 @@ Get the list of documents in the given course.
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
 <tr><td>session</td><td>Optional: the internal ID of the session from which we want the documents</td></tr>
-<tr><td>dir_id</td><td>Optional: an ID of a specific directory to filter those documents</td></tr>
+<tr><td>dir_id (POST)</td><td>Optional: an ID of a specific directory to filter those documents</td></tr>
 </table>
 
 Response:
@@ -221,7 +223,7 @@ Get one specific course announcement
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
 <tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-<tr><td>announcement</td><td>Internal ID of the announcement</td></tr>
+<tr><td>announcement (POST)</td><td>Internal ID of the announcement</td></tr>
 </table>
 
 Response:
@@ -292,7 +294,7 @@ Response:
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
 <tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-<tr><td>forum</td><td>The ID of a specific forum in the course</td></tr>
+<tr><td>forum (POST)</td><td>The ID of a specific forum in the course</td></tr>
 </table>
 
 Response:
@@ -310,8 +312,8 @@ Response:
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
 <tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-<tr><td>forum</td><td>The internal ID of the forum</td></tr>
-<tr><td>thread</td><td>The internal ID of the thread</td></tr>
+<tr><td>forum (POST)</td><td>The internal ID of the forum</td></tr>
+<tr><td>thread (POST)</td><td>The internal ID of the thread</td></tr>
 </table>
 
 Response:
@@ -367,7 +369,7 @@ Get redirected to a specific learning path (through a _Location_ header).
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
 <tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-<tr><td>lp_id</td><td>Internal ID of the learning path. If not defined, defaults to "1" (which doesn't really make sense for now)</td></tr>
+<tr><td>lp_id (REQUEST)</td><td>Internal ID of the learning path. If not defined, defaults to "1" (which doesn't really make sense for now)</td></tr>
 </table>
 
 Response:
@@ -382,17 +384,17 @@ Create a new empty course.
 <tr><td>action</td><td>save_course</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_campus</td><td>The ID of the URL if multi-URL campus. Defaults to 1 (which is the right one if not using multi-URL)</td></tr>
-<tr><td>title</td><td>(string) The title of the course</td></tr>
-<tr><td>wanted_code</td><td>(string) The code expected for the course (unique, so if a conflict occurs, Chamilo will try to generate a variation of that code)</td></tr>
-<tr><td>disk_quota</td><td>The maximum size of the course documents, expressed in *bytes*!!! (not MB)</td></tr>
-<tr><td>visibility</td><td>A visibility status (from 0 to 4). See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L61</td></tr>
+<tr><td>id_campus (POST)</td><td>The ID of the URL if multi-URL campus. Defaults to 1 (which is the right one if not using multi-URL)</td></tr>
+<tr><td>title (POST)</td><td>(string) The title of the course</td></tr>
+<tr><td>wanted_code (POST)</td><td>(string) The code expected for the course (unique, so if a conflict occurs, Chamilo will try to generate a variation of that code)</td></tr>
+<tr><td>disk_quota (POST)</td><td>The maximum size of the course documents, expressed in *bytes*!!! (not MB)</td></tr>
+<tr><td>visibility (POST)</td><td>A visibility status (from 0 to 4). See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L61">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L61</a></td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of results and course info. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
+<tr><td>data</td><td>An array of results and course info. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</a></td></tr>
 </table>
 
 ## save_user (experimental)
@@ -404,17 +406,17 @@ Create a new user.
 <tr><td>action</td><td>save_user</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>firstname</td><td></td></tr>
-<tr><td>lastname</td><td></td></tr>
-<tr><td>status</td><td>See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</td><tr><td>email</td><td></td></tr>
-<tr><td>loginname</td><td>The desired username</td></tr>
-<tr><td>password</td><td></td></tr>
-<tr><td>original_user_id_name</td><td>If this user exists in the calling system, Chamilo can keep it as a field named with a given key. This is the name of the key.</td></tr>
-<tr><td>original_user_id_value</td><td>This is the value of the user ID in the external system (see previous line)</td></tr>
-<tr><td>extra</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
-<tr><td>language</td><td></td></tr>
-<tr><td>phone</td><td></td></tr>
-<tr><td>expiration_date</td><td></td></tr>
+<tr><td>firstname (POST)</td><td></td></tr>
+<tr><td>lastname (POST)</td><td></td></tr>
+<tr><td>status (POST)</td><td>See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</td><tr><td>email</td><td></td></tr>
+<tr><td>loginname (POST)</td><td>The desired username</td></tr>
+<tr><td>password (POST)</td><td></td></tr>
+<tr><td>original_user_id_name (POST)</td><td>If this user exists in the calling system, Chamilo can keep it as a field named with a given key. This is the name of the key.</td></tr>
+<tr><td>original_user_id_value (POST)</td><td>This is the value of the user ID in the external system (see previous line)</td></tr>
+<tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
+<tr><td>language (POST)</td><td>The English name of the language of the user (english, french, spanish, etc) as a string</td></tr>
+<tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
+<tr><td>expiration_date (POST)</td><td></td></tr>
 </tr>
 </table>
 
@@ -433,9 +435,9 @@ Subscribe a given user to a given course.
 <tr><td>action</td><td>subscribe_user_to_course</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course_id</td><td>Internal ID of the course to subscribe to</td></tr>
-<tr><td>course_code</td><td>Optional: Code of the course (retrieved from the course ID if not provided)</td></tr>
-<tr><td>user_id</td><td>Internal ID of the user to subscribe</td></tr>
+<tr><td>course_id (POST)</td><td>Internal (int) ID of the course to subscribe to</td></tr>
+<tr><td>course_code (POST)</td><td>Optional: Code (string) of the course (retrieved from the course ID if not provided)</td></tr>
+<tr><td>user_id (POST)</td><td>Internal (int) ID of the user to subscribe</td></tr>
 </table>
 
 Response:
@@ -453,9 +455,9 @@ Add an additional URL to a multi-URL setup.
 <tr><td>action</td><td>add_campus</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>url</td><td>The desired URL for the new... URL</td></tr>
-<tr><td>description</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
-<tr><td>active</td><td>0 to create the new URL as "dormant", 1 to create it and make it active straight away</td></tr>
+<tr><td>url (POST)</td><td>The desired URL for the new... URL</td></tr>
+<tr><td>description (POST)</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
+<tr><td>active (POST)</td><td>0 to create the new URL as "dormant", 1 to create it and make it active straight away</td></tr>
 </table>
 
 Response:
@@ -473,10 +475,10 @@ Edit the information for one existing URL in a multi-URL setup.
 <tr><td>action</td><td>edit_campus</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id</td><td>The internal ID of the URL</td></tr>
-<tr><td>url</td><td>The new URL</td></tr>
-<tr><td>description</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
-<tr><td>active</td><td>0 to make the URL "dormant", 1 to make it active</td></tr>
+<tr><td>id (POST)</td><td>The internal (int) ID of the URL</td></tr>
+<tr><td>url (POST)</td><td>The new URL</td></tr>
+<tr><td>description (POST)</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
+<tr><td>active (POST)</td><td>0 to make the URL "dormant", 1 to make it active</td></tr>
 </table>
 
 Response:
@@ -494,7 +496,7 @@ Delete an existing URL in a multi-URL setup. Very dangerous service to use!
 <tr><td>action</td><td>delete_campus</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id</td><td>The internal ID of the URL</td></tr>
+<tr><td>id (POST)</td><td>The internal ID of the URL</td></tr>
 </table>
 
 Response:
@@ -512,12 +514,12 @@ Create a new session.
 <tr><td>action</td><td>save_session</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>name</td><td></td></tr>
-<tr><td>coach_username</td><td></td></tr>
-<tr><td>access_start_date</td><td></td></tr>
-<tr><td>access_end_date</td><td></td></tr>
-<tr><td>description</td><td></td></tr>
-<tr><td>id_campus</td><td>Optional: internal ID of the URL, if in a multi-URL setup and we do not create the session in the default URL</td></tr>
+<tr><td>name (POST)</td><td>The name of the session</td></tr>
+<tr><td>coach_username (POST)</td><td>The username (string) of the user to be considered a general coach for the session</td></tr>
+<tr><td>access_start_date (POST)</td><td>Date of start of access (used for all dates). Format: yyyy-mm-dd hh:ii:ss</td></tr>
+<tr><td>access_end_date (POST)</td><td>Date of end of access (used for all dates). Format: yyyy-mm-dd hh:ii:ss</td></tr>
+<tr><td>description (POST)</td><td>The session description (rarely used except in sessions catalogue)</td></tr>
+<tr><td>id_campus (POST)</td><td>Optional: internal (int) ID of the URL, if in a multi-URL setup and we do not create the session in the default URL</td></tr>
 </table>
 
 Response:
@@ -535,8 +537,8 @@ Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you
 <tr><td>action</td><td>get_users</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_campus</td><td>Optional: Internal ID of the URL if in multi-URL setup</td></tr>
-<tr><td>status</td><td></td>Required: role of users you want. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</tr>
+<tr><td>id_campus (POST)</td><td>Optional: Internal (int) ID of the URL if in multi-URL setup</td></tr>
+<tr><td>status (POST)</td><td></td>Required: role of users you want. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28</tr>
 </table>
 
 Response:
@@ -554,7 +556,7 @@ Get a list of all the courses of the given URL (if multi-URL setup).
 <tr><td>action</td><td>get_courses</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_campus</td><td>Internal ID of the URL (use "1" if you don't know)</td></tr>
+<tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
 </table>
 
 Response:
@@ -572,8 +574,8 @@ Add some courses to the given session. Warning: courses not given in the list an
 <tr><td>action</td><td>add_courses_session</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_session</td><td>The internal ID of the session to add the courses to</td></tr>
-<tr><td>list_courses</td><td>An array of internal course IDs that we want to add to the session.</td></tr>
+<tr><td>id_session (POST)</td><td>The internal (int) ID of the session to add the courses to</td></tr>
+<tr><td>list_courses (POST)</td><td>An array of internal course IDs that we want to add to the session.</td></tr>
 </table>
 
 Response:
@@ -591,8 +593,8 @@ Subscribe users to the given session.
 <tr><td>action</td><td>add_users_session</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_session</td><td>Internal ID of the session to add users to</td></tr>
-<tr><td>list_users</td><td>An array of users (int) IDs</td></tr>
+<tr><td>id_session (POST)</td><td>Internal (int) ID of the session to add users to</td></tr>
+<tr><td>list_users (POST)</td><td>An array of users (int) IDs</td></tr>
 </table>
 
 Response:
@@ -601,7 +603,7 @@ Response:
 <tr><td>data</td><td>Array with status (currently only returns true)</td></tr>
 </table>
 
-## save_forum_post
+## save_forum_post (experimental)
 
 Add a forum post to a given forum (sessions not supported at this time).
 
@@ -610,92 +612,114 @@ Add a forum post to a given forum (sessions not supported at this time).
 <tr><td>action</td><td>save_forum_post</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>title (POST)</td><td>The title for the new forum post</td></tr>
+<tr><td>text (POST)</td><td>The post text itself</td></tr>
+<tr><td>thread (POST)</td><td>(int)</td></tr>
+<tr><td>forum (POST)</td><td>(int)</td></tr>
+<tr><td>parent (POST)</td><td>(int)</td></tr>
+<tr><td>notify (POST)</td><td>(int)</td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td></td></tr>
+<tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added post</td></tr>
 </table>
 
-## user_sessions
+## user_sessions (experimental)
+
+Get the list of sessions of the current user
 
 <table>
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>action</td><td>user_sessions</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td></td><td></td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td></td></tr>
+<tr><td>data</td><td>An array of session categories, sessions and courses inside those sessions. See [https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180)</td></tr>
 </table>
 
-## save_user_message
+## save_user_message (experimental)
+
+Send an internal message from the current user.
 
 <table>
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>action</td><td>save_user_message</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>receivers (POST)</td><td>Array of internal user IDs for the users we want to send the message to</td></tr>
+<tr><td>subject (POST)</td><td>(string)</td></tr>
+<tr><td>text (POST)</td><td>(string)</td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td></td></tr>
+<tr><td>data</td><td>An array with the 'sent' index (currently always true)</td></tr>
 </table>
 
-## message_users
+## message_users (experimental)
+
+Get users to whom the current user is allowed to send internal messages.
 
 <table>
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>action</td><td>message_users</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>q (REQUEST)</td><td>A query string to filter users on</td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td></td></tr>
+<tr><td>data</td><td>An array of [id => ..., name => ...] with details about users we can contact</td></tr>
 </table>
 
-## save_course_notebook
+## save_course_notebook (experimental)
 
+Add a notebook entry in the given course/session
 <table>
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>action</td><td>save_course_notebook</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+<tr><td>title (POST)</td><td>The title of the personal notebook entry</td></tr>
+<tr><td>text (POST)</td><td>Contents of the personal notebook entry</td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td></td></tr>
+<tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added notebook</td></tr>
 </table>
 
-## save_forum_thread
+## save_forum_thread (experimental)
+
+Add a forum thread in the given forum.
 
 <table>
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>action</td><td>save_forum_thread</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-
-<tr><td></td><td></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+<tr><td>title (POST)</td><td>The title of the thread</td></tr>
+<tr><td>text (POST)</td><td>The text of the thread</td></tr>
+<tr><td>forum (POST)</td><td>Internal (int) ID of the forum</td></tr>
+<tr><td>notify (POST)</td><td>0/1: Whether to notify the user (by e-mail) of any subsequent change to the thread</td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td></td></tr>
+<tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added thread</td></tr>
 </table>
