@@ -15,11 +15,15 @@ You are expected to format your requests using JSON encode on a hash (called 'ha
 <tr><td><i>other</i></td><td>Whatever that specific action requires as additional parameter</td></tr>
 </table>
 
-# Responses
+## Responses
 
 Responses are sent in a JSON encoded array (with the PHP option "JSON_PRETTY_PRINT").
 If an error occured, the array will contain an 'error' entry set to true, and a 'message' entry containing the error message (not an error code) sent in the default platform language.
 If the call could be processed without error, then a 'data' entry containing another array of data is returned.
+
+## Experimental services
+
+Some services have been marked as experimental. These work, but we don't recommend their use as their name and some of their parameters might still change in the future (to improve understandability and/or security).
 
 # Existing web services
 
@@ -37,8 +41,8 @@ Call:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr>url<td></td><td>The official URL of the Chamilo installation, just in case (for subsequent calls)</td></tr>
-<tr>apiKey<td></td><td>The API key you will need for later calls. We're sorry we didn't name it api_key. It should have been.</td></tr>
+<tr><td>url</td><td>The official URL of the Chamilo installation, just in case (for subsequent calls)</td></tr>
+<tr><td>apiKey</td><td>The API key you will need for later calls. We're sorry we didn't name it api_key. It should have been.</td></tr>
 <tr><td>gcmSenderId</td><td>For mobile app notifications. Ignore if not on a mobile app.</td></tr>
 </table>
 
@@ -369,7 +373,7 @@ Get redirected to a specific learning path (through a _Location_ header).
 Response:
 This service redirects the caller to the learning path (web).
 
-## save_course
+## save_course (experimental)
 
 Create a new empty course.
 
@@ -391,7 +395,7 @@ Response:
 <tr><td>data</td><td>An array of results and course info. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
 </table>
 
-## save_user
+## save_user (experimental)
 
 Create a new user.
 
@@ -420,7 +424,7 @@ Response:
 <tr><td>data</td><td>The user ID (in an array) if successful. 0 (in an array) otherwise</td></tr>
 </table>
 
-## subscribe_user_to_course
+## subscribe_user_to_course (experimental)
 
 Subscribe a given user to a given course.
 
@@ -440,7 +444,7 @@ Response:
 <tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
 </table>
 
-## add_campus
+## add_campus (experimental)
 
 Add an additional URL to a multi-URL setup.
 
@@ -460,7 +464,7 @@ Response:
 <tr><td>data</td><td>Array containing a success status and an 'id_campus' field with the ID of the new URL. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</tr>
 </table>
 
-## edit_campus
+## edit_campus (experimental)
 
 Edit the information for one existing URL in a multi-URL setup.
 
@@ -481,7 +485,7 @@ Response:
 <tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
 </table>
 
-## delete_campus
+## delete_campus (experimental)
 
 Delete an existing URL in a multi-URL setup. Very dangerous service to use!
 
@@ -499,7 +503,7 @@ Response:
 <tr><td>data</td><td>An array with 'status' and 'message' entries. Status = boolean true on success, false on failure.</td></tr>
 </table>
 
-## save_session
+## save_session (experimental)
 
 Create a new session.
 
@@ -522,7 +526,7 @@ Response:
 <tr><td>data</td><td>Array of results. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
 </table>
 
-## get_users
+## get_users (experimental)
 
 Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if you prefer).
 
@@ -541,7 +545,7 @@ Response:
 <tr><td>data</td><td>List of basic user info. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
 </table>
 
-## get_courses
+## get_courses (experimental)
 
 Get a list of all the courses of the given URL (if multi-URL setup).
 
@@ -559,7 +563,7 @@ Response:
 <tr><td>data</td><td>Array of courses, very close to a pure image of a database row.</td></tr>
 </table>
 
-## add_courses_session
+## add_courses_session (experimental)
 
 Add some courses to the given session. Warning: courses not given in the list and already present in the session will be *removed* from the session (with possibly dramatic consequences).
 
@@ -578,7 +582,7 @@ Response:
 <tr><td>data</td><td>An array of results. See https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180</td></tr>
 </table>
 
-## add_users_session
+## add_users_session (experimental)
 
 Subscribe users to the given session.
 
@@ -587,17 +591,19 @@ Subscribe users to the given session.
 <tr><td>action</td><td>add_users_session</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_session</td><td></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td>id_session</td><td>Internal ID of the session to add users to</td></tr>
+<tr><td>list_users</td><td>An array of users (int) IDs</td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td></td></tr>
+<tr><td>data</td><td>Array with status (currently only returns true)</td></tr>
 </table>
 
 ## save_forum_post
+
+Add a forum post to a given forum (sessions not supported at this time).
 
 <table>
 <tr><th>Key</th><th>Value</th></tr>
