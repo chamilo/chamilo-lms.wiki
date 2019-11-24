@@ -764,3 +764,111 @@ Response:
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added thread</td></tr>
 </table>
+
+## create_session_from_model (experimental)
+
+Creating a new sessin based on a model and updating indicated fields
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>create_session_from_model</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>modelSessionId (POST)</td><td>Internal (int) ID of the session to use as a model</td></tr>
+<tr><td>sessionName (POST)</td><td>Name of the new session</td></tr>
+<tr><td>startDate (POST)</td><td>Starting date of the new session</td></tr>
+<tr><td>endDate (POST)</td><td>Ending date of the new session</td></tr>
+<tr><td>extraFields (POST)</td>(optional) An array of extra fields to be set for the new session<td></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array with new session id</td></tr>
+</table>
+
+## subscribe_user_to_session_from_username (experimental)
+
+Subscribe user based on username (loginName) to the given session.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>subscribe_user_to_session_from_username</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>sessionId (POST)</td><td>Internal (int) ID of the session to subscribe the user to</td></tr>
+<tr><td>loginName (POST)</td><td>username of the user to be added to the session</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array with boolean indicating the success or not</td></tr>
+</table>
+
+## get_session_from_extra_field (experimental)
+
+Get the internal session ID of the corresponding session.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_session_from_extra_field</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>fieldName (POST)</td><td>Name of the extra field to search the session on</td></tr>
+<tr><td>fieldValue (POST)</td><td>value that will be searched for</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array with searched session id</td></tr>
+</table>
+
+## update_user_from_username (experimental)
+
+Update a user based on username (loginName).
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>subscribe_user_to_session_from_username</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>loginName (POST)</td><td>username of the user to be updated</td></tr>
+<tr><td>firstname (POST)</td><td>Optional</td></tr>
+<tr><td>lastname (POST)</td><td>Optional</td></tr>
+<tr><td>status (POST)</td><td>Optional See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">corresponding code</a></td>
+<tr><td>email (POST)</td><td>Optional</td></tr>
+<tr><td>enabled (POST)</td><td>Optional: To enable or disable a user</td></tr>
+<tr><td>address (POST)</td><td>Optional</td></tr>
+<tr><td>roles (POST)</td><td>Optional</td></tr>
+<tr><td>profile_completed (POST)</td><td>Optional</td></tr>
+<tr><td>auth_source (POST)</td><td>Optional</td></tr>
+<tr><td>official_code (POST)</td><td>Optional</td></tr>
+<tr><td>picture_uri (POST)</td><td>Optional</td></tr>
+<tr><td>creator_id (POST)</td><td>Optional</td></tr>
+<tr><td>competences (POST)</td><td>Optional</td></tr>
+<tr><td>diplomas (POST)</td><td>Optional</td></tr>
+<tr><td>openarea (POST)</td><td>Optional</td></tr>
+<tr><td>teach (POST)</td><td>Optional</td></tr>
+<tr><td>productions (POST)</td><td>Optional</td></tr>
+<tr><td>active (POST)</td><td>Optional</td></tr>
+<tr><td>openid (POST)</td><td>Optional</td></tr>
+<tr><td>theme (POST)</td><td>Optional</td></tr>
+<tr><td>hr_dept_id (POST)</td><td>Optional</td></tr>
+<tr><td>expiration_date (POST)</td><td>Optional</td></tr>
+<tr><td>language (POST)</td><td>Optional: The English name of the language of the user (english, french, spanish, etc) as a string</td></tr>
+<tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
+<tr><td>expiration_date (POST)</td><td>Optional</td></tr>
+<tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array with boolean indicating the success or not</td></tr>
+</table>
