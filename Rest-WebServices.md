@@ -785,7 +785,7 @@ Call:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array with new session id</td></tr>
+<tr><td>data</td><td>the new session id</td></tr>
 </table>
 
 ## subscribe_user_to_session_from_username (experimental)
@@ -805,7 +805,7 @@ Call:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array with boolean indicating the success or not</td></tr>
+<tr><td>data</td><td>boolean indicating the success or not</td></tr>
 </table>
 
 ## get_session_from_extra_field (experimental)
