@@ -779,7 +779,7 @@ Call:
 <tr><td>sessionName (POST)</td><td>Name of the new session</td></tr>
 <tr><td>startDate (POST)</td><td>Starting date of the new session</td></tr>
 <tr><td>endDate (POST)</td><td>Ending date of the new session</td></tr>
-<tr><td>extraFields (POST)</td>(optional) An array of extra fields to be set for the new session<td></td></tr>
+<tr><td>extraFields (POST)</td><td>(optional) An array of extra fields to be set for the new session</td></tr>
 </table>
 
 Response:
@@ -825,7 +825,7 @@ Call:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array with searched session id</td></tr>
+<tr><td>data</td><td>the session id</td></tr>
 </table>
 
 ## update_user_from_username (experimental)
@@ -870,5 +870,5 @@ Call:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array with boolean indicating the success or not</td></tr>
+<tr><td>data</td><td>boolean indicating the success or not</td></tr>
 </table>
