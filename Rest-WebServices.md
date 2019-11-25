@@ -779,7 +779,7 @@ Call:
 <tr><td>sessionName (POST)</td><td>Name of the new session</td></tr>
 <tr><td>startDate (POST)</td><td>Starting date of the new session</td></tr>
 <tr><td>endDate (POST)</td><td>Ending date of the new session</td></tr>
-<tr><td>extraFields (POST)</td>(optional) An array of extra fields to be set for the new session<td></td></tr>
+<tr><td>extraFields (POST)</td><td>(optional) An array of extra fields to be set for the new session</td></tr>
 </table>
 
 Response:
