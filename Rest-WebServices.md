@@ -872,3 +872,24 @@ Response:
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>data</td><td>Array with boolean indicating the success or not</td></tr>
 </table>
+
+
+## username_exist (experimental)
+
+Return if a username already exist
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>username_exist</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>loginname (POST)</td><td>Username we want to know if it exist</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Boolean true if loginname exist</td></tr>
+</table>
+
