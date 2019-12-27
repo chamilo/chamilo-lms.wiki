@@ -17,6 +17,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 
 ### Chamilo 2.*
 - [[Technical design decisions]]
+- [[c_item_property to nodes conversion]]
 
 ## Extra
 - [[Supported versions]]
