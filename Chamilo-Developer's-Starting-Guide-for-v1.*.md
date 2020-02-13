@@ -5,6 +5,7 @@ This guide is designed specifically for the 1.11.* branch, which is expected to 
 
 Chamilo started as a fork of Dokeos. Dokeos was forked from Claroline in 2004. Claroline was born in 2002 in Belgium.
 As such, Chamilo has, still today, some very old, very procedural code, together with some very recent framework-inspired code.
+It has also moved from a one-database-per-course structure to a single database with shared tables, so you might find remains of weird stuff in the code (like database prefixes), in particular if you work on migrations from older versions.
 
 # Chamilo's code structure
 
