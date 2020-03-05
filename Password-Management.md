@@ -6,6 +6,8 @@ For example, you might need to write a script that will generate new temporary p
 
 In order to do that, you need to understand how passwords work and how you can reproduce the hashing algorithm.
 
+## Password generation
+
 Just so you know, the final processing of a password is done, in Chamilo, through the MessageDigestPasswordEncoder::encodePassword() method, found in vendor/symfony/security/Core/Encoder/MessageDigestPasswordEncoder.php (just as expected, right?).
 
 So it's not part of the Git code of Chamilo, and will only exist if you downloaded one of the stable packages, or executed the dependency manager "composer".
@@ -42,3 +44,11 @@ $options['salt'] = $salt;
 $options['cost'] = 4;
 $password = password_hash($raw, PASSWORD_BCRYPT, $options);
 ```
+
+## Password comparison
+
+If you want to compare a freshly generated string to the hashed password, you cannot just use a PHP string comparison. You will need to call the password_verify() function of PHP, which is nicely encapsulated (in the case of bcrypt) in a call like:
+```
+UserManager::isPasswordValid($hashedPassword, $raw, null);
+```
+This will return true if the raw password matches the hashed password, and false otherwise.
