@@ -28,3 +28,7 @@ You might detect an excess in use of the course chat by looking at your web serv
 The default frequency of refresh is once every 4s *since Chamilo 1.11.12*, but this frequency was wrong in all previous versions of Chamilo 1.11, as one rewrite of the course chat tool in 2016 made the refresh lower than 1s. As such, if you want to apply a quick patch to a previous version of 1.11 to reduce the load, you should look for this change f19aa74bee79ca5d82387ae693ed0d1bef0d5c6f and apply it to your portal.
 
 It should be noted that, while the file on the server might have changed, users still in a group chat will not receive that update until they close or refresh the chat window. You can force that by shutting down the web server for 30 seconds or so, as the chat will try to update, then receive an error, then abandon the process.
+
+## Videochat
+
+In 1.11 versions previous to 1.11.8, Chamilo included a videochat option, but it has been removed due to security flaws in - and lack of maintenance of - the webRTC library.
