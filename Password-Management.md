@@ -52,3 +52,10 @@ If you want to compare a freshly generated string to the hashed password, you ca
 UserManager::isPasswordValid($hashedPassword, $raw, null);
 ```
 This will return true if the raw password matches the hashed password, and false otherwise.
+
+## Default password check
+
+During the default login process in Chamilo, the password is checked in main/inc/local.inc.php.
+
+So a good solution if you were locked out of your portal and had access to modify local.inc.php, you could simply replace calls to isPasswordValid() by "true" (that would enable anyone with a valid username to login with any password, though).
+This is why it is important to avoid insecure access (like FTP) to your server files.
