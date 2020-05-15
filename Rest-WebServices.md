@@ -893,3 +893,64 @@ Response:
 <tr><td>data</td><td>Boolean true if loginname exist</td></tr>
 </table>
 
+## get_course_quiz_mdl_compat:
+
+This service roughly matches what the call to MDL's API core_course_get_contents function returns.
+
+Call:
+
+  Method: POST
+
+| Key | Value |
+|-----|-------|
+|action|get_course_quiz_mdl_compat|
+|username|Your username, i.e. jperry|
+|api_key|The apiKey you received from the call to authenticate|
+|course|The course ID|
+|session|Optional. The session ID|
+
+Response:
+
+Array of modules like MDL. Example:
+```json
+[
+  {
+    "id": 2,
+    "name": "Tests",
+    "visible": 1,
+    "summary": "",
+    "summaryformat": 1,
+    "section": 1,
+    "hiddenbynumsections": 0,
+    "uservisible": true,
+    "modules": [
+      {
+        "id": 2,
+        "url": "http://localhost/mdl/mod/quiz/view.php?id=2",
+        "name": "Quiz One",
+        "instance": 1,
+        "visible": 1,
+        "uservisible": true,
+        "visibleoncoursepage": 1,
+        "modicon": "http://localhost/mde/theme/image.php/boost/quiz/1589385181/icon",
+        "modname": "quiz",
+        "modplural": "Tests",
+        "availability": null,
+        "indent": 0,
+        "onclick": "",
+        "afterlink": null,
+        "customdata": "",
+        "noviewlink": false,
+        "completion": 1,
+        "completiondata": {
+          "state": 0,
+          "timecompleted": 0,
+          "overrideby": null,
+          "valueused": false
+        }
+      }
+    ]
+  }
+]
+```
+
