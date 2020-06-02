@@ -117,7 +117,7 @@ h3. Bower assets
 Additionally, to update the external JavaScript librarys located in @app/Resources/public/assets@ the procedure (which is generally executed once in a while during development and doesn't have to be executed at the moment of packaging anymore) is like this:
 
 bc. vim bower.json (update version, or add a new library)
-bower update --force
+bower update --force --production
 composer install
 git add app/Resources/public/assets/
 git commit -m "Update bower assets"
