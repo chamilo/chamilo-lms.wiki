@@ -545,11 +545,12 @@ Call:
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>name (POST)</td><td>The name of the session</td></tr>
-<tr><td>coach_username (POST)</td><td>The username (string) of the user to be considered a general coach for the session</td></tr>
+<tr><td>coach_username (POST)</td><td>Internal user_id (int) of the user to be considered a general coach for the session</td></tr>
 <tr><td>access_start_date (POST)</td><td>Date of start of access (used for all dates). Format: yyyy-mm-dd hh:ii:ss</td></tr>
 <tr><td>access_end_date (POST)</td><td>Date of end of access (used for all dates). Format: yyyy-mm-dd hh:ii:ss</td></tr>
 <tr><td>description (POST)</td><td>The session description (rarely used except in sessions catalogue)</td></tr>
 <tr><td>id_campus (POST)</td><td>Optional: internal (int) ID of the URL, if in a multi-URL setup and we do not create the session in the default URL</td></tr>
+<tr><td>extra (POST)</td><td>A table of session extra fields like extra[extra_EXTRAFIELDNAME] = value</td></tr>
 </table>
 
 Response:
