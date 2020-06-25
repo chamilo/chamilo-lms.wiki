@@ -53,7 +53,7 @@
 
 ## Default conventions
 
-Chamilo follows PSR-1, [PSR-2](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md) and to some measure (to be increased progressively), the [Symfony Coding Standards](https://github.com/symfony/symfony-docs/blob/master/contributing/code/standards.rst), the [Twig Coding Standards](https://twig.sensiolabs.org/doc/2.x/coding_standards.html).
+Chamilo follows PSR-1, [PSR-2] (https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md) and to some measure (to be increased progressively), the [Symfony Coding Standards](https://github.com/symfony/symfony-docs/blob/master/contributing/code/standards.rst), the [Twig Coding Standards](https://twig.sensiolabs.org/doc/2.x/coding_standards.html).
 
 PSR-2 does not set a guideline for the properties names such as _$StudlyCaps_, _$camelCase_, or _$under_score_.
 We are gradually using *$camelCase* (and replacing other styles) since v1.10 of Chamilo, in order to have a better code consistancy, because of the interactions we have with other libraries such as PEAR, Silex, Symfony2 components, Doctrine (to name a few) that use this convention.
@@ -246,7 +246,7 @@ if ($hello) {
 }
 ```
 
-Using a condition on a single line is not a good idea, and [[https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md PSR-2]] kind of implicitly forbids it: "Opening braces for control structures MUST go on the same line, and closing braces MUST go on the next line after the body.", so the logic in Chamilo is to *always* define the body of a condition on a separate line.
+Using a condition on a single line is not a good idea, and [PSR-2] (https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md) kind of implicitly forbids it: "Opening braces for control structures MUST go on the same line, and closing braces MUST go on the next line after the body.", so the logic in Chamilo is to *always* define the body of a condition on a separate line.
 
 To remain flexible and more quickly readable, the code MUST always include brackets, and should not include single-line conditional statements.
 
