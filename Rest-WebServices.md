@@ -836,7 +836,7 @@ Update a user based on username (loginName).
 Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>subscribe_user_to_session_from_username</td></tr>
+<tr><td>action</td><td>update_user_from_username</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>loginName (POST)</td><td>username of the user to be updated</td></tr>
