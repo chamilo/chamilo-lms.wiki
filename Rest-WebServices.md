@@ -1,6 +1,6 @@
 # REST Web Services
 
-This is a non-exhaustive list of available web services using the REST protocol.
+This is a non-exhaustive list of available web services using the REST protocol.m
 If you want the exact list, check the main/webservices/api/v2.php script. Constants of the Rest class are defined in the class itself at main/inc/lib/webservices/Rest.php
 
 ## Calling procedure
@@ -780,7 +780,7 @@ Call:
 <tr><td>sessionName (POST)</td><td>Name of the new session</td></tr>
 <tr><td>startDate (POST)</td><td>Starting date of the new session</td></tr>
 <tr><td>endDate (POST)</td><td>Ending date of the new session</td></tr>
-<tr><td>extraFields (POST)</td><td>(optional) An array of extra fields to be set for the new session</td></tr>
+<tr><td>extraFields (POST)</td><td>(optional) An array of extra fields to be set for the new session like extrafields[extraFieldName]=extraFieldValue</td></tr>
 </table>
 
 Response:
