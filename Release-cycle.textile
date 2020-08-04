@@ -159,4 +159,4 @@ Right after the stable release, we will generally spend a few months (some devel
 
 h4. A new full development cycle begins
 
-Pretty much at the same time as people start to promote the new version, we start preparing the plans for the next one. This is a period where we have a few meetings, talk to users and customers, listen (more) to conference speakers talking about the future of education... and stuff. Our community inspires us and this is how we can release a better software. "Speak to us":https://chamilo.org/irc right after a new version has been released. You will be surprised on how much you can influence the project.
+Pretty much at the same time as people start to promote the new version, we start preparing the plans for the next one. This is a period where we have a few meetings, talk to users and customers, listen (more) to conference speakers talking about the future of education... and stuff. Our community inspires us and this is how we can release a better software. "Speak to us":https://chamilo.slack.com right after a new version has been released. You will be surprised on how much you can influence the project.
