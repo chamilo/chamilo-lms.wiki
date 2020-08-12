@@ -173,13 +173,13 @@ As an example, composer.json has a "config" section near the end. You should add
     }
 }
 ```
-When generating PHP-version-specific packages, the procedure is the following:
+When generating PHP-version-specific packages, the procedure is the following (including a few optimizations for smaller downloads):
 ```
-git clone [...] 
+git clone -b 1.11.x --depth=1 https://github.com/chamilo/chamilo-lms
 mv chamilo-lms chamilo-1.11.x
 cd chamilo-1.11.x
 vim composer.json  // add platform section here with PHP 7.0
-composer update
+composer update -o
 vim .gitignore // remove last lines
 cd ..
 tar zcf chamilo-1.11.x-php7-.tar.gz chamilo-1.11.x
