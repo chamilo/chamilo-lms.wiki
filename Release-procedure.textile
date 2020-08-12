@@ -175,11 +175,13 @@ As an example, composer.json has a "config" section near the end. You should add
 ```
 When generating PHP-version-specific packages, the procedure is the following (including a few optimizations for smaller downloads). Using composer tricks to fake a PHP version *does not* work:
 ```
+apt install zip unzip
 git clone -b 1.11.x --depth=1 https://github.com/chamilo/chamilo-lms chamilo-1.11.x
 cd chamilo-1.11.x
 composer update -o --no-dev
 find vendor -name '.git' -type d -print0 | xargs -0 -I {} rm -rf {}   
 rm -rf tests
+cd ..
 tar zcf chamilo-1.11.x-php7-.tar.gz chamilo-1.11.x
 zip -r -9 chamilo-1.11.x-php7.zip chamilo-1.11.x
 # repeat for PHP 5.6 on a different machine
