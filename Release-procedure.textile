@@ -173,18 +173,16 @@ As an example, composer.json has a "config" section near the end. You should add
     }
 }
 ```
-When generating PHP-version-specific packages, the procedure is the following (including a few optimizations for smaller downloads):
+When generating PHP-version-specific packages, the procedure is the following (including a few optimizations for smaller downloads). Using composer tricks to fake a PHP version *does not* work:
 ```
-git clone -b 1.11.x --depth=1 https://github.com/chamilo/chamilo-lms
-mv chamilo-lms chamilo-1.11.x
+git clone -b 1.11.x --depth=1 https://github.com/chamilo/chamilo-lms chamilo-1.11.x
 cd chamilo-1.11.x
 vim composer.json  // add platform section here with PHP 7.0
-composer update -o
-vim .gitignore // remove last lines
-cd ..
+composer update -o --no-dev
+rm -rf tests
 tar zcf chamilo-1.11.x-php7-.tar.gz chamilo-1.11.x
 zip -r -9 chamilo-1.11.x-php7.zip chamilo-1.11.x
-# repeat for PHP 5.6
+# repeat for PHP 5.6 on a different machine
 ```
 (and upload manually as asset, as described above)
 
