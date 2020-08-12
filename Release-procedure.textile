@@ -179,6 +179,7 @@ git clone -b 1.11.x --depth=1 https://github.com/chamilo/chamilo-lms chamilo-1.1
 cd chamilo-1.11.x
 vim composer.json  // add platform section here with PHP 7.0
 composer update -o --no-dev
+find vendor -name '.git' -type d -print0 | xargs -0 -I {} rm -rf {}   
 rm -rf tests
 tar zcf chamilo-1.11.x-php7-.tar.gz chamilo-1.11.x
 zip -r -9 chamilo-1.11.x-php7.zip chamilo-1.11.x
