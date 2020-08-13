@@ -173,7 +173,7 @@ As an example, composer.json has a "config" section near the end. You should add
     }
 }
 ```
-When generating PHP-version-specific packages, the procedure is the following (including a few optimizations for smaller downloads). Using composer tricks to fake a PHP version *does not* work:
+When generating PHP-version-specific packages, the procedure is the following (including a few optimizations for smaller downloads). Using composer tricks to fake a PHP version *does not* work, so setting up a virtual machine with the help of a "blog post":https://beeznest.com/blog/2017/05/25/installation-guide-chamilo-1-11-4-php7-digital-ocean/ is usually a good idea:
 ```
 apt install zip unzip
 git clone -b 1.11.x --depth=1 https://github.com/chamilo/chamilo-lms chamilo-1.11.x
