@@ -610,6 +610,7 @@ Call:
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>id_session (POST)</td><td>The internal (int) ID of the session to add the courses to</td></tr>
 <tr><td>list_courses (POST)</td><td>An array of internal course IDs that we want to add to the session.</td></tr>
+<tr><td>import_assignments (POST)</td><td>Import the course base assignments into the session or not. (int value 1 or 0)</td></tr>
 </table>
 
 Response:
