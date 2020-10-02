@@ -559,6 +559,29 @@ Response:
 <tr><td>data</td><td>Array of results. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
 </table>
 
+```json
+
+{
+    "error": false,
+    "data": {
+        "status": true,
+        "message": "A new session has been created",
+        "id_session": 2
+    }
+}
+```
+
+Curl example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=save_session' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'username={username}' \ ` <br>
+` --form 'name=Session api test' \ ` <br>
+` --form 'coach_username=3' \ ` <br>
+` --form 'access_start_date=2020-09-10 00:00:00' \ ` <br>
+` --form 'access_end_date=2026-09-10 00:00:00' \ ` <br>
+` --form 'description=Session api description'`
+
 ## get_users (experimental)
 
 Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if you prefer).
@@ -619,8 +642,29 @@ Response:
 <tr><td>data</td><td>An array of results. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
 </table>
 
-## add_users_session (experimental)
 
+```json
+{
+    "error": false,
+    "data": {
+        "status": true,
+        "message": "Update successful"
+    }
+}
+```
+Curl example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=add_courses_session' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_session=1' \ ` <br>
+` --form 'list_courses[]=1' \ ` <br>
+` --form 'list_courses[]=2' \ ` <br>
+` --form 'list_courses[]=3' \ ` <br>
+` --form 'import_assignments=1'`
+
+
+## add_users_session (experimental)
 Subscribe users to the given session.
 
 Call:
@@ -638,6 +682,28 @@ Response:
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>data</td><td>Array with status (currently only returns true)</td></tr>
 </table>
+
+
+
+```json
+{
+    "error": false,
+    "data": {
+        "status": true,
+        "message": "Users added"
+    }
+}
+
+```
+Curl example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=add_users_session' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_session=1' \ ` <br>
+` --form 'list_users[]=2' \ ` <br>
+` --form 'list_users[]=3' \ ` <br>
+` --form 'list_users[]=4'`
 
 ## save_forum_post (experimental)
 
@@ -832,6 +898,7 @@ Response:
 
 ## update_user_from_username (experimental)
 
+
 Update a user based on username (loginName).
 
 Call:
@@ -848,32 +915,64 @@ Call:
 <tr><td>enabled (POST)</td><td>Optional: To enable or disable a user</td></tr>
 <tr><td>address (POST)</td><td>Optional</td></tr>
 <tr><td>roles (POST)</td><td>Optional</td></tr>
-<tr><td>profile_completed (POST)</td><td>Optional</td></tr>
-<tr><td>auth_source (POST)</td><td>Optional</td></tr>
-<tr><td>official_code (POST)</td><td>Optional</td></tr>
-<tr><td>picture_uri (POST)</td><td>Optional</td></tr>
+<tr><td>profile_completed (POST)</td><td>Optional: To enable or disable</td></tr>
+<tr><td>auth_source (POST)</td><td>Optional: Platform is the platform type set by default</td></tr>
+<tr><td>official_code (POST)</td><td>Optional: Code with which the user is displayed</td></tr>
+<tr><td>picture_uri (POST)</td><td>Optional: uri address of the profile picture</td></tr>
 <tr><td>creator_id (POST)</td><td>Optional</td></tr>
 <tr><td>competences (POST)</td><td>Optional</td></tr>
 <tr><td>diplomas (POST)</td><td>Optional</td></tr>
 <tr><td>openarea (POST)</td><td>Optional</td></tr>
 <tr><td>teach (POST)</td><td>Optional</td></tr>
 <tr><td>productions (POST)</td><td>Optional</td></tr>
-<tr><td>active (POST)</td><td>Optional</td></tr>
+<tr><td>active (POST)</td><td>Optional: To enable or disable</td></tr>
 <tr><td>openid (POST)</td><td>Optional</td></tr>
 <tr><td>theme (POST)</td><td>Optional</td></tr>
 <tr><td>hr_dept_id (POST)</td><td>Optional</td></tr>
-<tr><td>expiration_date (POST)</td><td>Optional</td></tr>
 <tr><td>language (POST)</td><td>Optional: The English name of the language of the user (english, french, spanish, etc) as a string</td></tr>
 <tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
-<tr><td>expiration_date (POST)</td><td>Optional</td></tr>
+<tr><td>expiration_date (POST)</td><td>Optional: Set the expiration date of the account. Format  yyyy-mm-dd hh:ii:ss</td></tr>
 <tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
 </table>
 
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array with boolean indicating the success or not</td></tr>
-</table>
+Successful response:
+
+```json
+{
+    "error": false,
+    "data": [
+        true
+    ]
+}
+```
+Bad answer with an illegal field:
+
+```json
+{
+    "error": true,
+    "message": "Unsupported update. 'username_canonical'"
+}
+
+```
+Curl example:<br>
+`
+curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php'  \ `
+<br>`--form 'action=update_user_from_username' `
+<br>`--form 'username=jperry'  \ `
+<br>`--form 'api_key={api_key}'  \ ` 
+<br>`--form 'loginName=mlanoix'  \ `
+<br>`--form 'firstname=new firstname' \ `
+<br>`--form 'lastname=new lastname' \ `
+<br>`--form 'status=1' \ `
+<br>`--form 'email=new_email@test.com'  \ ` 
+<br>`--form 'enabled=1' \ `
+<br>`--form 'address=new address' \ ` 
+<br>`--form 'profile_completed=1'  \ `
+<br>`--form 'official_code=new_official_code' \ ` 
+<br>`--form 'expiration_date=2026-10-06 00:00:00'  \ `
+<br>`--form 'teach=teach as'
+`
+
 
 
 ## username_exist (experimental)
