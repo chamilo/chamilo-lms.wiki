@@ -1044,7 +1044,7 @@ function addCoursesToSession($apiKey)
     $jsonResponse = json_decode($response->getBody()->getContents());
 
     if ($jsonResponse->error) {
-        throw new Exception('User not created because : ' . $jsonResponse->message);
+        throw new Exception('Courses not added because : ' . $jsonResponse->message);
     }
     return $jsonResponse->data[0];
 }
@@ -1195,7 +1195,7 @@ function addUsersToSession($apiKey)
     $jsonResponse = json_decode($response->getBody()->getContents());
 
     if ($jsonResponse->error) {
-        throw new Exception('User not assigned to session because : ' . $jsonResponse->message);
+        throw new Exception('Users not assigned to session because : ' . $jsonResponse->message);
     }
     return $jsonResponse->data[0];
 }
