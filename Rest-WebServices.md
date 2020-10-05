@@ -1305,6 +1305,130 @@ Response:
 	</tr>
 </table>
 
+
+
+```json
+{
+    "error": false,
+    "data": []
+}
+```
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=course_documents' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'course=1'
+```
+
+Php Example:
+
+```
+<?php
+
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function getCourseDocuments($apiKey, $courseId)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'course_documents',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                'course' => $courseId,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('cant get course documents because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'];
+}
+
+$apiKey = authenticate();
+
+
+//Get the list of documents in the given course.
+$courseDescription = getCourseDocuments($apiKey,1);
+echo json_encode($courseDescription);
+
+```
+
 ## course_announcements
 
 Get the announcements published in the given course.
@@ -1700,9 +1824,6 @@ $courseAgenda = getCourseAgenda($apiKey,1);
 echo json_encode($courseAgenda);
  
 ```
-
-
-
 ## course_notebooks
 
 Call:
@@ -1725,19 +1846,163 @@ Response:
 
 Call:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>course_forumcategories</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
-<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>course_forumcategories</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session</td>
+	</tr>
 </table>
 
 Response:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>A list of forum categories. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L601">corresponding code</a></td></tr>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>A list of forum categories. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L601">corresponding code</a></td>
+	</tr>
 </table>
+
+ 
+
+```json
+```
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=course_forumcategories' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}'   \
+--form 'course={courseId}' 
+```
+
+Php Example:
+
+```
+<?php
+
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ * @param $courseId
+ *
+ * @return array
+ * @throws Exception
+ */
+function getCourseForumCategories($apiKey, $courseId)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'course_forumcategories',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                'course' => $courseId,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('cant get course documents because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'];
+}
+
+$apiKey = authenticate();
+
+
+//A list of forum categories
+$courseForumCategories = getCourseForumCategories($apiKey,1);
+echo json_encode($courseForumCategories);
+
+```
 
 ## course_forum
 
@@ -1745,42 +2010,351 @@ Get details about a specific forum.
 
 Call:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>course_forum</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
-<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-<tr><td>forum (POST)</td><td>The ID of a specific forum in the course</td></tr>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>course_forum</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session</td>
+	</tr>
+	<tr>
+		<td>forum (POST)</td>
+		<td>The ID of a specific forum in the course</td>
+	</tr>
 </table>
 
 Response:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>A mixed array with information about the forum and its threads. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L633">corresponding code</a> and following lines</td></tr>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>A mixed array with information about the forum and its threads. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L633">corresponding code</a> and following lines</td>
+	</tr>
 </table>
 
+
+```json
+```
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=course_forum' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}'   \
+--form 'course={courseId}'   \
+--form 'forum={forumId}'     
+```
+
+Php Example:
+
+```
+<?php
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ * @param $courseId
+ * @param $forumId
+ *
+ * @return array
+ * @throws Exception
+ */
+function getCourseForum($apiKey, $courseId, $forumId)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'course_forum',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                'course' => $courseId,
+                'forum' => $forumId,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('cant get course documents because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'];
+}
+
+$apiKey = authenticate();
+
+
+//Get details about a specific forum.
+$courseForum = getCourseForum($apiKey,1,1);
+echo json_encode($courseForum);
+
+```
 ## course_forumthread
 
 Get details about a specific forum thread.
 
 Call:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>course_forumthread</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
-<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-<tr><td>forum (POST)</td><td>The internal ID of the forum</td></tr>
-<tr><td>thread (POST)</td><td>The internal ID of the thread</td></tr>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>course_forumthread</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session</td>
+	</tr>
+	<tr>
+		<td>forum (POST)</td>
+		<td>The internal ID of the forum</td>
+	</tr>
+	<tr>
+		<td>thread (POST)</td>
+		<td>The internal ID of the thread</td>
+	</tr>
 </table>
 
 Response:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>A mixed array with information about the thread and a list of posts inside that thread. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L670">corresponding code</a> and following lines</td></tr>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>A mixed array with information about the thread and a list of posts inside that thread. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L670">corresponding code</a> and following lines</td>
+	</tr>
 </table>
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+
+
+```json
+```
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=course_forumthread' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'course={courseId}' \
+--form 'forum={forumId}' \
+--form 'forum={forumId}' \
+--form 'thread={threadId}'
+```
+
+Php Example:
+
+```
+<?php
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ * @param $courseId
+ * @param $threadId
+ *
+ * @return array
+ * @throws Exception
+ */
+function getCourseForumThread($apiKey, $courseId,$forumId,$threadId)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'course_forumthread',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                'course' => $courseId,
+                'forum' => $forumId,
+                'thread' => $threadId,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('cant get course documents because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'];
+}
+
+$apiKey = authenticate();
+
+
+//Get details about a specific forum thread.
+$courseForumThread = getCourseForumThread($apiKey,1,1,1);
+echo json_encode($courseForumThread);
+
+```
 
 ## user_profile
 
@@ -2766,17 +3340,198 @@ Get the list of sessions of the current user
 
 Call:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>user_sessions</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>user_sessions</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
 </table>
 
 Response:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of session categories, sessions and courses inside those sessions. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>An array of session categories, sessions and courses inside those sessions. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td>
+	</tr>
 </table>
+
+
+
+```json
+{
+    "error": false,
+    "data": [
+        {
+            "id": null,
+            "name": null,
+            "sessions": [
+                {
+                    "name": "Sesion 1",
+                    "id": 1,
+                    "date": "De 30 de Septiembre del 2020 a las 12h10",
+                    "duration": null,
+                    "courses": [
+                        {
+                            "id": "1",
+                            "title": "English for beginners",
+                            "code": "ENGLISH101",
+                            "directory": "ENGLISH101",
+                            "pictureUrl": "http://YOURCHAMILO/main/img/session_default.png",
+                            "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
+                            "teachers": ""
+                        },
+                        {
+                            "id": "2",
+                            "title": "Español para iniciantes",
+                            "code": "SPANISH101",
+                            "directory": "SPANISH10116b4",
+                            "pictureUrl": "http://YOURCHAMILO/main/img/session_default.png",
+                            "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
+                            "teachers": ""
+                        },
+                        {
+                            "id": "3",
+                            "title": "Français pour débutants",
+                            "code": "FRENCH101",
+                            "directory": "FRENCH1018584",
+                            "pictureUrl": "http://YOURCHAMILO/main/img/session_default.png",
+                            "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
+                            "teachers": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=user_sessions' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' 
+```
+
+Php Example:
+
+```
+<?php
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function getUserSessions($apiKey)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'user_sessions',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('cant get user profile because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'];
+}
+
+$apiKey = authenticate();
+
+
+//Get the list of sessions of the current user
+$userSessions = getUserSessions($apiKey);
+echo json_encode($userSessions);
+
+```
 
 ## save_user_message (experimental)
 
@@ -3121,24 +3876,48 @@ if (updateUserFromUsername($apiKey)){
 
 ```
 
-## username_exist (experimental)
-
-Return if a username already exist
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>username_exist</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>loginname (POST)</td><td>Username we want to know if it exist</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Boolean true if loginname exist</td></tr>
-</table>
+Array of modules like MDL. Example:
+```json
+[
+  {
+    "id": 2,
+    "name": "Tests",
+    "visible": 1,
+    "summary": "",
+    "summaryformat": 1,
+    "section": 1,
+    "hiddenbynumsections": 0,
+    "uservisible": true,
+    "modules": [
+      {
+        "id": 2,
+        "url": "http://localhost/mdl/mod/quiz/view.php?id=2",
+        "name": "Quiz One",
+        "instance": 1,
+        "visible": 1,
+        "uservisible": true,
+        "visibleoncoursepage": 1,
+        "modicon": "http://localhost/mde/theme/image.php/boost/quiz/1589385181/icon",
+        "modname": "quiz",
+        "modplural": "Tests",
+        "availability": null,
+        "indent": 0,
+        "onclick": "",
+        "afterlink": null,
+        "customdata": "",
+        "noviewlink": false,
+        "completion": 1,
+        "completiondata": {
+          "state": 0,
+          "timecompleted": 0,
+          "overrideby": null,
+          "valueused": false
+        }
+      }
+    ]
+  }
+]
+```
 
 ## get_course_quiz_mdl_compat:
 
