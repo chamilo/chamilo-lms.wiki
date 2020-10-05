@@ -1138,54 +1138,6 @@ Response:
 	</tr>
 </table>
 
-## course_documents
-
-Get the list of documents in the given course.
-
-Call:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>action</td>
-		<td>course_documents</td>
-	</tr>
-	<tr>
-		<td>username</td>
-		<td>Your username, i.e. <i>jperry</i></td>
-	</tr>
-	<tr>
-		<td>api_key</td>
-		<td>The apiKey you received from the call to <i>authenticate</i></td>
-	</tr>
-	<tr>
-		<td>course</td>
-		<td>Internal ID of the course in Chamilo</td>
-	</tr>
-	<tr>
-		<td>session</td>
-		<td>Optional: the internal ID of the session from which we want the documents</td>
-	</tr>
-	<tr>
-		<td>dir_id (POST)</td>
-		<td>Optional: an ID of a specific directory to filter those documents</td>
-	</tr>
-</table>
-
-Response:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>data</td>
-		<td>An array of documents information. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L356">corresponding code</a></td>
-	</tr>
-</table>
-
 ```json
 {
     "error": false,
@@ -1304,6 +1256,55 @@ echo json_encode($courseDescription);
 
 
 ```
+
+## course_documents
+
+Get the list of documents in the given course.
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>course_documents</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session from which we want the documents</td>
+	</tr>
+	<tr>
+		<td>dir_id (POST)</td>
+		<td>Optional: an ID of a specific directory to filter those documents</td>
+	</tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>An array of documents information. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L356">corresponding code</a></td>
+	</tr>
+</table>
+
 ## course_announcements
 
 Get the announcements published in the given course.
