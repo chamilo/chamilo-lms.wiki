@@ -759,14 +759,15 @@ Curl example:<br>
 Code example in PHP:
 ```
 <?php
+
 /**
  * Test example to user API v2.php
  *
  * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of createSession() below to suit your needs.
+ * Change URL on the first lines of createUser() below to suit your needs.
  */
 
-use GuzzleHttp\Client;
+use GuzzleHttp\Client as Client;
 
 // set your URL, username and password here to use it for all webservices in this test file.
 $webserviceURL='https://YOURCHAMILO/main/webservices/api/';
@@ -776,16 +777,18 @@ $webservicePassword='PASSWORD';
 /**
  * Make a request to get the API key for admin user.
  *
+ * @return string
  * @throws Exception
  *
- * @return string
  */
-function authenticate() {
+function authenticate()
+{
     global $webserviceURL;
     global $webserviceUsername;
     global $webservicePassword;
     $client = new Client([
         'base_uri' => $webserviceURL,
+        'verify' => false,
     ]);
 
     $response = $client->post('v2.php', [
@@ -797,13 +800,13 @@ function authenticate() {
     ]);
 
     if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
     }
 
     $jsonResponse = json_decode($response->getBody()->getContents());
 
     if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : ' . $jsonResponse->message);
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
     }
 
     return $jsonResponse->data->apiKey;
@@ -812,9 +815,9 @@ function authenticate() {
 /**
  * @param $apiKey
  *
+ * @return int
  * @throws Exception
  *
- * @return int
  */
 function createSession($apiKey)
 {
@@ -822,6 +825,7 @@ function createSession($apiKey)
     global $webserviceUsername;
     $client = new Client([
         'base_uri' => $webserviceURL,
+        'verify' => false,
     ]);
 
     $response = $client->post(
@@ -834,9 +838,9 @@ function createSession($apiKey)
                 'api_key' => $apiKey,
                 // data for new session
                 'name' => 'Test Session',
-                'coach_username' => 'CoachUsername', // user_id of CoachUsername that needs to already exist in Chamilo
-                'access_start_date' => '2020-01-15 15:00:00', 
-                'access_end_date' => '2021-01-15 15:00:00', 
+                'coach_username' => 1, // user_id of CoachUsername that needs to already exist in Chamilo
+                'access_start_date' => '2020-01-15 15:00:00',
+                'access_end_date' => '2021-01-15 15:00:00',
                 'description' => 'My complete text description of the session',
                 'extra' => [
                     [
@@ -848,18 +852,20 @@ function createSession($apiKey)
     );
 
     if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
     }
 
-    $jsonResponse = json_decode($response->getBody()->getContents());
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content,true);
 
-    if ($jsonResponse->error) {
-        throw new Exception('Session not created because : ' . $jsonResponse->message);
+    if ($jsonResponse['error']) {
+        throw new Exception('Session not created because : '.$jsonResponse['message']);
     }
-    return $jsonResponse->data[id_session];
+    return $jsonResponse['data']['id_session'];
 }
 
 $apiKey = authenticate();
+
 
 //Creating a new session Test Session
 $sessionId = createSession($apiKey);
@@ -1106,10 +1112,10 @@ Code example in PHP:
  * Test example to user API v2.php
  *
  * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of addUsersToSession() below to suit your needs.
+ * Change URL on the first lines of createUser() below to suit your needs.
  */
 
-use GuzzleHttp\Client;
+use GuzzleHttp\Client as Client;
 
 // set your URL, username and password here to use it for all webservices in this test file.
 $webserviceURL='https://YOURCHAMILO/main/webservices/api/';
@@ -1119,16 +1125,18 @@ $webservicePassword='PASSWORD';
 /**
  * Make a request to get the API key for admin user.
  *
+ * @return string
  * @throws Exception
  *
- * @return string
  */
-function authenticate() {
+function authenticate()
+{
     global $webserviceURL;
     global $webserviceUsername;
     global $webservicePassword;
     $client = new Client([
         'base_uri' => $webserviceURL,
+
     ]);
 
     $response = $client->post('v2.php', [
@@ -1140,13 +1148,13 @@ function authenticate() {
     ]);
 
     if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
     }
 
     $jsonResponse = json_decode($response->getBody()->getContents());
 
     if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : ' . $jsonResponse->message);
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
     }
 
     return $jsonResponse->data->apiKey;
@@ -1155,9 +1163,9 @@ function authenticate() {
 /**
  * @param $apiKey
  *
+ * @return int
  * @throws Exception
  *
- * @return int
  */
 function addUsersToSession($apiKey)
 {
@@ -1165,6 +1173,7 @@ function addUsersToSession($apiKey)
     global $webserviceUsername;
     $client = new Client([
         'base_uri' => $webserviceURL,
+
     ]);
 
     $response = $client->post(
@@ -1178,24 +1187,22 @@ function addUsersToSession($apiKey)
                 // data for users and session
                 'id_session' => 1,
                 'list_users' => [
-                    [
-                        '5',
-                        '6',
-                        '7',
-                    ],
+                    '5',
+                    '6',
+                    '7',
                 ],
             ],
         ]
     );
 
     if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
     }
 
     $jsonResponse = json_decode($response->getBody()->getContents());
 
     if ($jsonResponse->error) {
-        throw new Exception('Users not assigned to session because : ' . $jsonResponse->message);
+        throw new Exception('Users not assigned to session because : '.$jsonResponse->message);
     }
     return $jsonResponse->data[0];
 }
@@ -1203,9 +1210,11 @@ function addUsersToSession($apiKey)
 $apiKey = authenticate();
 
 //adding users with id 5, 6, 7 to session with id 1
-if(addUsersToSession($apiKey){
+if (addUsersToSession($apiKey)) {
     echo 'Users successfully added';
 }
+
+
 ```
 
 ## save_forum_post (experimental)
@@ -1482,10 +1491,10 @@ Code example in PHP:
  * Test example to user API v2.php
  *
  * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of updateUser() below to suit your needs.
+ * Change URL on the first lines of createUser() below to suit your needs.
  */
 
-use GuzzleHttp\Client;
+use GuzzleHttp\Client as Client;
 
 // set your URL, username and password here to use it for all webservices in this test file.
 $webserviceURL='https://YOURCHAMILO/main/webservices/api/';
@@ -1495,16 +1504,18 @@ $webservicePassword='PASSWORD';
 /**
  * Make a request to get the API key for admin user.
  *
+ * @return string
  * @throws Exception
  *
- * @return string
  */
-function authenticate() {
+function authenticate()
+{
     global $webserviceURL;
     global $webserviceUsername;
     global $webservicePassword;
     $client = new Client([
         'base_uri' => $webserviceURL,
+
     ]);
 
     $response = $client->post('v2.php', [
@@ -1516,13 +1527,13 @@ function authenticate() {
     ]);
 
     if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
     }
 
     $jsonResponse = json_decode($response->getBody()->getContents());
 
     if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : ' . $jsonResponse->message);
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
     }
 
     return $jsonResponse->data->apiKey;
@@ -1531,63 +1542,64 @@ function authenticate() {
 /**
  * @param $apiKey
  *
+ * @return int
  * @throws Exception
  *
- * @return int
  */
-function updateUser($apiKey)
+function updateUserFromUsername($apiKey)
 {
     global $webserviceURL;
     global $webserviceUsername;
     $client = new Client([
         'base_uri' => $webserviceURL,
+
     ]);
 
-    $response = $client->post(
-        'v2.php',
-        [
-            'form_params' => [
-                // data for the user who makes the request
-                'action' => 'update_user_from_username',
-                'username' => $webserviceUsername,
-                'api_key' => $apiKey,
-                // data for the user to be updated
-                'loginName' => 'TestUser',
-                'firstname' => 'Test User',
-                'lastname' => 'Chamilo',
-                'status' => 5, // student
-                'email' => 'testuser@example.com',
-                'enabled' => 1,
-                'extra' => [
-                    [
-                        'field_name' => 'age', // The "age" user extra field needs to already be created on Chamilo
-                        'field_value' => 35,
-                    ],
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            // data for the user who makes the request
+            'action' => 'update_user_from_username',
+            'username' => $webserviceUsername,
+            'api_key' => $apiKey,
+            // data for the user to be updated
+            'loginName' => 'TestUser',
+            'firstname' => 'Test User',
+            'lastname' => 'Chamilo',
+            'status' => 5, // student
+            'email' => 'testuser@example.com',
+            'enabled' => 1,
+            'extra' => [
+                [
+                    'field_name' => 'age', // The "age" user extra field needs to already be created on Chamilo
+                    'field_value' => 35,
                 ],
-                'language' => 'english',
-                'expiration_date' => '2025-12-31 23:59:59',
             ],
-        ]
-    );
+            'language' => 'english',
+            'expiration_date' => '2025-12-31 23:59:59',
+        ],
+    ]);
 
     if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
     }
 
     $jsonResponse = json_decode($response->getBody()->getContents());
 
     if ($jsonResponse->error) {
-        throw new Exception('User not updated because : ' . $jsonResponse->message);
+        throw new Exception('User not updated because : '.$jsonResponse->message);
     }
     return $jsonResponse->data[0];
 }
 
+
 $apiKey = authenticate();
 
 //update user TestUser
-if(updateUser($apiKey) {
+if (updateUserFromUsername($apiKey)){
     echo 'User updated successfully';
 }
+
+
 ```
 
 ## username_exist (experimental)
