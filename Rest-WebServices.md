@@ -1799,6 +1799,142 @@ Response:
 <tr><td>data</td><td>An array of user profile information. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L702">corresponding code</a></td></tr>
 </table>
 
+```json
+{
+    "error": false,
+    "data": {
+        "pictureUri": "http://YOURCHAMILO/main/img/unknown.jpg",
+        "id": 1,
+        "status": 1,
+        "fullName": "lastname, firstname",
+        "username": "admin",
+        "officialCode": "ADMIN",
+        "phone": "(000) 001 02 03",
+        "extra": [
+            {
+                "title": "Skype",
+                "value": ""
+            },
+            {
+                "title": "LinkedInUrl",
+                "value": ""
+            }
+        ]
+    }
+}
+```
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=user_profile' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' 
+```
+
+Php Example:
+
+```
+<?php
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function getUserProfile($apiKey)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'user_profile',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('cant get user profile because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'];
+}
+
+$apiKey = authenticate();
+
+
+//Get the list of calendar events from inside the given course.
+$userProfile = getUserProfile($apiKey);
+echo json_encode($userProfile);
+
+```
 ## course_learnpaths
 
 Get a list of learning paths inside a specific course.
