@@ -3875,48 +3875,173 @@ if (updateUserFromUsername($apiKey)){
 
 
 ```
+## username_exist (experimental)
 
-Array of modules like MDL. Example:
+Return if a username already exist
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>username_exist</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>loginname (POST)</td>
+		<td>Username we want to know if it exist</td>
+	</tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>Boolean true if loginname exist</td>
+	</tr>
+</table>
+
+
 ```json
-[
-  {
-    "id": 2,
-    "name": "Tests",
-    "visible": 1,
-    "summary": "",
-    "summaryformat": 1,
-    "section": 1,
-    "hiddenbynumsections": 0,
-    "uservisible": true,
-    "modules": [
-      {
-        "id": 2,
-        "url": "http://localhost/mdl/mod/quiz/view.php?id=2",
-        "name": "Quiz One",
-        "instance": 1,
-        "visible": 1,
-        "uservisible": true,
-        "visibleoncoursepage": 1,
-        "modicon": "http://localhost/mde/theme/image.php/boost/quiz/1589385181/icon",
-        "modname": "quiz",
-        "modplural": "Tests",
-        "availability": null,
-        "indent": 0,
-        "onclick": "",
-        "afterlink": null,
-        "customdata": "",
-        "noviewlink": false,
-        "completion": 1,
-        "completiondata": {
-          "state": 0,
-          "timecompleted": 0,
-          "overrideby": null,
-          "valueused": false
-        }
-      }
-    ]
-  }
-]
+```
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=username_exist' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'loginname={loginname}' 
+```
+
+Php Example:
+
+```
+<?php
+
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+
+    ]);
+
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function getUserNameExist($apiKey, $loginname)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+
+    ]);
+
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'username_exist',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                'loginname' => $loginname,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('cant get user profile because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'][0];
+}
+
+$apiKey = authenticate();
+
+
+//Return if a username already exist
+$userNameExist = getUserNameExist($apiKey, 'admin');
+if ($userNameExist == true) {
+    echo "User name exist";
+} else {
+    echo "User doesnt name exist";
+
+}
+
+
 ```
 
 ## get_course_quiz_mdl_compat:
