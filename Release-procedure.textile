@@ -123,6 +123,10 @@ git add app/Resources/public/assets/
 git commit -m "Update bower assets"
 git push origin 1.11.0-alpha
 
+h3. Security check in assets
+
+Some of the libraries updated through bower (or any JS dependencies management system) might pull code that has a potential for security flaws. Updating bower should be immediately followed by a check on those additional folders and files that could potentially introduce security issues. Demo code, documentation and upload-related scripts that do not go through Chamilo's validation should be immediately removed before getting included into Git.
+
 h2. Release date
 
 Try not to *officially* announce a release on a Monday or a Friday. Monday is the day the most people will come to you about something that doesn't work so you will be busy answering them, plus you might still be recovering from that crazy week-end. Friday doesn't give you any chance to fix something in a hurry if you missed something out.
