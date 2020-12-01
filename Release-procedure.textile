@@ -268,7 +268,8 @@ RewriteEngine on
     AllowOverride All
 </Directory>
 ^esc:wq
-service apache2 reload
+a2enmod rewrite
+service apache2 restart
 ```
 At this point you can install Chamilo and test it.
 
@@ -299,4 +300,5 @@ cd ..
 tar zcf chamilo-1.11.x-php7-.tar.gz chamilo-1.11.x
 zip -r -9 chamilo-1.11.x-php7.zip chamilo-1.11.x
 # repeat for other PHP major versions
-```
+# once you have everything tested, upload the files to a "release" on Github
+``` 
