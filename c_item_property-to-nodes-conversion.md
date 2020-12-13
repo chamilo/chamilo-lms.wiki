@@ -1,9 +1,9 @@
-The table c_item_property has been remove in v2, instead we will use the Resource entities:
+The table c_item_property has been remove in Chamilo v2, instead we will use the Resource entities:
 
 * AbstractResource
 * ResourceNode
 
-For example, in the announcements tool, we have a query like this:
+For example, in the announcements tool, we have queries like this:
 
 Source from 1.11.x:
 
@@ -46,13 +46,19 @@ $sql = "SELECT
         LIMIT 0, $maximum";
 ```
 
+You can see the $group_condition and $condition_session variables at the end have been built before building the query, and they are relatively complex. Adding them to the query is a complex operation by itself.
 
+The process has been streamlined in v2, but requires some previous knowledge to use efficiently. Let's analyse the process that is required to completely convert this tool to the new Resource-type structure...
 
 # Steps:
 
 ## 1. AbstractResource
 
-Set up the class like this, implement the methods required by the interface.
+Set up a class like follows, which implements the methods required by the interface. As you can see, each tool-based class should extend `AbstractResource` and implement `ResourceInterface`.
+
+Extending `AbstractResource` (src/CoreBundle/Entity/AbstractResource.php) will ensure some methods are readily available (`addCourseLink()`, `getParent()`, `getResourceNode()`, `getResourceName()`, etc).
+
+Implementing `ResourceInterface` will remind you to implement those basic methods: `__toString()`, `getResourceIdentifier()`, `getResourceName()`, `setResourceName()`, `getResourceNode()`, `setResourceNode()`. Those (except the first two) are already defined in the `AbstractResource` definition, but it's good to have the definition of what methods must be covered at a minimum. This list might change over time.
 
 ```php
 <?php
@@ -64,9 +70,11 @@ class CAnnouncement extends AbstractResource implements ResourceInterface
 }
 ```
 
+The `CAnnouncement` class represents the entity and the actions that can be taken on an announcement object so Chamilo can work with it.
+
 ## 2. ResourceRepository
 
-Create a repository for this entity.
+The `CAnnouncementRepository` class, in contrast, represents the methods to access the announcement in a list (the database or other). So if you want to retrieve the announcement in a table full of announcements, you need a repository class for it.
 
 ```php
 <?php
@@ -80,6 +88,7 @@ final class CAnnouncementRepository extends ResourceRepository
 
 ## 3. Register the Repository as a Service:
 
+The Announcement repository needs to be registered as a service to get included in the Symfony logic.
 
 In:  src/CourseBundle/Resources/config/services.yml
 
@@ -90,8 +99,9 @@ In:  src/CourseBundle/Resources/config/services.yml
 
 ```
 
-Because we are dealing with legacy code, we need to register this repository in the container for easy use:
+## 4. Declare the tool in the Container class
 
+Because we are dealing with legacy code, we need to register this repository in the container for easy use:
 
 ```php
 <?php
@@ -109,7 +119,7 @@ class Container
     }
 ```
 
-## Change legacy code
+## 5. Change legacy code
 
 ```php
 <?php
@@ -123,8 +133,7 @@ class Container
         $count = $qb->getQuery()->getSingleScalarResult();
 ```
 
-Because, _getResourcesByCourse_ returns a QueryBuilder we can overwrite some parameters and return the count instead of all the elements. The function "getResourcesByCourse" should handle the conditions to filter by course, session or group. 
-
+Because, _getResourcesByCourse_ returns a QueryBuilder, we can overwrite some parameters and return the count instead of all the elements. The method `getResourcesByCourse()` should handle the conditions to filter by course, session or group natively, so you don't have to set the complex conditions we saw at the beginning anymore.
 
 # Create a new Resource.
 
@@ -172,3 +181,5 @@ After:
         $repo->getEntityManager()->flush();
         $last_id = $announcement->getIid();
 ```
+
+Any field not treated by the parent `AbstractResource` class (like setEndDate() in this case) will have to be implemented manually in the resource class (CAnnouncement in this case).
