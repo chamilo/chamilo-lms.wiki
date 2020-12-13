@@ -78,7 +78,7 @@ final class CAnnouncementRepository extends ResourceRepository
 }
 ```
 
-3. Register the Repository as a Service:
+## 3. Register the Repository as a Service:
 
 
 In:  src/CourseBundle/Resources/config/services.yml
