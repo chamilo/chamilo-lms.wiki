@@ -172,20 +172,31 @@ After:
             ->setTitle($title)
             ->setEndDate(new DateTime($end_date))
             ->setDisplayOrder($order)
-            ->setSessionId($sessionId)
         ;
 
         $course = api_get_course_entity($courseId);
         $session = api_get_session_entity($sessionId);
 
         $announcement->setParent($course);
-        $announcement->addCourseLink(
-            $course,
-            $session
-        );
+        $announcement->addCourseLink($course, $session);
 
+        $repo = Container::getAnnouncementRepository();
         $repo->getEntityManager()->flush();
         $last_id = $announcement->getIid();
 ```
 
 Any field not treated by the parent `AbstractResource` class (like setEndDate() in this case) will have to be implemented manually in the resource class (CAnnouncement in this case).
+
+# Update a Resource.
+```php
+<?php
+
+  $repo = Container::getAnnouncementRepository();
+  $announcement = $repo->find($id);
+  if ($announcement) {
+      $announcement->setTitle('new title ');
+      $repo->update($announcement);
+  }
+
+```
+
