@@ -80,9 +80,15 @@ The `CAnnouncementRepository` class, in contrast, represents the methods to acce
 <?php
 
 namespace Chamilo\CourseBundle\Repository;
+use Chamilo\CourseBundle\Entity\CAnnouncement;
+use Doctrine\Persistence\ManagerRegistry;
 
 final class CAnnouncementRepository extends ResourceRepository
 {
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, CAnnouncement::class);
+    }
 }
 ```
 
@@ -169,15 +175,15 @@ After:
             ->setSessionId($sessionId)
         ;
 
-        $repo = Container::getAnnouncementRepository();
-        $repo->addResourceToCourse(
-            $announcement,
-            ResourceLink::VISIBILITY_PUBLISHED,
-            api_get_user_entity($authorId),
-            api_get_course_entity($courseId),
-            api_get_session_entity($sessionId),
-            api_get_group_entity()
+        $course = api_get_course_entity($courseId);
+        $session = api_get_session_entity($sessionId);
+
+        $announcement->setParent($course);
+        $announcement->addCourseLink(
+            $course,
+            $session
         );
+
         $repo->getEntityManager()->flush();
         $last_id = $announcement->getIid();
 ```
