@@ -92,20 +92,7 @@ final class CAnnouncementRepository extends ResourceRepository
 }
 ```
 
-## 3. Register the Repository as a Service:
-
-The Announcement repository needs to be registered as a service to get included in the Symfony logic.
-
-In:  src/CourseBundle/Resources/config/services.yml
-
-```yaml
-    Chamilo\CourseBundle\Repository\CAnnouncementRepository:
-        arguments:
-            $className: 'Chamilo\CourseBundle\Entity\CAnnouncement'
-
-```
-
-## 4. Declare the tool in the Container class
+## 3. Declare the tool in the Container class
 
 Because we are dealing with legacy code, we need to register this repository in the container for easy use:
 
@@ -125,7 +112,7 @@ class Container
     }
 ```
 
-## 5. Change legacy code
+## 4. Change legacy code
 
 ```php
 <?php
