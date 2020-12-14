@@ -136,7 +136,7 @@ Before:
 
 ```php
 <?php
-     $params = [
+        $params = [
             'c_id' => $courseId,
             'content' => $newContent,
             'title' => $title,
@@ -168,7 +168,7 @@ After:
         $announcement->addCourseLink($course, $session);
 
         $repo = Container::getAnnouncementRepository();
-        $repo->getEntityManager()->flush();
+        $repo->create($announcement);
         $last_id = $announcement->getIid();
 ```
 
