@@ -12,5 +12,6 @@ At the Chamilo Association, we care deeply about users data privacy. This is why
 * Chamilo requires very little personal information to create a user account
 * the information is stored in a database (which the implementer can secure in a number of ways)
 * we try our best not to publish any personal information by default through the software (options need to be changed in the software by the implementer to enable publishing)
+* no advertisements are run inside the software, which removes the data privacy concern regarding this point. However, ads could be added by any implementer.
 
 If you believe you have found any flaw regarding this policy in our software, please register an issue at https://github.com/chamilo/chamilo-lms/issues to let us know!
