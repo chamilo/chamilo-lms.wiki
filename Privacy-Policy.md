@@ -13,6 +13,6 @@ At the Chamilo Association, we care deeply about users data privacy. This is why
 * the information is stored in a database (which the implementer can secure in a number of ways)
 * we try our best not to publish any personal information by default through the software (options need to be changed in the software by the implementer to enable publishing)
 * no advertisements are run inside the software, which removes the data privacy concern regarding this point. However, ads could be added by any implementer.
-* no web tracking/analytics is used by default in the software. However, web tracking/analytics can be added by the implementer.
+* no external web tracker/analytics is used by default in the software. However, external web tracker/analytics could be added by the implementer.
 
 If you believe you have found any flaw regarding this policy in our software, please register an issue at https://github.com/chamilo/chamilo-lms/issues to let us know!
