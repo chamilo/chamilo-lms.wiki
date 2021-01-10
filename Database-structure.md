@@ -3,7 +3,8 @@ The images below are also available as .dia files in the same directories. Dia f
 
 ## Chamilo 1.11
 
-https://github.com/chamilo/chamilo-lms/blob/1.11.x/tests/history/1.11.0/chamilo-1.11-db.png
+* Schema: https://github.com/chamilo/chamilo-lms/blob/1.11.x/tests/history/1.11.0/chamilo-1.11-db.png
+* [[Data dictionary]]
 
 ## Chamilo 1.10
 
