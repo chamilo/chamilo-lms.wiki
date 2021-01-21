@@ -8,6 +8,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [Chamilo Teacher, Admin and Developers guides](https://docs.chamilo.org)
 - Chamilo's [Installation guide](https://11.chamilo.org/documentation/installation_guide.html) for versions 1.11.*
 - [[How to report issues]] also [in French](https://github.com/chamilo/chamilo-lms/wiki/Comment-rapporter-une-erreur) or [in Spanish](https://github.com/chamilo/chamilo-lms/wiki/Como-reportar-errores)
+- [[Chamilo Development Principles]]
 - [[Chamilo Developer's Starting Guide for v1.*]]
 
 ### Chamilo 1.*
