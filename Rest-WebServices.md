@@ -113,7 +113,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Code example in PHP:
-```
+```php
 <?php
 
 /**
@@ -124,6 +124,7 @@ Code example in PHP:
  */
 
 use GuzzleHttp\Client as Client;
+
 // set your URL, username and password here to use it for all webservices in this test file.
 $webserviceURL='https://YOURCHAMILO/main/webservices/api/';
 $webserviceUsername='USERNAME';
@@ -265,7 +266,8 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'api_key={api_key}'
 ```
 Code example in PHP:
-```
+```php
+
 <?php
 /**
  * Test example to user API v2.php
@@ -429,7 +431,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 
 ```
 Code example in PHP:
-```
+```php
 <?php
 
 /**
@@ -598,7 +600,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 
 ```
 Code example in PHP:
-```
+```php
 <?php
 
 /**
@@ -724,6 +726,10 @@ Call:
 		<td>username</td>
 		<td>Your username, i.e. <i>jperry</i></td>
 	</tr>
+        <tr>
+		<td>user_id</td>
+		<td>Optional search the user id instead by username</td>
+	</tr>
 	<tr>
 		<td>api_key</td>
 		<td>The apiKey you received from the call to <i>authenticate</i></td>
@@ -769,7 +775,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'api_key={api_key}'
 ```
 Code example in PHP:
-```
+```php
 <?php
 
 /**
@@ -994,7 +1000,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'course=1'
 ```
 Code example in PHP:
-```
+```php
 <?php
 
 /**
@@ -1154,7 +1160,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'course=1'
 ```
 Code example in PHP:
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -1324,8 +1330,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
-
-```
+```php
 <?php
 
 /**
@@ -1489,7 +1494,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'course=1'
 ```
 Code example in PHP:
-```
+```php
 <?php
 
 
@@ -1557,7 +1562,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'announcement=1'
 ```
 Code example in PHP:
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -1722,8 +1727,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
-
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -1899,8 +1903,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
-
-```
+```php
 <?php
 
 /**
@@ -2067,8 +2070,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
-
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -2249,8 +2251,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
-
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -2408,8 +2409,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
-
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -2563,6 +2563,9 @@ Call:
 <tr><td>wanted_code (POST)</td><td>(string) The code expected for the course (unique, so if a conflict occurs, Chamilo will try to generate a variation of that code)</td></tr>
 <tr><td>disk_quota (POST)</td><td>The maximum size of the course documents, expressed in *bytes*!!! (not MB)</td></tr>
 <tr><td>visibility (POST)</td><td>A visibility status (from 0 to 4). See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L61">corresponding code</a></td></tr>
+
+<tr><td>extra_ABC</td><td>Where ABC is the name of an extra field variable. </td></tr>
+
 </table>
 
 Response:
@@ -2602,7 +2605,7 @@ Response:
 </table>
 
 Code example in PHP:
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -2731,12 +2734,29 @@ Call:
 <tr><td>course_id (POST)</td><td>Internal (int) ID of the course to subscribe to</td></tr>
 <tr><td>course_code (POST)</td><td>Optional: Code (string) of the course (retrieved from the course ID if not provided)</td></tr>
 <tr><td>user_id (POST)</td><td>Internal (int) ID of the user to subscribe</td></tr>
+<tr><td>status (POST)</td><td> Optional int value. 5 = student, 1 = teacher, Default value is 5.</td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
+</table>
+
+
+## unsubscribe_user_to_course (experimental)
+
+Unsubscribe a given user to a given course.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>subscribe_user_to_course</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course_id (POST)</td><td>Internal (int) ID of the course to subscribe to</td></tr>
+<tr><td>course_code (POST)</td><td>Optional: Code (string) of the course (retrieved from the course ID if not provided)</td></tr>
+<tr><td>user_id (POST)</td><td>Internal (int) ID of the user to subscribe</td></tr>
 </table>
 
 ## add_campus (experimental)
@@ -2801,6 +2821,22 @@ Response:
 <tr><td>data</td><td>An array with 'status' and 'message' entries. Status = boolean true on success, false on failure.</td></tr>
 </table>
 
+
+
+## delete_course (experimental)
+
+Delete a course. Very dangerous service to use!
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_course</td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course_id</td><td>Course id</td></tr>
+<tr><td>course_code</td><td>Or course code (optional)</td></tr>
+</table>
+
+
 ## save_session (experimental)
 
 Create a new session.
@@ -2850,7 +2886,7 @@ Curl example:<br>
 ` --form 'description=Session api description'`
 
 Code example in PHP:
-```
+```php
 <?php
 
 /**
@@ -3004,6 +3040,21 @@ Response:
 <tr><td>data</td><td>Array of courses, very close to a pure image of a database row.</td></tr>
 </table>
 
+
+## get_courses_from_extra_field (experimental)
+
+Get a list of all the courses of the given URL (if multi-URL setup) that matches an extra field value
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_courses</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>extra_field_variable</td><td>Your extra field variable</td></tr>
+<tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
+</table>
+
 ## add_courses_session (experimental)
 
 Add some courses to the given session. Warning: courses not given in the list and already present in the session will be *removed* from the session (with possibly dramatic consequences).
@@ -3047,7 +3098,7 @@ Curl example:<br>
 ` --form 'import_assignments=1'`
 
 Code example in PHP:
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -3151,7 +3202,7 @@ function addCoursesToSession($apiKey)
 $apiKey = authenticate();
 
 //adding courses with id 1, 2, 3 to session with id 1
-if(addCoursesToSession($apiKey){
+if (addCoursesToSession($apiKey){
     echo 'Courses successfully added';
 }
 ```
@@ -3199,7 +3250,7 @@ Curl example:<br>
 
 
 Code example in PHP:
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -3430,8 +3481,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
-
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -3759,7 +3809,7 @@ curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' 
 <br>`--form 'teach=teach as'
 `
 Code example in PHP:
-```
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -3929,8 +3979,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
-
-```
+```php
 <?php
 
 /**
