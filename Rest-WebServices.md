@@ -2744,7 +2744,7 @@ Response:
 </table>
 
 
-## unsubscribe_user_to_course (experimental)
+## unsubscribe_user_from_course (experimental)
 
 Unsubscribe a given user to a given course.
 
