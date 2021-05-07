@@ -2558,9 +2558,16 @@ Call:
 <tr><td>action</td><td>save_course</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_campus (POST)</td><td>The ID of the URL if multi-URL campus. Defaults to 1 (which is the right one if not using multi-URL)</td></tr>
+<tr><td>id_campus (POST)</td><td>The ID of the URL if multi-URL campus. It will be added in the wanted_code. 
+For example, 
+`$params['wanted_code'] = 'CAMPUS_'.$idCampus.'_'.$wantedCode;`
+Defaults to 1 (which is the right one if not using multi-URL)</td></tr>
 <tr><td>title (POST)</td><td>(string) The title of the course</td></tr>
 <tr><td>wanted_code (POST)</td><td>(string) The code expected for the course (unique, so if a conflict occurs, Chamilo will try to generate a variation of that code)</td></tr>
+
+<tr><td>remove_campus_id_from_wanted_code (POST)</td><td>(int) Removes the 'CAMPUS_'.$idCampus.'_' from the wanted code. </td></tr>
+
+
 <tr><td>disk_quota (POST)</td><td>The maximum size of the course documents, expressed in *bytes*!!! (not MB)</td></tr>
 <tr><td>visibility (POST)</td><td>A visibility status (from 0 to 4). See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L61">corresponding code</a></td></tr>
 
@@ -2586,6 +2593,7 @@ Call:
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>firstname (POST)</td><td></td></tr>
 <tr><td>lastname (POST)</td><td></td></tr>
+<tr><td>auth_source (POST)</td><td>Defaults to "platform"</td></tr>
 <tr><td>status (POST)</td><td>See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">corresponding code</a></td><tr><td>email</td><td></td></tr>
 <tr><td>loginname (POST)</td><td>The desired username</td></tr>
 <tr><td>password (POST)</td><td></td></tr>
