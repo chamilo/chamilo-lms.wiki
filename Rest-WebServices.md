@@ -4162,3 +4162,42 @@ Array of modules like MDL. Example:
 ]
 ```
 
+
+
+## get_users_subscribed_to_course:
+
+Get subscribed users
+
+Call:
+
+  Method: POST
+
+| Key | Value |
+|-----|-------|
+|action|get_users_subscribed_to_course|
+|course| (int) Course id |
+|api_key|The apiKey you received from the call to authenticate|
+
+Response:
+
+List of users:
+
+Where status_rel: 1 = teacher 5 = student
+
+```json
+
+{
+    "error": false,
+    "data": [
+        {
+            "user_id": "16",
+            "username": "acalabaza",
+            "firstname": "Aldo",
+            "lastname": "Calabaza",
+            "status_rel": "5"
+        },
+    ]
+}
+
+```
+
