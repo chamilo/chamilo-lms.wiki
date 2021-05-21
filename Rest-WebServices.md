@@ -3051,7 +3051,7 @@ Response:
 
 ## get_courses_from_extra_field (experimental)
 
-Get a list of all the courses of the given URL (if multi-URL setup) that matches an extra field value
+Get a list of all the courses of the given URL (if multi-URL setup) that matches an extra field value.
 
 Call:
 <table>
@@ -3060,6 +3060,7 @@ Call:
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>extra_field_variable</td><td>Your extra field variable</td></tr>
+<tr><td>extra_field_value</td><td>Your extra field value</td></tr>
 <tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
 </table>
 
