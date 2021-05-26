@@ -2569,6 +2569,7 @@ Defaults to 1 (which is the right one if not using multi-URL)</td></tr>
 
 
 <tr><td>disk_quota (POST)</td><td>The maximum size of the course documents, expressed in *bytes*!!! (not MB)</td></tr>
+<tr><td>language (POST)</td><td>(string) Course language, i.e. english, french, spanish</td></tr>
 <tr><td>visibility (POST)</td><td>A visibility status (from 0 to 4). See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L61">corresponding code</a></td></tr>
 
 <tr><td>extra_ABC</td><td>Where ABC is the name of an extra field variable. </td></tr>
