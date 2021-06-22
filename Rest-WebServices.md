@@ -3010,6 +3010,187 @@ $sessionId = createSession($apiKey);
 echo 'ID of new session: '.$sessionId;
 ```
 
+
+## update_session (experimental)
+
+update a session.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>session_id (POST)</td><td>(int) Internal session id to be updated</td></tr>
+<tr><td>reset (POST)</td><td>Optional: boolean 0 by default to only modify the field passed in parameter. If reset is set to 1 then all the session field will be reinitialised and only the parameter passed to the call will be set.</td></tr>
+<tr><td>name (POST)</td><td>(Opcional) The name of the session</td></tr>
+<tr><td>id_coach (POST)</td><td>(Opcional) Internal user_id (int) of the user to be considered a general coach for the session</td></tr>
+<tr><td>session_category_id (POST)</td><td>(Opcional) Internal session category id (int) of the category in which the session should be.</td></tr>
+<tr><td>description (POST)</td><td>(Opcional) HTML block of the session description (text)</td></tr>
+<tr><td>show_description (POST)</td><td>(Opcional) boolean to indicate if the session description should be presented</td></tr>
+<tr><td>duration (POST)</td><td>(Opcional) Number of days of the session (int) only used if the session is by duration and not by dates</td></tr>
+<tr><td>visibility (POST)</td><td>(Opcional) number of the time of visibility when ending the session (int) that could have the following values (1 : read only, 2 : Accessible, 3 : Not Accessible)</td></tr>
+<tr><td>promotion_id (POST)</td><td>(Opcional) Internal promotion_id (int) in which the session is included</td></tr>
+<tr><td>display_start_date (POST)</td><td>(Opcional) Date to show for the begining of the session. Format: yyyy-mm-dd hh:ii:ss</td></tr>
+<tr><td>display_end_date (POST)</td><td>(Opcional) Date to show for the end of the session. Format: yyyy-mm-dd hh:ii:ss</td></tr>
+<tr><td>access_start_date (POST)</td><td>(Opcional) Date of start of access. Format: yyyy-mm-dd hh:ii:ss</td></tr>
+<tr><td>access_end_date (POST)</td><td>(Opcional) Date of end of access. Format: yyyy-mm-dd hh:ii:ss</td></tr>
+<tr><td>coach_access_start_date (POST)</td><td>(Opcional) Date of start of access for coaches. Format: yyyy-mm-dd hh:ii:ss</td></tr>
+<tr><td>coach_access_end_date (POST)</td><td>(Opcional) Date of end of access for coaches. Format: yyyy-mm-dd hh:ii:ss</td></tr>
+<tr><td>send_subscription_notification (POST)</td><td>(Opcional) boolean to define if new users of the session will be notified of their subscription</td></tr>
+<tr><td>extra (POST)</td><td>A table of session extra fields like extra[extra_EXTRAFIELDNAME] = value</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array of results. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
+</table>
+
+```json
+
+{
+    "error": false,
+    "data": {
+        "status": true,
+        "message": "Session updated",
+        "id_session": "2"
+    }
+}
+```
+
+Curl example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=update_session' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'username={username}' \ ` <br>
+` --form 'session_id=2' \ ` <br>
+` --form 'reset=0' \ ` <br>
+` --form 'name=updated session name' \ ` <br>
+` --form 'id_coach=3' \ ` <br>
+` --form 'access_start_date=2020-09-10 00:00:00' \ ` <br>
+` --form 'access_end_date=2026-09-10 00:00:00' \ ` <br>
+` --form 'description=Session api description updated'`
+
+Code example in PHP:
+```php
+<?php
+
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL='https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername='USERNAME';
+$webservicePassword='PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+        'verify' => false,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function updateSession($apiKey)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+        'verify' => false,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'update_session',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                // data for session update
+                'session_id' => '2',
+                'reset' => '0',
+                'name' => 'updated session name',
+                'id_coach' => 3, // user_id of Coach that needs to already exist in Chamilo
+                'access_start_date' => '2020-01-15 15:00:00',
+                'access_end_date' => '2021-01-15 15:00:00',
+                'description' => 'My complete updated text description of the session',
+                'extra' => [
+                    [
+                        'extra_Price' => '200', // the "Price" session extra field needs to be already created in Chamilo
+                    ],
+                ],
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content,true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('Session not updated because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data']['id_session'];
+}
+
+$apiKey = authenticate();
+
+
+//update a session with id = 2 
+$sessionId = updateSession($apiKey);
+echo 'ID of updated session: '.$sessionId;
+```
+
+
 ## get_users (experimental)
 
 Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if you prefer).
