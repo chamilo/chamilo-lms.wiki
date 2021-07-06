@@ -24,6 +24,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[c_item_property to nodes conversion]]
 - [[Converting legacy SQL]]
 - [[Code quality checkers]]
+- [[Code annotation types]]
 
 ## Extra
 - [[Supported versions]]
