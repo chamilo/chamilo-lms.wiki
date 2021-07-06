@@ -1,4 +1,4 @@
-The table c_item_property has been remove in Chamilo v2, instead we will use the Resource entities:
+The table c_item_property has been removed in Chamilo v2, instead we use the Resource entities:
 
 * AbstractResource
 * ResourceNode
