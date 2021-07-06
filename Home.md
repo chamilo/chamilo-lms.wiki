@@ -18,6 +18,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [Web services](webservices)
 - [[Password Management]]
 - [[Session expiry time]]
+- [[Extra fields dictionary v1]]
 
 ### Chamilo 2.*
 - [[Technical design decisions]]
