@@ -23,6 +23,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Technical design decisions]]
 - [[c_item_property to nodes conversion]]
 - [[Converting legacy SQL]]
+- [[Code quality checkers]]
 
 ## Extra
 - [[Supported versions]]
