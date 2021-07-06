@@ -179,6 +179,7 @@ Any field not treated by the parent `AbstractResource` class (like setEndDate() 
 
   $repo = Container::getAnnouncementRepository();
   $announcement = $repo->find($id);
+  /** @var CStudentPublication $announcement */
   if ($announcement) {
       $announcement->setTitle('new title');
       $repo->update($announcement);
