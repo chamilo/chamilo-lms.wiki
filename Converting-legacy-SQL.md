@@ -73,7 +73,7 @@ We can move to a repository-based version like in the following snippet.
         $repo->update($work);
     }
 ```
-or, if there is no repository getter:
+or, if there is no repository getter available to use:
 ```
     $em = Database::getManager();
     $repo = $em->getRepository(CStudentPublication::class);
