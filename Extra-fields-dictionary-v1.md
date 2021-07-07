@@ -10,50 +10,51 @@ The intention is for this page to be exhaustive, but please note:
 
 | Field's internal name | Related resource | Purpose | Related feature/page/plugin |
 |---------------|------------------|---------|----------------------|
-| isFromNewLogin | user | .. | CAS authentication |
-| authenticationDate | user | .. | CAS authentication |
-| successfulAuthenticationHandlers | user | .. | CAS authentication |
-| created_by | user | .. | CAS authentication |
-| credentialType | user | .. | CAS authentication |
-| uid | user | .. | CAS authentication |
-| authenticationMethod | user | .. | CAS authentication |
-| longTermAuthenticationRequestTokenUsed | user | .. | CAS authentication |
-| office_address | course | .. | Course logs (show as additional columns) |
-| office_phone_extension | course | .. | Course logs (show as additional columns) |
-| birthday | user | Stores the birthdate of a user | Not really fixed to "birthday", but will appear in user's details |
-| ConsideredWorkingTime | work/student_publication | Stores the amount of hours a user is considered to have worked on an assignment | Assignments time tracking |
-| acquisition | learning path view | Adds a column "Acquisition" in student LPs table to display info about a learning path's acquisition of knowledge/understanding by the student | Learning path tracking  |
-| invisible | learning path view | Prepend a column in student LPs table to display a checkbox to select the LP category and its LPs |  |
-| is_mandatory | survey | Allows the teacher to indicate if a survey is mandatory or not for the course (will lock the course if mandatory and not completed yet) | Course home |
-| attachment | scheduled announcements | .. |  |
-| send_to_coaches | scheduled announcements | .. |  |
-| skype | user | Stores the Skype username for each user | Social profile page |
-| rssfeeds | user | Allows the user to attach an RSS feed to his/her profile | Social profile (shared) page |
-| tags | portfolio | Let users mark their contribution for later categorization | Portfolio reports |
-| session_courses_read_only_mode | course | Allowing setting courses in session in read-only mode |  |
-| gdpr | user | Whether the user accepted the privacy terms |  |
-| my_terms | user | The version of the terms and conditions the users saw |  |
-| new_tracking_system | course | .. |  |
-| new_tracking_system | session | .. |  |
-| collapsed | session | Prevents users to see the full details of the session until extended | Goes with `$_configuration['allow_user_session_collapsable']` |
-| language | forum category/forum post | .. |  |
-| terms_villedustage | user | specific implementation related to $_configuration['allow_social_map_fields'] |  |
-| terms_ville | user | specific implementation related to $_configuration['allow_social_map_fields'] |  |
-| notification_event| user | Shows notification events  | top menu bar  |
-| use_score_as_progress | learning path | Adds the possibility for learning paths in SCORM to update progress by receiving a score data. This is useful for mono-SCO elements |  |
-| popular_courses | course | Allows (with the enabling of $_configuration['popular_courses_handpicked']) the admin to pick the courses that are popular, rather than using the community votes | Homepage and admin course edition section |
-| notifications | quiz | Sends a notification to each user with their results when finishing a test (requires $_configuration['exercise_finished_notification_settings']) |  |
-| block_category | quiz question | Requires enabling $_configuration['block_category_questions']. Will prevent usage of the question categories in tests |  |
-| | | .. |  |
-| | | .. |  |
-| | | .. |  |
-| | | .. |  |
-| to be continued... |  | .. |  |
+| isFromNewLogin | user | | .. | CAS authentication |
+| authenticationDate | user | | .. | CAS authentication |
+| successfulAuthenticationHandlers | user | | .. | CAS authentication |
+| created_by | user | | .. | CAS authentication |
+| credentialType | user | | .. | CAS authentication |
+| uid | user | | .. | CAS authentication |
+| authenticationMethod | user | | .. | CAS authentication |
+| longTermAuthenticationRequestTokenUsed | user | | .. | CAS authentication |
+| office_address | course | | .. | Course logs (show as additional columns) |
+| office_phone_extension | course | | .. | Course logs (show as additional columns) |
+| birthday | user | | Stores the birthdate of a user | Not really fixed to "birthday", but will appear in user's details |
+| ConsideredWorkingTime | work/student_publication | | Stores the amount of hours a user is considered to have worked on an assignment | Assignments time tracking |
+| acquisition | learning path view | | Adds a column "Acquisition" in student LPs table to display info about a learning path's acquisition of knowledge/understanding by the student | Learning path tracking  |
+| invisible | learning path view | | Prepend a column in student LPs table to display a checkbox to select the LP category and its LPs |  |
+| is_mandatory | survey | | Allows the teacher to indicate if a survey is mandatory or not for the course (will lock the course if mandatory and not completed yet) | Course home |
+| attachment | scheduled announcements | | .. |  |
+| send_to_coaches | scheduled announcements | | .. |  |
+| skype | user | | Stores the Skype username for each user | Social profile page |
+| rssfeeds | user | | Allows the user to attach an RSS feed to his/her profile | Social profile (shared) page |
+| tags | portfolio | | Let users mark their contribution for later categorization | Portfolio reports |
+| session_courses_read_only_mode | course | | Allowing setting courses in session in read-only mode |  |
+| gdpr | user | | Whether the user accepted the privacy terms |  |
+| my_terms | user | | The version of the terms and conditions the users saw |  |
+| new_tracking_system | course | | .. |  |
+| new_tracking_system | session | | .. |  |
+| collapsed | session | | Prevents users to see the full details of the session until extended | Goes with `$_configuration['allow_user_session_collapsable']` |
+| language | forum category/forum post | | .. |  |
+| terms_villedustage | user | | specific implementation related to $_configuration['allow_social_map_fields'] |  |
+| terms_ville | user | | specific implementation related to $_configuration['allow_social_map_fields'] |  |
+| notification_event| user | | Shows notification events  | top menu bar  |
+| use_score_as_progress | learning path | | Adds the possibility for learning paths in SCORM to update progress by receiving a score data. This is useful for mono-SCO elements |  |
+| popular_courses | course | | Allows (with the enabling of $_configuration['popular_courses_handpicked']) the admin to pick the courses that are popular, rather than using the community votes | Homepage and admin course edition section |
+| notifications | quiz | | Sends a notification to each user with their results when finishing a test (requires $_configuration['exercise_finished_notification_settings']) |  |
+| block_category | quiz question | | Requires enabling $_configuration['block_category_questions']. Will prevent usage of the question categories in tests |  |
+| time | quiz question | | Requires enabling $_configuration['allow_time_per_question'] to enable limiting the time per question in a test (rather than time per test) |  |
+| ask_new_password | user | checkbox | Requires enabling $_configuration['force_renew_password_at_first_login'] to force the user to change his/her password when they first login. This is great for added security when pre-provisioning user accounts | |
+| | | | .. |  |
+| | | | .. |  |
+| to be continued... |  | | .. |  |
 
 
 ## Misc
 
-In app/config/configuration.php (or if you are upgrading from an older Chamilo, in main/install/configuration.dist.php for the template), you may find a series of settings that are dependent on arbitrary named extra fields, or that apply to all extra fields of a particular type of resource. This is the case for the following:
+In app/config/configuration.php (or if you are upgrading from an older Chamilo, in main/install/configuration.dist.php for the template), you may find a series of settings that are dependent on arbitrary named extra fields, or that apply to all extra fields of a particular type of resource. These sometimes require to be combined with database changes to be enabled (if so, those changes are documented in configuration.php):
+
 ```
 // Allow to show users in a map, users need to have a coordinates extra field BT#15176
 //$_configuration['allow_social_map_fields'] = ['fields' => ['terms_villedustage', 'terms_ville']];
@@ -119,4 +120,9 @@ $_configuration['course_catalog_settings'] = [
 //ALTER TABLE track_e_exercises ADD COLUMN blocked_categories LONGTEXT;
 // Requires an exercise extra field "block_category" type checkbox (Yes)
 //$_configuration['block_category_questions'] = false;
+
+// Allow time per question. BT#17791
+// Requires a question text extra field called "time", value in seconds.
+// ALTER TABLE track_e_attempt ADD COLUMN seconds_spent INT;
+//$_configuration['allow_time_per_question'] = true;
 ```
