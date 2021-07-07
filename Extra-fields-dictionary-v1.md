@@ -8,44 +8,115 @@ The intention is for this page to be exhaustive, but please note:
 * that they might disappear or be abandonned over time
 * that they might get integrated into more "solid" table in later major versions (this is why this is a list for v1.* only)
 
-| Field's internal name | Related resource | Purpose | Related feature/page/plugin |
-|---------------|------------------|---------|----------------------|
-| isFromNewLogin | user | | .. | CAS authentication |
+| Field's internal name | Related resource | Field type | Purpose | Related feature/page/plugin |
+|-----------------------|------------------|------------|---------|-----------------------------|
+| acquisition | learning path view | | Adds a column "Acquisition" in student LPs table to display info about a learning path's acquisition of knowledge/understanding by the student | Learning path tracking  |
+| address | user | text | User address | Reports plugin |
+| already_logged_in | user | checkbox | Available by default in Chamilo. Registers if the user already connected to the platform at some point |  |
+| ask_new_password | user | checkbox | Requires enabling $_configuration['force_renew_password_at_first_login'] to force the user to change his/her password when they first login. This is great for added security when pre-provisioning user accounts | |
+| attachment | scheduled announcements | | .. |  |
 | authenticationDate | user | | .. | CAS authentication |
-| successfulAuthenticationHandlers | user | | .. | CAS authentication |
+| authenticationMethod | user | | .. | CAS authentication |
+| azure_id | user | text | User info necessary for Azure ID integration | Azure SSO plugin |
+| birthday | user | | Stores the birthdate of a user | Not really fixed to "birthday", but will appear in user's details |
+| block_category | quiz question | | Requires enabling $_configuration['block_category_questions']. Will prevent usage of the question categories in tests |  |
+| buycourses_company | user | text | Company name to buy a product | BuyCourses plugin |
+| buycourses_vat | user | text | VAT number to buy a product | BuyCourses plugin |
+| buycourses_address | user | text | Company address to buy a product | BuyCourses plugin |
+| categorie | user |  | French term for category, representing one of many extra information that can be saved in a user profile at import time through batch imports | |
+| captcha_blocked_until_date | text | user | Internal: string holding a date until which the captcha is blocked | |
+| cas_user | user | | Stores the CAS user identifier |  |
+| categoria_profesional | user | text | Professional category of user | SEPE plugin |
+| collapsed | session | | Prevents users to see the full details of the session until extended | Goes with `$_configuration['allow_user_session_collapsable']` |
+| comunidad_residencia | user | select | Community of residence of user | SEPE plugin |
+| comunidad_trabajo | user | select | Community of residence of user | SEPE plugin |
+| ConsideredWorkingTime | work/student_publication | | Stores the amount of hours a user is considered to have worked on an assignment | Assignments time tracking |
 | created_by | user | | .. | CAS authentication |
 | credentialType | user | | .. | CAS authentication |
-| uid | user | | .. | CAS authentication |
-| authenticationMethod | user | | .. | CAS authentication |
-| longTermAuthenticationRequestTokenUsed | user | | .. | CAS authentication |
-| office_address | course | | .. | Course logs (show as additional columns) |
-| office_phone_extension | course | | .. | Course logs (show as additional columns) |
-| birthday | user | | Stores the birthdate of a user | Not really fixed to "birthday", but will appear in user's details |
-| ConsideredWorkingTime | work/student_publication | | Stores the amount of hours a user is considered to have worked on an assignment | Assignments time tracking |
-| acquisition | learning path view | | Adds a column "Acquisition" in student LPs table to display info about a learning path's acquisition of knowledge/understanding by the student | Learning path tracking  |
+| dashboard | user | text | | |
+| disable_emails | user | checkbox | Indicates wheher the e-mails from the platform should be help in a training pause | Pause Training plugin |
+| disable_import_calendar | course | 13 | | |
+| downloaded_at | user_certificate | text | Holds the time of download of a given certificate for additional reporting | Reports plugin |
+| drupal_user_id | user | text | The external user ID in Drupal | Create Drupal User plugin |
+| edad | user | date | Birthdate of user | SEPE plugin |
+| etat | user |  | French term for state or status, representing one of many extra information that can be saved in a user profile at import time through batch imports | |
+| end_pause_date | user | datetime | Indicates the date at which the pause ends in a training pause | Pause Training plugin |
+| experiencia_anterior | user | textarea | Previous experience of user | SEPE plugin |
+| extra_external_*_id | * | text | In the context of automated imports, this can reference an ID from outside the Chamilo system |
+| gdpr | user | | Whether the user accepted the privacy terms |  |
+| google_calendar_url | user | text | Links the user's google calendar with Chamilo's account, to export Chamilo events into Google | |
+| horario_accion_formativa | user | text | Business hours of training action of user | SEPE plugin |
+| image | session | 16 | Image illustrating a session | |
 | invisible | learning path view | | Prepend a column in student LPs table to display a checkbox to select the LP category and its LPs |  |
 | is_mandatory | survey | | Allows the teacher to indicate if a survey is mandatory or not for the course (will lock the course if mandatory and not completed yet) | Course home |
-| attachment | scheduled announcements | | .. |  |
-| send_to_coaches | scheduled announcements | | .. |  |
-| skype | user | | Stores the Skype username for each user | Social profile page |
-| rssfeeds | user | | Allows the user to attach an RSS feed to his/her profile | Social profile (shared) page |
-| tags | portfolio | | Let users mark their contribution for later categorization | Portfolio reports |
-| session_courses_read_only_mode | course | | Allowing setting courses in session in read-only mode |  |
-| gdpr | user | | Whether the user accepted the privacy terms |  |
+| isFromNewLogin | user | | .. | CAS authentication |
+| language | forum category/forum post | | .. |  |
+| linkedin_url | user | text | By default: stores the URL to the user's linkedin profile | Social network  |
+| legal_accept | user | text | Whether the user has accepted the terms and conditions | User edition or Terms and conditions checkbox |
+| longTermAuthenticationRequestTokenUsed | user | | .. | CAS authentication |
+| mail_notify_invitation | user | checkbox | Define whether the user wants to be notified of invitations | |
+| mail_notify_message | user | checkbox | Define whether the user wants to be notified of messages | |
+| mail_notify_group_message | user | checkbox | Define whether the user wants to be notified of group messages | |
+| medio_conocimiento | user | textarea | Area of knowledge of training activity of user | SEPE plugin |
+| moodle_password | user | text | The password (in encrypted format) used in Moodle when importing a Moodle system to Chamilo | Migration Moodle plugin | 
 | my_terms | user | | The version of the terms and conditions the users saw |  |
 | new_tracking_system | course | | .. |  |
 | new_tracking_system | session | | .. |  |
-| collapsed | session | | Prevents users to see the full details of the session until extended | Goes with `$_configuration['allow_user_session_collapsable']` |
-| language | forum category/forum post | | .. |  |
+| nif | user | text | User's company ID (NIF in Spain) | Reports plugin |
+| niveau | user |  | French term for level, representing one of many extra information that can be saved in a user profile at import time through batch imports | |
+| nivel_formativo | user | text | Training level of user | SEPE plugin |
+| notification_event| user | | Shows notification events  | top menu bar  |
+| notifications | quiz | | Sends a notification to each user with their results when finishing a test (requires $_configuration['exercise_finished_notification_settings']) |  |
+| oauth2_id | user | text | The OAuth2 ID of the user when using the OAuth2 SSO plugin | OAuth2 plugin |
+| office_address | course | | .. | Course logs (show as additional columns) |
+| office_phone_extension | course | | .. | Course logs (show as additional columns) |
+| organisationemail | user | text | User info necessary for Azure ID integration | Azure SSO plugin |
+| pause_formation | user | checkbox | Indicates whether the user is currently in a training pause | Pause Training plugin |
+| popular_courses | course | | Allows (with the enabling of $_configuration['popular_courses_handpicked']) the admin to pick the courses that are popular, rather than using the community votes | Homepage and admin course edition section |
+| plugin_bbb_course_users_limit | course | integer | Info about limit of users in a conference for a given course | BigBlueButton plugin |
+| plugin_bbb_session_users_limit | session | integer | Info about limit of users in a conference for a given session | BigBlueButton plugin |
+| provincia_residencia | user | select | Province/Region of residence of user | SEPE plugin |
+| provincia_trabajo | user | select | Province/Region of work of user | SEPE plugin |
+| qualite | user |  | French term for quality, representing one of many extra information that can be saved in a user profile at import time through batch imports | |
+| razones_teleformacion | user | textarea | Reasons for online training of user | SEPE plugin |
+| request_for_delete_account | user | | Indicates if the user has requested the deletion of his/her account | |
+| request_for_delete_account_justification | user | text | A text explaining why the request to delete account | |
+| request_for_legal_agreement_consent_removal | user | | Indicates if the user has requested the removal of his/her agreement | |
+| request_for_legal_agreement_consent_removal_justification | user | | A text explaining why the request for the removal of his/her agreement | |
+| rssfeeds | user | | Allows the user to attach an RSS feed to his/her profile | Social profile (shared) page |
+| send_to_coaches | scheduled announcements | | .. |  |
+| session_courses_read_only_mode | course | | Allowing setting courses in session in read-only mode |  |
+| session_career | session | 1 | Links a session to a career during automatic imports | |
+| sexo | user | radio | Gender of user | SEPE plugin |
+| situacion_laboral | user | text | Work position of user | SEPE plugin |
+| skype | user | text | Stores the Skype username for each user | Social profile page |
+| start_pause_date | user | datetime | Indicates the date at which the pause started in a training pause | Pause Training plugin |
+| successfulAuthenticationHandlers | user | | .. | CAS authentication |
+| tags | course | | Tags about the course | Course edition |
+| tags | portfolio | | Let users mark their contribution for later categorization | Portfolio reports |
+| tags | user | | Tags representing interests of the user | Social network |
+| tamano_empresa | user | text | Organization size of user | SEPE plugin |
 | terms_villedustage | user | | specific implementation related to $_configuration['allow_social_map_fields'] |  |
 | terms_ville | user | | specific implementation related to $_configuration['allow_social_map_fields'] |  |
-| notification_event| user | | Shows notification events  | top menu bar  |
-| use_score_as_progress | learning path | | Adds the possibility for learning paths in SCORM to update progress by receiving a score data. This is useful for mono-SCO elements |  |
-| popular_courses | course | | Allows (with the enabling of $_configuration['popular_courses_handpicked']) the admin to pick the courses that are popular, rather than using the community votes | Homepage and admin course edition section |
-| notifications | quiz | | Sends a notification to each user with their results when finishing a test (requires $_configuration['exercise_finished_notification_settings']) |  |
-| block_category | quiz question | | Requires enabling $_configuration['block_category_questions']. Will prevent usage of the question categories in tests |  |
 | time | quiz question | | Requires enabling $_configuration['allow_time_per_question'] to enable limiting the time per question in a test (rather than time per test) |  |
-| ask_new_password | user | checkbox | Requires enabling $_configuration['force_renew_password_at_first_login'] to force the user to change his/her password when they first login. This is great for added security when pre-provisioning user accounts | |
+| timezone | user | text | Present by default. Stores the timezone for the user. | |
+| uid | user | | .. | CAS authentication |
+| update_type | user | text | | |
+| use_score_as_progress | learning path | | Adds the possibility for learning paths in SCORM to update progress by receiving a score data. This is useful for mono-SCO elements |  |
+| user_chat_status| user | text | Internal: serves to hold the online status of the user for the global chat | hidden |
+| valoracion_modalidad | user | textarea | Value given to remote training by user | SEPE plugin |
+| video_url | course | 19 | A URL representing  |  |
+| whispeak_auth_uid | user | text | External authentication ID of user in Whispeak's system | Whispeak plugin |
+| whispeak_lp_item | lp_item | checkbox | Whether this LP item should be signed by a voice signature | Whispeak plugin |
+| whispeak_quiz_question | quiz question | checkbox | Whether this quiz question should be signed by a voice signature | Whispeak plugin |
+|  | | | .. |  |
+| | | | .. |  |
+| | | | .. |  |
+| | | | .. |  |
+| | | | .. |  |
+| | | | .. |  |
+| | | | .. |  |
+| | | | .. |  |
 | | | | .. |  |
 | | | | .. |  |
 | to be continued... |  | | .. |  |
