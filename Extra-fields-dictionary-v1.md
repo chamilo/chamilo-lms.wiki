@@ -71,7 +71,7 @@ There is usually a lot of confusion happening when trying to understand the extr
 | language | forum_post | | .. |  |
 | linkedin_url | user | text | By default: stores the URL to the user's linkedin profile | Social network  |
 | legal_accept | user | text | Whether the user has accepted the terms and conditions | User edition or Terms and conditions checkbox |
-| longTermAuthenticationRequestTokenUsed | user | | .. | CAS authentication |
+| longTermAuthentication RequestTokenUsed | user | | .. | CAS authentication |
 | mail_notify_invitation | user | checkbox | Define whether the user wants to be notified of invitations | |
 | mail_notify_message | user | checkbox | Define whether the user wants to be notified of messages | |
 | mail_notify_group_message | user | checkbox | Define whether the user wants to be notified of group messages | |
@@ -99,7 +99,7 @@ There is usually a lot of confusion happening when trying to understand the extr
 | razones_teleformacion | user | textarea | Reasons for online training of user | SEPE plugin |
 | remedialcourselist | ? | text | | Remedial course plugin |
 | request_for_delete_account | user | | Indicates if the user has requested the deletion of his/her account | |
-| request_for_delete_account_justification | user | text | A text explaining why the request to delete account | |
+| request_for_delete_account_ justification | user | text | A text explaining why the request to delete account | |
 | request_for_legal_agreement_ consent_removal | user | | Indicates if the user has requested the removal of his/her agreement | |
 | request_for_legal_agreement_ consent_removal_justification | user | | A text explaining why the request for the removal of his/her agreement | |
 | revision_language | forum_post | | | |
