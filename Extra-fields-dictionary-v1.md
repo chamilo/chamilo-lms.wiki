@@ -20,6 +20,8 @@ There is usually a lot of confusion happening when trying to understand the extr
 
 ## List of known extra fields 
 
+Although the following table shows a few exceptions, we recommend extra fields to be named in lower_camel_case (no uppercase, one underscore between each word).
+
 | Field's internal name | Related resource | Field type | Purpose | Related feature/page/plugin |
 |-----------------------|------------------|------------|---------|-----------------------------|
 | acquisition | learning path view | | Adds a column "Acquisition" in student LPs table to display info about a learning path's acquisition of knowledge/understanding by the student | Learning path tracking  |
