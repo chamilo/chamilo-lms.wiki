@@ -106,14 +106,14 @@ There is usually a lot of confusion happening when trying to understand the extr
 | rssfeeds | user | | Allows the user to attach an RSS feed to his/her profile | Social profile (shared) page |
 | ruc | user | text | Company tax ID (Registro único de contribuyente) allowing user progress reports in the admin section to be grouped by company | |
 | send_to_coaches | scheduled announcements | | .. |  |
-| session_courses_read_only_mode | course | | Allowing setting courses in session in read-only mode |  |
+| session_courses_ read_only_mode | course | | Allowing setting courses in session in read-only mode |  |
 | session_career | session | 1 | Links a session to a career during automatic imports | |
 | sexo | user | radio | Gender of user | SEPE plugin |
 | situacion_laboral | user | text | Work position of user | SEPE plugin |
 | skype | user | text | Stores the Skype username for each user | Social profile page |
 | special_course| course | checkbox | By default. Indicates whether a course is special and should appear to all, on top of the list of courses | Course edit + My courses |
 | start_pause_date | user | datetime | Indicates the date at which the pause started in a training pause | Pause Training plugin |
-| successfulAuthenticationHandlers | user | | .. | CAS authentication |
+| successful AuthenticationHandlers | user | | .. | CAS authentication |
 | tags | course | tag | Tags about the course | Course edition |
 | tags | portfolio | tag | Let users mark their contribution for later categorization | Portfolio reports |
 | tags | user | tag | Tags representing interests of the user | Social network |
