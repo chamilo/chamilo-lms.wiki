@@ -1,3 +1,5 @@
+## Extra fields
+
 This page provides a dictionary of the available extra fields usable in Chamilo 1.*.
 
 Extra fields are a feature of Chamilo that allows the Chamilo administrator to extend the data stored with some of the important resources of Chamilo (users, courses, learning paths, quizzes, etc). You can find a list of all resources that have extra fields enabled by going to your `Administration page -> Platform -> Extra fields`.
@@ -8,11 +10,23 @@ The intention is for this page to be exhaustive, but please note:
 * that they might disappear or be abandonned over time
 * that they might get integrated into more "solid" table in later major versions (this is why this is a list for v1.* only)
 
+## Extra fields' fields naming
+
+There is usually a lot of confusion happening when trying to understand the extra_field table or entity because two names are clashing:
+`extra_field.extra_field_type` and `extra_field.field_type`.
+
+* `extra_field_type` is, in fact, the resource type to which the extra field is attached. For example, "1" means "user", "2" means "course". You can find the meaning of each number at https://github.com/chamilo/chamilo-lms/blob/1.11.x/src/Chamilo/CoreBundle/Entity/ExtraField.php#L22-L41.
+* `field_type` is really the type of field, like you would find the type of input in a form. For example "text" or "date" or "radio". You can find the relationship between IDs and field types here: https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/extra_field.lib.php#L14-L40
+
+## List of known extra fields 
+
 | Field's internal name | Related resource | Field type | Purpose | Related feature/page/plugin |
 |-----------------------|------------------|------------|---------|-----------------------------|
 | acquisition | learning path view | | Adds a column "Acquisition" in student LPs table to display info about a learning path's acquisition of knowledge/understanding by the student | Learning path tracking  |
 | address | user | text | User address | Reports plugin |
+| advancedcourselist | ? | text | | Remedial course plugin |
 | already_logged_in | user | checkbox | Available by default in Chamilo. Registers if the user already connected to the platform at some point |  |
+| ask_for_revision | forum_post | | | |
 | ask_new_password | user | checkbox | Requires enabling $_configuration['force_renew_password_at_first_login'] to force the user to change his/her password when they first login. This is great for added security when pre-provisioning user accounts | |
 | attachment | scheduled announcements | | .. |  |
 | authenticationDate | user | | .. | CAS authentication |
@@ -26,6 +40,9 @@ The intention is for this page to be exhaustive, but please note:
 | categorie | user |  | French term for category, representing one of many extra information that can be saved in a user profile at import time through batch imports | |
 | captcha_blocked_until_date | text | user | Internal: string holding a date until which the captcha is blocked | |
 | cas_user | user | | Stores the CAS user identifier |  |
+| careerid | career | integer | External ID of career | CSV import & careers diagrams|
+| career_urls | career | text | URLs of careers | CSV import & careers diagrams|
+| career_diagram | career | text | | CSV import & careers diagrams|
 | categoria_profesional | user | text | Professional category of user | SEPE plugin |
 | collapsed | session | | Prevents users to see the full details of the session until extended | Goes with `$_configuration['allow_user_session_collapsable']` |
 | comunidad_residencia | user | select | Community of residence of user | SEPE plugin |
@@ -42,15 +59,16 @@ The intention is for this page to be exhaustive, but please note:
 | etat | user |  | French term for state or status, representing one of many extra information that can be saved in a user profile at import time through batch imports | |
 | end_pause_date | user | datetime | Indicates the date at which the pause ends in a training pause | Pause Training plugin |
 | experiencia_anterior | user | textarea | Previous experience of user | SEPE plugin |
-| extra_external_*_id | * | text | In the context of automated imports, this can reference an ID from outside the Chamilo system |
+| external_*_id | * | text | In the context of automated imports, this can reference an ID from outside the Chamilo system |
 | gdpr | user | | Whether the user accepted the privacy terms |  |
 | google_calendar_url | user | text | Links the user's google calendar with Chamilo's account, to export Chamilo events into Google | |
 | horario_accion_formativa | user | text | Business hours of training action of user | SEPE plugin |
 | image | session | 16 | Image illustrating a session | |
 | invisible | learning path view | | Prepend a column in student LPs table to display a checkbox to select the LP category and its LPs |  |
-| is_mandatory | survey | | Allows the teacher to indicate if a survey is mandatory or not for the course (will lock the course if mandatory and not completed yet) | Course home |
+| is_mandatory | survey | checkbox | Allows the teacher to indicate if a survey is mandatory or not for the course (will lock the course if mandatory and not completed yet) | Course home |
 | isFromNewLogin | user | | .. | CAS authentication |
-| language | forum category/forum post | | .. |  |
+| language | forum_category | | .. | |
+| language | forum_post | | .. |  |
 | linkedin_url | user | text | By default: stores the URL to the user's linkedin profile | Social network  |
 | legal_accept | user | text | Whether the user has accepted the terms and conditions | User edition or Terms and conditions checkbox |
 | longTermAuthenticationRequestTokenUsed | user | | .. | CAS authentication |
@@ -79,22 +97,26 @@ The intention is for this page to be exhaustive, but please note:
 | provincia_trabajo | user | select | Province/Region of work of user | SEPE plugin |
 | qualite | user |  | French term for quality, representing one of many extra information that can be saved in a user profile at import time through batch imports | |
 | razones_teleformacion | user | textarea | Reasons for online training of user | SEPE plugin |
+| remedialcourselist | ? | text | | Remedial course plugin |
 | request_for_delete_account | user | | Indicates if the user has requested the deletion of his/her account | |
 | request_for_delete_account_justification | user | text | A text explaining why the request to delete account | |
 | request_for_legal_agreement_consent_removal | user | | Indicates if the user has requested the removal of his/her agreement | |
 | request_for_legal_agreement_consent_removal_justification | user | | A text explaining why the request for the removal of his/her agreement | |
+| revision_language | forum_post | | | |
 | rssfeeds | user | | Allows the user to attach an RSS feed to his/her profile | Social profile (shared) page |
+| ruc | user | text | Company tax ID (Registro único de contribuyente) allowing user progress reports in the admin section to be grouped by company | |
 | send_to_coaches | scheduled announcements | | .. |  |
 | session_courses_read_only_mode | course | | Allowing setting courses in session in read-only mode |  |
 | session_career | session | 1 | Links a session to a career during automatic imports | |
 | sexo | user | radio | Gender of user | SEPE plugin |
 | situacion_laboral | user | text | Work position of user | SEPE plugin |
 | skype | user | text | Stores the Skype username for each user | Social profile page |
+| special_course| course | checkbox | By default. Indicates whether a course is special and should appear to all, on top of the list of courses | Course edit + My courses |
 | start_pause_date | user | datetime | Indicates the date at which the pause started in a training pause | Pause Training plugin |
 | successfulAuthenticationHandlers | user | | .. | CAS authentication |
-| tags | course | | Tags about the course | Course edition |
-| tags | portfolio | | Let users mark their contribution for later categorization | Portfolio reports |
-| tags | user | | Tags representing interests of the user | Social network |
+| tags | course | tag | Tags about the course | Course edition |
+| tags | portfolio | tag | Let users mark their contribution for later categorization | Portfolio reports |
+| tags | user | tag | Tags representing interests of the user | Social network |
 | tamano_empresa | user | text | Organization size of user | SEPE plugin |
 | terms_villedustage | user | | specific implementation related to $_configuration['allow_social_map_fields'] |  |
 | terms_ville | user | | specific implementation related to $_configuration['allow_social_map_fields'] |  |
@@ -109,20 +131,8 @@ The intention is for this page to be exhaustive, but please note:
 | whispeak_auth_uid | user | text | External authentication ID of user in Whispeak's system | Whispeak plugin |
 | whispeak_lp_item | lp_item | checkbox | Whether this LP item should be signed by a voice signature | Whispeak plugin |
 | whispeak_quiz_question | quiz question | checkbox | Whether this quiz question should be signed by a voice signature | Whispeak plugin |
-|  | | | .. |  |
-| | | | .. |  |
-| | | | .. |  |
-| | | | .. |  |
-| | | | .. |  |
-| | | | .. |  |
-| | | | .. |  |
-| | | | .. |  |
-| | | | .. |  |
-| | | | .. |  |
-| to be continued... |  | | .. |  |
 
-
-## Misc
+## Miscellaneous references
 
 In app/config/configuration.php (or if you are upgrading from an older Chamilo, in main/install/configuration.dist.php for the template), you may find a series of settings that are dependent on arbitrary named extra fields, or that apply to all extra fields of a particular type of resource. These sometimes require to be combined with database changes to be enabled (if so, those changes are documented in configuration.php):
 
