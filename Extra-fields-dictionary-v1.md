@@ -8,7 +8,7 @@ The intention is for this page to be exhaustive, but please note:
 * that they might disappear or be abandonned over time
 * that they might get integrated into more "solid" table in later major versions (this is why this is a list for v1.* only)
 
-| Internal name | Related resource | Purpose | Related feature/page/plugin |
+| Field's internal name | Related resource | Purpose | Related feature/page/plugin |
 |---------------|------------------|---------|----------------------|
 | isFromNewLogin | user | .. | CAS authentication |
 | authenticationDate | user | .. | CAS authentication |
@@ -37,4 +37,86 @@ The intention is for this page to be exhaustive, but please note:
 | new_tracking_system | session | .. |  |
 | collapsed | session | Prevents users to see the full details of the session until extended | Goes with `$_configuration['allow_user_session_collapsable']` |
 | language | forum category/forum post | .. |  |
+| terms_villedustage | user | specific implementation related to $_configuration['allow_social_map_fields'] |  |
+| terms_ville | user | specific implementation related to $_configuration['allow_social_map_fields'] |  |
+| notification_event| user | Shows notification events  | top menu bar  |
+| use_score_as_progress | learning path | Adds the possibility for learning paths in SCORM to update progress by receiving a score data. This is useful for mono-SCO elements |  |
+| popular_courses | course | Allows (with the enabling of $_configuration['popular_courses_handpicked']) the admin to pick the courses that are popular, rather than using the community votes | Homepage and admin course edition section |
+| notifications | quiz | Sends a notification to each user with their results when finishing a test (requires $_configuration['exercise_finished_notification_settings']) |  |
+| block_category | quiz question | Requires enabling $_configuration['block_category_questions']. Will prevent usage of the question categories in tests |  |
+| | | .. |  |
+| | | .. |  |
+| | | .. |  |
+| | | .. |  |
 | to be continued... |  | .. |  |
+
+
+## Misc
+
+In app/config/configuration.php (or if you are upgrading from an older Chamilo, in main/install/configuration.dist.php for the template), you may find a series of settings that are dependent on arbitrary named extra fields, or that apply to all extra fields of a particular type of resource. This is the case for the following:
+```
+// Allow to show users in a map, users need to have a coordinates extra field BT#15176
+//$_configuration['allow_social_map_fields'] = ['fields' => ['terms_villedustage', 'terms_ville']];
+
+// Allow add one column by each user extra field indicated to the Gradebook Flatview for each user.
+// $_configuration['gradebook_flatview_extrafields_columns'] = ['variables' => []];
+
+// In Scorm comunication use a specific extra field instead of the user_id
+//$_configuration['scorm_api_extrafield_to_use_as_student_id'] = '';
+
+// Search user by extra field in the user list.
+//$_configuration['user_search_on_extra_fields'] = ['extra_fields' => ['variable1', 'variable2']];
+
+// Course catalog show extra fields (visible and filtered)
+//$_configuration['allow_course_extra_field_in_catalog'] = false;
+
+/*
+$_configuration['course_catalog_settings'] = [
+    'link_settings' => [
+        'info_url' => 'course_description_popup', // course description popup page
+        'title_url' => 'course_home', // Course home URL
+        'image_url' => 'course_about', // Course about URL
+    ],
+    'hide_course_title'
+    'redirect_after_subscription' => 'course_home', // or 'course_catalog' to stay in the page
+    'extra_fields_in_search_form' => ['variable1', 'variable2'],
+    'extra_fields_in_course_block' => ['variable3', 'variable4'],
+    'standard_sort_options' => [
+        //  1 means allow sorting in ascending order
+        // -1 means allow sorting in descending order
+        'title' => 1,
+        'creation_date' => -1,
+        'count_users' => -1, // subscription count
+        'point_info/point_average' => -1, // average score
+        'point_info/total_score' => -1, // score sum
+        'point_info/users' => -1, // vote count
+    ],
+    'extra_field_sort_options' => [
+        'variable5' => -1,
+        'variable6' => 1,
+    ],
+];
+*/
+
+// Page "My Courses" shows specific course extra fields (CourseManager::getExtraFieldsToBePresented)
+/*$_configuration['my_course_course_extrafields_to_be_presented'] = [
+    'fields' => ['mots_cles', 'duree_en_min', 'format'],
+];*/
+
+// After a user updates his profile, send notifications.
+/*$_configuration['user_notification_settings'] = [
+    'notification1' => [ // Notification label
+        'email' => 'admin1@example.com,admin2@example.com', // multiple emails allowed
+        'sender_email' => 'sender@example.com',
+        //'if_extra_field_changes' => ['variable1', 'variable2'],
+        'if_field_changes' => ['phone', 'email'],
+        'subject' => 'User profile update',
+        'content' => '/mail/user_profile_update.dist.tpl',
+    ],
+];*/
+
+// Block question categories BT#17789
+//ALTER TABLE track_e_exercises ADD COLUMN blocked_categories LONGTEXT;
+// Requires an exercise extra field "block_category" type checkbox (Yes)
+//$_configuration['block_category_questions'] = false;
+```
