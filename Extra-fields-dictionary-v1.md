@@ -47,7 +47,7 @@ There is usually a lot of confusion happening when trying to understand the extr
 | collapsed | session | | Prevents users to see the full details of the session until extended | Goes with `$_configuration['allow_user_session_collapsable']` |
 | comunidad_residencia | user | select | Community of residence of user | SEPE plugin |
 | comunidad_trabajo | user | select | Community of residence of user | SEPE plugin |
-| ConsideredWorkingTime | work/student_publication | | Stores the amount of hours a user is considered to have worked on an assignment | Assignments time tracking |
+| ConsideredWorkingTime | work / student_publication | | Stores the amount of hours a user is considered to have worked on an assignment | Assignments time tracking |
 | created_by | user | | .. | CAS authentication |
 | credentialType | user | | .. | CAS authentication |
 | dashboard | user | text | | |
