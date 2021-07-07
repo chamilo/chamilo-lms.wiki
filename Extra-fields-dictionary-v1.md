@@ -100,8 +100,8 @@ There is usually a lot of confusion happening when trying to understand the extr
 | remedialcourselist | ? | text | | Remedial course plugin |
 | request_for_delete_account | user | | Indicates if the user has requested the deletion of his/her account | |
 | request_for_delete_account_justification | user | text | A text explaining why the request to delete account | |
-| request_for_legal_agreement_consent_removal | user | | Indicates if the user has requested the removal of his/her agreement | |
-| request_for_legal_agreement_consent_removal_justification | user | | A text explaining why the request for the removal of his/her agreement | |
+| request_for_legal_agreement_ consent_removal | user | | Indicates if the user has requested the removal of his/her agreement | |
+| request_for_legal_agreement_ consent_removal_justification | user | | A text explaining why the request for the removal of his/her agreement | |
 | revision_language | forum_post | | | |
 | rssfeeds | user | | Allows the user to attach an RSS feed to his/her profile | Social profile (shared) page |
 | ruc | user | text | Company tax ID (Registro único de contribuyente) allowing user progress reports in the admin section to be grouped by company | |
