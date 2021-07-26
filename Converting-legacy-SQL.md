@@ -33,7 +33,7 @@ Because we are using entities, we need to get entities in the insertion preparat
 
 Also, we need to call, for each attribute of the entity (each field of the table) a specific setter, and we need to call them on a `UserRelUser` object (an entity instance).
 
-The parenthesis around `(new USerRelUser())` are used to force the instanciation of the object, and be able to chain calls on it (`->setUser(...)->setFriend(...)->...`).
+The parenthesis around `(new UserRelUser())` are used to force the instanciation of the object, and be able to chain calls on it (`->setUser(...)->setFriend(...)->...`).
 
 ```
 $userRelUser = (new UserRelUser())
