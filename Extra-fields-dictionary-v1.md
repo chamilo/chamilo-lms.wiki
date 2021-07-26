@@ -24,7 +24,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 
 | Field's internal name | Related resource | Field type | Purpose | Related feature/page/plugin |
 |-----------------------|------------------|------------|---------|-----------------------------|
-| acquisition | learning path view | Boutons radio | Adds a column "Acquisition" in student LPs table to enable teachers to mark a learning path as acquired and for the student to see which LPs are acquired by the student | Learning path tracking  |
+| acquisition | learning path view | Radio buttons | Adds a column "Acquisition" in student LPs table to enable teachers to mark a learning path as acquired and for the student to see which LPs are acquired by the student | Learning path tracking  |
 | address | user | text | User address | Reports plugin |
 | advancedcourselist | ? | text | | Remedial course plugin |
 | already_logged_in | user | checkbox | Available by default in Chamilo. Registers if the user already connected to the platform at some point |  |
