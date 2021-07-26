@@ -26,7 +26,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 |-----------------------|------------------|------------|---------|-----------------------------|
 | acquisition | learning path view | Radio buttons | Adds a column "Acquisition" in student LPs table to enable teachers to mark a learning path as acquired and for the student to see which LPs are acquired by the student | Learning path tracking |
 | address | user | text | User address | Reports plugin |
-| advancedcourselist | exercises | Multiple selection drop-down | Enable to select the list of course to which the learner will be subscribe on exercise validation | Remedial course plugin |
+| advancedcourselist | exercise | Multiple selection drop-down | Enable to select the list of course to which the learner will be subscribe on exercise validation | Remedial course plugin |
 | already_logged_in | user | checkbox | Available by default in Chamilo. Registers if the user already connected to the platform at some point |  |
 | ask_for_revision | forum_post | | | |
 | ask_new_password | user | checkbox | Requires enabling $_configuration['force_renew_password_at_first_login'] to force the user to change his/her password when they first login. This is great for added security when pre-provisioning user accounts | |
