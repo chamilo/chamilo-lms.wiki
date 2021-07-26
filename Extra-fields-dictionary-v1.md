@@ -26,14 +26,14 @@ Although the following table shows a few exceptions, we recommend extra fields t
 |-----------------------|------------------|------------|---------|-----------------------------|
 | acquisition | learning path view | Radio buttons | Adds a column "Acquisition" in student LPs table to enable teachers to mark a learning path as acquired and for the student to see which LPs are acquired by the student | Learning path tracking |
 | address | user | text | User address | Reports plugin |
-| advancedcourselist | exercise | Multiple selection drop-down | Enable to select the list of course to which the learner will be subscribe on exercise validation | Remedial course plugin |
+| advancedcourselist | exercise | Multiple selection drop-down | Enable to select the list of course to which the learner will be subscribe on exercise validation | Automatically created by Remedial and Advance Courses plugin |
 | already_logged_in | user | checkbox | Available by default in Chamilo. Registers if the user already connected to the platform at some point |  |
 | ask_for_revision | forum_post | checkbox | Enable the possibility to ask for the revision of a post to be translated by others it used in common with revision_language that indicates the language in which it will be translated. |  // Hide forum post revision checkbox //$_configuration['hide_forum_post_revision_language'] = false; |
 | ask_new_password | user | checkbox | Requires enabling $_configuration['force_renew_password_at_first_login'] to force the user to change his/her password when they first login. This is great for added security when pre-provisioning user accounts | |
 | attachment | scheduled announcements | | Enable attachment for scheduled announcements in sessions | // Allow scheduled emails to session users. //CREATE TABLE scheduled_announcements (id INT AUTO_INCREMENT NOT NULL, subject VARCHAR(255) NOT NULL, message LONGTEXT NOT NULL, date DATETIME DEFAULT NULL, sent TINYINT(1) NOT NULL, session_id INT NOT NULL, c_id INT DEFAULT NULL, PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE = InnoDB; // sudo mkdir app/upload/scheduled_announcement // Uncomment and set the following setting to true before moving on //$_configuration['allow_scheduled_announcements'] = false; // Add "attachment" file upload extra field label in: main/admin/extra_fields.php?type=scheduled_announcement&action=add // Add "send_to_coaches" checkbox options field label in: main/admin/extra_fields.php?type=scheduled_announcement&action=add |
 | authenticationDate | user | | .. | CAS authentication |
 | authenticationMethod | user | | .. | CAS authentication |
-| azure_id | user | text | User info necessary for Azure ID integration | Azure SSO plugin |
+| azure_id | user | text | User info necessary for Azure ID integration | Automatically created by Azure Active Directory plugin |
 | birthday | user | | Stores the birthdate of a user | Not really fixed to "birthday", but will appear in user's details |
 | block_category | quiz question | | Requires enabling $_configuration['block_category_questions']. Will prevent usage of the question categories in tests |  |
 | buycourses_company | user | text | Company name to buy a product | BuyCourses plugin |
