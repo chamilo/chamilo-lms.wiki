@@ -28,8 +28,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | address | user | text | User address | Reports plugin |
 | advancedcourselist | exercise | Multiple selection drop-down | Enable to select the list of course to which the learner will be subscribe on exercise validation | Remedial course plugin |
 | already_logged_in | user | checkbox | Available by default in Chamilo. Registers if the user already connected to the platform at some point |  |
-| ask_for_revision | forum_post | checkbox | Enable the possibility to ask for the revision of a post to be translated by others it used in common with revision_language that indicates the language in which it will be translated. |  // Hide forum post revision checkbox
-//$_configuration['hide_forum_post_revision_language'] = false; |
+| ask_for_revision | forum_post | checkbox | Enable the possibility to ask for the revision of a post to be translated by others it used in common with revision_language that indicates the language in which it will be translated. |  // Hide forum post revision checkbox //$_configuration['hide_forum_post_revision_language'] = false; |
 | ask_new_password | user | checkbox | Requires enabling $_configuration['force_renew_password_at_first_login'] to force the user to change his/her password when they first login. This is great for added security when pre-provisioning user accounts | |
 | attachment | scheduled announcements | | .. |  |
 | authenticationDate | user | | .. | CAS authentication |
