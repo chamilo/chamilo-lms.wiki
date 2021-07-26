@@ -62,7 +62,8 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | end_pause_date | user | datetime | Indicates the date at which the pause ends in a training pause | Pause Training plugin |
 | experiencia_anterior | user | textarea | Previous experience of user | SEPE plugin |
 | external_*_id | * | text | In the context of automated imports, this can reference an ID from outside the Chamilo system |
-| gdpr | user | | Whether the user accepted the privacy terms |  |
+| gdpr | user | checkbox | Whether the user accepted the specific gdpr terms in the inscription form | It goes with a configuration option // Show multiple conditions to user during sign up process // Example with a GDPR condition  /*$_configuration['show_conditions_to_user'] = [
+    'conditions' => [         [             'variable' => 'gdpr', // internal extra field name             'display_text' => 'GDPRTitle', // checkbox title will be translated with get_lang('GDPRTitle')             'text_area' => 'GDPRTextArea', // this will be translated using get_lang('GDPRTextArea')         ],         [             'variable' => 'my_terms',             'display_text' => 'My test conditions',             'text_area' => 'This is a long text area, with lot of terms and conditions ... ',         ],     ], ];*/  |
 | google_calendar_url | user | text | Links the user's google calendar with Chamilo's account, to export Chamilo events into Google | |
 | horario_accion_formativa | user | text | Business hours of training action of user | SEPE plugin |
 | image | session | 16 | Image illustrating a session | |
