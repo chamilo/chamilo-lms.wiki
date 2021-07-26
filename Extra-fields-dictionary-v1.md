@@ -53,7 +53,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | created_by | user | | .. | CAS authentication |
 | credentialType | user | | .. | CAS authentication |
 | dashboard | user | text | | |
-| disable_emails | user | checkbox | Indicates wheher the e-mails from the platform should be help in a training pause | Pause Training plugin |
+| disable_emails | user | checkbox | Indicates whether the e-mails from the platform should be held in a training pause | Pause Training plugin |
 | disable_import_calendar | course | 13 | | |
 | downloaded_at | user_certificate | text | Holds the time of download of a given certificate for additional reporting | Reports plugin |
 | drupal_user_id | user | text | The external user ID in Drupal | Create Drupal User plugin |
