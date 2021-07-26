@@ -35,7 +35,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | authenticationMethod | user | | .. | CAS authentication |
 | azure_id | user | text | User info necessary for Azure ID integration | Automatically created by Azure Active Directory plugin |
 | birthday | user | | Stores the birthdate of a user | Not really fixed to "birthday", but will appear in user's details |
-| block_category | quiz question | | Requires enabling $_configuration['block_category_questions']. Will prevent usage of the question categories in tests |  |
+| block_category | exercise | checkbox (Yes) |  when using categories in an exercise, when finishing all the question of a category the user will be presented with a page that indicates that if he continues to the next category he will not be able to come back to the one he just finished, he will be blocked. | Requires enabling $_configuration['block_category_questions']. //ALTER TABLE track_e_exercises ADD COLUMN blocked_categories LONGTEXT; // Requires an exercise extra field "block_category" type checkbox (Yes) //$_configuration['block_category_questions'] = false; |
 | buycourses_company | user | text | Company name to buy a product | BuyCourses plugin |
 | buycourses_vat | user | text | VAT number to buy a product | BuyCourses plugin |
 | buycourses_address | user | text | Company address to buy a product | BuyCourses plugin |
