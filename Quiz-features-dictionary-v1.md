@@ -202,3 +202,10 @@ This is a non-exhaustive dictionary of features that can (easily or not) be enab
 | -- | -- |
 | Effect | Shows a popup with the list of answered/unanswered questions before sending a test. |
 | Activation method | In configuration.php, search for the 'quiz_check_all_answers_before_end_test' setting |
+
+## exercise_finished_notification_settings
+
+|  | Description |
+| -- | -- |
+| Effect | Send exercise results notification to different mail depending on the results and number of attempts. The content template of each type of mail can be configured globally or in every exercise  |
+| Activation method | In configuration.php, search for the 'exercise_finished_notification_settings' setting and adapt the configuration and create the corresponding extra fields |
