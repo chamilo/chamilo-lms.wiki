@@ -209,3 +209,39 @@ This is a non-exhaustive dictionary of features that can (easily or not) be enab
 | -- | -- |
 | Effect | Send exercise results notification to different mail depending on the results and number of attempts. The content template of each type of mail can be configured globally or in every exercise  |
 | Activation method | In configuration.php, search for the 'exercise_finished_notification_settings' setting and adapt the configuration and create the corresponding extra fields |
+
+## block_category_questions
+
+|  | Description |
+| -- | -- |
+| Effect | When finishing all the questions of a category in an exercise ordered by categories, it shows a page to indicate that the user reaches the end of this category of question and if he continues it will not be able to come back again to this category (it also shows the category description). |
+| Activation method | In configuration.php, search for the 'block_category_questions' setting, apply the database change and create the corresponding extra field |
+
+## show_exercise_session_attempts_in_base_course
+
+|  | Description |
+| -- | -- |
+| Effect | Shows exercise session attempts in the base course. |
+| Activation method | In configuration.php, search for the 'show_exercise_session_attempts_in_base_course' setting. |
+
+## my_courses_show_pending_exercise_attempts
+
+|  | Description |
+| -- | -- |
+| Effect | Show exercise report from all courses in a new page: exercise/pending.php |
+| Activation method | In configuration.php, search for the 'my_courses_show_pending_exercise_attempts' setting. |
+
+## send_score_in_exam_notification_mail_to_manager
+
+|  | Description |
+| -- | -- |
+| Effect | Send exercise student score to manager in email notification |
+| Activation method | In configuration.php, search for the 'send_score_in_exam_notification_mail_to_manager' setting. |
+
+## show_exercise_expected_choice
+
+|  | Description |
+| -- | -- |
+| Effect | Show more expected choice and status in exercise results |
+| Activation method | In configuration.php, search for the 'show_exercise_expected_choice' setting. |
+
