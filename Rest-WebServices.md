@@ -2845,6 +2845,18 @@ Call:
 <tr><td>course_code</td><td>Or course code (optional)</td></tr>
 </table>
 
+## delete_user (experimental)
+
+Delete a user and all results related to this user. Very dangerous service to use!
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_user</td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>user_id</td><td>Internal user_id</td></tr>
+</table>
+
 
 ## save_session (experimental)
 
