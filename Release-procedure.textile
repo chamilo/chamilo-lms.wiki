@@ -240,6 +240,9 @@ h3. Promotion/Announcements
 * LinuxFR: http://linuxfr.org/
 * Bsoco
 * G2Crowd
+* Edit the image on DigitalOcean's marketplace
+* Edit the image on Docker hub
+* Edit the AWS image
 
 Although not public, the following link might be useful as well: https://support.chamilo.org/projects/board/wiki/Press_communications_contacts
 
