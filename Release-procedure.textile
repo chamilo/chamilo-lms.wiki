@@ -19,9 +19,8 @@ h2. Version numbering
 Version number specification: "SemVer":http://semver.org/
 
 Making sure the correct version number *and stability* is used in:
-* the upgrade/install script main/install/index.php ($new_version = ...)
+* the upgrade/install script main/install/index.php ($new_version = ...) (only for major versions)
 * the various readmes, installation guides, ...
-* update chamilo.org/doc/installation_guide.html (only on stable releases)
 * main/install/version.php (*make sure you check this one, it is usually forgotten*)
 
 h2. Language files
