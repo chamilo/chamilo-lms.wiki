@@ -240,6 +240,9 @@ h3. Promotion/Announcements
 * LinuxFR: http://linuxfr.org/
 * Bsoco
 * G2Crowd
+
+h3. Public packaging
+
 * Edit the image on DigitalOcean's marketplace
 * Edit the image on Docker hub
 * Edit the AWS image
