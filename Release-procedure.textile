@@ -8,7 +8,7 @@ h2. Quality assurance
 
 Before preparing the release, a few things have to be taken care of:
 * Updated changelog
-* WAI/WCAG AAA level approval, at least for the public pages (use "AChecker.ca":http://achecker.ca/checker/index.php to check https://11.chamilo.org and the homepage - and the documents tool homepage - of a public course)
+* WAI/WCAG AAA level approval, at least for the public pages (use "WAVE evaluation tool":https://wave.webaim.org/ to check https://11.chamilo.org and the homepage - and the documents tool homepage - of a public course)
 ** Optionally, check that WAI/ATAG and WAI/ARIA are also respected
 *** "ATAG":http://www.w3.org/WAI/intro/atag.php
 *** "ARIA":https://www.w3.org/WAI/intro/aria
