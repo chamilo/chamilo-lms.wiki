@@ -13,6 +13,7 @@ Vue is great to have the page work as semi-independent blocks of information. Wi
 
 Vuetify is a "components library" on top of Vue, that provides advanced interface components that can be re-used and extended through our interface.
 Because at this time Vuetify is not entirely ready for Vue version 3 (which we are using), we rely on a "patch" solution : another components library called Quasar. We should move away from Quasar in the future, but due to the immediate need, we decided to use it temporarily and we're very greatful for the Quasar developers who allow us to do that.
+We technically and temporarily also use PrimeVue, which provides yet another library of components, but this should soon go away.
 
 ## Tailwind
 
