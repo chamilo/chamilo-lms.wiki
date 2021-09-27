@@ -71,3 +71,4 @@ We decided to use an 8 point grid layout, meaning we use multiples of 8px for pr
 3. Whenever possible, make sure that objects line up, both vertically and horizontally.
 4. Align your bounding box to the grid, not the baseline of your text.
 
+Because Tailwind mostly uses "rem" as distance units, it is important to note that, in many browsers, the default for 1rem = 16px, so our base unit for an 8 point grid is actually 0.5rem.
