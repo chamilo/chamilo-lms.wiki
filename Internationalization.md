@@ -6,17 +6,33 @@ We will leave out of this document (for now) the internationalization elements t
 
 # Chamilo software internationalization
 
-## Adding new terms
+## Translating Chamilo 2.0
 
+### Adding new terms
 
+The process of adding new terms has not been defined for Chamilo 2.0 just yet. We will update this page soon.
+
+### Translating a term
+
+If you want to translate a term that exists in English but not yet in your own language, just send us a Pull Request against your language file in /translations/messages.[language].po or open a new issue with the updated file.
+
+### Adding a language
+
+To add a newly supported language, open an issue in the "Issues" tab and let us know.
+
+### Translating a large set of terms
+
+To translate a large number of terms, use the /translations/main.pot and /translations/messages.[language].po in a Gettext-aware translation software, then send us the modified messages.[language].po file through a new issue, or send it through a Pull Request against the master branch.
 
 ## Chamilo 2.0
 
 ### Choosing gettext
 
+In previous versions, we used simple "ini-file" style language files, but this required specialized translation tools which we couldn't support. In version 2.0 and above, we use gettext, which has a larger footprint but allows many practical tools to be used for translations.
+
 ### Backend translations
 
-
+Translation files are located in /translations/messages.[language].po and use the Gettext format.
 
 ### Frontend translations
 
