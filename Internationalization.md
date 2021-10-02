@@ -75,3 +75,11 @@ Despite us being thankful to the people who built it (on top of a relatively uns
 Nevermind these issues, this system was used from 2010 (the birth of Chamilo) to 2022 (birth of Chamilo 2.0), so hurray for a system that simply worked.
 
 # Chamilo user guides internationalization
+
+The Chamilo documentation is already available in several languages at https://docs.chamilo.org/
+
+If you want to contribute, create an account on Github.com, go to https://github.com/chamilo/docs, click on the "Fork" link on the upper right corner of the page. You will then have a (free) full copy of the documentation available.
+
+If you want to contribute some fixes or some additional pages to an existing language, choose the right Branch (they are relatively well named, choose 2.x for the English version of 2.*, or 2.x-fr for the French version, for example) and start editing. Once you're done, use the "Compare & Pull Request" button and just send it. We will receive your suggestion and lead you through any change we might need from you to accept it.
+
+If you want to contribute a new language, you will have to send us an e-mail at info@chamilo.org to request for the new language to be added, and from which language you'd prefer to translate. We will then create a branch for you and you'll be able to extend from that branch.
