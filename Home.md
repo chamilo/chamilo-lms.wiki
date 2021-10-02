@@ -28,6 +28,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Code quality checkers]]
 - [[Code annotation types]]
 - [[Graphical design guide]]
+- [[Internationalization]]
 
 ## Extra
 - [[Supported versions]]
