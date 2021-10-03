@@ -45,6 +45,12 @@ To add a new term to the interface, you would need to:
 * add it to new term to assets/locales/en.json
 * php bin/console chamilo:update_vue_translations
 
+There is a way to avoid adding terms manually, using npx, but we don't use it frequently:
+
+`npx vue-i18n-extract report --vueFiles './assets/vue/**/*.?(js|vue)' --languageFiles './assets/locales/en.json'`
+
+See https://github.com/pixari/vue-i18n-extract
+
 ### Self-contained terms
 
 When creating new terms, it is important to consider adding full terms with variables, rather than several partial strings.
