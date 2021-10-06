@@ -151,7 +151,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |Icon name | Object type |
 |----------|-------------|
 |bookshelf|Documents|
-|ballot|Tests|
+|order-bool-ascending-variant|Tests|
 |file-link|Links|
 |inbox-full|Assignments|
 |comment-quote|Forums|
@@ -159,7 +159,6 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |certificate|Gradebooks/Certificates|
 |information|Tracking/Reporting/Statistics|
 |chart-box|Tracking/Reporting/Statistics alternative|
-|google-analytics|In-course reporting|
 |bookmark-multiple|Folder type (as opposed to document type)|
 |graph|Prerequisites (e.g. in learning paths)|
 |map-marker-path|Learning paths|
@@ -176,7 +175,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |bullhorn|Announcements|
 |av-timer|Attendances|
 |apple-safari|Course description|
-|file-tree|Course progress|
+|progress-upload|Course progress|
 |alphabetical|Glossary|
 |account-group|Groups|
 |account|User account/Users tool|
