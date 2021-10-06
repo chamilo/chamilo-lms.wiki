@@ -159,10 +159,27 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |certificate|Gradebooks/Certificates|
 |information|Tracking/Reporting/Statistics|
 |chart-box|Tracking/Reporting/Statistics alternative|
+|google-analytics|In-course reporting|
 |bookmark-multiple|Folder type (as opposed to document type)|
 |graph|Prerequisites (e.g. in learning paths)|
 |map-marker-path|Learning paths|
 |file-powerpoint|PowerPoint/Impress type document|
 |pdf|PDF format|
 |star|Indicator that the resource belongs to a specific session|
-
+|home|Homepage|
+|book-open-page-variant|Courses|
+|google-classroom|Sessions (not yet final choice of icon)|
+|calendar-text|Calendar/Agenda|
+|account-multiple|List of users|
+|cogs|Admin settings|
+|cog|Normal settings|
+|bullhorn|Announcements|
+|av-timer|Attendances|
+|apple-safari|Course description|
+|file-tree|Course progress|
+|alphabetical|Glossary|
+|account-group|Groups|
+|account|User account/Users tool|
+|form-dropdown|Survey|
+|video|Videoconference|
+|book-alphabet|Dictionary|
