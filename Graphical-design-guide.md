@@ -73,3 +73,63 @@ We decided to use an 8 point grid layout, meaning we use multiples of 8px for pr
 4. Align your bounding box to the grid, not the baseline of your text.
 
 Because Tailwind mostly uses "rem" as distance units, it is important to note that, in many browsers, the default for 1rem = 16px, so our base unit for an 8 point grid is actually 0.5rem.
+
+## Icons
+
+All "non-legacy" icons are coming from the excellent [Material Design Icons](https://materialdesignicons.com/) library. They are usually loaded either through a Vuetify component called `<v-icon>`[(more)](https://vuetifyjs.com/en/api/v-icon/#props), or through a legacy-hack method (so only for legacy code) called `Display::getMdiIcon()` [(more)](https://github.com/chamilo/chamilo-lms/blob/master/public/main/inc/lib/display.lib.php#L2223).
+
+We have already established a few standard uses for icons, and we believe establishing this standard list of icons here will simplify the process for designers and developers to implement new interfaces with a common look.
+
+### Classes
+
+We have defined a few handy classes to give style to your icons, depending on context:
+
+| Class | Purpose |
+|-------|---------|
+|ch-tool-icon| Whenever using an icon to represent a type of object, an action or a state. This style uses the "primary" color defined in tailwind.config.js as the main icon color.|
+|ch-tool-icon-disabled|This is the same as ch-tool-icon, but when the icon represents an action or a state, and the action or state is considered disabled (for some reason), this style will ensure they appear grayed out.|
+|ch-tool-icon-gradient|Use only for bigger icons, for example on the course homepage to represent tools. This icon type uses a gradient from the primary to the primary-light color.|
+|ch-tool-icon-button|Use this style when the icon appears on top of an unstyled button. This renders an icon in the same color as the basic text (`ch-text` style from tailwind.config.js).|
+
+### Default icons terminology
+
+Because there are so many icons in the MDI library, and because we want to keep a certain cohesion between all parts of Chamilo (unlike in previous versions), some icons have been established to represent specific types of contents or actions. Here is a list of such icons.
+
+The names given in the "icon name" column below are the names that will be given to `Display::getMdiIcon()` or, with an `mdi-` prefix, the names given to the `<v-icon>` component, in the `icon` attribute.
+
+First: common actions
+
+|Icon name | Action |
+|----------|--------|
+|pencil|Edit|
+|hammer-screwdriver|Configure|
+|arrow-left-bold-box|Go back one page|
+|account-multiple-plus|Assign groups of users to some resource|
+|cursor-move|Handle to move an element by drag & drop|
+|chevron-left|Move backward one page (learning paths)|
+|chevron-right|Move forward one page (learning paths)|
+|arrow-up-bold|Move something up|
+|arrow-down-bold|Move something down or show some unfolded interface component|
+|arrow-right-bold|Move something (from one folder to another) or unfold some interface component|
+|magnify-plus-outline|Preview some content|
+|archive-arrow-up|Import some kind of archive/packaged|
+|folder-plus|Add a category|
+|alert|Alert the user of something important/unexpected/undesired|
+
+Second: object
+
+These can be used anywhere in the interface (menu, course homepage to represent tools, table of contents of learning paths, action bars, etc)
+
+|Icon name | Object type |
+|bookshelf|Documents|
+|ballot|Tests|
+|file-link|Links|
+|inbox-full|Assignments|
+|comment-quote|Forums|
+|bookmark-multiple|Chapter (e.g. in learning paths)|
+|certificate|Gradebooks/Certificates|
+|information|Tracking/Reporting/Statistics|
+|bookmark-multiple|Folder type (as opposed to document type)|
+|graph|Prerequisites (e.g. in learning paths)|
+|map-marker-path|Learning paths|
+|file-powerpoint|PowerPoint/Impress type document|
