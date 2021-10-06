@@ -121,6 +121,7 @@ Second: object
 These can be used anywhere in the interface (menu, course homepage to represent tools, table of contents of learning paths, action bars, etc)
 
 |Icon name | Object type |
+|----------|-------------|
 |bookshelf|Documents|
 |ballot|Tests|
 |file-link|Links|
