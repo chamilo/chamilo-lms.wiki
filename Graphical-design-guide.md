@@ -95,14 +95,17 @@ We have defined a few handy classes to give style to your icons, depending on co
 
 Because there are so many icons in the MDI library, and because we want to keep a certain cohesion between all parts of Chamilo (unlike in previous versions), some icons have been established to represent specific types of contents or actions. Here is a list of such icons.
 
-The names given in the "icon name" column below are the names that will be given to `Display::getMdiIcon()` or, with an `mdi-` prefix, the names given to the `<v-icon>` component, in the `icon` attribute.
+The names given in the "icon name" column below are the names that will be given to `Display::getMdiIcon()` or, with an `mdi-` prefix, the names given to the `<v-icon>` component, in the `icon` attribute (e.g. `<v-icon icon="mdi-pencil"/>`).
 
 First: common actions
 
 |Icon name | Action |
 |----------|--------|
 |pencil|Edit|
+|delete|Delete|
 |hammer-screwdriver|Configure|
+|download|Download|
+|upload|Upload|
 |arrow-left-bold-box|Go back one page|
 |account-multiple-plus|Assign groups of users to some resource|
 |cursor-move|Handle to move an element by drag & drop|
@@ -115,6 +118,31 @@ First: common actions
 |archive-arrow-up|Import some kind of archive/packaged|
 |folder-plus|Add a category|
 |alert|Alert the user of something important/unexpected/undesired|
+|checkbox-marked|Inform of something completed|
+|pencil-off|Crossed pencil to show the inability to edit for the current user|
+|eye|Visible state|
+|eye-off|Invisible state|
+|checkbox-multiple-blank|Hide from course homepage (unpublish)|
+|checkbox-multiple-blank-outline|Show on course homepage|
+|sync|Disable multiple attempts (or show multiple attempts are currently enabled)|
+|sync-circle|Enable multiple attempts (or show multiple attempts are currently disabled)|
+|fullscreen|Display mode 1|
+|fullscreen-exit|Display mode 2|
+|overscan|Display mode 3|
+|play-box-outline|Display mode 4|
+|fit-to-screen|Equivalent to fullscreen-exit?|
+|bug-check|Enable debug|
+|bug-outline|Disable debug|
+|package|Export in some type of archive/package|
+|text-box-plus|Copy content|
+|rocket-launch|Enable/Disable auto-launch of some content|
+|file-pdf-box|Export to PDF|
+|content-save|Save the current form|
+|send|Send a message|
+|file-plus|Add an attachment|
+|cloud-upload| ?|
+|dots-vertical|Three vertical dots to indicate the possibility to extend a menu/set of options|
+
 
 Second: object
 
@@ -130,7 +158,11 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |bookmark-multiple|Chapter (e.g. in learning paths)|
 |certificate|Gradebooks/Certificates|
 |information|Tracking/Reporting/Statistics|
+|chart-box|Tracking/Reporting/Statistics alternative|
 |bookmark-multiple|Folder type (as opposed to document type)|
 |graph|Prerequisites (e.g. in learning paths)|
 |map-marker-path|Learning paths|
 |file-powerpoint|PowerPoint/Impress type document|
+|pdf|PDF format|
+|star|Indicator that the resource belongs to a specific session|
+
