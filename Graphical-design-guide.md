@@ -103,7 +103,7 @@ First: common actions
 |----------|--------|
 |pencil|Edit|
 |delete|Delete|
-|hammer-screwdriver|Configure|
+|hammer-wrench|Configure|
 |download|Download|
 |upload|Upload|
 |arrow-left-bold-box|Go back one page|
