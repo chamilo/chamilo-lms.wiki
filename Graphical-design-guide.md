@@ -180,6 +180,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |account-group|Groups|
 |account|User account/Users tool|
 |form-dropdown|Survey|
+|incognito|Anonymous user/Make anonymous|
 |video|Videoconference|
 |book-alphabet|Dictionary|
 |shield-star|Badges|
