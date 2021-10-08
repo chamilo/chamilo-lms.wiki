@@ -142,7 +142,7 @@ First: common actions
 |file-plus|Add an attachment|
 |cloud-upload| ?|
 |dots-vertical|Three vertical dots to indicate the possibility to extend a menu/set of options|
-
+|information|Information icon - Get more info|
 
 Second: object
 
