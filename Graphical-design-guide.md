@@ -158,7 +158,6 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |comment-quote|Forums|
 |bookmark-multiple|Chapter (e.g. in learning paths)|
 |certificate|Gradebooks/Certificates|
-|information|Tracking/Reporting/Statistics|
 |chart-box|Tracking/Reporting/Statistics alternative|
 |bookmark-multiple|Folder type (as opposed to document type)|
 |graph|Prerequisites (e.g. in learning paths)|
