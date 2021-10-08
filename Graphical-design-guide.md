@@ -182,3 +182,4 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |form-dropdown|Survey|
 |video|Videoconference|
 |book-alphabet|Dictionary|
+|shield-star|Badges|
