@@ -143,6 +143,7 @@ First: common actions
 |cloud-upload| ?|
 |dots-vertical|Three vertical dots to indicate the possibility to extend a menu/set of options|
 |information|Information icon - Get more info|
+|account-key|Login as|
 
 Second: object
 
