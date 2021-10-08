@@ -164,7 +164,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |map-marker-path|Learning paths|
 |file-powerpoint|PowerPoint/Impress type document|
 |pdf|PDF format|
-|star|Indicator that the resource belongs to a specific session|
+|star|Indicator that the resource belongs to a specific session, or is an admin user|
 |home|Homepage|
 |book-open-page-variant|Courses|
 |google-classroom|Sessions (not yet final choice of icon)|
