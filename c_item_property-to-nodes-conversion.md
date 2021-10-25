@@ -112,7 +112,31 @@ class Container
     }
 ```
 
-## 4. Change legacy code
+## 4. Change legacy code to v2 code
+
+Legacy code:
+
+```php
+ $sql = "SELECT $select
+    FROM $tbl_announcement announcement
+    INNER JOIN $tbl_item_property ip
+    ON (announcement.id = ip.ref AND ip.c_id = announcement.c_id)
+    WHERE
+        announcement.c_id = $courseId AND
+        ip.c_id = $courseId AND
+        ip.tool = 'announcement' AND
+        (
+            ip.to_user_id = $user_id OR
+            ip.to_group_id IS NULL OR
+            ip.to_group_id IN (0, ".implode(", ", $group_memberships).")
+        ) AND
+        ip.visibility IN ('1', '0')
+        $condition_session
+        $searchCondition
+    ORDER BY display_order DESC";
+```
+
+v2 code (no c_item_property):
 
 ```php
 <?php
