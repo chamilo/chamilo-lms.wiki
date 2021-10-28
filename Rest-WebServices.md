@@ -2730,6 +2730,55 @@ $userId = createUser($apiKey);
 echo 'ID of new user: '.$userId;
 ```
 
+## save_user_get_apikey (experimental)
+
+Create a user and assign its api_key.
+
+It receives same data as in `save_user` but the response include the API key created for the user.
+
+Response:
+```json
+{
+  "error": false,
+  "data": {
+    "id": 67,
+    "api_key": "1df0fec7392170874b5dfaacb8d311d5"
+  }
+}
+```
+
+## update_user_apikey
+
+Update the API key for a user.
+
+Make a POST request.
+
+| Key   | Value|
+|:---------:|:-------------|
+| action |  `update_user_apikey` |
+|username |    _Your username, i.e. jperry_  |
+| api_key | _The apiKey you received from the call to authenticate_ |
+|user_id| _The ID of the user whose api key will be changed_ |
+|current_api_key| _The current api_key for the user $user_id_ |
+
+Example:
+
+```
+POST http://localhost/main/webservices/api/v2.php
+Content-Type: application/x-www-form-urlencoded
+
+action=update_user_apikey&username=bbaggins&api_key=48c1ca6928e505b704fd16a3583911a8&user_id=12&current_api_key=7453f314754fadcbbabf36b7c33a207b
+```
+
+```json
+{
+  "error": false,
+  "data": {
+    "api_key": "7453f314754fadcbbabf36b7c33a207b"
+  }
+}
+```
+
 ## subscribe_user_to_course (experimental)
 
 Subscribe a given user to a given course.
