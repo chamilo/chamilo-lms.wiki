@@ -2767,7 +2767,7 @@ Example:
 POST http://localhost/main/webservices/api/v2.php
 Content-Type: application/x-www-form-urlencoded
 
-action=update_user_apikey&username=bbaggins&api_key=48c1ca6928e505b704fd16a3583911a8&user_id=12&current_api_key=7453f314754fadcbbabf36b7c33a207b
+action=update_user_apikey&username=bbaggins&api_key=48c1ca6928e505b704fd16a3583911a8&user_id=12&current_api_key=48c1ca6928e505b704fd16a3583911a8
 ```
 
 ```json
