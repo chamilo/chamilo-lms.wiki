@@ -8,11 +8,11 @@ Legend:
  - P = Publication date, X = Full support, + = Extended support (only critical fixes)
  - 18H1 = First half of 2018; 19H2 = Second half of 2019.
 
-| Version | 15H1 | H2 | 16H1 | H2 | 17H1 | H2 | 18H1 | H2 | 19H1 | H2 | 20H1 | H2 | 21H1 | H2 |
+| Version | 16H1 | H2 | 17H1 | H2 | 18H1 | H2 | 19H1 | H2 | 20H1 | H2 | 21H1 | H2 | 22H1 | H2 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1.9  | + | + |   |   |   |   |   |   |   |   |   |   |   |   |
-| 1.10 |   | P | X | X | X | X | + | + |   |   |   |   |   |   |
-| 1.11 |   |   |   | P | X | X | X | X | X | X | X | X | + | + |
+| 1.9  |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| 1.10 | X | X | X | X | + | + |   |   |   |   |   |   |   |   |
+| 1.11 |   | P | X | X | X | X | X | X | X | X | X | X | + | + |
 | 2.0* |   |   |   |   |   |   |   |   |   |   |   |   | P | X |
 
 *: Subject to changes
