@@ -3940,6 +3940,17 @@ endDate | Ending date of the new session
 extraFields | (optional) An array of extra fields to be set for the new session like extrafields[extraFieldName]=extraFieldValue
 duplicateAgendaContent | (optional) A boolean, it allows duplicate the agenda events from the model session course in the new session with its relative dates
 
+```curl
+curl --location --request POST 'http://localhost/main/webservices/api/v2.php' \
+--form 'action=create_session_from_model' \
+--form 'username=admin' \
+--form 'api_key=dc5be67b57217631d9a0da9af6f4fab5' \
+--form 'model_session_id=3' \
+--form 'sessionName=A new session' \
+--form 'startDate=2021-12-22 22:00:00' \
+--form 'endDate=2022-01-22 22:00:00'
+```
+
 Response:
 ```json
 {
