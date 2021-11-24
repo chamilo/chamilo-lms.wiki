@@ -3923,26 +3923,33 @@ Response:
 
 ## create_session_from_model (experimental)
 
-Creating a new sessin based on a model and updating indicated fields
+Creating a new session based on a model and updating indicated fields
 
 Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>create_session_from_model</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>modelSessionId (POST)</td><td>Internal (int) ID of the session to use as a model</td></tr>
-<tr><td>sessionName (POST)</td><td>Name of the new session</td></tr>
-<tr><td>startDate (POST)</td><td>Starting date of the new session</td></tr>
-<tr><td>endDate (POST)</td><td>Ending date of the new session</td></tr>
-<tr><td>extraFields (POST)</td><td>(optional) An array of extra fields to be set for the new session like extrafields[extraFieldName]=extraFieldValue</td></tr>
-</table>
+Http method: POST
+
+Key | Value
+:----:|-------
+action | create_session_from_model
+username | Your username, i.e. _jperry_
+api_key | The apiKey you received from the call to _authenticate_
+modelSessionId | Internal (int) ID of the session to use as a model
+sessionName | Name of the new session
+startDate | Starting date of the new session
+endDate | Ending date of the new session
+extraFields | (optional) An array of extra fields to be set for the new session like extrafields[extraFieldName]=extraFieldValue
+duplicateAgendaContent | (optional) A boolean, it allows duplicate the agenda events from the model session course in the new session with its relative dates
 
 Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array with new session id</td></tr>
-</table>
+```json
+{
+  "error": false,
+  "data": [
+    1
+  ]
+}
+```
+`data`: Array with new session id
 
 ## subscribe_user_to_session_from_username (experimental)
 
