@@ -79,6 +79,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | mail_notify_group_message | user | checkbox | Define whether the user wants to be notified of group messages | |
 | medio_conocimiento | user | textarea | Area of knowledge of training activity of user | SEPE plugin |
 | moodle_password | user | text | The password (in encrypted format) used in Moodle when importing a Moodle system to Chamilo | Migration Moodle plugin | 
+| multiple_language | course | select multiple | Allow multiple languages to a course as a selection bar for languages used in the course. Add another field "multilingual" to be used separately as a true/false field to represent the fact that the course can have content in multiple languages (without precision). | // Allow multiple languages to a course //$_configuration['allow_course_multiple_languages'] = false; |
 | multilingual | course | checkbox | Indicates wether the course contains content in multiple languages or not (no code is associated to this yet) |  |
 | my_terms | user | | The version of the terms and conditions the users saw |  |
 | new_tracking_system | course | | .. |  |
