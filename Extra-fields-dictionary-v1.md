@@ -89,6 +89,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | nivel_formativo | user | text | Training level of user | SEPE plugin |
 | notification_event| user | | Shows notification events  | top menu bar  |
 | notifications | quiz | | Sends a notification to each user with their results when finishing a test (requires $_configuration['exercise_finished_notification_settings']) |  |
+| number_of_days_for_completion | lp | text | add this extra field for lp option number_of_days_for_completion | Learning path reminder progress |
 | oauth2_id | user | text | The OAuth2 ID of the user when using the OAuth2 SSO plugin | OAuth2 plugin |
 | office_address | course | | .. | Course logs (show as additional columns) |
 | office_phone_extension | course | | .. | Course logs (show as additional columns) |
