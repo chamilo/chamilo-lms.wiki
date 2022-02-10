@@ -76,7 +76,7 @@ Because Tailwind mostly uses "rem" as distance units, it is important to note th
 
 ## Fonts
 
-We use DejaVu Sans for its permissive license (see https://commons.wikimedia.org/wiki/File:DejaVu_Sans_font.svg). Initially, our design was going to use Google's QuickSand fonts, but its default support and its permissions made it less usable for us.
+We use DejaVu Sans for its permissive license (see https://commons.wikimedia.org/wiki/File:DejaVu_Sans_font.svg).
 
 ## Icons
 
