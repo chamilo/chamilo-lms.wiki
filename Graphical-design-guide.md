@@ -76,7 +76,7 @@ Because Tailwind mostly uses "rem" as distance units, it is important to note th
 
 ## Fonts
 
-We use DejaVu Sans for its permissive license (see https://commons.wikimedia.org/wiki/File:DejaVu_Sans_font.svg).
+We use DejaVu Sans for its permissive license (see https://commons.wikimedia.org/wiki/File:DejaVu_Sans_font.svg) and for its rounded shape that blends well into the general rounded design of Chamilo 2.
 
 ## Icons
 
