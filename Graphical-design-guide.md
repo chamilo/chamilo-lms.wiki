@@ -74,6 +74,10 @@ We decided to use an 8 point grid layout, meaning we use multiples of 8px for pr
 
 Because Tailwind mostly uses "rem" as distance units, it is important to note that, in many browsers, the default for 1rem = 16px, so our base unit for an 8 point grid is actually 0.5rem.
 
+## Fonts
+
+We use DejaVu Sans for its permissive license (see https://commons.wikimedia.org/wiki/File:DejaVu_Sans_font.svg). Initially, our design was going to use Google's QuickSand fonts, but its default support and its permissions made it less usable for us.
+
 ## Icons
 
 All "non-legacy" icons are coming from the excellent [Material Design Icons](https://materialdesignicons.com/) library. They are usually loaded either through a Vuetify component called `<v-icon>`[(more)](https://vuetifyjs.com/en/api/v-icon/#props), or through a legacy-hack method (so only for legacy code) called `Display::getMdiIcon()` [(more)](https://github.com/chamilo/chamilo-lms/blob/master/public/main/inc/lib/display.lib.php#L2223).
