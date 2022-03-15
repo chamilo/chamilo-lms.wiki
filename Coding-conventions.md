@@ -254,9 +254,9 @@ This helps delimiting clearly the boundaries of the condition even if the indent
 
 ### Use of internal functions
 
-Try to use Chamilo's internal functions (API) as much as possible. There are three main libraries that you will need to review before starting to code with Chamilo: main_api.lib.php, database.lib.php and security.lib.php
+Try to use Chamilo's internal functions (API) as much as possible. There are three main libraries that you will need to review before starting to code with Chamilo: api.lib.php, database.lib.php and security.lib.php
 
-The database library provides a complete abstraction layer that allows you to use all the necessary MySQL functions from Database:: prefixed static methods, to the exception of mysql_query(), that is replaced by api_sql_query(), defined in main_api.lib.php.
+The database library provides a complete abstraction layer that allows you to use all the necessary MySQL functions from Database:: prefixed static methods, to the exception of mysql_query(), that is replaced by api_sql_query(), defined in api.lib.php.
 
 Don't use `mysql_fetch_array()`, but use `Database::fetch_array()` (as of Chamilo 1.8.*)
 
