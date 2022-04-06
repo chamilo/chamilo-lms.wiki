@@ -1,10 +1,13 @@
 # REST Web Services
 
-This is a non-exhaustive list of available web services using the REST protocol.m
-If you want the exact list, check the main/webservices/api/v2.php script. Constants of the Rest class are defined in the class itself at main/inc/lib/webservices/Rest.php
+This is a non-exhaustive list of available web services using the REST protocol.m If you want the exact list, check the
+main/webservices/api/v2.php script. Constants of the Rest class are defined in the class itself at
+main/inc/lib/webservices/Rest.php
 
 ## Calling procedure
-You are expected to format your requests using JSON encode on a hash (called 'hash') containing the following array of parameters at a minimum:
+
+You are expected to format your requests using JSON encode on a hash (called 'hash') containing the following array of
+parameters at a minimum:
 <table>
 	<tr>
 		<th>Key</th>
@@ -37,24 +40,27 @@ You are expected to format your requests using JSON encode on a hash (called 'ha
 	</tr>
 </table>
 
-Let it be noted, however, that additional parameters are usually sent directly as POST parameters rather than inside the REQUEST['hash']. We indicate below whenever a parameter has to be sent specifically through a particular HTTP method.
+Let it be noted, however, that additional parameters are usually sent directly as POST parameters rather than inside the
+REQUEST['hash']. We indicate below whenever a parameter has to be sent specifically through a particular HTTP method.
 
 ## Responses
 
-Responses are sent in a JSON encoded array (with the PHP option "JSON_PRETTY_PRINT").
-If an error occured, the array will generally contain an 'error' entry set to true, and a 'message' entry containing the error message (not an error code) sent in the default platform language.
-If the call could be processed without error, then a 'data' entry containing another array of data is returned.
+Responses are sent in a JSON encoded array (with the PHP option "JSON_PRETTY_PRINT"). If an error occured, the array
+will generally contain an 'error' entry set to true, and a 'message' entry containing the error message (not an error
+code) sent in the default platform language. If the call could be processed without error, then a 'data' entry
+containing another array of data is returned.
 
 ## Experimental services
 
-Some services have been marked as experimental. These work, but we don't recommend their use as their name and some of their parameters might still change in the future (to improve understandability and/or security).
+Some services have been marked as experimental. These work, but we don't recommend their use as their name and some of
+their parameters might still change in the future (to improve understandability and/or security).
 
 # Existing web services
 
 ## authenticate
 
-This is the first service to be called when using Chamilo REST Web Services, as you need an api_key for the other services.
-Call:
+This is the first service to be called when using Chamilo REST Web Services, as you need an api_key for the other
+services. Call:
 <table>
 	<tr>
 		<th>Key</th>
@@ -96,15 +102,17 @@ Response:
 
 ```json
 {
-    "error": false,
-    "data": {
-        "url": "http://YOURCHAMILO/",
-        "apiKey": "{api_key}",
-        "gcmSenderId": null
-    }
+  "error": false,
+  "data": {
+    "url": "http://YOURCHAMILO/",
+    "apiKey": "{api_key}",
+    "gcmSenderId": null
+  }
 }
 ```
+
 Curl Example:
+
 ```
 curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
 --form 'action=authenticate' \
@@ -113,6 +121,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Code example in PHP:
+
 ```php
 <?php
 
@@ -173,7 +182,9 @@ echo 'user API Key: '.$apiKey;
 
 ## gcm_id
 
-Google Cloud Messaging was the name of the Google service allowing for notifications to be sent to the user's mobile app. Send your GCM registration ID to save it in Chamilo. This is only useful for mobile devices and should be ignored otherwise.
+Google Cloud Messaging was the name of the Google service allowing for notifications to be sent to the user's mobile
+app. Send your GCM registration ID to save it in Chamilo. This is only useful for mobile devices and should be ignored
+otherwise.
 
 Call:
 <table>
@@ -253,10 +264,11 @@ Response:
 
 ```json
 {
-    "error": false,
-    "data": []
+  "error": false,
+  "data": []
 }
 ```
+
 Curl Example:
 
 ```
@@ -265,7 +277,9 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'username={USERNAME}' \
 --form 'api_key={api_key}'
 ```
+
 Code example in PHP:
+
 ```php
 
 <?php
@@ -369,7 +383,6 @@ echo json_encode($userMessages);
 
 ```
 
-
 ## user_message_read
 
 Mark a specific message (in the social network interface) as read.
@@ -412,13 +425,14 @@ Response:
 
 ```json
 {
-    "error": false,
-    "data": {
-        "1": false,
-        "2": false
-    }
+  "error": false,
+  "data": {
+    "1": false,
+    "2": false
+  }
 }
 ```
+
 Curl Example:
 
 ```
@@ -430,7 +444,9 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
    --form 'messages[]=2'
 
 ```
+
 Code example in PHP:
+
 ```php
 <?php
 
@@ -538,7 +554,6 @@ echo json_encode($userMessagesRead);
 
 ```
 
-
 ## user_message_unread
 
 Mark a specific message (in the social network interface) as "unread".
@@ -581,13 +596,14 @@ Response:
 
 ```json
 {
-    "error": false,
-    "data": {
-        "1": false,
-        "2": false
-    }
+  "error": false,
+  "data": {
+    "1": false,
+    "2": false
+  }
 }
 ```
+
 Curl Example:
 
 ```
@@ -599,7 +615,9 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'messages[]=2'
 
 ```
+
 Code example in PHP:
+
 ```php
 <?php
 
@@ -708,6 +726,7 @@ echo json_encode($userMessagesUnread);
 
 
 ```
+
 ## user_courses
 
 Get a list of courses of the user calling this service.
@@ -749,23 +768,24 @@ Response:
 </table>
 
 ```json
-   
-   {
-       "error": false,
-       "data": [
-           {
-               "id": 1,
-               "title": "Course Tittle",
-               "code": "COURSE_CODE",
-               "directory": "CourseDirectory",
-               "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
-               "teachers": "Teacher",
-               "isSpecial": false
-           }
-       ]
-   }
+
+{
+  "error": false,
+  "data": [
+    {
+      "id": 1,
+      "title": "Course Tittle",
+      "code": "COURSE_CODE",
+      "directory": "CourseDirectory",
+      "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
+      "teachers": "Teacher",
+      "isSpecial": false
+    }
+  ]
+}
 
 ```
+
 Curl Example:
 
 ```
@@ -774,7 +794,9 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'username={USERNAME}' \
 --form 'api_key={api_key}'
 ```
+
 Code example in PHP:
+
 ```php
 <?php
 
@@ -877,6 +899,7 @@ echo json_encode($userCourses);
 
 
 ```
+
 ## course_info
 
 Get information about one course in particular
@@ -923,73 +946,74 @@ Response:
 
 ```json
 {
-    "error": false,
-    "data": {
-        "id": 1,
-        "title": "English for beginners",
-        "code": "ENGLISH101",
-        "directory": "ENGLISH101",
-        "urlPicture": null,
-        "teachers": "TEACHER",
-        "tools": [
-            {
-                "type": "course_description"
-            },
-            {
-                "type": "calendar_event"
-            },
-            {
-                "type": "document"
-            },
-            {
-                "type": "learnpath"
-            },
-            {
-                "type": "link"
-            },
-            {
-                "type": "quiz"
-            },
-            {
-                "type": "announcement"
-            },
-            {
-                "type": "forum"
-            },
-            {
-                "type": "dropbox"
-            },
-            {
-                "type": "user"
-            },
-            {
-                "type": "group"
-            },
-            {
-                "type": "chat"
-            },
-            {
-                "type": "student_publication"
-            },
-            {
-                "type": "survey"
-            },
-            {
-                "type": "wiki"
-            },
-            {
-                "type": "gradebook"
-            },
-            {
-                "type": "glossary"
-            },
-            {
-                "type": "notebook"
-            }
-        ]
-    }
+  "error": false,
+  "data": {
+    "id": 1,
+    "title": "English for beginners",
+    "code": "ENGLISH101",
+    "directory": "ENGLISH101",
+    "urlPicture": null,
+    "teachers": "TEACHER",
+    "tools": [
+      {
+        "type": "course_description"
+      },
+      {
+        "type": "calendar_event"
+      },
+      {
+        "type": "document"
+      },
+      {
+        "type": "learnpath"
+      },
+      {
+        "type": "link"
+      },
+      {
+        "type": "quiz"
+      },
+      {
+        "type": "announcement"
+      },
+      {
+        "type": "forum"
+      },
+      {
+        "type": "dropbox"
+      },
+      {
+        "type": "user"
+      },
+      {
+        "type": "group"
+      },
+      {
+        "type": "chat"
+      },
+      {
+        "type": "student_publication"
+      },
+      {
+        "type": "survey"
+      },
+      {
+        "type": "wiki"
+      },
+      {
+        "type": "gradebook"
+      },
+      {
+        "type": "glossary"
+      },
+      {
+        "type": "notebook"
+      }
+    ]
+  }
 }
 ```
+
 Curl Example:
 
 ```
@@ -999,7 +1023,9 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'api_key={api_key}' \
 --form 'course=1'
 ```
+
 Code example in PHP:
+
 ```php
 <?php
 
@@ -1103,10 +1129,11 @@ $courseInfo = getCourseInfo($apiKey,1);
 echo json_encode($courseInfo);
 
 ```
+
 ## course_descriptions
 
-Get descriptions for a given course (from the "course description" tool).
-This service is not "session-aware" at this time.
+Get descriptions for a given course (from the "course description" tool). This service is not "session-aware" at this
+time.
 
 Call:
 <table>
@@ -1146,10 +1173,11 @@ Response:
 
 ```json
 {
-    "error": false,
-    "data": []
+  "error": false,
+  "data": []
 }
 ```
+
 Curl Example:
 
 ```
@@ -1159,7 +1187,9 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'api_key={api_key}' \
 --form 'course=1'
 ```
+
 Code example in PHP:
+
 ```php
 <?php
 /**
@@ -1311,14 +1341,13 @@ Response:
 	</tr>
 </table>
 
-
-
 ```json
 {
-    "error": false,
-    "data": []
+  "error": false,
+  "data": []
 }
 ```
+
 Curl Example:
 
 ```
@@ -1330,6 +1359,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
+
 ```php
 <?php
 
@@ -1480,10 +1510,11 @@ Response:
 
 ```json
 {
-    "error": false,
-    "data": []
+  "error": false,
+  "data": []
 }
 ```
+
 Curl Example:
 
 ```
@@ -1493,7 +1524,9 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'api_key={api_key}' \
 --form 'course=1'
 ```
+
 Code example in PHP:
+
 ```php
 <?php
 
@@ -1551,6 +1584,7 @@ Response:
 ```json
 
 ```
+
 Curl Example:
 
 ```
@@ -1561,7 +1595,9 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'course=1' \
 --form 'announcement=1'
 ```
+
 Code example in PHP:
+
 ```php
 <?php
 /**
@@ -1709,13 +1745,13 @@ Response:
 	</tr>
 </table>
 
-
 ```json
 {
-    "error": false,
-    "data": []
+  "error": false,
+  "data": []
 }
 ```
+
 Curl Example:
 
 ```
@@ -1727,6 +1763,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
+
 ```php
 <?php
 /**
@@ -1828,6 +1865,7 @@ $courseAgenda = getCourseAgenda($apiKey,1);
 echo json_encode($courseAgenda);
  
 ```
+
 ## course_notebooks
 
 Call:
@@ -1888,10 +1926,9 @@ Response:
 	</tr>
 </table>
 
- 
-
 ```json
 ```
+
 Curl Example:
 
 ```
@@ -1903,6 +1940,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
+
 ```php
 <?php
 
@@ -2055,9 +2093,9 @@ Response:
 	</tr>
 </table>
 
-
 ```json
 ```
+
 Curl Example:
 
 ```
@@ -2070,6 +2108,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
+
 ```php
 <?php
 /**
@@ -2174,6 +2213,7 @@ $courseForum = getCourseForum($apiKey,1,1);
 echo json_encode($courseForum);
 
 ```
+
 ## course_forumthread
 
 Get details about a specific forum thread.
@@ -2227,16 +2267,18 @@ Response:
 </table>
 
 /**
- * @param $apiKey
- *
- * @return int
- * @throws Exception
- *
- */
 
+* @param $apiKey
+*
+* @return int
+* @throws Exception
+*
+
+*/
 
 ```json
 ```
+
 Curl Example:
 
 ```
@@ -2251,6 +2293,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
+
 ```php
 <?php
 /**
@@ -2377,28 +2420,29 @@ Response:
 
 ```json
 {
-    "error": false,
-    "data": {
-        "pictureUri": "http://YOURCHAMILO/main/img/unknown.jpg",
-        "id": 1,
-        "status": 1,
-        "fullName": "lastname, firstname",
-        "username": "admin",
-        "officialCode": "ADMIN",
-        "phone": "(000) 001 02 03",
-        "extra": [
-            {
-                "title": "Skype",
-                "value": ""
-            },
-            {
-                "title": "LinkedInUrl",
-                "value": ""
-            }
-        ]
-    }
+  "error": false,
+  "data": {
+    "pictureUri": "http://YOURCHAMILO/main/img/unknown.jpg",
+    "id": 1,
+    "status": 1,
+    "fullName": "lastname, firstname",
+    "username": "admin",
+    "officialCode": "ADMIN",
+    "phone": "(000) 001 02 03",
+    "extra": [
+      {
+        "title": "Skype",
+        "value": ""
+      },
+      {
+        "title": "LinkedInUrl",
+        "value": ""
+      }
+    ]
+  }
 }
 ```
+
 Curl Example:
 
 ```
@@ -2409,6 +2453,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
+
 ```php
 <?php
 /**
@@ -2510,6 +2555,7 @@ $userProfile = getUserProfile($apiKey);
 echo json_encode($userProfile);
 
 ```
+
 ## course_learnpaths
 
 Get a list of learning paths inside a specific course.
@@ -2614,6 +2660,7 @@ Response:
 </table>
 
 Code example in PHP:
+
 ```php
 <?php
 /**
@@ -2737,6 +2784,7 @@ Create a user and assign its api_key.
 It receives same data as in `save_user` but the response include the API key created for the user.
 
 Response:
+
 ```json
 {
   "error": false,
@@ -2800,7 +2848,6 @@ Response:
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
 </table>
-
 
 ## unsubscribe_user_from_course (experimental)
 
@@ -2879,8 +2926,6 @@ Response:
 <tr><td>data</td><td>An array with 'status' and 'message' entries. Status = boolean true on success, false on failure.</td></tr>
 </table>
 
-
-
 ## delete_course (experimental)
 
 Delete a course. Very dangerous service to use!
@@ -2905,7 +2950,6 @@ Call:
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>user_id</td><td>Internal user_id</td></tr>
 </table>
-
 
 ## save_session (experimental)
 
@@ -2935,12 +2979,12 @@ Response:
 ```json
 
 {
-    "error": false,
-    "data": {
-        "status": true,
-        "message": "A new session has been created",
-        "id_session": 2
-    }
+  "error": false,
+  "data": {
+    "status": true,
+    "message": "A new session has been created",
+    "id_session": 2
+  }
 }
 ```
 
@@ -2956,6 +3000,7 @@ Curl example:<br>
 ` --form 'description=Session api description'`
 
 Code example in PHP:
+
 ```php
 <?php
 
@@ -3071,7 +3116,6 @@ $sessionId = createSession($apiKey);
 echo 'ID of new session: '.$sessionId;
 ```
 
-
 ## update_session (experimental)
 
 update a session.
@@ -3111,12 +3155,12 @@ Response:
 ```json
 
 {
-    "error": false,
-    "data": {
-        "status": true,
-        "message": "Session updated",
-        "id_session": "2"
-    }
+  "error": false,
+  "data": {
+    "status": true,
+    "message": "Session updated",
+    "id_session": "2"
+  }
 }
 ```
 
@@ -3134,6 +3178,7 @@ Curl example:<br>
 ` --form 'description=Session api description updated'`
 
 Code example in PHP:
+
 ```php
 <?php
 
@@ -3251,10 +3296,10 @@ $sessionId = updateSession($apiKey);
 echo 'ID of updated session: '.$sessionId;
 ```
 
-
 ## get_users (experimental)
 
-Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if you prefer).
+Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if
+you prefer).
 
 Call:
 <table>
@@ -3291,7 +3336,6 @@ Response:
 <tr><td>data</td><td>Array of courses, very close to a pure image of a database row.</td></tr>
 </table>
 
-
 ## get_courses_from_extra_field (experimental)
 
 Get a list of all the courses of the given URL (if multi-URL setup) that matches an extra field value.
@@ -3309,7 +3353,8 @@ Call:
 
 ## add_courses_session (experimental)
 
-Add some courses to the given session. Warning: courses not given in the list and already present in the session will be *removed* from the session (with possibly dramatic consequences).
+Add some courses to the given session. Warning: courses not given in the list and already present in the session will
+be *removed* from the session (with possibly dramatic consequences).
 
 Call:
 <table>
@@ -3328,16 +3373,16 @@ Response:
 <tr><td>data</td><td>An array of results. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
 </table>
 
-
 ```json
 {
-    "error": false,
-    "data": {
-        "status": true,
-        "message": "Update successful"
-    }
+  "error": false,
+  "data": {
+    "status": true,
+    "message": "Update successful"
+  }
 }
 ```
+
 Curl example:<br>
 `curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
 ` --form 'action=add_courses_session' \ ` <br>
@@ -3350,6 +3395,7 @@ Curl example:<br>
 ` --form 'import_assignments=1'`
 
 Code example in PHP:
+
 ```php
 <?php
 /**
@@ -3455,11 +3501,12 @@ $apiKey = authenticate();
 
 //adding courses with id 1, 2, 3 to session with id 1
 if (addCoursesToSession($apiKey){
-    echo 'Courses successfully added';
+    {echo 'Courses successfully added';}
 }
 ```
 
 ## add_users_session (experimental)
+
 Subscribe users to the given session.
 
 Call:
@@ -3478,18 +3525,17 @@ Response:
 <tr><td>data</td><td>Array with status (currently only returns true)</td></tr>
 </table>
 
-
-
 ```json
 {
-    "error": false,
-    "data": {
-        "status": true,
-        "message": "Users added"
-    }
+  "error": false,
+  "data": {
+    "status": true,
+    "message": "Users added"
+  }
 }
 
 ```
+
 Curl example:<br>
 `curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
 ` --form 'action=add_users_session' \ ` <br>
@@ -3500,8 +3546,8 @@ Curl example:<br>
 ` --form 'list_users[]=3' \ ` <br>
 ` --form 'list_users[]=4'`
 
-
 Code example in PHP:
+
 ```php
 <?php
 /**
@@ -3673,56 +3719,55 @@ Response:
 	</tr>
 </table>
 
-
-
 ```json
 {
-    "error": false,
-    "data": [
+  "error": false,
+  "data": [
+    {
+      "id": null,
+      "name": null,
+      "sessions": [
         {
-            "id": null,
-            "name": null,
-            "sessions": [
-                {
-                    "name": "Sesion 1",
-                    "id": 1,
-                    "date": "De 30 de Septiembre del 2020 a las 12h10",
-                    "duration": null,
-                    "courses": [
-                        {
-                            "id": "1",
-                            "title": "English for beginners",
-                            "code": "ENGLISH101",
-                            "directory": "ENGLISH101",
-                            "pictureUrl": "http://YOURCHAMILO/main/img/session_default.png",
-                            "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
-                            "teachers": ""
-                        },
-                        {
-                            "id": "2",
-                            "title": "Español para iniciantes",
-                            "code": "SPANISH101",
-                            "directory": "SPANISH10116b4",
-                            "pictureUrl": "http://YOURCHAMILO/main/img/session_default.png",
-                            "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
-                            "teachers": ""
-                        },
-                        {
-                            "id": "3",
-                            "title": "Français pour débutants",
-                            "code": "FRENCH101",
-                            "directory": "FRENCH1018584",
-                            "pictureUrl": "http://YOURCHAMILO/main/img/session_default.png",
-                            "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
-                            "teachers": ""
-                        }
-                    ]
-                }
-            ]
+          "name": "Sesion 1",
+          "id": 1,
+          "date": "De 30 de Septiembre del 2020 a las 12h10",
+          "duration": null,
+          "courses": [
+            {
+              "id": "1",
+              "title": "English for beginners",
+              "code": "ENGLISH101",
+              "directory": "ENGLISH101",
+              "pictureUrl": "http://YOURCHAMILO/main/img/session_default.png",
+              "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
+              "teachers": ""
+            },
+            {
+              "id": "2",
+              "title": "Español para iniciantes",
+              "code": "SPANISH101",
+              "directory": "SPANISH10116b4",
+              "pictureUrl": "http://YOURCHAMILO/main/img/session_default.png",
+              "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
+              "teachers": ""
+            },
+            {
+              "id": "3",
+              "title": "Français pour débutants",
+              "code": "FRENCH101",
+              "directory": "FRENCH1018584",
+              "pictureUrl": "http://YOURCHAMILO/main/img/session_default.png",
+              "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
+              "teachers": ""
+            }
+          ]
         }
-    ]
+      ]
+    }
+  ]
 }
 ```
+
 Curl Example:
 
 ```
@@ -3733,6 +3778,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
+
 ```php
 <?php
 /**
@@ -3952,6 +3998,7 @@ curl --location --request POST 'http://localhost/main/webservices/api/v2.php' \
 ```
 
 Response:
+
 ```json
 {
   "error": false,
@@ -3960,6 +4007,7 @@ Response:
   ]
 }
 ```
+
 `data`: Array with new session id
 
 ## subscribe_user_to_session_from_username (experimental)
@@ -4004,7 +4052,6 @@ Response:
 
 ## update_user_from_username (experimental)
 
-
 Update a user based on username (loginName).
 
 Call:
@@ -4045,40 +4092,43 @@ Successful response:
 
 ```json
 {
-    "error": false,
-    "data": [
-        true
-    ]
+  "error": false,
+  "data": [
+    true
+  ]
 }
 ```
+
 Bad answer with an illegal field:
 
 ```json
 {
-    "error": true,
-    "message": "Unsupported update. 'username_canonical'"
+  "error": true,
+  "message": "Unsupported update. 'username_canonical'"
 }
 
 ```
+
 Curl example:<br>
 `
-curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php'  \ `
+curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ `
 <br>`--form 'action=update_user_from_username' `
-<br>`--form 'username=jperry'  \ `
-<br>`--form 'api_key={api_key}'  \ ` 
-<br>`--form 'loginName=mlanoix'  \ `
+<br>`--form 'username=jperry' \ `
+<br>`--form 'api_key={api_key}' \ `
+<br>`--form 'loginName=mlanoix' \ `
 <br>`--form 'firstname=new firstname' \ `
 <br>`--form 'lastname=new lastname' \ `
 <br>`--form 'status=1' \ `
-<br>`--form 'email=new_email@test.com'  \ ` 
+<br>`--form 'email=new_email@test.com' \ `
 <br>`--form 'enabled=1' \ `
-<br>`--form 'address=new address' \ ` 
-<br>`--form 'profile_completed=1'  \ `
-<br>`--form 'official_code=new_official_code' \ ` 
-<br>`--form 'expiration_date=2026-10-06 00:00:00'  \ `
+<br>`--form 'address=new address' \ `
+<br>`--form 'profile_completed=1' \ `
+<br>`--form 'official_code=new_official_code' \ `
+<br>`--form 'expiration_date=2026-10-06 00:00:00' \ `
 <br>`--form 'teach=teach as'
 `
 Code example in PHP:
+
 ```php
 <?php
 /**
@@ -4195,6 +4245,7 @@ if (updateUserFromUsername($apiKey)){
 
 
 ```
+
 ## username_exist (experimental)
 
 Return if a username already exist
@@ -4235,9 +4286,9 @@ Response:
 	</tr>
 </table>
 
-
 ```json
 ```
+
 Curl Example:
 
 ```
@@ -4249,6 +4300,7 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 ```
 
 Php Example:
+
 ```php
 <?php
 
@@ -4369,7 +4421,7 @@ This service roughly matches what the call to MDL's API core_course_get_contents
 
 Call:
 
-  Method: POST
+Method: POST
 
 | Key | Value |
 |-----|-------|
@@ -4382,6 +4434,7 @@ Call:
 Response:
 
 Array of modules like MDL. Example:
+
 ```json
 [
   {
@@ -4424,15 +4477,13 @@ Array of modules like MDL. Example:
 ]
 ```
 
-
-
 ## get_users_subscribed_to_course:
 
 Get subscribed users
 
 Call:
 
-  Method: POST
+Method: POST
 
 | Key | Value |
 |-----|-------|
@@ -4449,17 +4500,16 @@ Where status_rel: 1 = teacher 5 = student
 ```json
 
 {
-    "error": false,
-    "data": [
-        {
-            "user_id": "16",
-            "username": "acalabaza",
-            "firstname": "Aldo",
-            "lastname": "Calabaza",
-            "status_rel": "5"
-        },
-    ]
+  "error": false,
+  "data": [
+    {
+      "user_id": "16",
+      "username": "acalabaza",
+      "firstname": "Aldo",
+      "lastname": "Calabaza",
+      "status_rel": "5"
+    }
+  ]
 }
 
 ```
-
