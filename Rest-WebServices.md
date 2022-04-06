@@ -903,7 +903,10 @@ echo json_encode($userCourses);
 ## get_users_api_keys
 
 Get all api keys for this webservice from all user in platform.
-It requires be enabled by the configuration setting 'webservice_enable_adminonly_api' in `configuration.php` file.
+It requires to be enabled by a configuration setting in `configuration.php` file.
+```php
+$_configuration['webservice_enable_adminonly_api'] = true;
+```
 
 **Request:**
 
@@ -969,7 +972,10 @@ Example
 ## get_user_api_key
 
 Get the api key for a specific user.
-It requires be enabled by the configuration setting 'webservice_enable_adminonly_api' in `configuration.php` file.
+It requires to be enabled by a configuration setting in `configuration.php` file.
+```php
+$_configuration['webservice_enable_adminonly_api'] = true;
+```
 
 **Request:**
 
@@ -1002,7 +1008,7 @@ Example
 {
     "error": false,
     "data": {
-        "id": "1",
+        "id": "6",
         "username": "fapple",
         "api_key": "fe5be67b12345671d9a0da9af6f4fcd5"
     }
