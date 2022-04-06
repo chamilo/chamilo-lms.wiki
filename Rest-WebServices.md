@@ -900,6 +900,115 @@ echo json_encode($userCourses);
 
 ```
 
+## get_users_api_keys
+
+Get all api keys for this webservice from all user in platform.
+It requires be enabled by the configuration setting 'webservice_enable_adminonly_api' in `configuration.php` file.
+
+**Request:**
+
+| Key      | Value                                                      |
+|:---------|:-----------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                             |
+| api_key  | _The apiKey you received from the call to authenticate._   |
+| action   | `get_users_api_keys'                                       |
+| page     | _(Optional) Current position in pagination. Default is 1._ |
+| per_page | _(Optional) Number of items per page. Default is 30._      |
+| url_id   | _(Optional) URL id to filter by. Default is `null`._       |
+
+Example
+
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_users_api_keys'
+```
+
+**Successful response:**
+
+|  Key  | Value                           | 
+|:-----:|:--------------------------------|
+| error | `false`                         |
+| data  | _An array of paginated results_ |
+
+|  Key   | Value                                 | 
+|:------:|:--------------------------------------|
+| total  | _Total number of items_               |
+|  list  | _An array of items_                   |
+| length | _Number of items in the current page_ |
+|  next  | _(Optional) URL to the next page_     |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+|    id    | _The user id_       |
+| username | _The user username_ |
+| api_key  | _The user api key_  |
+
+Example
+```json
+{
+    "error": false,
+    "data": {
+        "total": 68,
+        "list": [
+            {
+                "id": "1",
+                "username": "admin",
+                "api_key": "dc5be67b57217631d9a0da9af6f4fab5"
+            },
+            {
+                "id": "30",
+                "username": "jcotton",
+                "api_key": null
+            }
+        ],
+        "length": 30,
+        "next": "\/main\/webservices\/api\/v2.php?api_key=dc5be67b57217631d9a0da9af6f4fab5&username=admin&page=2&per_page=30"
+    }
+}
+```
+
+## get_user_api_key
+
+Get the api key for a specific user.
+It requires be enabled by the configuration setting 'webservice_enable_adminonly_api' in `configuration.php` file.
+
+**Request:**
+
+| Key      | Value                                                    |
+|:---------|:---------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                           |
+| api_key  | _The apiKey you received from the call to authenticate._ |
+| action   | `get_user_api_key'                                       |
+| user     | _The user username to get the api key for._              |
+
+```
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_api_key&user=fapple'
+```
+
+**Successful response:**
+
+|  Key  | Value                 | 
+|:-----:|:----------------------|
+| error | `false`               |
+| data  | _An array of results_ |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+|    id    | _The user id_       |
+| username | _The user username_ |
+| api_key  | _The user api key_  |
+
+Example
+```json
+{
+    "error": false,
+    "data": {
+        "id": "1",
+        "username": "fapple",
+        "api_key": "fe5be67b12345671d9a0da9af6f4fcd5"
+    }
+}
+```
+
 ## course_info
 
 Get information about one course in particular
