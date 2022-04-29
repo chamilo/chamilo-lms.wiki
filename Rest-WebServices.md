@@ -910,14 +910,15 @@ $_configuration['webservice_enable_adminonly_api'] = true;
 
 **Request:**
 
-| Key      | Value                                                      |
-|:---------|:-----------------------------------------------------------|
-| username | _Your username, i.e. `jperry`_                             |
-| api_key  | _The apiKey you received from the call to authenticate._   |
-| action   | `get_users_api_keys'                                       |
-| page     | _(Optional) Current position in pagination. Default is 1._ |
-| per_page | _(Optional) Number of items per page. Default is 30._      |
-| url_id   | _(Optional) URL id to filter by. Default is `null`._       |
+| Key      | Value                                                          |
+|:---------|:---------------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                                 |
+| api_key  | _The apiKey you received from the call to authenticate._       |
+| action   | `get_users_api_keys'                                           |
+| page     | _(Optional) Current position in pagination. Default is 1._     |
+| per_page | _(Optional) Number of items per page. Default is 30._          |
+| force    | _(Optional) Force generation of apiKey when users has no one._ |
+| url_id   | _(Optional) URL id to filter by. Default is `null`._           |
 
 Example
 
@@ -979,12 +980,13 @@ $_configuration['webservice_enable_adminonly_api'] = true;
 
 **Request:**
 
-| Key      | Value                                                    |
-|:---------|:---------------------------------------------------------|
-| username | _Your username, i.e. `jperry`_                           |
-| api_key  | _The apiKey you received from the call to authenticate._ |
-| action   | `get_user_api_key'                                       |
-| user     | _The user username to get the api key for._              |
+| Key      | Value                                                         |
+|:---------|:--------------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                                |
+| api_key  | _The apiKey you received from the call to authenticate._      |
+| action   | `get_user_api_key'                                            |
+| user     | _The user username to get the api key for._                   |
+| force    | _(Optional) Force generation of apiKey when user has no one._ |
 
 ```
 curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_api_key&user=fapple'
