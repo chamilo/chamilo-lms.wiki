@@ -1017,6 +1017,24 @@ Example
 }
 ```
 
+## view_my_courses
+
+It allows the user to view his courses list in "My Courses" page .
+
+**Request**
+
+Method: GET
+
+| Key      | Value                                                    |
+|:---------|:---------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                           |
+| api_key  | _The apiKey you received from the call to authenticate._ |
+| action   | `view_my_courses'                                        |
+
+**Response**
+
+302 Redirect.
+
 ## course_info
 
 Get information about one course in particular
