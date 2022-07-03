@@ -556,19 +556,23 @@ The following sections try o give you a short but important overview of what we 
 
 ### Security: Filter SQL close to the database
 
-Although the new object-oriented architecture of Chamilo 2.0 might improve this, there is no way to always be 100% sure that the variables entering one of your functions have been pre-filtered. It is thus mandatory to always make sure the data is filtered properly before being put in the database.
+It is *mandatory* to always make sure the data is filtered properly before being put in the database.
 
-To do this, always filter your data inside the function which is calling the database query. This way, you ensure your database is safe, no matter where the variables came from.
+With PHP 7.0 and 7.1, the principle of "Type declaration" was added to PHP. Chamilo 1.11.14 and above depend on a minimum PHP version of 7.2, so Type declaration, which is a superior filtering mechanism (more strict than most others) should be used whenever possible in the development of Chamilo 1.*.
+
+By using type filtering at the function/method declaration level, we delegate filtering at the script level and block any non-matching variable from going any further (the function/method will just not execute if the type doesn't match). For new functions/methods, please always use Type declaration.
+
+In other cases, or where Type declaration is not practical, please always filter your data inside the function which is calling the database query. This way, you ensure your database is safe, no matter where the variables came from.
 
 For strings, use
 ```php
 $filteredString = Database::escape_string($unfilteredString);
 ```
 
-For integer values (or other numerical values) use the corresponding converter:
+For integer values (or other numerical values) use the corresponding converter/type caster:
 ```php
-$filteredInt = intval($unfilteredInt);
-$filteredFloat = floatval($unfilteredFloat);
+$filteredInt = (int) $unfilteredInt;
+$filteredFloat = (float) $unfilteredFloat;
 ```
 
 This is *very* important, as using the string filter on integers might open the way for an SQL injection (refs #7440)
@@ -581,6 +585,8 @@ In Chamilo 1.11.x and up, 3 methods commonly used will auto-filter the contents 
 You can find more information on Doctrine security here: https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/security.html
 
 ### Security: Filter user input that has a chance to get on screen
+
+Type declaration is a required practice wherever possible (wherever we use functions/methods). But this section's content is still accurate, even with type declaration enabled, as some strings might match the `string` type but still include hacks (as strings).
 
 XSS attacks are always based on using JavaScript to the user. What is less known is that a user can be directed to your site with a URL that includes JavaScript. In this case, the JavaScript can be executed with increased access due to the user's session. Although the effects are often damaging the user's experience rather than the website's safety, it is best to avoid the problem as much as possible.
 
