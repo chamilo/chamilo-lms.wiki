@@ -10,10 +10,13 @@ This page acts as a central reference for any progress made on this import featu
 
 ### Chamilo 1.11.0
 
-* Documents (Moodle's "Resources")
+* Documents (Moodle's "Resources", "Label" and "Pages")
 * Links
 * Forums
-* Exercises
-** Some question types might not be supported
-** Some features of the exercises (like deciding how many questions show per page) are not supported yet
-** Multiple questions (grouping questions into the same question) are not supported
+* Exercises (The question types supported are Essay, Matching, Multichoice, ShortAnswer, TrueFalse)
+* Glossary
+* Scorms
+* Assignments
+
+* A section from Moodle is imported as a learnpath with the elements that include.
+* A lesson or scorm from Moodle is imported as a new learnpath in Chamilo.
