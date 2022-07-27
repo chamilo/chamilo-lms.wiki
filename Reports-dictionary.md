@@ -4,6 +4,8 @@ There are several main categories of reports, which will come handy in the repor
 
 Reports should all bear a number between `0001` and `9999`, where the first digit is a category, the second digit is the type of report, and the 2 last digits are the report itself.
 
+All reports should be identified in the Chamilo HTML code by an `id` attribute in the upmost element enclosing the full report.
+
 ## Categories
 
 The main report categories are as follow:
