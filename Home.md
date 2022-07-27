@@ -30,6 +30,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Code annotation types]]
 - [[Graphical design guide]]
 - [[Internationalization]]
+- [[Reports dictionary]]
 
 ## Extra
 - [[Supported versions]]
