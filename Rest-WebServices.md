@@ -3449,7 +3449,7 @@ Call:
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>List of basic user info. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
+<tr><td>data</td><td>List of basic user info. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1386">corresponding code</a></td></tr>
 </table>
 
 ## get_courses (experimental)
