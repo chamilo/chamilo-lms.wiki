@@ -964,6 +964,253 @@ Response:
 
 ```
 
+## users_profiles_by_extra_field
+
+Get the list of users from an extra field value.
+Returns a list of users.
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>users_profiles_by_extra_field</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+        <tr>
+                <td>field_name</td>
+                <td>Your extra field variable</td>
+        </tr>
+        <tr>
+                <td>field_value</td>
+                <td>Your extra field value</td>
+        </tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>An array of users. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
+	</tr>
+</table>
+
+```json
+
+{
+  "error": false,
+  "data": [
+    {
+       "1":{
+          "pictureUri":"http:\/\/{CHAMILO_ URL}\/main\/img\/unknown.jpg",
+          "id":70,
+          "status":5,
+          "fullName":"test alumno",
+          "username":"alumnotest",
+          "officialCode":"",
+          "phone":"",
+          "extra":[]
+       },
+       "2":{
+          "pictureUri":"http:\/\/{CHAMILO_ URL}\/main\/img\/unknown.jpg",
+          "id":88,
+          "status":5,
+          "fullName":"Carlos Flores",
+          "username":"alumno03",
+          "officialCode":"",
+          "phone":"",
+          "extra":[]
+       }
+    }
+  ]
+}
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=users_profiles_by_extra_field' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'field_name=proyecto' \
+--form 'field_value=001'
+
+```
+
+## courses_details_by_extra_field
+
+Get the list of courses from extra field included count of visible exercises.
+Returns a list of courses.
+
+Call:
+<table>
+    <tr>
+        <th>Key</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>action</td>
+        <td>courses_details_by_extra_field</td>
+    </tr>
+    <tr>
+        <td>username</td>
+        <td>Your username, i.e. <i>jperry</i></td>
+    </tr>
+    <tr>
+        <td>api_key</td>
+        <td>The apiKey you received from the call to <i>authenticate</i></td>
+    </tr>
+    <tr>
+        <td>user_id</td>
+        <td>The ID of the user whose courses will be searched</td>
+    </tr>
+    <tr>
+        <td>field_name</td>
+        <td>Your extra field variable</td>
+    </tr>
+    <tr>
+        <td>field_value</td>
+        <td>Your extra field value</td>
+    </tr>
+</table>
+
+Response:
+<table>
+    <tr>
+        <th>Key</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>data</td>
+        <td>An array of courses include the count of visible exercises. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
+    </tr>
+</table>
+
+```json
+
+{
+"error": false,
+"data": [
+ {
+   "24":{
+      "id":"AVANCEDELECCIONNOGUARDADA",
+      "real_id":"24",
+      "code":"AVANCEDELECCIONNOGUARDADA",
+      "name":"CURSO 02 - PROYECTO 001",
+      "title":"CURSO 02 - PROYECTO 001",
+      "official_code":"AVANCEDELECCIONNOGUARDADA",
+      "visual_code":"AVANCEDELECCIONNOGUARDADA",
+      "sysCode":"AVANCEDELECCIONNOGUARDADA",
+      "path":"AVANCEDELECCIONNOGUARDADA",
+      "directory":"AVANCEDELECCIONNOGUARDADA",
+      "creation_date":"2021-10-18 19:17:48",
+      "titular":null,
+      "tutor_name":null,
+      "language":"english",
+      "extLink":{
+         "url":"http:\/\/",
+         "name":""
+      },
+      "categoryCode":null,
+      "category_code":null,
+      "categoryName":null,
+      "visibility":"2",
+      "subscribe_allowed":"1",
+      "subscribe":"1",
+      "unsubscribe":"0",
+      "course_language":"english",
+      "activate_legal":false,
+      "legal":null,
+      "show_score":"1",
+      "department_name":"",
+      "department_url":"http:\/\/",
+      "registration_code":null,
+      "disk_quota":"100034150",
+      "course_public_url":"http:\/\/{YOUR_CHAMILO}\/courses\/AVANCEDELECCIONNOGUARDADA\/index.php",
+      "course_sys_path":"\/var\/www\/{YOUR_CHAMILO}\/app\/courses\/AVANCEDELECCIONNOGUARDADA\/",
+      "add_teachers_to_sessions_courses":"0",
+      "course_image_source":"",
+      "course_image":"http:\/\/{YOUR_CHAMILO}\/main\/img\/icons\/48\/course.png",
+      "course_image_large_source":"",
+      "course_image_large":"http:\/\/{YOUR_CHAMILO}\/main\/img\/session_default.png",
+      "count_visible_tests":0
+   },
+   "70":{
+      "id":"BIGUPLOAD002",
+      "real_id":"70",
+      "code":"BIGUPLOAD002",
+      "name":"BIGUPLOAD 002",
+      "title":"BIGUPLOAD 002",
+      "official_code":"BIGUPLOAD002",
+      "visual_code":"BIGUPLOAD002",
+      "sysCode":"BIGUPLOAD002",
+      "path":"BIGUPLOAD002",
+      "directory":"BIGUPLOAD002",
+      "creation_date":"2022-04-05 17:26:10",
+      "titular":null,
+      "tutor_name":null,
+      "language":"english",
+      "extLink":{
+         "url":"http:\/\/",
+         "name":""
+      },
+      "categoryCode":null,
+      "category_code":null,
+      "categoryName":null,
+      "visibility":"2",
+      "subscribe_allowed":"1",
+      "subscribe":"1",
+      "unsubscribe":"0",
+      "course_language":"english",
+      "activate_legal":false,
+      "legal":null,
+      "show_score":"1",
+      "department_name":"",
+      "department_url":"http:\/\/",
+      "registration_code":null,
+      "disk_quota":"100034150",
+      "course_public_url":"http:\/\/{YOUR_CHAMILO}\/courses\/BIGUPLOAD002\/index.php",
+      "course_sys_path":"\/var\/www\/{YOUR_CHAMILO}\/app\/courses\/BIGUPLOAD002\/",
+      "add_teachers_to_sessions_courses":"0",
+      "course_image_source":"",
+      "course_image":"http:\/\/{YOUR_CHAMILO}\/main\/img\/icons\/48\/course.png",
+      "course_image_large_source":"",
+      "course_image_large":"http:\/\/{YOUR_CHAMILO}\/main\/img\/session_default.png",
+      "count_visible_tests":2
+   },
+ }
+]
+}
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=courses_details_by_extra_field' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'user_id=71' \
+--form 'field_name=proyecto' \
+--form 'field_value=001'
+
+```
+
 ## get_users_api_keys
 
 Get all api keys for this webservice from all user in platform.
