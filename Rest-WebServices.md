@@ -900,6 +900,70 @@ echo json_encode($userCourses);
 
 ```
 
+## user_courses_by_dates
+
+Get a list of courses of the user between two dates.
+Returns a list of courses, visible tests and taken tests.
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>user_courses_by_dates</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+        <tr>
+                <td>start_date</td>
+                <td>The date from which to start looking (YYYY-MM-DD format)</td>
+        </tr>
+        <tr>
+                <td>end_date</td>
+                <td>The date until which to look (YYYY-MM-DD format)</td>
+        </tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>An array of courses. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
+	</tr>
+</table>
+
+```json
+
+{
+  "error": false,
+  "data": [
+    {
+      "id": 1,
+      "title": "Course Tittle",
+      "code": "COURSE_CODE",
+      "directory": "CourseDirectory",
+      "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
+      "teachers": "Teacher",
+      "isSpecial": false
+    }
+  ]
+}
+
+```
+
 ## get_users_api_keys
 
 Get all api keys for this webservice from all user in platform.
