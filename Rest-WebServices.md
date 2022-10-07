@@ -954,15 +954,47 @@ Response:
 {
   "error": false,
   "data": [
-    {
-      "id": 1,
-      "title": "Course Tittle",
-      "code": "COURSE_CODE",
-      "directory": "CourseDirectory",
-      "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
-      "teachers": "Teacher",
-      "isSpecial": false
-    }
+    [
+   {
+      "course_code":"BIGUPLOAD002",
+      "course_title":"BIGUPLOAD 002",
+      "visible_tests":[
+         {
+            "0":"quiz001",
+            "1":0,
+            "id":"83",
+            "url":"http:\/\/my.chamilo118.com\/main\/exercise\/overview.php?cidReq=BIGUPLOAD002&id_session=0&gidReq=0&&exerciseId=83",
+            "name":"quiz001"
+         },
+         {
+            "0":"quiz002",
+            "1":0,
+            "id":"84",
+            "url":"http:\/\/my.chamilo118.com\/main\/exercise\/overview.php?cidReq=BIGUPLOAD002&id_session=0&gidReq=0&&exerciseId=84",
+            "name":"quiz002"
+         }
+      ],
+      "taken_tests":[
+         
+      ]
+   },
+   {
+      "course_code":"BIGUPLOAD003",
+      "course_title":"BIGUPLOAD003",
+      "visible_tests":[
+         {
+            "0":"quiz001",
+            "1":0,
+            "id":"79",
+            "url":"http:\/\/my.chamilo118.com\/main\/exercise\/overview.php?cidReq=BIGUPLOAD003&id_session=0&gidReq=0&&exerciseId=79",
+            "name":"quiz001"
+         }
+      ],
+      "taken_tests":[
+         
+      ]
+   }
+]
   ]
 }
 
