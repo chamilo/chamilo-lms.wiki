@@ -923,6 +923,10 @@ Call:
 		<td>api_key</td>
 		<td>The apiKey you received from the call to <i>authenticate</i></td>
 	</tr>
+    <tr>
+        <td>user_id</td>
+        <td>The ID of the user whose courses will be searched</td>
+    </tr>
         <tr>
                 <td>start_date</td>
                 <td>The date from which to start looking (YYYY-MM-DD format)</td>
@@ -1074,10 +1078,6 @@ Call:
     <tr>
         <td>api_key</td>
         <td>The apiKey you received from the call to <i>authenticate</i></td>
-    </tr>
-    <tr>
-        <td>user_id</td>
-        <td>The ID of the user whose courses will be searched</td>
     </tr>
     <tr>
         <td>field_name</td>
