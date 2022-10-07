@@ -954,7 +954,6 @@ Response:
 {
   "error": false,
   "data": [
-    [
    {
       "course_code":"BIGUPLOAD002",
       "course_title":"BIGUPLOAD 002",
@@ -994,9 +993,20 @@ Response:
          
       ]
    }
-]
   ]
 }
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=user_courses_by_dates' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'user_id=70' \
+--form 'start_date=2011-01-01' \
+--form 'end_date=2022-10-07'
 
 ```
 
