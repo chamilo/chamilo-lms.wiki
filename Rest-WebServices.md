@@ -4,6 +4,13 @@ This is a non-exhaustive list of available web services using the REST protocol.
 main/webservices/api/v2.php script. Constants of the Rest class are defined in the class itself at
 main/inc/lib/webservices/Rest.php
 
+## Naming convention
+
+- All service names are split in "lower camelcase", like so: "get_user_api_key"
+- All getters start with "get_"
+- All setters (addition) start with "add_" or "update_". Exceptions below were created before this convention was established
+- All deleters start with "delete_"
+
 ## Calling procedure
 
 You are expected to format your requests using JSON encode on a hash (called 'hash') containing the following array of
