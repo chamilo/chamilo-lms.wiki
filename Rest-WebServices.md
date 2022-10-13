@@ -3082,7 +3082,7 @@ Call:
 Response:
 This service redirects the caller to the learning path (web).
 
-## save_course (experimental)
+## save_course
 
 Create a new empty course.
 
@@ -3116,7 +3116,7 @@ Response:
 <tr><td>data</td><td>An array of results and course info. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
 </table>
 
-## save_user (experimental)
+## save_user
 
 Create a new user.
 
@@ -3265,7 +3265,7 @@ $userId = createUser($apiKey);
 echo 'ID of new user: '.$userId;
 ```
 
-## save_user_get_apikey (experimental)
+## save_user_get_apikey
 
 Create a user and assign its api_key.
 
@@ -3315,7 +3315,7 @@ action=update_user_apikey&username=bbaggins&api_key=48c1ca6928e505b704fd16a35839
 }
 ```
 
-## subscribe_user_to_course (experimental)
+## subscribe_user_to_course
 
 Subscribe a given user to a given course.
 
@@ -3337,7 +3337,7 @@ Response:
 <tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
 </table>
 
-## unsubscribe_user_from_course (experimental)
+## unsubscribe_user_from_course
 
 Unsubscribe a given user to a given course.
 
@@ -3352,7 +3352,7 @@ Call:
 <tr><td>user_id (POST)</td><td>Internal (int) ID of the user to subscribe</td></tr>
 </table>
 
-## add_campus (experimental)
+## add_campus
 
 Add an additional URL to a multi-URL setup.
 
@@ -3373,7 +3373,7 @@ Response:
 <tr><td>data</td><td>Array containing a success status and an 'id_campus' field with the ID of the new URL. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
 </table>
 
-## edit_campus (experimental)
+## edit_campus
 
 Edit the information for one existing URL in a multi-URL setup.
 
@@ -3395,7 +3395,7 @@ Response:
 <tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
 </table>
 
-## delete_campus (experimental)
+## delete_campus
 
 Delete an existing URL in a multi-URL setup. Very dangerous service to use!
 
@@ -3414,7 +3414,7 @@ Response:
 <tr><td>data</td><td>An array with 'status' and 'message' entries. Status = boolean true on success, false on failure.</td></tr>
 </table>
 
-## delete_course (experimental)
+## delete_course
 
 Delete a course. Very dangerous service to use!
 
@@ -3427,7 +3427,7 @@ Call:
 <tr><td>course_code</td><td>Or course code (optional)</td></tr>
 </table>
 
-## delete_user (experimental)
+## delete_user
 
 Delete a user and all results related to this user. Very dangerous service to use!
 
@@ -3439,7 +3439,7 @@ Call:
 <tr><td>user_id</td><td>Internal user_id</td></tr>
 </table>
 
-## save_session (experimental)
+## save_session
 
 Create a new session.
 
@@ -3604,7 +3604,7 @@ $sessionId = createSession($apiKey);
 echo 'ID of new session: '.$sessionId;
 ```
 
-## update_session (experimental)
+## update_session
 
 update a session.
 
@@ -3784,7 +3784,7 @@ $sessionId = updateSession($apiKey);
 echo 'ID of updated session: '.$sessionId;
 ```
 
-## get_users (experimental)
+## get_users
 
 Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if
 you prefer).
@@ -3805,7 +3805,7 @@ Response:
 <tr><td>data</td><td>List of basic user info. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1386">corresponding code</a></td></tr>
 </table>
 
-## get_courses (experimental)
+## get_courses
 
 Get a list of all the courses of the given URL (if multi-URL setup).
 
@@ -3824,7 +3824,7 @@ Response:
 <tr><td>data</td><td>Array of courses, very close to a pure image of a database row.</td></tr>
 </table>
 
-## get_courses_from_extra_field (experimental)
+## get_courses_from_extra_field
 
 Get a list of all the courses of the given URL (if multi-URL setup) that matches an extra field value.
 
@@ -3839,7 +3839,7 @@ Call:
 <tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
 </table>
 
-## add_courses_session (experimental)
+## add_courses_session
 
 Add some courses to the given session. Warning: courses not given in the list and already present in the session will
 be *removed* from the session (with possibly dramatic consequences).
@@ -3993,7 +3993,7 @@ if (addCoursesToSession($apiKey){
 }
 ```
 
-## add_users_session (experimental)
+## add_users_session
 
 Subscribe users to the given session.
 
@@ -4147,7 +4147,7 @@ if (addUsersToSession($apiKey)) {
 
 ```
 
-## save_forum_post (experimental)
+## save_forum_post
 
 Add a forum post to a given forum (sessions not supported at this time).
 
@@ -4171,7 +4171,7 @@ Response:
 <tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added post</td></tr>
 </table>
 
-## user_sessions (experimental)
+## user_sessions
 
 Get the list of sessions of the current user
 
@@ -4369,7 +4369,7 @@ echo json_encode($userSessions);
 
 ```
 
-## save_user_message (experimental)
+## save_user_message
 
 Send an internal message from the current user.
 
@@ -4390,7 +4390,7 @@ Response:
 <tr><td>data</td><td>An array with the 'sent' index (currently always true)</td></tr>
 </table>
 
-## message_users (experimental)
+## message_users
 
 Get users to whom the current user is allowed to send internal messages.
 
@@ -4409,7 +4409,7 @@ Response:
 <tr><td>data</td><td>An array of [id => ..., name => ...] with details about users we can contact</td></tr>
 </table>
 
-## save_course_notebook (experimental)
+## save_course_notebook
 
 Add a notebook entry in the given course/session
 
@@ -4431,7 +4431,7 @@ Response:
 <tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added notebook</td></tr>
 </table>
 
-## save_forum_thread (experimental)
+## save_forum_thread
 
 Add a forum thread in the given forum.
 
@@ -4455,7 +4455,7 @@ Response:
 <tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added thread</td></tr>
 </table>
 
-## create_session_from_model (experimental)
+## create_session_from_model
 
 Creating a new session based on a model and updating indicated fields
 
@@ -4498,7 +4498,7 @@ Response:
 
 `data`: Array with new session id
 
-## subscribe_user_to_session_from_username (experimental)
+## subscribe_user_to_session_from_username
 
 Subscribe user based on username (loginName) to the given session.
 
@@ -4518,7 +4518,7 @@ Response:
 <tr><td>data</td><td>Array with boolean indicating the success or not</td></tr>
 </table>
 
-## get_session_from_extra_field (experimental)
+## get_session_from_extra_field
 
 Get the internal session ID of the corresponding session.
 
@@ -4538,7 +4538,7 @@ Response:
 <tr><td>data</td><td>Array with searched session id</td></tr>
 </table>
 
-## update_user_from_username (experimental)
+## update_user_from_username
 
 Update a user based on username (loginName).
 
@@ -4734,7 +4734,7 @@ if (updateUserFromUsername($apiKey)){
 
 ```
 
-## username_exist (experimental)
+## username_exist
 
 Return if a username already exist
 
