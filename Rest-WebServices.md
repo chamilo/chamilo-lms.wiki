@@ -6,7 +6,8 @@ main/inc/lib/webservices/Rest.php
 
 ## Naming convention
 
-- All service names are split in "lower camelcase", like so: "get_user_api_key"
+- All service names are split in "lower camelcase", like so: "get_user_api_key
+- All service names must include an action name (get/add/delete/authenticate/..)
 - All getters start with "get_"
 - All setters (addition) start with "add_" or "update_". Exceptions below were created before this convention was established
 - All deleters start with "delete_"
