@@ -222,7 +222,7 @@ For classes and methods, put your opening brackets and closing brackets on an em
 ```
 function something($a)
 {
-    for ($i=0; $i < $a; $i++) {
+    for ($i = 0; $i < $a; $i++) {
         echo "$a <br />";
     }
 }
