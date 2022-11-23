@@ -5047,7 +5047,10 @@ List of tests:
 ## get_test_average_results_list:
 
 Get tests result data
+
 Not suport sessions
+
+By default, is successful if score greater than 50%
 
 Call:
 
