@@ -5009,3 +5009,81 @@ Where status_rel: 1 = teacher 5 = student
 }
 
 ```
+
+## get_test_updates_list:
+
+Get all tests with last user attempt and his datetime
+
+Call:
+
+Method: POST
+
+| Key | Value |
+|-----|-------|
+|action|get_test_updates_list|
+|api_key|The apiKey you received from the call to authenticate|
+
+Response:
+
+List of tests:
+
+
+```json
+
+{
+  "error": false,
+  "data": [
+    {
+      "id": "4",
+      "title": "aiken",
+      "last_attempt_time": "2022-10-07 08:12:15",
+      "last_attempt_username": "admin"
+    }
+  ]
+}
+
+```
+
+## get_test_average_results_list:
+
+Get tests result data
+Not suport sessions
+
+Call:
+
+Method: POST
+
+| Key | Value |
+|-----|-------|
+|action|get_test_average_results_list|
+|ids| (array) A comma-separated list of numerical c_quiz.iid|
+|fields| (array) Optional. A comma-separated list of extra fields that should be returned for each quiz|
+|api_key|The apiKey you received from the call to authenticate|
+
+Response:
+
+List of tests result data:
+
+
+```json
+
+{
+  "error": false,
+  "data": [
+    {
+      "id": 4,
+      "title": "aiken",
+      "updated_by": "",
+      "type": "ExerciseAtTheEndOfTheTest",
+      "completion": 0,
+      "number_of_last_attempts": 1,
+      "average_score_in_percent": 0,
+      "extra": {
+        "client": "-",
+        "country": "-"
+      }
+    }
+  ]
+}
+
+```
