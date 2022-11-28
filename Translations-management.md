@@ -58,6 +58,10 @@ With time, Claroline died and the phpLangEditor extension for Firefox disappeare
 
 Also, translation tools for other projects got more streamlined and more efficient: using standard Gettext/XLIFF/other syntaxes, allowing to share translations suggestions between projects, etc 
 
+### Importing files to translate.chamilo.org
+
+For one-time translation contributors in the old system, we can receive a trad4all.inc.php with all or most strings translated and import it into translate.chamilo.org through Administration > CDA > Import language files. The file needs to be in zip format, contained within a directory of the (English) name of the destination language (translated version). Then export the file to Chamilo to add to Git.
+
 ## Decision for a new format
 
 The decision to go with Gettext was made mainly from checking the market of other Open Source solutions and reading the following sources:
