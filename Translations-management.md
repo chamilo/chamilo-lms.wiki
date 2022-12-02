@@ -60,7 +60,9 @@ Also, translation tools for other projects got more streamlined and more efficie
 
 ### Importing files to translate.chamilo.org
 
-For one-time translation contributors in the old system, we can receive a trad4all.inc.php with all or most strings translated and import it into translate.chamilo.org through Administration > CDA > Import language files. The file needs to be in zip format, contained within a directory of the (English) name of the destination language (translated version). Then export the file to Chamilo to add to Git.
+For one-time translation contributors in the old system, admins of the translation tool can receive a trad4all.inc.php with all or most strings translated and import it into translate.chamilo.org through Administration > CDA > Import language files. The file needs to be in zip format, contained within a directory of the (English) name of the destination language (translated version). Then export the file to Chamilo to add to Git.
+
+Important note: if the imported file contains new variables, these variables will be created, which goes a bit out of our validation process. So after this, make sure the last variables in the `cda_variable` table are the last ones are ones that were added through the normal process, no through this import.
 
 ## Decision for a new format
 
