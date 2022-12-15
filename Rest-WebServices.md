@@ -5079,6 +5079,7 @@ List of tests result data:
       "updated_by": "",
       "type": "ExerciseAtTheEndOfTheTest",
       "completion": 0,
+      "completion_method": "Success on users count",
       "number_of_last_attempts": 1,
       "average_score_in_percent": 0,
       "extra": {
