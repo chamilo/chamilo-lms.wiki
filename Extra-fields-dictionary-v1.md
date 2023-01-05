@@ -87,6 +87,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | nif | user | text | User's company ID (NIF in Spain) | Reports plugin |
 | niveau | user |  | French term for level, representing one of many extra information that can be saved in a user profile at import time through batch imports | |
 | nivel_formativo | user | text | Training level of user | SEPE plugin |
+| no_automatic_validation | lp_item | checkbox | Blocks autocomplete for learnpath assets and expects them to send complete signal through JS - See https://github.com/chamilo/chamilo-lms/commit/89d96ae2596cd848852a742c2a9e0c850dd0f72b for details | LP Item edit form |
 | notification_event| user | | Shows notification events  | top menu bar  |
 | notifications | quiz | | Sends a notification to each user with their results when finishing a test (requires $_configuration['exercise_finished_notification_settings']) |  |
 | number_of_days_for_completion | lp | text | add this extra field for lp option number_of_days_for_completion | Learning path reminder progress |
