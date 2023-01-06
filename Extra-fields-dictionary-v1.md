@@ -53,8 +53,9 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | created_by | user | | .. | CAS authentication |
 | credentialType | user | | .. | CAS authentication |
 | dashboard | user | text | | |
+| date_to_send_notification | course_announcement | date | Send announcement by mail at this date (requires `$_configuration['course_announcement_scheduled_by_date']`) | Course announcements |
 | disable_emails | user | checkbox | Indicates whether the e-mails from the platform should be held in a training pause | Pause Training plugin |
-| disable_import_calendar | course | 13 | | |
+| disable_import_calendar | course | checkbox | | |
 | downloaded_at | user_certificate | text | Holds the time of download of a given certificate for additional reporting | Reports plugin |
 | drupal_user_id | user | text | The external user ID in Drupal | Create Drupal User plugin |
 | edad | user | date | Birthdate of user | SEPE plugin |
@@ -112,6 +113,8 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | rssfeeds | user | | Allows the user to attach an RSS feed to his/her profile | Social profile (shared) page |
 | ruc | user | text | Company tax ID (Registro único de contribuyente) allowing user progress reports in the admin section to be grouped by company | |
 | send_to_coaches | scheduled announcements | | .. |  |
+| send_notification_at_a_specific_date | course_announcement | checkbox | Send announcement by mail at the given date (requires `$_configuration['course_announcement_scheduled_by_date']`) | Course announcements |
+| send_to_users_in_session | course_announcement | checkbox | Also send announcement by mail to users in sessions (requires `$_configuration['course_announcement_scheduled_by_date']`) | Course announcements |
 | session_courses_ read_only_mode | course | | Allowing setting courses in session in read-only mode |  |
 | session_career | session | 1 | Links a session to a career during automatic imports | |
 | sexo | user | radio | Gender of user | SEPE plugin |
