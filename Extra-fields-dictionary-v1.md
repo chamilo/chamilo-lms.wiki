@@ -54,6 +54,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | credentialType | user | | .. | CAS authentication |
 | dashboard | user | text | | |
 | date_to_send_notification | course_announcement | date | Send announcement by mail at this date (requires `$_configuration['course_announcement_scheduled_by_date']`) | Course announcements |
+| differentiation | question | checkbox | default name "Question used to differentiate users" Indicates if a question is used to differentiate users. For the moment it only acts on the complete exercise report to show the answer selected instead of the score of the user if the checkbox is marked | Exercise complete report |
 | disable_emails | user | checkbox | Indicates whether the e-mails from the platform should be held in a training pause | Pause Training plugin |
 | disable_import_calendar | course | checkbox | | |
 | downloaded_at | user_certificate | text | Holds the time of download of a given certificate for additional reporting | Reports plugin |
