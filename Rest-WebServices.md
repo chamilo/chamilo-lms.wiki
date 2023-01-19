@@ -3826,11 +3826,44 @@ Call:
 <tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
 </table>
 
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array of courses, very close to a pure image of a database row.</td></tr>
-</table>
+Response example:
+```
+{
+    "error": false,
+    "data": [
+        {
+            "id": "13",
+            "room_id": null,
+            "title": "Business Intelligence 3",
+            "code": "BI3",
+            "directory": "BI3",
+            "course_language": "english",
+            "description": "Course Description",
+            "category_code": "PC",
+            "visibility": "2",
+            "show_score": "1",
+            "tutor_name": null,
+            "visual_code": "BI3",
+            "department_name": null,
+            "department_url": "",
+            "disk_quota": "100000000",
+            "last_visit": "2022-12-27 22:48:54",
+            "last_edit": "2022-12-27 14:21:27",
+            "creation_date": "2022-12-27 14:21:27",
+            "expiration_date": "2023-12-27 14:21:27",
+            "subscribe": "1",
+            "unsubscribe": "0",
+            "registration_code": null,
+            "legal": null,
+            "activate_legal": null,
+            "add_teachers_to_sessions_courses": null,
+            "course_type_id": null,
+            "real_id": "13"
+        }
+    ]
+}
+```
+
 
 ## get_courses_from_extra_field
 
