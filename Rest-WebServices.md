@@ -2895,6 +2895,95 @@ $courseForumThread = getCourseForumThread($apiKey,1,1,1);
 echo json_encode($courseForumThread);
 
 ```
+## course_exercises
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>course_exercises</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session</td>
+	</tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>A list of exercises (including non active ones, check the 'active' field).</td>
+	</tr>
+</table>
+
+```json
+{
+    "error": false,
+    "data": {
+        "283": {
+            "iid": "283",
+            "c_id": "111",
+            "id": "283",
+            "title": "FINAL TEST",
+            "description": "",
+            "sound": "",
+            "type": "2",
+            "random": "0",
+            "random_answers": "0",
+            "active": "0",
+            "results_disabled": "0",
+            "access_condition": null,
+            "max_attempt": "0",
+            "start_time": null,
+            "end_time": null,
+            "feedback_type": "0",
+            "expired_time": "0",
+            "session_id": null,
+            "propagate_neg": "0",
+            "save_correct_answers": "0",
+            "review_answers": "0",
+            "random_by_category": "0",
+            "text_when_finished": "",
+            "display_category_name": "0",
+            "pass_percentage": "70",
+            "question_selection_type": "1",
+            "hide_question_title": "0",
+            "hide_attempts_table": "0"
+        }
+}
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=course_exercises' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}'   \
+--form 'course={courseId}' 
+```
+
 
 ## user_profile
 
