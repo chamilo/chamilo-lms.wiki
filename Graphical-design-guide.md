@@ -47,7 +47,7 @@ This `/assets/css/app.scss` is a working file that includes Tailwind packages (u
 
 These additional styles can include pure CSS, as this is where we will customize the Chamilo stylesheet to look as we intend Chamilo to look.
 
-If you want to modify styles in a development context (and until we provide a better mechanism), edit `/assets/css/app.scss`, then run `yarn run encode dev` to regenerate `app.css`, reload your browser page and... voilà!
+If you want to modify styles in a development context (and until we provide a better mechanism), edit `/assets/css/app.scss`, then run `yarn run encore dev` to regenerate `app.css`, reload your browser page and... voilà!
 
 ### Vuetify
 
