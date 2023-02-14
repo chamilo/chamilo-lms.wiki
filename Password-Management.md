@@ -59,3 +59,37 @@ During the default login process in Chamilo, the password is checked in main/inc
 
 So a good solution if you were locked out of your portal and had access to modify local.inc.php, you could simply replace calls to isPasswordValid() by "true" (that would enable anyone with a valid username to login with any password, though).
 This is why it is important to avoid insecure access (like FTP) to your server files.
+
+## Minimum password requirements
+
+The following settings require the `app/config/profile.conf.php` to include `define('CHECK_PASS_EASY_TO_FIND', true);`.
+
+### Characters
+
+A `$_configuration['password_requirements']` parameter in `app/config/configuration.php` allows you to define minimum requirements like number of lowercase, uppercase, numeric and special characters as well as a minimum length.
+
+### Password change requirements
+
+`$_configuration['password_requirements']['force_different_password']` allows you to make sure users set a different password than the previous one when requested to change password.
+
+## Individual passwords
+
+To ensure each user has an individual password, let the system generate passwords. It will automatically generate a random string that matches the `password_requirements`.
+
+## Lockout for failed login attempts
+
+The `$_configuration['login_max_attempt_before_blocking_account']` setting in `app/config/configuration.php` allows you to set a maximum number of login attempts, but this requires the `track_e_login_attempt` table to be created and a change in entities to be made. Check the `configuration.php` file for details.
+
+Once the user is locked out, only an admin can reactivate their account.
+
+## Change password on first login
+
+You can require users to change their password during their first login by enabling the `$_configuration['force_renew_password_at_first_login']` setting in `app/config/configuration.php` and adding the checkbox extra field `ask_new_password`.
+
+## Password max lifetime
+
+Not implemented yet.
+
+## Preventing well-known passwords
+
+Not implemented yet.
