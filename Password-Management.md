@@ -93,3 +93,7 @@ Not implemented yet.
 ## Preventing well-known passwords
 
 Not implemented yet.
+
+## Multi-Factor Authentication
+
+Not implemented yet.
