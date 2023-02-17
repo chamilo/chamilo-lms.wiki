@@ -58,6 +58,10 @@ will generally contain an 'error' entry set to true, and a 'message' entry conta
 code) sent in the default platform language. If the call could be processed without error, then a 'data' entry
 containing another array of data is returned.
 
+### Notes on usernames
+
+From 1.11.20 onward, you can enable the configuration setting `webservice_return_user_field` which will allow you to specify which extra field of the user you would like to return instead of its real username.
+
 ## Experimental services
 
 Some services have been marked as experimental. These work, but we don't recommend their use as their name and some of
