@@ -2935,6 +2935,10 @@ Call:
 		<td>session</td>
 		<td>Optional: the internal ID of the session</td>
 	</tr>
+        <tr>
+		<td>fields</td>
+		<td>Optional array of extra field names. If provided, the service will return the values for the given fields in an item called "extra_" and the name of the field. Note that this will first search for that extra field in the exercise, but if not found, it will also look for that extra field in the course (in which the exercise is found).</td>
+        </tr>
 </table>
 
 Response:
@@ -2981,7 +2985,10 @@ Response:
             "pass_percentage": "70",
             "question_selection_type": "1",
             "hide_question_title": "0",
-            "hide_attempts_table": "0"
+            "hide_attempts_table": "0",
+            "extra_client": "ZARA",
+            "created_by": "jdoe",
+            "updated_by": "jdoe"
         }
 }
 ```
