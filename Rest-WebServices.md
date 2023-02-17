@@ -1653,6 +1653,10 @@ Call:
 		<td>course</td>
 		<td>Internal ID of the course in Chamilo</td>
 	</tr>
+	<tr>
+		<td>fields</td>
+		<td>Optional array of extra fields names. If the given extra fields exist for the course in which this description lies, it will return the value for the course, or an empty string if the field exist but it has no value for this course.</td>
+	</tr>
 </table>
 
 Response:
@@ -1667,10 +1671,18 @@ Response:
 	</tr>
 </table>
 
+Example output (with a "client" extra field on the course):
 ```json
 {
   "error": false,
-  "data": []
+  "data": [
+    {
+      "id": "1",
+      "title": "General description",
+      "content": "<p>This is a great course, you should definitely subscribe!</p>\r\n",
+      "extra_client": "ZARA"
+    }
+  ]
 }
 ```
 
