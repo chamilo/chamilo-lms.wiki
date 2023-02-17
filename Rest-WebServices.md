@@ -5163,8 +5163,11 @@ Method: POST
 |-----|-------|
 |action|get_test_updates_list|
 |api_key|The apiKey you received from the call to authenticate|
+|fields|Optional array of extra field names. If provided, the service will return the values for the given fields in an item called "extra_" and the name of the field. Note that this will first search for that extra field in the exercise, but if not found, it will also look for that extra field in the course (in which the exercise is found).|
 
 Response:
+
+Note that extra fields are returned with an `extra_` prefix, and that `created_by` and `updated_by` provide the username of the user who created or modified the test.
 
 List of tests:
 
@@ -5178,7 +5181,11 @@ List of tests:
       "id": "4",
       "title": "aiken",
       "last_attempt_time": "2022-10-07 08:12:15",
-      "last_attempt_username": "admin"
+      "last_attempt_username": "admin",
+      "c_id": "11",
+      "extra_client": "ZARA",
+      "created_by": "jdoe",
+      "updated_by": "jdoe"
     }
   ]
 }
@@ -5187,11 +5194,11 @@ List of tests:
 
 ## get_test_average_results_list:
 
-Get tests result data
+Get tests result data.
 
-Not suport sessions
+Not suport for sessions.
 
-By default, is successful if score greater than 50%
+By default, we give a pass grade if the score is greater than 50%.
 
 Call:
 
@@ -5201,12 +5208,12 @@ Method: POST
 |-----|-------|
 |action|get_test_average_results_list|
 |ids| (array) A comma-separated list of numerical c_quiz.iid|
-|fields| (array) Optional. A comma-separated list of extra fields that should be returned for each quiz|
+|fields| (array) Optional. A comma-separated list of extra fields that should be returned for each quiz. Extra fields will be returned as a list of fields prefixed by "extra_".|
 |api_key|The apiKey you received from the call to authenticate|
 
 Response:
 
-List of tests result data:
+List of test results data:
 
 
 ```json
@@ -5217,16 +5224,15 @@ List of tests result data:
     {
       "id": 4,
       "title": "aiken",
-      "updated_by": "",
+      "created_by": "jdoe",
+      "updated_by": "jdoe",
       "type": "ExerciseAtTheEndOfTheTest",
       "completion": 0,
       "completion_method": "Success on users count",
       "number_of_last_attempts": 1,
       "average_score_in_percent": 0,
-      "extra": {
-        "client": "-",
-        "country": "-"
-      }
+      "extra_client": "",
+      "extra_country": ""
     }
   ]
 }
