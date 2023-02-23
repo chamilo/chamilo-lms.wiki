@@ -51,6 +51,8 @@ There is a way to avoid adding terms manually, using npx, but we don't use it fr
 
 See https://github.com/pixari/vue-i18n-extract
 
+At the pure front-end level, you can also use (in JS) the `window.languages` variable (an array) to get details on the language IDs, ISO codes and original/english names. In the browser console, type `window.languages` to get the array.
+
 ### Self-contained terms
 
 When creating new terms, it is important to consider adding full terms with variables, rather than several partial strings.
