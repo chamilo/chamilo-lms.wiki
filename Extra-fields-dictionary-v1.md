@@ -140,6 +140,8 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | video_url | course | 19 | A URL representing  |  |
 | whispeak_auth_uid | user | text | External authentication ID of user in Whispeak's system | Whispeak plugin |
 | whispeak_lp_item | lp_item | checkbox | Whether this LP item should be signed by a voice signature | Whispeak plugin |
+| start_date | lp_item | datetime | If a start date is set then students cannot view this item until the date has arrived. | Learnpath |
+| end_date | lp_item | datetime | If an end date is set then students cannot view this item after this date. | Learnpath |
 | whispeak_quiz_question | quiz question | checkbox | Whether this quiz question should be signed by a voice signature | Whispeak plugin |
 
 ## Miscellaneous references
