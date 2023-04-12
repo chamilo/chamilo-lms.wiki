@@ -31,8 +31,18 @@ The report types are their format or visual representation.
 
 Based on the numbering above, we can start defining all reports. We present them as a table with as much synthetic information as possible
 
-| ID  | Name | Data shown | URL to access |
-|-----|------|------------|---------------|
-|11101|  |  |  |
-|11102|  |  |  |
-|11103|  |  |  |
+| ID  | Name | Data shown | URL to access | Notes |
+|-----|------|------------|---------------|-------|
+|11101| Own progress in courses | Time, progress, score, last connexion in each course subscribed to | /main/auth/my_progress.php | On "My progress" tab |
+|11102| Own progress in one course | Tests, LPs, Skills | /main/auth/my_progress.php?course=XYZ | |
+|11103| Past attempts to a test | Start date, IP address, Score of past attempts to the test | /main/exercise/overview.php?cidReq=WYZ&id_session=0&exerciseId=123 | |
+|12101| Course progress in courses list | Progress in learning paths of the course | /user_portal.php | Requires enabling 
+`$_configuration['course_student_info']['progress']` in configuration.php |
+|11201| My certificates | List of obtained certificates | /main/gradebook/my_certificates.php | |
+|11202| Skill details | Shows the details of one skill and the possibility to export those as OpenBadge | /badge/9/user/1 | |
+|11103| Skills rank | Shows my ranking vs other users on the platform in terms of # of skills obtained | /main/social/skills_ranking.php | |
+|19101| Timeline | Timeline of own accesses to courses | /main/auth/my_progress.php | At bottom of report 11101 |
+|19102| Details of past attempt to a test | Detailed report, question by question, of one attempt | /main/exercise/result.php?cidReq=XYZ&id_session=0&id=123 | |
+|19103| Personal data | Personal data stored about one user | /main/social/personal_data.php | Used to ensure we comply with GDPR on user's access to its own data |
+|19104| Skills wheel | Shows a list of all obtained skills | /main/social/skills_wheel.php | |
+|21101|  |  |  | |
