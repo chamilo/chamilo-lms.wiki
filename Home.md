@@ -14,13 +14,14 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 ### Chamilo 1.*
 - [[Coding conventions]]
 - [[Database structure]]
-- [Security issues and reporting procedure](https://support.chamilo.org/projects/chamilo-18/wiki/Security_issues)
-- [Web services](webservices)
-- [[Password Management]]
-- [[Session expiry time]]
 - [[Extra fields dictionary v1]]
-- [[Quiz features dictionary v1]]
 - [[Import from Moodle]]
+- [[Password Management]]
+- [[Quiz features dictionary v1]]
+- [[Reports dictionary]]
+- [Security issues and reporting procedure](https://support.chamilo.org/projects/chamilo-18/wiki/Security_issues)
+- [[Session expiry time]]
+- [Web services](webservices)
 
 ### Chamilo 2.*
 - [[Technical design decisions]]
@@ -30,7 +31,6 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Code annotation types]]
 - [[Graphical design guide]]
 - [[Internationalization]]
-- [[Reports dictionary]]
 
 ## Extra
 - [[Supported versions]]
