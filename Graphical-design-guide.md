@@ -122,7 +122,8 @@ First: common actions
 |arrow-right-bold|Move something (from one folder to another) or unfold some interface component|
 |magnify-plus-outline|Preview some content|
 |archive-arrow-up|Import some kind of archive/packaged|
-|folder-plus|Add a category|
+|folder-multiple-plus|Create a category|
+|folder-plus|Create a folder|
 |alert|Alert the user of something important/unexpected/undesired|
 |checkbox-marked|Inform of something completed|
 |pencil-off|Crossed pencil to show the inability to edit for the current user|
