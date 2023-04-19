@@ -111,6 +111,7 @@ First: common actions
 |delete|Delete|
 |hammer-wrench|Configure|
 |download|Download|
+|download-box|Download multiple items|
 |upload|Upload|
 |arrow-left-bold-box|Go back one page|
 |account-multiple-plus|Assign groups of users to some resource|
