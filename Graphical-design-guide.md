@@ -9,15 +9,14 @@ Vue is a javascript framework meant to simplify the building of reactive interfa
 
 Vue is great to have the page work as semi-independent blocks of information. With Vue, we expect load times for many elements in Chamilo to be considerably reduced, as the whole page will not be reloaded after each action when the action only affect a piece of the page.
 
-## Vuetify and Quasar
+## Primevue, Vuetify and Quasar
 
-Vuetify is a "components library" on top of Vue, that provides advanced interface components that can be re-used and extended through our interface.
-Because at this time Vuetify is not entirely ready for Vue version 3 (which we are using), we rely on a "patch" solution : another components library called Quasar. We should move away from Quasar in the future, but due to the immediate need, we decided to use it temporarily and we're very greatful for the Quasar developers who allow us to do that.
-We technically and temporarily also use PrimeVue, which provides yet another library of components, but this should soon go away.
+Primevue, Vuetify and Quasar are "components libraries" on top of Vue, that provide advanced interface components that can be re-used and extended through our interface.
+After some hesitation (so there might remain some traces of the others in the code) we are focusing on using Primevue.
 
 ## Tailwind
 
-Where Vuetify and Quasar offer mechanisms to improve the management of styles through default CSS packages, Tailwind is really an advanced CSS management library that allows us to mix and match pieces of CSS into a logical (although initially very confusing) structure.
+Where Primevue offers mechanisms to improve the management of styles through default CSS packages, Tailwind is really an advanced CSS management library that allows us to mix and match pieces of CSS into a logical (although initially very confusing) structure.
 
 Tailwind reduces the amount of CSS you have to write and, as such, makes it more maintainable. With Tailwind, you will practically never see pure CSS in your HTML. Each CSS style piece is named in a structured (and kind of magical) way and you only call these pieces from your HTML (or in our case, from our Vuetify components, most of the time).
 
@@ -49,7 +48,7 @@ These additional styles can include pure CSS, as this is where we will customize
 
 If you want to modify styles in a development context (and until we provide a better mechanism), edit `/assets/css/app.scss`, then run `yarn run encore dev` to regenerate `app.css`, reload your browser page and... voilà!
 
-### Vuetify
+### Primevue/Vuetify
 
 Vuetify is not "compiled" by any process on the server. Vue will detect and manage the elements declared by Vuetify, and Vuetify is simply made available through a few lines in `webpack.config.js`. To use Vuetify (or Quasar), simply use the Vuetify (or Quasar) components inside your `.vue` files.
 
