@@ -18,7 +18,7 @@ The answer boils down to the fact that we want Chamilo 2.0 (or later versions) t
 
 ## Settings migration
 
-Most settings were moved from app/config/configuration.php to the settings_current table through migration. To help understanding the migration process, we added this page with details of the process: [[Settings_migration_from_1_to_2]].
+Most settings were moved from app/config/configuration.php to the settings_current table through migration. To help understanding the migration process, we added this page with details of the process: [[Settings migration from 1 to 2]].
 
 # Files management
 
