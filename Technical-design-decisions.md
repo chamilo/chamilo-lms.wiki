@@ -16,6 +16,10 @@ However, that implementation was not completed, in that we didn't get rid of the
 If we wanted to use a new field as "unique id", why would we call it "iid" instead of "uid"?
 The answer boils down to the fact that we want Chamilo 2.0 (or later versions) to support many database systems, and that UID is a [reserved keyword for Oracle](https://docs.oracle.com/cd/B19306_01/appdev.102/b14354/appb.htm).
 
+## Settings migration
+
+Most settings were moved from app/config/configuration.php to the settings_current table through migration. To help understanding the migration process, we added this page with details of the process: [[Settings_migration_from_1_to_2]].
+
 # Files management
 
 ## Files structure
