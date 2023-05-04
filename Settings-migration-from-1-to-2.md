@@ -87,40 +87,40 @@ security.security_x_content_type_options | Security | The only valid value for t
 security.security_referrer_policy | Security | Referrer Policy is a new header that allows a site to control
 security.security_block_inactive_users_immediately | Security | Add another layer of security by checking if the user is disabled
 security.security_session_cookie_samesite_none | Security | Enable samesite:None parameter for session cookie.
-course.view_grid_courses | Course | 
-course.show_simple_session_info | Course | 
-course.my_courses_show_courses_in_user_language_only | Course | 
-course.allow_public_course_with_no_terms_conditions | Course | 
-course.show_all_sessions_on_my_course_page | Course | 
-course.disabled_edit_session_coaches_course_editing_course | Course | 
-course.allow_base_course_category | Course | 
-course.hide_course_sidebar | Course | 
-course.allow_course_extra_field_in_catalog | Course | 
-course.multiple_access_url_show_shared_course_marker | Course | 
-course.course_category_code_to_use_as_model | Course | 
-course.enable_unsubscribe_button_on_my_course_page | Course | 
-course.course_creation_donate_message_show | Course | 
-course.course_creation_donate_link | Course | 
-course.courses_list_session_title_link | Course | 
-course.hide_course_rating | Course | 
-course.course_log_hide_columns | Course | 
-course.course_student_info | Course | 
-course.course_catalog_settings | Course | 
-course.resource_sequence_show_dependency_in_course_intro | Course | 
-course.block_registered_users_access_to_open_course_contents | Course | 
-course.course_catalog_display_in_home | Course | 
-course.course_creation_form_set_course_category_mandatory | Course | 
-course.course_creation_form_hide_course_code | Course | 
-course.course_about_teacher_name_hide | Course | 
-course.course_visibility_change_only_admin | Course | 
-course.catalog_hide_public_link | Course | 
-course.course_log_default_extra_fields | Course | 
-course.show_courses_in_catalogue | Course | 
-course.courses_catalogue_show_only_category | Course | 
-course.course_creation_by_teacher_extra_fields_to_show | Course | 
-course.course_creation_form_set_extra_fields_mandatory | Course | 
-course.course_configuration_tool_extra_fields_to_show_and_edit | Course | 
-course.course_creation_user_course_extra_field_relation_to_prefill | Course | 
+course.view_grid_courses | Course | New grid view the list of courses
+course.show_simple_session_info | Course | Show less session information in course list
+course.my_courses_show_courses_in_user_language_only | Course |  When using the my-courses list filter by category, set this option to true to only show courses in the user's configured language
+course.allow_public_course_with_no_terms_conditions | Course | Allow public courses access with no terms and conditions validation.
+course.show_all_sessions_on_my_course_page | Course | Show all sessions (old, current, future) in my course page
+course.disabled_edit_session_coaches_course_editing_course | Course | Disable the option to set course coach in session when editing course
+course.allow_base_course_category | Course | Show base course categories in portal children
+course.hide_course_sidebar | Course | Hide course sidebar
+course.allow_course_extra_field_in_catalog | Course | Course catalog show extra fields (visible and filtered)
+course.multiple_access_url_show_shared_course_marker | Course | Shows a marker if the course was shared in other portals.
+course.course_category_code_to_use_as_model | Course | All courses with category MY_CATEGORY will be used as course templates
+course.enable_unsubscribe_button_on_my_course_page | Course | Show unsubscribe buttons on page "My courses"
+course.course_creation_donate_message_show | Course | Show a donation suggestion message on the course creation page
+course.course_creation_donate_link | Course | Show a donation suggestion message on the course creation page
+course.courses_list_session_title_link | Course | Manage the links to Session Index page: 1 = Default. Works as it is now (default is to link to the special session page), 0 = No link (hide session title), 2 = Link to the course if there is only one course, 3 = Session link will make course list foldable, 4 = No link (only session title)
+course.hide_course_rating | Course | Hide rating elements in pages ("Courses catalog" & "Most Popular courses")
+course.course_log_hide_columns | Course | Course log - Default columns to hide
+course.course_student_info | Course | Show student progress in My courses page
+course.course_catalog_settings | Course |  Course catalog links behaviour.
+course.resource_sequence_show_dependency_in_course_intro | Course | Allows to show the sequence graphic in the course intro
+course.block_registered_users_access_to_open_course_contents | Course | Security: block direct access from logged in users to contents in OPEN (but not public) courses. Set to true to block
+course.course_catalog_display_in_home | Course | Display the course catalog in home page
+course.course_creation_form_set_course_category_mandatory | Course | Configuration setting to make required course category in course creation form.
+course.course_creation_form_hide_course_code | Course | Configuration setting to disable course code field in course creation form.
+course.course_about_teacher_name_hide | Course | Option to hide the teachers info on courses about info page.
+course.course_visibility_change_only_admin | Course | Disable the possibility for teachers to edit course visibility
+course.catalog_hide_public_link | Course | Hides the link to the course catalog in the menu when the catalog is public.
+course.course_log_default_extra_fields | Course | Course log - User extra fields to show as columns for default
+course.show_courses_in_catalogue | Course | Only courses with this option will be visible in catalogue
+course.courses_catalogue_show_only_category | Course | Allows defining one or several categories of courses that will be visible in the course catalog
+course.course_creation_by_teacher_extra_fields_to_show | Course | Course extra fields to be presented on main/create_course/add_course.php
+course.course_creation_form_set_extra_fields_mandatory | Course | Configuration setting to make some extra field required in course creation form.
+course.course_configuration_tool_extra_fields_to_show_and_edit | Course | Course extra fields to be presented on course settings
+course.course_creation_user_course_extra_field_relation_to_prefill | Course |  Relation to prefill course extra field with user extra field on course creacion on main/create_course/add_course.php and main/admin/course_add.php
 language.show_language_selector_in_menu | Language | 
 language.language_flags_by_country | Language | 
 language.allow_course_multiple_languages | Language | 
