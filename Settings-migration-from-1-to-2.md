@@ -169,41 +169,41 @@ platform.allow_working_time_edition | Platform | Allow add/remove working time i
 platform.ticket_project_user_roles | Platform | Allow ticket projects to be access by specific chamilo roles
 platform.disable_user_conditions_sender_id | Platform | Sets the sender id when using the script tests/scripts/disable_user_conditions.php
 platform.portfolio_advanced_sharing | Platform | Allow advanced selection of who can view the posts and comments
-profile.linkedin_organization_id | Profile | 
-profile.career_diagram_disclaimer | Profile | 
-profile.career_diagram_legend | Profile | 
-profile.allow_career_diagram | Profile | 
-profile.hide_username_with_complete_name | Profile | 
-profile.disable_change_user_visibility_for_public_courses | Profile | 
-profile.my_space_users_items_per_page | Profile | 
-profile.add_user_course_information_in_mailto | Profile | 
-profile.pass_reminder_custom_link | Profile | 
-profile.registration_add_helptext_for_2_names | Profile | 
-profile.disable_gdpr | Profile | 
-profile.data_protection_officer_name | Profile | 
-profile.data_protection_officer_role | Profile | 
-profile.data_protection_officer_email | Profile | 
-profile.hide_user_field_from_list | Profile | 
-profile.allow_fields_inscription | Profile | 
-profile.send_notification_when_user_added | Profile | 
-profile.show_conditions_to_user | Profile | 
-profile.allow_teachers_to_classes | Profile | 
-profile.profile_fields_visibility | Profile | 
-profile.user_import_settings | Profile | 
-profile.user_search_on_extra_fields | Profile | 
+profile.linkedin_organization_id | Profile | Set the LinkedIn organization id BT#17468
+profile.career_diagram_disclaimer | Profile | If true then a variable will be called get_lang('CareerDiagramDisclaimer') and printed below a diagram
+profile.career_diagram_legend | Profile | Add a career legend below the diagram, a variable will be called get_lang('CareerDiagramLegend') and printed below a diagram
+profile.allow_career_diagram | Profile | Allow career diagram
+profile.hide_username_with_complete_name | Profile | Hide the username when showing the complete name for a user
+profile.disable_change_user_visibility_for_public_courses | Profile | Disable change user visibility tool icon
+profile.my_space_users_items_per_page | Profile | Default items per page in main/mySpace/users.php
+profile.add_user_course_information_in_mailto | Profile | Add subject and body in the mailto: footer
+profile.pass_reminder_custom_link | Profile | Use this link as the "Forgot password?" link instead of the default. This setting should be transformed into a hook for plugins at a later time
+profile.registration_add_helptext_for_2_names | Profile | Add help text to put 2 names in registration form
+profile.disable_gdpr | Profile | GDPR: European's General Data Protection Rules activation option. Set to true to disable the new personal data page inside the social network menu
+profile.data_protection_officer_name | Profile | Name of the person or organization that is responsible for the treatment of personal info
+profile.data_protection_officer_role | Profile | A description of the role of the DP Officer in this context
+profile.data_protection_officer_email | Profile | An e-mail address where to contact the data protection officer for queries
+profile.hide_user_field_from_list | Profile | Hide fields in the main/user/user.php page
+profile.allow_fields_inscription | Profile | Only shows the fields in this list
+profile.send_notification_when_user_added | Profile | Send email notification to admin when a user is created
+profile.show_conditions_to_user | Profile | Show multiple conditions to user during sign up process
+profile.allow_teachers_to_classes | Profile | Teachers can CRUD classes
+profile.profile_fields_visibility | Profile | Fields visibility in the profile user page
+profile.user_import_settings | Profile | This option sets default parameters in the main/admin/user_import.php
+profile.user_search_on_extra_fields | Profile | Search user by extra field in the user list
 profile.allow_career_users | Profile | 
-profile.required_extra_fields_in_inscription | Profile | 
-profile.community_managers_user_list | Profile | 
-profile.allow_social_map_fields | Profile | 
-admin.user_status_option_only_for_admin_enabled | Admin | 
-admin.show_link_request_hrm_user | Admin | 
-admin.max_anonymous_users | Admin | 
-admin.send_inscription_notification_to_general_admin_only | Admin | 
-admin.plugin_redirection_enabled | Admin | 
-admin.usergroup_do_not_unsubscribe_users_from_course_nor_session_on_user_unsubscribe | Admin | 
-admin.usergroup_do_not_unsubscribe_users_from_course_on_course_unsubscribe | Admin | 
-admin.usergroup_do_not_unsubscribe_users_from_session_on_session_unsubscribe | Admin | 
-admin.drh_allow_access_to_all_students | Admin | 
+profile.required_extra_fields_in_inscription | Profile | Set extra fields as required in the inscription.php page
+profile.community_managers_user_list | Profile | Community manager users
+profile.allow_social_map_fields | Profile | Allow to show users in a map, users need to have a coordinates extra field BT#15176
+admin.user_status_option_only_for_admin_enabled | Admin | Enables to hide user status when option is true visible only for admins
+admin.show_link_request_hrm_user | Admin | Allow show link to request relation between HRM and user
+admin.max_anonymous_users | Admin | Allow multiple anon users see BT#13324
+admin.send_inscription_notification_to_general_admin_only | Admin | Send new user inscription notification only to general admins (table settings_current = emailAdministrator)
+admin.plugin_redirection_enabled | Admin | If you install plugin redirection you need to change to true
+admin.usergroup_do_not_unsubscribe_users_from_course_nor_session_on_user_unsubscribe | Admin | Do not unsubscribe users from session nor course when users are unsubscribe to class
+admin.usergroup_do_not_unsubscribe_users_from_course_on_course_unsubscribe | Admin | Do not unsubscribe users from course when courses are unsubscribe to class
+admin.usergroup_do_not_unsubscribe_users_from_session_on_session_unsubscribe | Admin | Do not unsubscribe users from session when sessions are unsubscribe to class
+admin.drh_allow_access_to_all_students | Admin | Allow DRH user to access all students from reporting
 agenda.personal_agenda_show_all_session_events | Agenda | 
 agenda.allow_agenda_edit_for_hrm | Agenda | 
 agenda.agenda_legend | Agenda | 
