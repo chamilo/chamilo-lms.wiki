@@ -204,63 +204,63 @@ admin.usergroup_do_not_unsubscribe_users_from_course_nor_session_on_user_unsubsc
 admin.usergroup_do_not_unsubscribe_users_from_course_on_course_unsubscribe | Admin | Do not unsubscribe users from course when courses are unsubscribe to class
 admin.usergroup_do_not_unsubscribe_users_from_session_on_session_unsubscribe | Admin | Do not unsubscribe users from session when sessions are unsubscribe to class
 admin.drh_allow_access_to_all_students | Admin | Allow DRH user to access all students from reporting
-agenda.personal_agenda_show_all_session_events | Agenda | 
-agenda.allow_agenda_edit_for_hrm | Agenda | 
-agenda.agenda_legend | Agenda | 
-agenda.agenda_colors | Agenda | 
-agenda.agenda_on_hover_info | Agenda | 
-agenda.personal_calendar_show_sessions_occupation | Agenda | 
-agenda.agenda_collective_invitations | Agenda | 
-agenda.agenda_event_subscriptions | Agenda | 
-agenda.agenda_reminders | Agenda | 
-agenda.agenda_reminders_sender_id | Agenda | 
-agenda.fullcalendar_settings | Agenda | 
-lp.add_all_files_in_lp_export | Learnpath | 
-lp.show_prerequisite_as_blocked | Learnpath | 
-lp.hide_lp_time | Learnpath | 
-lp.lp_category_accordion | Learnpath | 
-lp.lp_view_accordion | Learnpath | 
-lp.disable_js_in_lp_view | Learnpath | 
-lp.allow_teachers_to_access_blocked_lp_by_prerequisite | Learnpath | 
-lp.allow_lp_chamilo_export | Learnpath | 
-lp.hide_accessibility_label_on_lp_item | Learnpath | 
-lp.lp_minimum_time | Learnpath | 
-lp.validate_lp_prerequisite_from_other_session | Learnpath | 
-lp.show_hidden_exercise_added_to_lp | Learnpath | 
-lp.lp_menu_location | Learnpath | 
-lp.lp_score_as_progress_enable | Learnpath | 
-lp.lp_prevents_beforeunload | Learnpath | 
-lp.disable_my_lps_page | Learnpath | 
-lp.scorm_api_username_as_student_id | Learnpath | 
-lp.scorm_api_extrafield_to_use_as_student_id | Learnpath | 
-lp.allow_import_scorm_package_in_course_builder | Learnpath | 
-lp.allow_htaccess_import_from_scorm | Learnpath | 
-lp.allow_session_lp_category | Learnpath | 
-lp.ticket_lp_quiz_info_add | Learnpath | 
-lp.lp_subscription_settings | Learnpath | 
-lp.lp_view_settings | Learnpath | 
-lp.download_files_after_all_lp_finished | Learnpath | 
-lp.allow_lp_subscription_to_usergroups | Learnpath | 
-lp.lp_fixed_encoding | Learnpath | 
-lp.lp_prerequisite_use_last_attempt_only | Learnpath | 
-lp.show_invisible_exercise_in_lp_list | Learnpath | 
-lp.force_edit_exercise_in_lp | Learnpath | 
-lp.student_follow_page_add_LP_subscription_info | Learnpath | 
-lp.lp_show_max_progress_instead_of_average | Learnpath | 
-lp.lp_show_max_progress_or_average_enable_course_level_redefinition | Learnpath | 
-lp.lp_allow_export_to_students | Learnpath | 
-lp.show_invisible_lp_in_course_home | Learnpath | 
-lp.lp_start_and_end_date_visible_in_student_view | Learnpath | 
-lp.scorm_lms_update_sco_status_all_time | Learnpath | 
-lp.scorm_upload_from_cache | Learnpath | 
-lp.lp_prerequisit_on_quiz_unblock_if_max_attempt_reached | Learnpath | 
-lp.student_follow_page_hide_lp_tests_average | Learnpath | 
-lp.student_follow_page_add_LP_acquisition_info | Learnpath | 
-lp.student_follow_page_add_LP_invisible_checkbox | Learnpath | 
+agenda.personal_agenda_show_all_session_events | Agenda | Show all agenda events in personal agenda from all session no matter the visibility
+agenda.allow_agenda_edit_for_hrm | Agenda | Allow edit/delete agenda events for HRM users
+agenda.agenda_legend | Agenda | Shows a legend in the agenda tool
+agenda.agenda_colors | Agenda | Set customs colors to agenda events
+agenda.agenda_on_hover_info | Agenda | Customize on hover agenda view. Show agenda comment and/or description
+agenda.personal_calendar_show_sessions_occupation | Agenda | Display sessions ocuppations in personal agenda
+agenda.agenda_collective_invitations | Agenda | It allows to send invitations to friends for an agenda event
+agenda.agenda_event_subscriptions | Agenda | It allows to other users to subscribe for events
+agenda.agenda_reminders | Agenda | Enable reminders for agenda events
+agenda.agenda_reminders_sender_id | Agenda | Sets the sender ID when using the cron main/cron/agenda_reminders.php to send reminders in course events
+agenda.fullcalendar_settings | Agenda | Extra settings for the agenda (FullCalendar v3)
+lp.add_all_files_in_lp_export | Learnpath | When exporting a LP, all files and folders in the same path of an html will be exported too
+lp.show_prerequisite_as_blocked | Learnpath | Show blocked LPs by prerequisite to students
+lp.hide_lp_time | Learnpath | Hide LP time in reports
+lp.lp_category_accordion | Learnpath | Show view accordion lp_category
+lp.lp_view_accordion | Learnpath | Show view accordion lp_item_view
+lp.disable_js_in_lp_view | Learnpath | Disable jquery, jquery-ui libs added in the learning path view
+lp.allow_teachers_to_access_blocked_lp_by_prerequisite | Learnpath | Allow teachers, drhs and admins to access blocked LP's because a prerequisite
+lp.allow_lp_chamilo_export | Learnpath | Allow LP export to chamilo format (CourseBackup)
+lp.hide_accessibility_label_on_lp_item | Learnpath | Hide LP item prerequisite label in the LP view
+lp.lp_minimum_time | Learnpath | Add a minimum time limit to be in the learning path in order to get the last item completed
+lp.validate_lp_prerequisite_from_other_session | Learnpath | Allow user to enter a LP item if it was validated in another session
+lp.show_hidden_exercise_added_to_lp | Learnpath | Show hidden exercises that were added to a LP in the exercise list
+lp.lp_menu_location | Learnpath | LP view menu location. Options: "left" or "right"
+lp.lp_score_as_progress_enable | Learnpath |  Enable learning paths with only one SCO item to use the score returned by the SCO as an indicator of progress of the whole learning path. Before enabling, make sure you added an LP extra field of type int, called use_score_as_progress
+lp.lp_prevents_beforeunload | Learnpath | Allows prevent to the user before leaving a learning path
+lp.disable_my_lps_page | Learnpath | Disables access to the main/lp/my_list.php page
+lp.scorm_api_username_as_student_id | Learnpath | In Scorm comunication use the username instead of the user_id
+lp.scorm_api_extrafield_to_use_as_student_id | Learnpath | In Scorm comunication use a specific extra field instead of the user_id
+lp.allow_import_scorm_package_in_course_builder | Learnpath | Allow SCORM packages when importing a course
+lp.allow_htaccess_import_from_scorm | Learnpath | Allow .htaccess files in SCORM packages
+lp.allow_session_lp_category | Learnpath | Allow LP category in sessions
+lp.ticket_lp_quiz_info_add | Learnpath | Allow additional data (exercise and learningpath) in the ticket
+lp.lp_subscription_settings | Learnpath | Allow or block user subscriptions to a lp/lp category
+lp.lp_view_settings | Learnpath | LP view custom settings
+lp.download_files_after_all_lp_finished | Learnpath | Show download files button after finishing all LP. Example: ABC is the course code, and 1 and 100 are the doc id
+lp.allow_lp_subscription_to_usergroups | Learnpath | Allow add usergroups to a LP BT#17854
+lp.lp_fixed_encoding | Learnpath | Boost option to ignore encoding check for learning paths
+lp.lp_prerequisite_use_last_attempt_only | Learnpath | Check the prerequisite in lp of a quiz to use only the last score in the attempts
+lp.show_invisible_exercise_in_lp_list | Learnpath | Show invisible exercise in LP list
+lp.force_edit_exercise_in_lp | Learnpath | If true exercises added in LP can be modified
+lp.student_follow_page_add_LP_subscription_info | Learnpath | Add column "Unlocked" in student LPs table to display info about a lp subscription
+lp.lp_show_max_progress_instead_of_average | Learnpath | Show the best progress instead of averages in reporting of learnpaths
+lp.lp_show_max_progress_or_average_enable_course_level_redefinition | Learnpath | Enable redefinition of the setting to show the best progress instead of averages in reporting of learnpaths at a course level
+lp.lp_allow_export_to_students | Learnpath | Allow export learning paths to students
+lp.show_invisible_lp_in_course_home | Learnpath | Show invisible LP in the course home for students. BT#17744
+lp.lp_start_and_end_date_visible_in_student_view | Learnpath | Show start/end date in LP list for students
+lp.scorm_lms_update_sco_status_all_time | Learnpath | LMS will try to update SCO status every time the status is not sent by the SCO
+lp.scorm_upload_from_cache | Learnpath | Enable upload of large SCORM files from FTP by uploading them to app/cache/ and showing them in the SCORM upload form
+lp.lp_prerequisit_on_quiz_unblock_if_max_attempt_reached | Learnpath | Allow learnpath prerequisite on quiz to unblock if maximum attempt is reached
+lp.student_follow_page_hide_lp_tests_average | Learnpath | Hides the icon of percentage in "Average of tests in Learning Paths" indication on a student tracking
+lp.student_follow_page_add_LP_acquisition_info | Learnpath | Add column "Acquisition" in student LPs table to display info about a lo adquisition
+lp.student_follow_page_add_LP_invisible_checkbox | Learnpath | Prepend a column in student LPs table to display a checkbox to select the LP category and its LPs
 lp.student_follow_page_include_not_subscribed_lp_students | Learnpath | 
-lp.my_progress_course_tools_order | Learnpath | 
-lp.lp_enable_flow | Learnpath | 
-lp.lp_item_prerequisite_dates | Learnpath | 
+lp.my_progress_course_tools_order | Learnpath | Show the LP not marked as invisible by teacher in tracking page
+lp.lp_enable_flow | Learnpath | Add navigation to the next or previous lp without going to the list
+lp.lp_item_prerequisite_dates | Learnpath | It adds option to define prerequisites with start and end dates for learnpath items
 gradebook.gradebook_enable_best_score | Gradebook | 
 gradebook.gradebook_hide_graph | Gradebook | 
 gradebook.gradebook_hide_pdf_report_button | Gradebook | 
