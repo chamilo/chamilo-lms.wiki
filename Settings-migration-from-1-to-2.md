@@ -121,55 +121,54 @@ course.course_creation_by_teacher_extra_fields_to_show | Course | Course extra f
 course.course_creation_form_set_extra_fields_mandatory | Course | Configuration setting to make some extra field required in course creation form.
 course.course_configuration_tool_extra_fields_to_show_and_edit | Course | Course extra fields to be presented on course settings
 course.course_creation_user_course_extra_field_relation_to_prefill | Course |  Relation to prefill course extra field with user extra field on course creacion on main/create_course/add_course.php and main/admin/course_add.php
-language.show_language_selector_in_menu | Language | 
-language.language_flags_by_country | Language | 
-language.allow_course_multiple_languages | Language | 
-language.template_activate_language_filter | Language | 
-platform.table_row_list | Platform | 
-platform.video_features | Platform | 
-platform.proxy_settings | Platform | 
-platform.theme_fallback | Platform | 
-platform.unoconv_binaries | Platform | 
-platform.packager | Platform | 
-platform.sync_db_with_schema | Platform | 
-platform.hide_main_navigation_menu | Platform | 
-platform.pdf_img_dpi | Platform | 
-platform.tracking_skip_generic_data | Platform | 
-platform.hide_complete_name_in_whoisonline | Platform | 
-platform.table_default_row | Platform | 
-platform.allow_double_validation_in_registration | Platform | 
-platform.block_my_progress_page | Platform | 
-platform.generate_random_login | Platform | 
-platform.timepicker_increment | Platform | 
-platform.allow_portfolio_tool | Platform | 
-platform.session_stored_in_db_as_backup | Platform | 
-platform.memcache_server | Platform | 
-platform.session_stored_after_n_times | Platform | 
-platform.default_template | Platform | 
-platform.aspell_bin | Platform | 
-platform.aspell_opts | Platform | 
-platform.aspell_temp_dir | Platform | 
-platform.webservice_return_user_field | Platform | 
-platform.multiple_url_hide_disabled_settings | Platform | 
-platform.login_max_attempt_before_blocking_account | Platform | 
-platform.force_renew_password_at_first_login | Platform | 
-platform.hide_breadcrumb_if_not_allowed | Platform | 
-platform.extldap_config | Platform | 
-platform.update_student_expiration_x_date | Platform | 
-platform.user_status_show_options_enabled | Platform | 
-platform.user_status_show_option | Platform | 
-platform.user_number_of_days_for_default_expiration_date_per_role | Platform | 
-platform.user_edition_extra_field_to_check | Platform | 
-platform.user_hide_never_expire_option | Platform | 
-platform.platform_logo_url | Platform | 
-platform.use_career_external_id_as_identifier_in_diagrams | Platform | 
-platform.disable_webservices | Platform | 
-platform.webservice_enable_adminonly_api | Platform | 
-platform.plugin_settings | Platform | 
-platform.allow_working_time_edition | Platform | 
-platform.ticket_project_user_roles | Platform | 
-platform.disable_user_conditions_sender_id | Platform | 
-platform.portfolio_advanced_sharing | Platform | 
+language.show_language_selector_in_menu | Language | Show language selector in main menu an update the language in the user's profile.
+language.language_flags_by_country | Language | Show languages flags by country in the language switcher.
+language.allow_course_multiple_languages | Language | Allow multiple languages to a course
+language.template_activate_language_filter | Language | Enable filter by language for system and courses templates
+platform.table_row_list | Platform | Changes the row list when using jqgrid/sortable tables
+platform.video_features | Platform | Enable speed controller in video player
+platform.proxy_settings | Platform | Proxy settings for access external services
+platform.theme_fallback | Platform | If the database is down this css style will be used to show the errors.
+platform.packager | Platform | Chamilo is installed/downloaded. Packagers can change this to reflect their packaging method. The default value is 'chamilo'
+platform.sync_db_with_schema | Platform | Allows syncing the database with the current entity schema
+platform.hide_main_navigation_menu | Platform | Hide main navigation menu (left column in userportal)
+platform.pdf_img_dpi | Platform | PDF image dpi value. Default value 96
+platform.tracking_skip_generic_data | Platform | If the MySpace page takes too long to load, you might want to remove the processing of generic statistics for the user. In this case set the following to true.
+platform.hide_complete_name_in_whoisonline | Platform | Hide complete name in who is online page
+platform.table_default_row | Platform | Default selected row in jqgrid/sortable tables
+platform.allow_double_validation_in_registration | Platform | Allow double validation in registration page
+platform.block_my_progress_page | Platform | Block access to any user to "my progress" page
+platform.generate_random_login | Platform | Generate random login when importing users
+platform.timepicker_increment | Platform | Allows to add increment in minutes to the date range component timepicker, example: 5,10,30 minutes
+platform.allow_portfolio_tool | Platform | Save some tool titles with HTML editor
+platform.session_stored_in_db_as_backup | Platform | This requires memcache or memcached and the php5-memcache module to be setup
+platform.memcache_server | Platform | Define the different memcache servers available
+platform.session_stored_after_n_times | Platform | Define the frequency to which the data must be stored in the database
+platform.default_template | Platform | The default template that will be use in the system.
+platform.aspell_bin | Platform | Aspell Settings
+platform.aspell_opts | Platform | Aspell Settings
+platform.aspell_temp_dir | Platform | Aspell Settings
+platform.webservice_return_user_field | Platform | Ask REST webservices (v2.php) to return another identifier for fields related to user ID.
+platform.multiple_url_hide_disabled_settings | Platform | Set to true to hide settings completely in a sub-URL if the setting is disabled 
+platform.login_max_attempt_before_blocking_account | Platform | Block a user account if there are multiple failed login attempts
+platform.force_renew_password_at_first_login | Platform | Ask user to renew password at first login.
+platform.hide_breadcrumb_if_not_allowed | Platform | If the user is blocked with not allowed (red message), then the breadcrumb is hidden.
+platform.extldap_config | Platform | Overwrites the app/config/auth.conf.php settings
+platform.update_student_expiration_x_date | Platform | Update user expiration in x days or months when login the first time
+platform.user_status_show_options_enabled | Platform |  Enables to define which user status to show when option is true from 'user_status_show_option'
+platform.user_status_show_option | Platform | The user status is hidden when is false
+platform.user_number_of_days_for_default_expiration_date_per_role | Platform | Set the default expiration date when a user is created by role and days
+platform.user_edition_extra_field_to_check | Platform | User extra fields to be check on user edition to generate a specific process if it was modified
+platform.user_hide_never_expire_option | Platform | Hides the option "Never expire" for expiration date in add/edit user page
+platform.platform_logo_url | Platform | Replace the Chamilo logo URL.
+platform.use_career_external_id_as_identifier_in_diagrams | Platform |  Allows the use of the external id instead of the internal id.
+platform.disable_webservices | Platform | Disable webservices.
+platform.webservice_enable_adminonly_api | Platform | Disable webservices.
+platform.plugin_settings | Platform | Disables the following BBB plugin settings in the plugin form and use them in priority.
+platform.allow_working_time_edition | Platform | Allow add/remove working time in reporting page
+platform.ticket_project_user_roles | Platform | Allow ticket projects to be access by specific chamilo roles
+platform.disable_user_conditions_sender_id | Platform | Sets the sender id when using the script tests/scripts/disable_user_conditions.php
+platform.portfolio_advanced_sharing | Platform | Allow advanced selection of who can view the posts and comments
 profile.linkedin_organization_id | Profile | 
 profile.career_diagram_disclaimer | Profile | 
 profile.career_diagram_legend | Profile | 
