@@ -74,19 +74,19 @@ session.email_template_subscription_to_session_confirmation_username | Session |
 session.email_template_subscription_to_session_confirmation_lost_password | Session | Add the "remember password" link to the "subscription to session" confirmation email
 session.session_creation_user_course_extra_field_relation_to_prefill | Session | Relation to prefill session extra field with user extra field on session creation on main/session/session_add.php
 session.session_creation_form_set_extra_fields_mandatory | Session | Configuration setting to make some extra field required in session creation form on main/session/session_add.php.
-security.allow_online_users_by_status | Security | 
-security.password_requirements | Security | 
-security.security_strict_transport | Security | 
-security.security_content_policy | Security | 
-security.security_content_policy_report_only | Security | 
-security.security_public_key_pins | Security | 
-security.security_public_key_pins_report_only | Security | 
-security.security_x_frame_options | Security | 
-security.security_xss_protection | Security | 
-security.security_x_content_type_options | Security | 
-security.security_referrer_policy | Security | 
-security.security_block_inactive_users_immediately | Security | 
-security.security_session_cookie_samesite_none | Security |
+security.allow_online_users_by_status | Security | Allow online users by user profile : 1 = COURSEMANAGER (teacher), 5 = STUDENT, 11 = PLATFORM_ADMIN Example: The online users will be available only for teachers and students.
+security.password_requirements | Security | For this configuration to be taken into account you need to set define('CHECK_PASS_EASY_TO_FIND', true); in app/config/profile.conf.php
+security.security_strict_transport | Security | "strict-transport-security: max-age=31536000; includeSubDomains"
+security.security_content_policy | Security | You can prevent JavaScript from executing from external sources
+security.security_content_policy_report_only | Security | Content Security Policy
+security.security_public_key_pins | Security | HTTP Public Key Pinning protects your site from MiTM attacks using rogue
+security.security_public_key_pins_report_only | Security | HTTP Public Key Pinning protects your site from MiTM attacks
+security.security_x_frame_options | Security |  Recommended (strict) value for this setting, if enabled: "SAMEORIGIN".
+security.security_xss_protection | Security | Recommended value "1; mode=block".
+security.security_x_content_type_options | Security | The only valid value for this header is "nosniff".
+security.security_referrer_policy | Security | Referrer Policy is a new header that allows a site to control
+security.security_block_inactive_users_immediately | Security | Add another layer of security by checking if the user is disabled
+security.security_session_cookie_samesite_none | Security | Enable samesite:None parameter for session cookie.
 course.view_grid_courses | Course | 
 course.show_simple_session_info | Course | 
 course.my_courses_show_courses_in_user_language_only | Course | 
