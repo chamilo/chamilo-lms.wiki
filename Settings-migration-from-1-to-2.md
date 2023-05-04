@@ -37,43 +37,43 @@ Settings moved in the Database
 
 Setting in the database v2 | Category | Description  
 ------------- | --------------- | ---------------
-session.allow_redirect_to_session_after_inscription_about | Session | 
-session.remove_session_url | Session | 
-session.session_list_show_count_users | Session | 
-session.session_admins_access_all_content | Session | 
-session.session_admins_edit_courses_content | Session | 
-session.limit_session_admin_list_users | Session | 
-session.hide_search_form_in_session_list | Session | 
-session.allow_delete_user_for_session_admin | Session | 
-session.allow_disable_user_for_session_admin | Session | 
-session.session_multiple_subscription_students_list_avoid_emptying | Session | 
-session.hide_reporting_session_list | Session | 
-session.allow_session_admin_read_careers | Session | 
-session.session_list_order | Session | 
-session.allow_user_session_collapsable | Session | 
-session.allow_session_admin_login_as_teacher | Session | 
-session.catalog_course_subscription_in_user_s_session | Session | 
-session.default_session_list_view | Session | 
-session.session_automatic_creation_user_id | Session | 
-session.user_s_session_duration | Session | 
-session.my_courses_session_order | Session | 
-session.session_courses_read_only_mode | Session | 
-session.session_import_settings | Session | 
-session.catalog_settings | Session | 
+session.allow_redirect_to_session_after_inscription_about | Session | Allows to redirect to the session after the inscription in session about
+session.remove_session_url | Session | Hide session link of course_block on index/userporta
+session.session_list_show_count_users | Session | Show number of users in session list
+session.session_admins_access_all_content | Session | Session admin access to all course content
+session.session_admins_edit_courses_content | Session | Session admin allowed to edit all courses content
+session.limit_session_admin_list_users | Session | Limits that a session admin has access to list users
+session.hide_search_form_in_session_list | Session | Hide search form in session list
+session.allow_delete_user_for_session_admin | Session | Allow delete user for session admin
+session.allow_disable_user_for_session_admin | Session | Allow enable/disable user accounts for session admin
+session.session_multiple_subscription_students_list_avoid_emptying | Session | Empty the session student list when subscribing multiple users
+session.hide_reporting_session_list | Session | Hide the session list in Reporting tool. Useful when a course has too many sessions
+session.allow_session_admin_read_careers | Session | Allow session admin to read careers
+session.session_list_order | Session | Order sessions
+session.allow_user_session_collapsable | Session | Create a new session extra field called "collapsed" 
+session.allow_session_admin_login_as_teacher | Session | Allow to session admins login as teachers
+session.catalog_course_subscription_in_user_s_session | Session | User subscription to a session rather than to a base course. User session is created at first subscription
+session.default_session_list_view | Session | Set the default tab in the admin session list. Values: all, close, active, custom
+session.session_automatic_creation_user_id | Session | id of the admin to attach user session
+session.user_s_session_duration | Session | user session duration in days - after the session end date, more subscriptions are prevented
+session.my_courses_session_order | Session | My courses session order. Possible field values: "start_date", "end_date", "name" Order values: "asc" or "desc"
+session.session_courses_read_only_mode | Session | Allow set courses in session in read-only mode
+session.session_import_settings | Session | This option sets default parameters in the main/session/session_import.php
+session.catalog_settings | Session | Catalog search settings visibility
 session.allow_session_status | Session | 
-session.tracking_columns | Session | 
-session.my_progress_session_show_all_courses | Session | 
-session.assignment_base_course_teacher_access_to_all_session | Session | 
-session.allow_session_admin_extra_access | Session | 
-session.hide_session_graph_in_my_progress | Session | 
-session.show_users_in_active_sessions_in_tracking | Session | 
-session.session_coach_access_after_duration_end | Session | 
-session.session_course_users_subscription_limited_to_session_users | Session | 
-session.session_classes_tab_disable | Session | 
-session.email_template_subscription_to_session_confirmation_username | Session | 
-session.email_template_subscription_to_session_confirmation_lost_password | Session | 
-session.session_creation_user_course_extra_field_relation_to_prefill | Session | 
-session.session_creation_form_set_extra_fields_mandatory | Session | 
+session.tracking_columns | Session | Customize course session tracking columns
+session.my_progress_session_show_all_courses | Session | Allow show all details of each course in session when clicking on session details
+session.assignment_base_course_teacher_access_to_all_session | Session | Show all student publications (from course and from all sessions) in the work/pending.php page if true
+session.allow_session_admin_extra_access | Session | Allow session admin access to main/admin/user_update_import.php and main/admin/user_export.php
+session.hide_session_graph_in_my_progress | Session | Hides the session graph in the main/auth/my_progress.php page.
+session.show_users_in_active_sessions_in_tracking | Session | Shows only users from active sessions in tracking.
+session.session_coach_access_after_duration_end | Session | Make sessions by duration always accessible to coaches
+session.session_course_users_subscription_limited_to_session_users | Session | Restrict the list of students to subscribe in the course session
+session.session_classes_tab_disable | Session | Disable tab to add classes in course session for non-admins
+session.email_template_subscription_to_session_confirmation_username | Session | Add the username value to the "subscription to session" confirmation email
+session.email_template_subscription_to_session_confirmation_lost_password | Session | Add the "remember password" link to the "subscription to session" confirmation email
+session.session_creation_user_course_extra_field_relation_to_prefill | Session | Relation to prefill session extra field with user extra field on session creation on main/session/session_add.php
+session.session_creation_form_set_extra_fields_mandatory | Session | Configuration setting to make some extra field required in session creation form on main/session/session_add.php.
 security.allow_online_users_by_status | Security | 
 security.password_requirements | Security | 
 security.security_strict_transport | Security | 
