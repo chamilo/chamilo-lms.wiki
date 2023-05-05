@@ -233,6 +233,9 @@ admin.max_anonymous_users | Allow multiple anon users see BT#13324
 admin.send_inscription_notification_to_general_admin_only | Send new user inscription notification only to general admins (table settings_current = emailAdministrator)
 admin.plugin_redirection_enabled | If you install plugin redirection you need to change to true
 admin.drh_allow_access_to_all_students | Allow DRH user to access all students from reporting
+admin.usergroup_do_not_unsubscribe_users_from_course_nor_session_on_user_unsubscribe | Do not unsubscribe users from session nor course when users are unsubscribe to class
+admin.usergroup_do_not_unsubscribe_users_from_course_on_course_unsubscribe | Do not unsubscribe users from course when courses are unsubscribe to class
+admin.usergroup_do_not_unsubscribe_users_from_session_on_session_unsubscribe | Do not unsubscribe users from session when sessions are unsubscribe to class
 
 **Category: Agenda**
 
