@@ -377,62 +377,62 @@ survey.hide_survey_edition | Survey | Hide survey edition tools for all or some 
 survey.survey_additional_teacher_modify_actions | Survey | Allow add additional actions (as links) in survey list for teachers. e.g. ['myplugin' => ['MyPlugin', 'urlGeneratorCallback']]
 survey.allow_survey_tool_in_lp | Survey | Allow survey tool in learnpath
 survey.show_surveys_base_in_sessions | Survey | Show surveys from main course in all course sessions
-document.send_notification_when_document_added | Document | 
-document.thematic_pdf_orientation | Document | 
-document.certificate_pdf_orientation | Document | 
-document.allow_general_certificate | Document | 
-document.group_document_access | Document | 
-document.group_category_document_access | Document | 
-document.allow_compilatio_tool | Document | 
-document.compilatio_tool | Document | 
-document.documents_hide_download_icon | Document | 
-document.enable_x_sendfile_headers | Document | 
-document.documents_custom_cloud_link_list | Document | 
-announcement.disable_delete_all_announcements | Announcement | 
-announcement.admin_chamilo_announcements_disable | Announcement | 
-announcement.disable_announcement_attachment | Announcement | 
-announcement.allow_scheduled_announcements | Announcement | 
-announcement.hide_announcement_sent_to_users_info | Announcement | 
-announcement.send_all_emails_to | Announcement | 
-announcement.allow_careers_in_global_announcements | Announcement | 
-announcement.announcements_hide_send_to_hrm_users | Announcement | 
-announcement.allow_coach_to_edit_announcements | Announcement | 
-announcement.course_announcement_scheduled_by_date | Announcement | 
-skill.allow_private_skills | Skill | 
-skill.allow_teacher_access_student_skills | Skill | 
-skill.skills_teachers_can_assign_skills | Skill | 
-skill.hide_skill_levels | Skill | 
-skill.table_of_hierarchical_skill_presentation | Skill | 
-skill.skill_levels_names | Skill | 
-skill.allow_skill_rel_items | Skill | 
-mail.update_users_email_to_dummy_except_admins | Mail | 
-mail.hosting_total_size_limit | Mail | 
-mail.mail_header_style | Mail | 
-mail.mail_content_style | Mail | 
-mail.allow_email_editor_for_anonymous | Mail | 
-mail.messages_hide_mail_content | Mail | 
-mail.send_inscription_msg_to_inbox | Mail | 
-mail.send_two_inscription_confirmation_mail | Mail | 
-mail.show_user_email_in_notification | Mail | 
-mail.send_notification_score_in_percentage | Mail | 
-mail.mail_template_system | Mail | 
-mail.cron_notification_mails | Mail | 
-mail.cron_notification_help_desk | Mail | 
-mail.notifications_extended_footer_message | Mail | 
-work.block_student_publication_edition | Student publication | 
-work.block_student_publication_add_documents | Student publication | 
-work.block_student_publication_score_edition | Student publication | 
-work.allow_only_one_student_publication_per_user | Student publication | 
-work.allow_my_student_publication_page | Student publication | 
-work.assignment_prevent_duplicate_upload | Student publication | 
-work.considered_working_time | Student publication | 
-work.force_download_doc_before_upload_work | Student publication | 
-work.allow_redirect_to_main_page_after_work_upload | Student publication | 
-work.my_courses_show_pending_work | Student publication | 
-wiki.wiki_categories_enabled | Wiki | 
-wiki.wiki_html_strict_filtering | Wiki | 
-certificate.hide_my_certificate_link | Certificate | 
-certificate.add_certificate_pdf_footer | Certificate | 
-attendance.enable_sign_attendance_sheet | Attendance | 
-attendance.attendance_calendar_set_duration | Attendance | 
-attendance.attendance_allow_comments | Attendance | 
+document.send_notification_when_document_added | Document | Send email notification to course members when document is added BT#13964
+document.thematic_pdf_orientation | Document | Allow change the orientation when export a (course progress) thematic to pdf. Portrait or landscape
+document.certificate_pdf_orientation | Document | Certification pdf export orientation
+document.allow_general_certificate | Document | Allow general certificate
+document.group_document_access | Document | Allow sharing options for the documents inside a group
+document.group_category_document_access | Document | Allow sharing options for the documents inside a group category
+document.allow_compilatio_tool | Document | Allow compilatio plagiarism prevention tool
+document.compilatio_tool | Document | Allow compilatio plagiarism prevention tool
+document.documents_hide_download_icon | Document | It adds option to define if a document can be downloaded or not. Create a document extra field with field label "can_be_downloaded" of type "Checkbox options".
+document.enable_x_sendfile_headers | Document | Enable X-Sendfile headers on forced download files going through document/download.php
+document.documents_custom_cloud_link_list | Document | Custom cloud link URLS, this requires enable_add_file_link = true
+announcement.disable_delete_all_announcements | Announcement | Disable delete all announcements button
+announcement.admin_chamilo_announcements_disable | Announcement | Disable Chamilo.org announcements at the top of the admin page
+announcement.disable_announcement_attachment | Announcement | Disable fields to add an attachment when creating and announcement
+announcement.allow_scheduled_announcements | Announcement | Uncomment and set the following setting to true before moving on
+announcement.hide_announcement_sent_to_users_info | Announcement | Hide announcement "sent to" label
+announcement.send_all_emails_to | Announcement | Configure a cron task pointing at main/cron/scheduled_announcement.php
+announcement.allow_careers_in_global_announcements | Announcement | Allow career/promotions in global announcements
+announcement.announcements_hide_send_to_hrm_users | Announcement | Hide send to hrm users options in announcements
+announcement.allow_coach_to_edit_announcements | Announcement | Allow coach users to always edit announcements inside active/past sessions
+announcement.course_announcement_scheduled_by_date | Announcement | Show option to set course announcement date. Allow sending notifications at a specific date
+skill.allow_private_skills | Skill | Skills can only be visible for admins, teachers (related to a user via a course), and HRM users (if related to a user)
+skill.allow_teacher_access_student_skills | Skill | Allow teachers to access student skills BT#14161 (skills setting must be enabled in the platform)
+skill.skills_teachers_can_assign_skills | Skill | Allow teachers to decide which skills are assigned through their courses
+skill.hide_skill_levels | Skill | Hide skill levels options
+skill.table_of_hierarchical_skill_presentation | Skill | Show skills as a hierarchical table
+skill.skill_levels_names | Skill | Set skill levels name, then later it will be parsed using get_lang BT#13586
+skill.allow_skill_rel_items | Skill | Allow connect skills with course tools (exercises, forum threads, works, etc)
+mail.update_users_email_to_dummy_except_admins | Mail | During CSV special imports update users emails to x@example.com
+mail.hosting_total_size_limit | Mail | Portal size limit in MB (set to 1024 for 1GB, 5120 for 5GB, etc). Check main/cron/hosting_total_size_limit.php for how to use this limit.
+mail.mail_header_style | Mail | Mail header extra HTML attributes
+mail.mail_content_style | Mail | Mail body extra HTML attributes
+mail.allow_email_editor_for_anonymous | Mail | Allow anon users to send emails to the platform admin
+mail.messages_hide_mail_content | Mail | Hide email content forcing using to click in a link to visit the portal to check the message
+mail.send_inscription_msg_to_inbox | Mail | Send welcome message by email and to the chamilo inbox BT#14034
+mail.send_two_inscription_confirmation_mail | Mail | Send two emails when creating a user. One with the username other with the password
+mail.show_user_email_in_notification | Mail | Show sender's email when receiving email notifications
+mail.send_notification_score_in_percentage | Mail | Send score in percentage in the exam result notification
+mail.mail_template_system | Mail | Enable system to manage e-mail templates in users registration forms
+mail.cron_notification_mails | Mail | E-mail accounts to send notifications to when executing cronjobs - works for main/cron/import_csv.php
+mail.cron_notification_help_desk | Mail | Help desk emails that will recieve email notifications in import_csv.php
+mail.notifications_extended_footer_message | Mail | Add a custom extra footer for notificacions emails for a specific language, for example for privacy policy notices. Multiple languages and paragraphs can be added
+work.block_student_publication_edition | Student publication | Block student publication edition BT#14985
+work.block_student_publication_add_documents | Student publication | Block student publication add documents BT#14986
+work.block_student_publication_score_edition | Student publication | Block teacher to modify a work score edition BT#14987
+work.allow_only_one_student_publication_per_user | Student publication | Students can only upload one publication
+work.allow_my_student_publication_page | Student publication | Allow my student publications page
+work.assignment_prevent_duplicate_upload | Student publication | Prevents the duplicate upload in assignments
+work.considered_working_time | Student publication | Set ConsideredWorkingTime work extra field variable to show in MyStudents page works report (with internal id 'work_time' as below) and enable the following line to show in MyStudents page works report
+work.force_download_doc_before_upload_work | Student publication | Student publication: force to download document before upload an assignment
+work.allow_redirect_to_main_page_after_work_upload | Student publication | Redirect to home tool after uploading a student publication or a adding a comment
+work.my_courses_show_pending_work | Student publication | Show a link to the work/pending.php page in my courses (user_portal)
+wiki.wiki_categories_enabled | Wiki | Enable categories in Wiki tool
+wiki.wiki_html_strict_filtering | Wiki | Allows to do a remove_XSS in wiki pages with user status COURSEMANAGERLOWSECURITY
+certificate.hide_my_certificate_link | Certificate | Hide certificate link in index/userportal pages
+certificate.add_certificate_pdf_footer | Certificate | Add certificate footer. Add your template main/template/default/export/pdf_certificate_footer.tpl
+attendance.enable_sign_attendance_sheet | Attendance | Enable signature in attendance sheet for users
+attendance.attendance_calendar_set_duration | Attendance | Option to define duration for a calendar in attendance sheet. Create an attendance calendar extra field with field label "duration" of type "text".
+attendance.attendance_allow_comments | Attendance | Enable comments in attendance sheet for users
