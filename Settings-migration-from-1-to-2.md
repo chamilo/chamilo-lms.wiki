@@ -333,50 +333,50 @@ exercise.quiz_question_allow_inter_course_linking | Exercise | Allow reuse of qu
 exercise.quiz_hide_attempts_table_on_start_page | Exercise | Allows you to show or hide the attempts table of an exercise on start page
 exercise.quiz_hide_question_number | Exercise | Allows you to show or hide the number of the question in the exercises
 exercise.quiz_keep_alive_ping_interval | Exercise | Define how many seconds an AJAX request should be started to avoid loss of connection
-glossary.default_glossary_view | Glossary | 
-glossary.allow_remove_tags_in_glossary_export | Glossary | 
-forum.global_forums_course_id | Forum | 
-forum.hide_forum_post_revision_language | Forum | 
-forum.allow_forum_post_revisions | Forum | 
-forum.forum_fold_categories | Forum | 
-forum.allow_forum_category_language_filter | Forum | 
-forum.subscribe_users_to_forum_notifications_also_in_base_course | Forum | 
-message.private_messages_about_user | Message | 
-message.private_messages_about_user_visible_to_user | Message | 
-message.social_enable_messages_feedback | Message | 
-message.disable_dislike_option | Message | 
-message.enable_message_tags | Message | 
-message.allow_user_message_tracking | Message | 
-message.filter_interactivity_messages | Message | 
-display.hide_social_media_links | Display | 
-social.social_show_language_flag_in_profile | Social | 
-social.social_make_teachers_friend_all | Social | 
-editor.save_titles_as_html | Editor | 
-editor.full_ckeditor_toolbar_set | Editor | 
-editor.ck_editor_block_image_copy_paste | Editor | 
-editor.translate_html | Editor | 
-editor.editor_driver_list | Editor | 
-editor.enable_uploadimage_editor | Editor | 
-editor.editor_settings | Editor | 
-editor.video_context_menu_hidden | Editor | 
-editor.video_player_renderers | Editor | 
-chat.hide_username_in_course_chat | Chat | 
-chat.hide_chat_video | Chat | 
-chat.course_chat_restrict_to_coach | Chat | 
-survey.allow_required_survey_questions | Survery | 
-survey.hide_survey_reporting_button | Survery | 
-survey.allow_survey_availability_datetime | Survery | 
-survey.survey_mark_question_as_required | Survery | 
-survey.survey_anonymous_show_answered | Survery | 
-survey.survey_question_dependency | Survery | 
-survey.survey_allow_answered_question_edit | Survery | 
-survey.survey_duplicate_order_by_name | Survery | 
-survey.survey_backwards_enable | Survery | 
-survey.allow_mandatory_survey | Survery | 
-survey.hide_survey_edition | Survery | 
-survey.survey_additional_teacher_modify_actions | Survery | 
-survey.allow_survey_tool_in_lp | Survery | 
-survey.show_surveys_base_in_sessions | Survery | 
+glossary.default_glossary_view | Glossary | Default glossary view "table" or "list"
+glossary.allow_remove_tags_in_glossary_export | Glossary | Remove html tags when exporting glossary definitions in a CSV file
+forum.global_forums_course_id | Forum | global forum in social network BT#15309
+forum.hide_forum_post_revision_language | Forum | Hide forum post revision checkbox
+forum.allow_forum_post_revisions | Forum | Allow forum post revisions. Requires new forum_category and forum_post "language" extra fields (multiple select)
+forum.forum_fold_categories | Forum | Visually "fold" forum categories by default
+forum.allow_forum_category_language_filter | Forum | Allow forum category filter on language. Requires new forum_category "language" extra fields (multiple select)
+forum.subscribe_users_to_forum_notifications_also_in_base_course | Forum | Allows to subscribe to notification of forums of the base course for users subscribed in a session. Only works if subscribe_users_to_forum_notifications is set to true in the course's settings
+message.private_messages_about_user | Message | Allow exchange of messages from teachers/bosses about a user
+message.private_messages_about_user_visible_to_user | Message | Allow the messages to be visible for the students
+message.social_enable_messages_feedback | Message | Allows to user add feedback (likes or dislikes) to posts in social wall
+message.disable_dislike_option | Message | Disable dislike button in the social network.
+message.enable_message_tags | Message | For a student: Shows only the list of teachers from my courses in the Chamilo inbox.
+message.allow_user_message_tracking | Message | Allow administrators to see personal messages between a teacher and a student. Please make sure you include a note in your terms and conditions as this might affect privacy protection.
+message.filter_interactivity_messages | Message | Filter messages between a teacher and a student between the session start end dates. Need 'allow_user_message_tracking' = true;
+display.hide_social_media_links | Display | Hide social media links
+social.social_show_language_flag_in_profile | Social | Show a language flag next to the user picture in the social network
+social.social_make_teachers_friend_all | Social | Allow teachers and admins to see students as friends on social network
+editor.save_titles_as_html | Editor | This option will not remove tags when presenting LP list so it might be a source of security vulnerability
+editor.full_ckeditor_toolbar_set | Editor | Show the full toolbar set to all CKEditor
+editor.ck_editor_block_image_copy_paste | Editor | Prevent the use of images copy-paste as base64 in the editor to avoid filling the database with images
+editor.translate_html | Editor | Translate HTML based in the HTML "lang" attribute see BT#15166
+editor.editor_driver_list | Editor | List of driver to plugin in ckeditor
+editor.enable_uploadimage_editor | Editor | Enable image upload as file when doing a copy in the content or a drag and drop
+editor.editor_settings | Editor | Ckeditor settings
+editor.video_context_menu_hidden | Editor | Hide the context menu on video player
+editor.video_player_renderers | Editor | Enable player renderers for YouTube, Vimeo, Facebook, DailyMotion, Twitch medias
+chat.hide_username_in_course_chat | Chat | Hide the username in course chat
+chat.hide_chat_video | Chat | Hide global chat video
+chat.course_chat_restrict_to_coach | Chat | Restrict course chat only for course coach in sessions. Course coaches will can chat with students only. And students will can chat with all course coaches
+survey.allow_required_survey_questions | Survey | Allow required survey questions. Applies to yesno/multiplechoice question type
+survey.hide_survey_reporting_button | Survey | Hide Survey Reporting button
+survey.allow_survey_availability_datetime | Survey | Allows to set the date and time of availability for surveys
+survey.survey_mark_question_as_required | Survey | Mark the "Required" field during question creation process when displaying the form
+survey.survey_anonymous_show_answered | Survey | Allow show answers in anonymous surveys
+survey.survey_question_dependency | Survey | Survey
+survey.survey_allow_answered_question_edit | Survey | Allows teachers to edit survey questions after students have answered them
+survey.survey_duplicate_order_by_name | Survey | Survey duplicate: Order survey questions by student name
+survey.survey_backwards_enable | Survey | Enable a "Previous question" button in surveys
+survey.allow_mandatory_survey | Survey | Add support to mandatory surveys. The user will not be able to enter to the course until fill the mandatory surveys
+survey.hide_survey_edition | Survey | Hide survey edition tools for all or some surveys. Set an asterisk to hide for all, otherwise set an array with the survey codes in which the options will be blocked
+survey.survey_additional_teacher_modify_actions | Survey | Allow add additional actions (as links) in survey list for teachers. e.g. ['myplugin' => ['MyPlugin', 'urlGeneratorCallback']]
+survey.allow_survey_tool_in_lp | Survey | Allow survey tool in learnpath
+survey.show_surveys_base_in_sessions | Survey | Show surveys from main course in all course sessions
 document.send_notification_when_document_added | Document | 
 document.thematic_pdf_orientation | Document | 
 document.certificate_pdf_orientation | Document | 
