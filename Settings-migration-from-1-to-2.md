@@ -36,7 +36,7 @@ db_password  | DATABASE_PASSWORD
 Settings moved in the Database
 
 Setting in the database v2 | Category | Description  
-------------- | --------------- | ---------------
+----- | ----- | ---------------
 session.allow_redirect_to_session_after_inscription_about | Session | Allows to redirect to the session after the inscription in session about
 session.remove_session_url | Session | Hide session link of course_block on index/userporta
 session.session_list_show_count_users | Session | Show number of users in session list
