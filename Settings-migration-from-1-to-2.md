@@ -261,81 +261,81 @@ lp.student_follow_page_include_not_subscribed_lp_students | Learnpath |
 lp.my_progress_course_tools_order | Learnpath | Show the LP not marked as invisible by teacher in tracking page
 lp.lp_enable_flow | Learnpath | Add navigation to the next or previous lp without going to the list
 lp.lp_item_prerequisite_dates | Learnpath | It adds option to define prerequisites with start and end dates for learnpath items
-gradebook.gradebook_enable_best_score | Gradebook | 
-gradebook.gradebook_hide_graph | Gradebook | 
-gradebook.gradebook_hide_pdf_report_button | Gradebook | 
-gradebook.hide_gradebook_percentage_user_result | Gradebook | 
+gradebook.gradebook_enable_best_score | Gradebook | Enable best score column in gradebook. Previously called disable_gradebook_stats
+gradebook.gradebook_hide_graph | Gradebook | Hide gradebook graph.
+gradebook.gradebook_hide_pdf_report_button | Gradebook | Hide gradebook "download report in PDF" button
+gradebook.hide_gradebook_percentage_user_result | Gradebook | Hide percentage in best/average gradebook results
 gradebook.gradebook_use_exercise_score_settings_in_categories | Gradebook | 
-gradebook.gradebook_use_apcu_cache | Gradebook | 
-gradebook.gradebook_report_score_style | Gradebook | 
-gradebook.gradebook_score_display_custom_standalone | Gradebook | 
-gradebook.gradebook_use_exercise_score_settings_in_total | Gradebook | 
-gradebook.gradebook_dependency | Gradebook | 
-gradebook.gradebook_dependency_mandatory_courses | Gradebook | 
-gradebook.gradebook_badge_sidebar | Gradebook | 
-gradebook.gradebook_multiple_evaluation_attempts | Gradebook | 
-gradebook.allow_gradebook_stats | Gradebook | 
-gradebook.gradebook_flatview_extrafields_columns | Gradebook | 
-gradebook.gradebook_pdf_export_settings | Gradebook | 
-gradebook.allow_gradebook_comments | Gradebook | 
-gradebook.gradebook_display_extra_stats | Gradebook | 
-gradebook.gradebook_hide_table | Gradebook | 
-gradebook.gradebook_hide_link_to_item_for_student | Gradebook | 
-gradebook.gradebook_enable_subcategory_skills_independant_assignement | Gradebook | 
-exercise.block_quiz_mail_notification_general_coach | Exercise | 
-exercise.allow_quiz_question_feedback | Exercise | 
-exercise.allow_quiz_show_previous_button_setting | Exercise | 
-exercise.allow_teacher_comment_audio | Exercise | 
-exercise.quiz_prevent_copy_paste | Exercise | 
-exercise.quiz_show_description_on_results_page | Exercise | 
-exercise.quiz_generate_certificate_ending | Exercise | 
-exercise.quiz_open_question_decimal_score | Exercise | 
-exercise.quiz_check_button_enable | Exercise | 
-exercise.allow_notification_setting_per_exercise | Exercise | 
-exercise.hide_free_question_score | Exercise | 
-exercise.hide_user_info_in_quiz_result | Exercise | 
-exercise.exercise_attempts_report_show_username | Exercise | 
-exercise.allow_exercise_auto_launch | Exercise | 
-exercise.disable_clean_exercise_results_for_teachers | Exercise | 
-exercise.show_exercise_question_certainty_ribbon_result | Exercise | 
-exercise.quiz_results_answers_report | Exercise | 
-exercise.send_score_in_exam_notification_mail_to_manager | Exercise | 
-exercise.show_exercise_expected_choice | Exercise | 
-exercise.exercise_hide_label | Exercise | 
-exercise.exercise_category_round_score_in_export | Exercise | 
-exercise.exercises_disable_new_attempts | Exercise | 
-exercise.show_question_id | Exercise | 
-exercise.show_question_pagination | Exercise | 
-exercise.question_pagination_length | Exercise | 
-exercise.limit_exercise_teacher_access | Exercise | 
-exercise.block_category_questions | Exercise | 
-exercise.exercise_score_format | Exercise | 
-exercise.exercise_additional_teacher_modify_actions | Exercise | 
-exercise.quiz_confirm_saved_answers | Exercise | 
-exercise.allow_exercise_categories | Exercise | 
-exercise.allow_quiz_results_page_config | Exercise | 
-exercise.quiz_image_zoom | Exercise | 
-exercise.quiz_answer_extra_recording | Exercise | 
-exercise.allow_mandatory_question_in_category | Exercise | 
-exercise.add_exercise_best_attempt_in_report | Exercise | 
-exercise.exercise_category_report_user_extra_fields | Exercise | 
-exercise.score_grade_model | Exercise | 
-exercise.allow_time_per_question | Exercise | 
-exercise.my_courses_show_pending_exercise_attempts | Exercise | 
-exercise.allow_quick_question_description_popup | Exercise | 
-exercise.exercise_hide_ip | Exercise | 
-exercise.tracking_my_progress_show_deleted_exercises | Exercise | 
-exercise.show_exercise_attempts_in_all_user_sessions | Exercise | 
-exercise.show_exercise_session_attempts_in_base_course | Exercise | 
-exercise.quiz_check_all_answers_before_end_test | Exercise | 
-exercise.quiz_discard_orphan_in_course_export | Exercise | 
-exercise.exercise_result_end_text_html_strict_filtering | Exercise | 
-exercise.question_exercise_html_strict_filtering | Exercise | 
-exercise.quiz_question_delete_automatically_when_deleting_exercise | Exercise | 
-exercise.quiz_question_allow_inter_course_linking | Exercise | 
-exercise.quiz_hide_attempts_table_on_start_page | Exercise | 
-exercise.quiz_hide_question_number | Exercise | 
-exercise.quiz_keep_alive_ping_interval | Exercise | 
+gradebook.gradebook_use_apcu_cache | Gradebook | Use exercise platform score settings in the gradebook graph
+gradebook.gradebook_report_score_style | Gradebook | Add gradebook score style configuration in the flat view
+gradebook.gradebook_score_display_custom_standalone | Gradebook |  Allow show the score display custom (when it is enabled) in a standalone column in gradebook
+gradebook.gradebook_use_exercise_score_settings_in_total | Gradebook | Use exercise score in platform settings in gradebook total rows/columns.
+gradebook.gradebook_dependency | Gradebook | Additional gradebook dependencies BT#13099
+gradebook.gradebook_dependency_mandatory_courses | Gradebook | Courses id list to check in the gradebook sidebar see BT#13099
+gradebook.gradebook_badge_sidebar | Gradebook | Gradebook id list needed to build the gradebook sidebar see BT#13099
+gradebook.gradebook_multiple_evaluation_attempts | Gradebook | Allow multiple attempts in gradebook evaluations
+gradebook.allow_gradebook_stats | Gradebook | Allow gradebook stats
+gradebook.gradebook_flatview_extrafields_columns | Gradebook | Allow add one column by each user extra field indicated to the Gradebook Flatview for each user.
+gradebook.gradebook_pdf_export_settings | Gradebook | Gradebook student pdf export settings
+gradebook.allow_gradebook_comments | Gradebook | Allow gradebook_comment
+gradebook.gradebook_display_extra_stats | Gradebook | Enable specific columns in gradebook table.
+gradebook.gradebook_hide_table | Gradebook | Hide gradebook table for student
+gradebook.gradebook_hide_link_to_item_for_student | Gradebook | Disable links in gradebook view for students
+gradebook.gradebook_enable_subcategory_skills_independant_assignement | Gradebook | Enable skills in subcategory to work independant on assignement
+exercise.block_quiz_mail_notification_general_coach | Exercise | Send only quiz answer notifications to course coaches and not general coach
+exercise.allow_quiz_question_feedback | Exercise | Show question feedback (requires DB change: "ALTER TABLE c_quiz_question ADD COLUMN feedback text;")
+exercise.allow_quiz_show_previous_button_setting | Exercise | Add option in exercise to show or hide the "previous" button.
+exercise.allow_teacher_comment_audio | Exercise | Allow to teachers review exercises question with audio notes
+exercise.quiz_prevent_copy_paste | Exercise | Block copy/paste/save/print keys and right-clicks in exercises
+exercise.quiz_show_description_on_results_page | Exercise | Always show the test description on the results page of the test
+exercise.quiz_generate_certificate_ending | Exercise | The quiz needs to be linked to a gradebook category and have set the pass percentage
+exercise.quiz_open_question_decimal_score | Exercise | Allow the teacher to rate the open, oral expression and annotation question types with a decimal score
+exercise.quiz_check_button_enable | Exercise | Add answer-saving procedure check before starting the quiz
+exercise.allow_notification_setting_per_exercise | Exercise | Allow send email notification per exercise
+exercise.hide_free_question_score | Exercise | Hide free/oral/annotation question result see BT#12613
+exercise.hide_user_info_in_quiz_result | Exercise | Hide user information in the quiz result's page
+exercise.exercise_attempts_report_show_username | Exercise | Show the username field in exercise results report
+exercise.allow_exercise_auto_launch | Exercise | Allow exercise auto launch
+exercise.disable_clean_exercise_results_for_teachers | Exercise | Disable clean results for teachers
+exercise.show_exercise_question_certainty_ribbon_result | Exercise | Show certainty degree question result in Exercises
+exercise.quiz_results_answers_report | Exercise | Show a link on the results page to download an answers report
+exercise.send_score_in_exam_notification_mail_to_manager | Exercise | Send exercise student score to manager in email notification
+exercise.show_exercise_expected_choice | Exercise | Show more expected choice and status in exercise results BT#13950
+exercise.exercise_hide_label | Exercise | Hide exercise question label (ribbon) BT#13950
+exercise.exercise_category_round_score_in_export | Exercise | Round score in exercise category export
+exercise.exercises_disable_new_attempts | Exercise | Disable all new exercise attempts in all the platform
+exercise.show_question_id | Exercise | Show chamilo unique question id in exercises
+exercise.show_question_pagination | Exercise | Show pagination if question list is bigger than "x" value, if 0 pagination will not appear
+exercise.question_pagination_length | Exercise | Number of questions to show in every page
+exercise.limit_exercise_teacher_access | Exercise | Teachers cannot delete an exercise/questions, change exercise visibility, download to qti, clean results
+exercise.block_category_questions | Exercise | Block question categories BT#17789
+exercise.exercise_score_format | Exercise | Exercise score format 1 = SCORE_AVERAGE (5 / 10), 2 = SCORE_PERCENT (50%), 3 = SCORE_DIV_PERCENT (5 / 10 (50%))
+exercise.exercise_additional_teacher_modify_actions | Exercise | Allow add additional actions (as links) in exercises list for teachers.
+exercise.quiz_confirm_saved_answers | Exercise | Add a checkbox to allow to user confirm the number of answers saved in quiz attempt
+exercise.allow_exercise_categories | Exercise | Allow exercise categories
+exercise.allow_quiz_results_page_config | Exercise | Allow extra settings for the quiz results page
+exercise.quiz_image_zoom | Exercise | Zoom in description images quiz
+exercise.quiz_answer_extra_recording | Exercise | This is an experimental feature, known to create issues in the exercise_report.php page when wanting to grade an attempt
+exercise.allow_mandatory_question_in_category | Exercise | Make questions mandatory selectable when using question select type = 5 (category-random)
+exercise.add_exercise_best_attempt_in_report | Exercise | Shows the best exercise score attempt for a student in the reports
+exercise.exercise_category_report_user_extra_fields | Exercise | Add user extra fields in report: main/mySpace/exercise_category_report.php
+exercise.score_grade_model | Exercise | Score model
+exercise.allow_time_per_question | Exercise | Allow time per question. BT#17791
+exercise.my_courses_show_pending_exercise_attempts | Exercise | Show exercise report from all courses in a new page: exercise/pending.php
+exercise.allow_quick_question_description_popup | Exercise | Allows a quick question description edition with a selected image from a popup
+exercise.exercise_hide_ip | Exercise | Hide IP in exercises reports
+exercise.tracking_my_progress_show_deleted_exercises | Exercise | Shows the deleted quizzes in my progress page
+exercise.show_exercise_attempts_in_all_user_sessions | Exercise | Shows exercise attempts in sessions where user is general coach
+exercise.show_exercise_session_attempts_in_base_course | Exercise | Shows exercise session attempts in the base course
+exercise.quiz_check_all_answers_before_end_test | Exercise | Shows a popup with the list of answered/unanswered questions before sending a test
+exercise.quiz_discard_orphan_in_course_export | Exercise | Discard orphan questions from course copies/backups
+exercise.exercise_result_end_text_html_strict_filtering | Exercise | Allows to do a remove_XSS in exersice result end text with user status COURSEMANAGERLOWSECURITY
+exercise.question_exercise_html_strict_filtering | Exercise | Allows to do a remove_XSS in question of exersice with user status COURSEMANAGERLOWSECURITY
+exercise.quiz_question_delete_automatically_when_deleting_exercise | Exercise | Delete automatically the questions when a quiz is deleted. If questions are reused between courses only deletes the non-reused questions or reused questions where the quiz has the lowest iid value from c_quiz_rel_question
+exercise.quiz_question_allow_inter_course_linking | Exercise | Allow reuse of questions between courses
+exercise.quiz_hide_attempts_table_on_start_page | Exercise | Allows you to show or hide the attempts table of an exercise on start page
+exercise.quiz_hide_question_number | Exercise | Allows you to show or hide the number of the question in the exercises
+exercise.quiz_keep_alive_ping_interval | Exercise | Define how many seconds an AJAX request should be started to avoid loss of connection
 glossary.default_glossary_view | Glossary | 
 glossary.allow_remove_tags_in_glossary_export | Glossary | 
 forum.global_forums_course_id | Forum | 
