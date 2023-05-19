@@ -45,3 +45,24 @@ Based on the numbering above, we can start defining all reports. We present them
 |19103| Personal data | Personal data stored about one user | /main/social/personal_data.php | Used to ensure we comply with GDPR on user's access to its own data |
 |19104| Skills wheel | Shows a list of all obtained skills | /main/social/skills_wheel.php | |
 |21101|  |  |  | |
+
+## Access per role/profile
+
+* A Anonymous
+* I Invitee
+* S Student
+* CA Course assistant
+* HR Human Resources
+* T Teacher
+* SCC Session-course coach
+* SC Session coach
+* SA Session admin
+* PA Portal admin
+* GA Global admin
+
+| Report ID | A | I | S | CA | HR | T | SCC | SC | SA | PA | GA |
+| | | | | | | | | | | | |
+| | | | | | | | | | | | |
+| | | | | | | | | | | | |
+| | | | | | | | | | | | |
+| | | | | | | | | | | | |
