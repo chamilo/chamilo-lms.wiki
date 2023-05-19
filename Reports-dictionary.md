@@ -61,6 +61,7 @@ Based on the numbering above, we can start defining all reports. We present them
 * GA Global admin
 
 | Report ID | A | I | S | CA | HR | T | SCC | SC | SA | PA | GA |
+| --------- | - | - | - | -- | -- | - | --- | -- | -- | -- | -- |
 | | | | | | | | | | | | |
 | | | | | | | | | | | | |
 | | | | | | | | | | | | |
