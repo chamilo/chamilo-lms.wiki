@@ -3916,14 +3916,21 @@ Call:
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>id_campus (POST)</td><td>Optional: Internal (int) ID of the URL if in multi-URL setup</td></tr>
-<tr><td>status (POST)</td><td></td>Required: role of users you want. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">corresponding code</a></tr>
+<tr><td>status (POST)</td><td></td>Required: role of users you want.</tr></tr>
 </table>
 
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>List of basic user info. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1386">corresponding code</a></td></tr>
-</table>
+Response example:
+```
+    "error": false,
+    "data": [
+        {
+            "id": "43135",
+            "firstname": "Martin",
+            "lastname": "McFly",
+            "email": "martin@example.com"
+        }
+    ]
+```
 
 ## get_courses
 
