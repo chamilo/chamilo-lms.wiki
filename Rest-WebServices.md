@@ -1024,8 +1024,8 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 
 ## users_profiles_by_extra_field
 
-Get the list of users from an extra field value.
-Returns a list of users.
+Get the (filtered) list of users from an extra field value.
+Only returns a list of users who have that extra field set to the given value.
 
 Call:
 <table>
