@@ -4721,7 +4721,6 @@ Call:
 <tr><td>lastname (POST)</td><td>Optional</td></tr>
 <tr><td>status (POST)</td><td>Optional See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">corresponding code</a></td>
 <tr><td>email (POST)</td><td>Optional</td></tr>
-<tr><td>enabled (POST)</td><td>Deprecated: do not use</td></tr>
 <tr><td>address (POST)</td><td>Optional</td></tr>
 <tr><td>roles (POST)</td><td>Optional</td></tr>
 <tr><td>profile_completed (POST)</td><td>Optional: To enable or disable</td></tr>
@@ -4734,7 +4733,7 @@ Call:
 <tr><td>openarea (POST)</td><td>Optional</td></tr>
 <tr><td>teach (POST)</td><td>Optional</td></tr>
 <tr><td>productions (POST)</td><td>Optional</td></tr>
-<tr><td>active (POST)</td><td>Optional: To enable or disable the user's ability to log in</td></tr>
+<tr><td>active (POST)</td><td>Optional: To enable or disable the user's ability to log in (0 or 1)</td></tr>
 <tr><td>openid (POST)</td><td>Optional</td></tr>
 <tr><td>theme (POST)</td><td>Optional</td></tr>
 <tr><td>hr_dept_id (POST)</td><td>Optional</td></tr>
@@ -4742,6 +4741,7 @@ Call:
 <tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
 <tr><td>expiration_date (POST)</td><td>Optional: Set the expiration date of the account. Format  yyyy-mm-dd hh:ii:ss</td></tr>
 <tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
+<tr><td>enabled (POST)</td><td>Deprecated: do not use</td></tr>
 </table>
 
 Successful response:
@@ -4776,7 +4776,7 @@ curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' 
 <br>`--form 'lastname=new lastname' \ `
 <br>`--form 'status=1' \ `
 <br>`--form 'email=new_email@test.com' \ `
-<br>`--form 'enabled=1' \ `
+<br>`--form 'active=1' \ `
 <br>`--form 'address=new address' \ `
 <br>`--form 'profile_completed=1' \ `
 <br>`--form 'official_code=new_official_code' \ `
@@ -4867,7 +4867,7 @@ function updateUserFromUsername($apiKey)
             'lastname' => 'Chamilo',
             'status' => 5, // student
             'email' => 'testuser@example.com',
-            'enabled' => 1,
+            'active' => 1,
             'extra' => [
                 [
                     'field_name' => 'age', // The "age" user extra field needs to already be created on Chamilo
