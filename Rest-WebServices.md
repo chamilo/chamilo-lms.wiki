@@ -1,6 +1,6 @@
 # REST Web Services
 
-This is a non-exhaustive list of available web services using the REST protocol.m If you want the exact list, check the
+This is a non-exhaustive list of available web services using the REST protocol. If you want the exact list, check the
 main/webservices/api/v2.php script. Constants of the Rest class are defined in the class itself at
 main/inc/lib/webservices/Rest.php
 
