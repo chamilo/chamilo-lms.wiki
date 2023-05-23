@@ -3915,9 +3915,15 @@ Call:
 <tr><td>action</td><td>get_users</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_campus (POST)</td><td>Optional: Internal (int) ID of the URL if in multi-URL setup</td></tr>
 <tr><td>status (POST)</td><td>Required: role of users you want.</td></tr>
+<tr><td>id_campus (POST)</td><td>Optional: Internal (int) ID of the URL if in multi-URL setup</td></tr>
 </table>
+
+Example
+
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_users&username={USERNAME}&api_key={API_KEY}&status=5'
+```
 
 Response example:
 ```
