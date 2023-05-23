@@ -1053,6 +1053,10 @@ Call:
                 <td>field_value</td>
                 <td>Your extra field value</td>
         </tr>
+        <tr>
+                <td>active</td>
+                <td>Optional: Filter only active users (1) or get all users (0 or ignore this parameter)</td>
+        </tr>
 </table>
 
 Response:
@@ -1063,7 +1067,7 @@ Response:
 	</tr>
 	<tr>
 		<td>data</td>
-		<td>An array of users. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
+		<td>An array of users (pictureUri, id, status, fullName, username, officialCode, phone).</td>
 	</tr>
 </table>
 
@@ -1080,8 +1084,7 @@ Response:
           "fullName":"test student",
           "username":"studenttest",
           "officialCode":"",
-          "phone":"",
-          "extra":[]
+          "phone":""
        },
        "2":{
           "pictureUri":"http:\/\/{CHAMILO_ URL}\/main\/img\/unknown.jpg",
@@ -1090,8 +1093,7 @@ Response:
           "fullName":"Carlos Flores",
           "username":"student03",
           "officialCode":"",
-          "phone":"",
-          "extra":[]
+          "phone":""
        }
     }
   ]
