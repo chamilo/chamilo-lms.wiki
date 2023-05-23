@@ -1055,7 +1055,7 @@ Call:
         </tr>
         <tr>
                 <td>active</td>
-                <td>Optional: Filter only active users (1) or get all users (0 or ignore this parameter)</td>
+                <td>Optional: Filter only active users (1) or get all users (0 or ignore this parameter) (only available since 1.11.20)</td>
         </tr>
 </table>
 
