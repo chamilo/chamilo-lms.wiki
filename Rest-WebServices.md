@@ -1077,8 +1077,8 @@ Response:
           "pictureUri":"http:\/\/{CHAMILO_ URL}\/main\/img\/unknown.jpg",
           "id":70,
           "status":5,
-          "fullName":"test alumno",
-          "username":"alumnotest",
+          "fullName":"test student",
+          "username":"studenttest",
           "officialCode":"",
           "phone":"",
           "extra":[]
@@ -1088,7 +1088,7 @@ Response:
           "id":88,
           "status":5,
           "fullName":"Carlos Flores",
-          "username":"alumno03",
+          "username":"student03",
           "officialCode":"",
           "phone":"",
           "extra":[]
