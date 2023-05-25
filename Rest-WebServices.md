@@ -3988,12 +3988,13 @@ Call:
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>status (POST)</td><td>Required: role of users you want.</td></tr>
 <tr><td>id_campus (POST)</td><td>Optional: Internal (int) ID of the URL if in multi-URL setup</td></tr>
+<tr><td>extra_fields (POST)</td><td>Optional: Comma-separated list of profile fields (available since 1.11.20)</td></tr>
 </table>
 
 Example
 
 ``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_users&username={USERNAME}&api_key={API_KEY}&status=5'
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_users&username={USERNAME}&api_key={API_KEY}&status=5&extra_fields=timezone,skype'
 ```
 
 Response example:
@@ -4005,7 +4006,9 @@ Response example:
             "firstname": "Martin",
             "lastname": "McFly",
             "email": "martin@example.com",
-            "username": "martin"
+            "username": "martin",
+            "timezone": "",
+            "skype": ""
         }
     ]
 ```
