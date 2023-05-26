@@ -102,7 +102,7 @@ Because there are so many icons in the MDI library, and because we want to keep 
 
 The names given in the "icon name" column below are the names that will be given to `Display::getMdiIcon()` or, with an `mdi-` prefix, the names given to the `<v-icon>` component, in the `icon` attribute (e.g. `<v-icon icon="mdi-pencil"/>`).
 
-First: common actions
+#### First: common actions
 
 |Icon name | Action |
 |----------|--------|
@@ -152,7 +152,44 @@ First: common actions
 |information|Information icon - Get more info|
 |account-key|Login as|
 
-Second: object
+#### Second: Tools
+
+These are the tools usually found on the course homepage. These are managed mostly through classes here: https://github.com/chamilo/chamilo-lms/tree/master/src/CoreBundle/Tool, so this list is relatively useless for development purposes (just instanciate the class and call $this->getIcon()).
+
+|Icon name | Tool |
+|----------|-------------|
+|calendar-text|Agenda|
+|bullhorn|Announcement|
+|inbox-full|Assignment|
+|inbox-full|Attendance|
+|chat-processing|Chat|
+|apple-safari|Course description|
+|file-link|Course homepage|
+|progress-upload|Course progress|
+|file-link|Course tool (might be duplicate of ToolIntro)|
+|bookshelf|Documents|
+|order-bool-ascending-variant|Exercise/Test|
+|comment-quote|Forum|
+|alphabetical|Glossary|
+|certificate|Gradebook|
+|account-group|Group|
+|map-marker-path|Learning path|
+|file-link|Link|
+|wrench-cog|Maintenance|
+|account|Member (was: Users)|
+|book-alphabet|Mobidico (extension)|
+|note|Notebook|
+|cog|Settings|
+|-|Shortcut|
+|form-dropdown|Survey|
+|certificate|Tool intro|
+|chart-box|Tracking/Reporting|
+|user|User|
+|account-group|UserGroup|
+|video|Videoconference|
+|view-dashboard-edit|Wiki|
+
+#### Third: Objects
 
 These can be used anywhere in the interface (menu, course homepage to represent tools, table of contents of learning paths, action bars, etc)
 
