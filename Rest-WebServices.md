@@ -123,6 +123,7 @@ their parameters might still change in the future (to improve understandability 
   * [[save_course|Rest-WebServices#save_course]]
   * [[view_my_courses|Rest-WebServices#view_my_courses]]
 * Session-related
+  * [[get_sessions|Rest-WebServices#get_sessions]]
   * [[add_courses_session|Rest-WebServices#add_courses_session]]
   * [[subscribe_users_to_session / add_users_session|Rest-WebServices#subscribe_users_to_session]]
   * [[create_session_from_model|Rest-WebServices#create_session_from_model]]
@@ -4081,6 +4082,55 @@ Call:
 <tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
 </table>
 
+## get_sessions
+
+Get a list of sessions. Optionally filtered by URL ID
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_sessions</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_campus (POST)</td><td>Optional: The internal (int) ID of the URL, if using multi-URL mode</td></tr>
+</table>
+
+Example request (Postman):
+
+
+![get_sessions](https://github.com/chamilo/chamilo-lms/assets/609839/518face4-1e04-4759-a8c2-b5cbb44bd970)
+
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of results</td></tr>
+</table>
+
+```json
+{
+  "error": false,
+  "data": [
+    {
+      "id": "1",
+      "name": "First session",
+      "access_start_date": "2022-09-01 14:00:00",
+      "access_end_date": "2023-01-31 22:45:00",
+    },
+    {
+      ...
+    }
+  ]
+}
+```
+
+Curl example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=get_sessions' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_campus=1' \ `
+
 ## add_courses_session
 
 Add some courses to the given session. Warning: courses not given in the list and already present in the session will
@@ -4394,6 +4444,60 @@ if (addUsersToSession($apiKey)) {
 
 
 ```
+
+## get_users_subscribed_to_session
+
+Get the list of users subscribed to the given session.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_users_subscribed_to_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_session (POST)</td><td>The internal (int) ID of the session</td></tr>
+<tr><td>move_info (POST)</td><td>Optional: 0 or 1, whether we want information about users having moved between sessions at some point (a special, little used, extra feature of Chamilo)</td></tr>
+</table>
+
+Example request (Postman):
+
+![get_users_subscribed_to_session](https://github.com/chamilo/chamilo-lms/assets/609839/2af99c65-eeaf-4d9b-a190-c17615d9a115)
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of user cards where:<br>- status is mostly 0<br>- moved_to is a session ID where the user has moved<br>-moved_status is a number representing the state of the move<br>- moved_at is a datetime of the move</td></tr>
+</table>
+
+```json
+{
+  "error": false,
+  "data": [
+    {
+      "user_id": "1",
+      "username": "mmcfly",
+      "firstname": "Marty",
+      "lastname": "McFly",
+      "status": "0",
+      "moved_to": null,
+      "moved_status": null,
+      "moved_at": null
+    },
+    {
+      ...
+    }
+  ]
+}
+```
+
+Curl example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=get_users_subscribed_to_session' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_session=1' \ ` <br>
+` --form 'move_info=1' \ `
+
 
 ## save_forum_post
 
