@@ -124,7 +124,7 @@ their parameters might still change in the future (to improve understandability 
   * [[view_my_courses|Rest-WebServices#view_my_courses]]
 * Session-related
   * [[add_courses_session|Rest-WebServices#add_courses_session]]
-  * [[add_users_session|Rest-WebServices#add_users_session]]
+  * [[subscribe_users_to_session / add_users_session|Rest-WebServices#add_users_session]]
   * [[create_session_from_model|Rest-WebServices#create_session_from_model]]
   * [[get_session_from_extra_field|Rest-WebServices#get_session_from_extra_field]]
   * [[save_session|Rest-WebServices#save_session]]
@@ -4235,9 +4235,11 @@ if (addCoursesToSession($apiKey){
 }
 ```
 
-## add_users_session
+## subscribe_users_to_session
 
-Subscribe users to the given session.
+Subscribe a list of users to the given session.
+
+`subscribe_users_to_session` name only available since 1.11.20, was previously `add_users_session` (still supported)
 
 Call:
 <table>
@@ -4248,6 +4250,10 @@ Call:
 <tr><td>id_session (POST)</td><td>Internal (int) ID of the session to add users to</td></tr>
 <tr><td>list_users (POST)</td><td>An array of users (int) IDs</td></tr>
 </table>
+
+Example request (Postman):
+
+![subscribe_users_to_session](https://github.com/chamilo/chamilo-lms/assets/609839/98c075e0-2aee-4438-8492-83ab7beaf14d)
 
 Response:
 <table>
@@ -4266,7 +4272,7 @@ Response:
 
 ```
 
-Curl example:<br>
+Curl request example:<br>
 `curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
 ` --form 'action=add_users_session' \ ` <br>
 ` --form 'username=jperry' \ ` <br>
@@ -4276,7 +4282,7 @@ Curl example:<br>
 ` --form 'list_users[]=3' \ ` <br>
 ` --form 'list_users[]=4'`
 
-Code example in PHP:
+PHP code request example:
 
 ```php
 <?php
