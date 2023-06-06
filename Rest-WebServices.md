@@ -126,6 +126,8 @@ their parameters might still change in the future (to improve understandability 
   * [[get_sessions|Rest-WebServices#get_sessions]]
   * [[add_courses_session|Rest-WebServices#add_courses_session]]
   * [[subscribe_users_to_session / add_users_session|Rest-WebServices#subscribe_users_to_session]]
+  * [[get_users_subscribed_to_session|Rest-WebServices#get_users_subscribed_to_session]]
+  * [[unsubscribe_users_from_session|Rest-WebServices#unsubscribe_users_from_session]]
   * [[create_session_from_model|Rest-WebServices#create_session_from_model]]
   * [[get_session_from_extra_field|Rest-WebServices#get_session_from_extra_field]]
   * [[save_session|Rest-WebServices#save_session]]
@@ -137,7 +139,6 @@ their parameters might still change in the future (to improve understandability 
   * [[delete_campus|Rest-WebServices#delete_campus]]
   * [[edit_campus|Rest-WebServices#edit_campus]]
   * [[gcm_id|Rest-WebServices#gcm_id]]
-
 
 ## authenticate
 
@@ -4497,6 +4498,51 @@ Curl example:<br>
 ` --form 'api_key={api_key}' \ ` <br>
 ` --form 'id_session=1' \ ` <br>
 ` --form 'move_info=1' \ `
+
+## unsubscribe_users_from_session
+
+Unsubscribe users from the given session.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_users_subscribed_to_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_session (POST)</td><td>The internal (int) ID of the session</td></tr>
+<tr><td>list_users (POST)</td><td>Array of user IDs to be removed from the session</td></tr>
+</table>
+
+Example request (Postman):
+
+![unsubscribe_users_from_session](https://github.com/chamilo/chamilo-lms/assets/609839/ca5d6f20-6a68-46a0-b6d3-1efbfe2e43f9)
+
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array containing a status and a message</td></tr>
+</table>
+
+```json
+{
+  "error": false,
+  "data": {
+      "status": true,
+      "message": "User is now unsubscribed"
+    }
+}
+```
+
+Curl request example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=unsubscribe_users_from_session' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_session=1' \ ` <br>
+` --form 'list_users[]=2' \ ` <br>
+` --form 'list_users[]=3' \ ` <br>
+` --form 'list_users[]=4'`
 
 
 ## save_forum_post
