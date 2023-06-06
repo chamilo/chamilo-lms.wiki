@@ -4497,7 +4497,7 @@ Curl example:<br>
 ` --form 'username=jperry' \ ` <br>
 ` --form 'api_key={api_key}' \ ` <br>
 ` --form 'id_session=1' \ ` <br>
-` --form 'move_info=1' \ `
+` --form 'move_info=1'`
 
 ## unsubscribe_users_from_session
 
