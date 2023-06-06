@@ -124,7 +124,7 @@ their parameters might still change in the future (to improve understandability 
   * [[view_my_courses|Rest-WebServices#view_my_courses]]
 * Session-related
   * [[add_courses_session|Rest-WebServices#add_courses_session]]
-  * [[subscribe_users_to_session / add_users_session|Rest-WebServices#add_users_session]]
+  * [[subscribe_users_to_session / add_users_session|Rest-WebServices#subscribe_users_to_session]]
   * [[create_session_from_model|Rest-WebServices#create_session_from_model]]
   * [[get_session_from_extra_field|Rest-WebServices#get_session_from_extra_field]]
   * [[save_session|Rest-WebServices#save_session]]
