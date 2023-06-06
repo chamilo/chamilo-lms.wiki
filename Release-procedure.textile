@@ -12,7 +12,7 @@ Before preparing the release, a few things have to be taken care of:
 ** Optionally, check that WAI/ATAG and WAI/ARIA are also respected
 *** "ATAG":http://www.w3.org/WAI/intro/atag.php
 *** "ARIA":https://www.w3.org/WAI/intro/aria
-* Verify that there are more automated tests than in the previous version, and that they return positive results (see "behat results on Travis-CI":https://travis-ci.org/chamilo/chamilo-lms )
+* Verify that there are more automated tests than in the previous version, and that they return positive results (see https://github.com/chamilo/chamilo-lms/actions )
 
 h2. Version numbering
 
