@@ -4009,12 +4009,14 @@ Response example:
             "lastname": "McFly",
             "email": "martin@example.com",
             "username": "martin",
+            "active": 1,
             "timezone": "",
             "skype": ""
         }
     ]
 ```
 Note: "username" is only available since 1.11.20.
+Note: "active" is only available since a few days *after* 1.11.20 in the Git version.
 
 ## get_courses
 
