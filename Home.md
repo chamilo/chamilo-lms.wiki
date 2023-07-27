@@ -26,6 +26,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 ### Chamilo 2.*
 - [[Technical design decisions]]
 - [[c_item_property to nodes conversion]]
+- [[Clean-up choices for v1 to v2]]
 - [[Converting legacy SQL]]
 - [[Code quality checkers]]
 - [[Code annotation types]]
