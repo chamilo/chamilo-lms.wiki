@@ -294,6 +294,7 @@ and proceed with the installation again.
 
 If everything goes according to plan, you can proceed with the packaging.
 Choose the lowest supported PHP version for packaging (see above).
+
 ```
 cd /tmp
 git clone --single-branch --depth 1 -b 1.11.x https://github.com/chamilo/chamilo-lms
@@ -306,4 +307,4 @@ tar zcf chamilo-1.11.x-php7-.tar.gz chamilo-1.11.x
 zip -r -9 chamilo-1.11.x-php7.zip chamilo-1.11.x
 # repeat for other PHP major versions
 # once you have everything tested, upload the files to a "release" on Github
-``` 
+```
