@@ -303,8 +303,8 @@ composer update -o --no-dev
 find vendor -name '.git' -type d -print0 | xargs -0 -I {} rm -rf {}   
 rm -rf tests
 cd ..
-tar zcf chamilo-1.11.x-php7-.tar.gz chamilo-1.11.x
-zip -r -9 chamilo-1.11.x-php7.zip chamilo-1.11.x
+tar zcf chamilo-1.11.x.tar.gz chamilo-1.11.x
+zip -r -9 chamilo-1.11.x.zip chamilo-1.11.x
 # repeat for other PHP major versions
 # once you have everything tested, upload the files to a "release" on Github
 ```
