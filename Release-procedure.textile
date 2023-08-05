@@ -297,8 +297,8 @@ Choose the lowest supported PHP version for packaging (see above).
 
 ```
 cd /tmp
-git clone --single-branch --depth 1 -b 1.11.x https://github.com/chamilo/chamilo-lms
-cd chamilo-lms
+git clone --single-branch --depth 1 -b 1.11.x https://github.com/chamilo/chamilo-lms chamilo-1.11.x
+cd chamilo-1.11.x
 composer update -o --no-dev
 find vendor -name '.git' -type d -print0 | xargs -0 -I {} rm -rf {}   
 rm -rf tests
