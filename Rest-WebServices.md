@@ -3980,7 +3980,7 @@ echo 'ID of updated session: '.$sessionId;
 ## get_users
 
 Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if
-you prefer).
+you prefer). From v1.11.24, providing '*' as status will return all users.
 
 Call:
 <table>
