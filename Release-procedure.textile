@@ -282,9 +282,9 @@ Now you can also try with other PHP versions.
 ```
 apt install software-properties-common && add-apt-repository ppa:ondrej/php
 apt update
-apt remove libapache2-mod-php php-dev php-gd php-curl php-intl php-mysql php-mbstring php-zip php-xml php-cli php-apcu
-apt remove libapache2-mod-php7.4 php7.4-dev php7.4-gd php7.4-curl php7.4-intl php7.4-mysql php7.4-mbstring php7.4-zip php7.4-xml php7.4-cli php7.4-apcu
-apt install libapache2-mod-php7.1 php7.1-dev php7.1-gd php7.1-curl php7.1-intl php7.1-mysql php7.1-mbstring php7.1-zip php7.1-xml php7.1-cli php7.1-apcu
+apt remove libapache2-mod-php php-{dev,gd,curl,intl,mysql,mbstring,zip,xml,cli,apcu}
+apt remove libapache2-mod-php7.4 php7.4-{dev,gd,curl,intl,mysql,mbstring,zip,xml,cli,apcu}
+apt install libapache2-mod-php7.1 php7.1-{dev,gd,curl,intl,mysql,mbstring,zip,xml,cli,apcu}
 rm app/config/configuration.php
 rm -rf vendor/*
 rm composer.lock
