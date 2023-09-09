@@ -58,6 +58,11 @@ will generally contain an 'error' entry set to true, and a 'message' entry conta
 code) sent in the default platform language. If the call could be processed without error, then a 'data' entry
 containing another array of data is returned.
 
+### Security & fitering
+
+Data coming from the Chamilo database is always provided exempt of SQL injections.
+However, Chamilo filters JS-type attacks only during HTML output. This means that data collected through Web Services might include JS hacks like XSS, CSRF, etc. You are responsible of filtering data coming from our web service and getting into your system, depending on the output medium (if outputting through HTML in a browser, please filter agains XSS, CSRF, and other browser-affecting hacks as necessary).
+ 
 ### Notes on usernames
 
 From 1.11.20 onward, you can enable the configuration setting `webservice_return_user_field` which will allow you to specify which extra field of the user you would like to return instead of its real username.
