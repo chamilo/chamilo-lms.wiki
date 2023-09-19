@@ -139,6 +139,20 @@ their parameters might still change in the future (to improve understandability 
   * [[subscribe_user_to_session_from_username|Rest-WebServices#subscribe_user_to_session_from_username]]
   * [[update_session|Rest-WebServices#update_session]]
   * [[user_sessions|Rest-WebServices#user_sessions]]
+* Usergroup-related (social groups, classes)
+  * [[get_groups|Rest-WebServices#get_groups]] to get a list of all groups
+  * [[group_exists|Rest-WebServices#group_exists]] to check whether a group name already exists
+  * [[add_group|Rest-WebServices#add_group]] to create a new group
+  * [[delete_group|Rest-WebServices#delete_group]] to delete an existing group
+  * [[get_group_sub_users|Rest-WebServices#get_group_sub_users]] to get the users in a group
+  * [[get_group_sub_courses|Rest-WebServices#get_group_sub_courses]] to get the courses a group is subscribed to
+  * [[get_group_sub_sessions|Rest-WebServices#get_group_sub_sessions]] to get the sessions a group is subscribed to
+  * [[add_group_sub_user|Rest-WebServices#add_group_sub_user]] to subscribe a user to a group
+  * [[add_group_sub_course|Rest-WebServices#add_group_sub_course]] to subscribe a group to a course
+  * [[add_group_sub_session|Rest-WebServices#add_group_sub_session]] to subscribe a group to a session
+  * [[delete_group_sub_user|Rest-WebServices#delete_group_sub_user]] to unsubscribe a user from a group
+  * [[delete_group_sub_course|Rest-WebServices#delete_group_sub_course]] to unsubscribe a group from a course
+  * [[delete_group_sub_session|Rest-WebServices#delete_group_sub_session]] to unsubscribe a group from a session
 * Miscellaneous
   * [[add_campus|Rest-WebServices#add_campus]]
   * [[delete_campus|Rest-WebServices#delete_campus]]
@@ -5494,3 +5508,425 @@ List of test results data:
 }
 
 ```
+## get_groups
+
+Get a list of groups' id, name, description, type and visibility/openness. Filtered by type (you must provide a type: 'class' is 0 and 'social' is 1). From v1.11.26, providing '*' as status will return all users.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_groups</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>type (POST)</td><td>Required: type of group you want.</td></tr>
+</table>
+
+cURL example:
+
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_groups&username={USERNAME}&api_key={API_KEY}&type=0'
+```
+
+Response example:
+```
+    "error": false,
+    "data": [
+        {
+            "id": "2",
+            "name": "Class 1",
+            "description": "",
+            "visibility": "2",
+            "type": "0",
+            "type_name": "class",
+            "visibility_name": "closed"
+        }
+    ]
+```
+
+## group_exists
+
+Check if a group with the given name already exists.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>group_exists</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>name (POST)</td><td>Required: the name of the group you want to check.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=group_exists&username={USERNAME}&api_key={API_KEY}&name=My%20class'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        false
+    ]
+```
+
+## add_group
+
+Creates a new group based on a name, description, type (0 for class, 1 for social group) and visibilty (1 for open to subscriptions, 2 for closed).
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_groups</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>name (POST)</td><td>Required: the name of the group you want to create.</td></tr>
+<tr><td>description (POST)</td><td>the description of the group.</td></tr>
+<tr><td>type (POST)</td><td>The group type (0 for class, 1 for social)</td></tr>
+<tr><td>visibility (POST)</td><td>The group visibility (1 for open subscriptions, 2 for closed)</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group&username={USERNAME}&api_key={API_KEY}&name=Superclass&type=0'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        4
+    ]
+```
+
+## delete_group
+
+Delete the group of the given ID. If options are not specifically set against this in Chamilo's configuration.php file, this will also unsubscribe users of the group from all courses and sessions the group was subscribed to.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_group</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id (POST)</td><td>Required: the id of the group you want to delete.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group&username={USERNAME}&api_key={API_KEY}&id=4'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        4
+    ]
+```
+
+## get_group_sub_users
+
+Get a list of users subscribed to the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_group_sub_users</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id (POST)</td><td>Required: the id of the group you want to get the list from.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_group_sub_users&username={USERNAME}&api_key={API_KEY}&id=4'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": {
+        "20": {
+            "id": "20",
+            "firstname": "Angelica",
+            "lastname": "Baggins",
+            "relation_type": "0"
+        },
+        "12": {
+            "id": "12",
+            "firstname": "Bilbo",
+            "lastname": "Baggins",
+            "relation_type": "0"
+        }
+    }
+```
+
+## get_group_sub_courses
+
+Get a list of courses to which the given group is subscribed.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_group_sub_courses</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id (POST)</td><td>Required: the id of the group you want to get the list from.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_group_sub_courses&username={USERNAME}&api_key={API_KEY}&id=4'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": {
+        "13": {
+            "id": "13",
+            "room_id": null,
+            "title": "Business Intelligence 3",
+            "code": "BI3",
+            "directory": "BI3",
+            "course_language": "english",
+            "description": "Course Description",
+            "category_code": "PC",
+            "visibility": "2",
+            "show_score": "1",
+            "tutor_name": null,
+            "visual_code": "BI3",
+            "department_name": "",
+            "department_url": "",
+            "disk_quota": "100000000",
+            "last_visit": "2023-07-20 14:15:33",
+            "last_edit": "2022-12-27 14:21:27",
+            "creation_date": "2022-12-27 14:21:27",
+            "expiration_date": "2023-12-27 14:21:27",
+            "subscribe": "1",
+            "unsubscribe": "0",
+            "registration_code": "",
+            "legal": "",
+            "activate_legal": "0",
+            "add_teachers_to_sessions_courses": null,
+            "course_type_id": null
+        }
+    }
+```
+
+## get_group_sub_sessions
+
+Get a list of sessions to which the given group is subscribed.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_group_sub_sessions</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id (POST)</td><td>Required: the id of the group you want to get the list from.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_group_sub_sessions&username={USERNAME}&api_key={API_KEY}&id=4'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": {
+        "1": {
+            "session_id": "1",
+            "name": "ASY 2022-2023",
+            "description": "",
+            "nbr_users": "2",
+            "nbr_courses": "1"
+        },
+        "6": {
+            "session_id": "6",
+            "name": "Webinaire février 2023",
+            "description": "",
+            "nbr_users": "1",
+            "nbr_courses": "2"
+        }
+    }
+```
+
+## add_group_sub_user
+
+Subscribe a user to the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_group_sub_user</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>user_id (POST)</td><td>Required: the id of the user.</td></tr>
+<tr><td>relation_type (POST)</td><td>Required: the type of relationship (1: group admin, 2: simple "reader" (student)).</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group_sub_user&username={USERNAME}&api_key={API_KEY}&group_id=4&user_id=23&relation_type=2'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        true
+    ]
+```
+
+## add_group_sub_course
+
+Subscribe a course to the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_group_sub_course</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>course_id (POST)</td><td>Required: the id of the user.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group_sub_course&username={USERNAME}&api_key={API_KEY}&group_id=4&course_id=23'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        [
+            23
+        ]
+    ]
+```
+
+## add_group_sub_session
+
+Subscribe a session to the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_group_sub_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>session_id (POST)</td><td>Required: the id of the user.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group_sub_session&username={USERNAME}&api_key={API_KEY}&group_id=4&session_id=23&relation_type=2'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        [
+            4
+        ]
+    ]
+```
+
+## delete_group_sub_user
+
+Unsubscribe a user from the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_group_sub_user</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>user_id (POST)</td><td>Required: the id of the user.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group_sub_user&username={USERNAME}&api_key={API_KEY}&group_id=4&user_id=23'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        {}
+    ]
+```
+
+## delete_group_sub_course
+
+Unsubscribe a course from the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_group_sub_course</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>course_id (POST)</td><td>Required: the id of the course.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group_sub_course&username={USERNAME}&api_key={API_KEY}&group_id=4&course_id=23'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        [
+            23
+        ]
+    ]
+```
+
+## delete_group_sub_session
+
+Unsubscribe a session from the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_group_sub_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>session_id (POST)</td><td>Required: the id of the session.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group_sub_session&username={USERNAME}&api_key={API_KEY}&group_id=4&session_id=23'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        [
+            23
+        ]
+    ]
+```
+
+# Document versions
+
+| Date | API Version | Chamilo version | Commit |
+|------|-------------|-----------------|--------|
+| 20230919 | v2.1 | v1.11.26 | [2a4008872b200d74d0f136c6db82b40ed28516bc](https://github.com/chamilo/chamilo-lms/commit/2a4008872b200d74d0f136c6db82b40ed28516bc) |
+| <20230919 | v2.0 | v1.11.24 | - |
