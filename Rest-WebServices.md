@@ -5542,6 +5542,7 @@ Response example:
         }
     ]
 ```
+`type_name` and `visibility_name` are just literals provided to better understand `type` and `visibility` values.
 
 ## group_exists
 
