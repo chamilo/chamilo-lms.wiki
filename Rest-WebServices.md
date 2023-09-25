@@ -147,6 +147,7 @@ their parameters might still change in the future (to improve understandability 
   * [[get_group_sub_users|Rest-WebServices#get_group_sub_users]] to get the users in a group
   * [[get_group_sub_courses|Rest-WebServices#get_group_sub_courses]] to get the courses a group is subscribed to
   * [[get_group_sub_sessions|Rest-WebServices#get_group_sub_sessions]] to get the sessions a group is subscribed to
+  * [[get_user_sub_group|Rest-WebServices#get_user_sub_group]] to get the groups of the given user
   * [[add_group_sub_user|Rest-WebServices#add_group_sub_user]] to subscribe a user to a group
   * [[add_group_sub_course|Rest-WebServices#add_group_sub_course]] to subscribe a group to a course
   * [[add_group_sub_session|Rest-WebServices#add_group_sub_session]] to subscribe a group to a session
@@ -5925,9 +5926,41 @@ Response example (encapsulated boolean in "data"):
     ]
 ```
 
+## get_user_sub_group
+
+Get a list of group ids to which the given user is subscribed to
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_users</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>user_id (POST)</td><td>Required: user ID.</td></tr>
+</table>
+
+Example
+
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_user_sub_group&username={USERNAME}&api_key={API_KEY}&user_id=5
+```
+
+Response example:
+```
+    "error": false,
+    "data": {
+        "groups": [
+            "1",
+            "2",
+            "5"
+        ]
+    }
+```
+
 # Document versions
 
 | Date | API Version | Chamilo version | Commit |
 |------|-------------|-----------------|--------|
+| 20230925 | v2.1 | v1.11.26 | [e4d8655a614d08e59eca783ce61005e5a082da73](https://github.com/chamilo/chamilo-lms/commit/e4d8655a614d08e59eca783ce61005e5a082da73) |
 | 20230919 | v2.1 | v1.11.26 | [2a4008872b200d74d0f136c6db82b40ed28516bc](https://github.com/chamilo/chamilo-lms/commit/2a4008872b200d74d0f136c6db82b40ed28516bc) |
 | <20230919 | v2.0 | v1.11.24 | - |
