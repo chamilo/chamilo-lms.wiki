@@ -5961,6 +5961,6 @@ Response example:
 
 | Date | API Version | Chamilo version | Commit |
 |------|-------------|-----------------|--------|
-| 20230925 | v2.1 | v1.11.26 | [e4d8655a614d08e59eca783ce61005e5a082da73](https://github.com/chamilo/chamilo-lms/commit/e4d8655a614d08e59eca783ce61005e5a082da73) |
+| 20230925 | v2.2 | v1.11.26 | [e4d8655a614d08e59eca783ce61005e5a082da73](https://github.com/chamilo/chamilo-lms/commit/e4d8655a614d08e59eca783ce61005e5a082da73) |
 | 20230919 | v2.1 | v1.11.26 | [2a4008872b200d74d0f136c6db82b40ed28516bc](https://github.com/chamilo/chamilo-lms/commit/2a4008872b200d74d0f136c6db82b40ed28516bc) |
 | <20230919 | v2.0 | v1.11.24 | - |
