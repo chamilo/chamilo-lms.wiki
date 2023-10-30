@@ -164,7 +164,7 @@ These are the tools usually found on the course homepage. These are managed most
 |inbox-full|Attendance|
 |chat-processing|Chat|
 |apple-safari|Course description|
-|file-link|Course homepage|
+|home|Course homepage|
 |progress-upload|Course progress|
 |file-link|Course tool (might be duplicate of ToolIntro)|
 |bookshelf|Documents|
