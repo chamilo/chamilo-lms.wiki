@@ -140,7 +140,7 @@ The names given in the "icon name" column below are the names that will be given
 |fit-to-screen|Equivalent to fullscreen-exit?|
 |bug-check|Enable debug|
 |bug-outline|Disable debug|
-|package|Export in some type of archive/package|
+|archive-arrow-down|Export in some type of archive/package|
 |text-box-plus|Copy content|
 |rocket-launch|Enable/Disable auto-launch of some content|
 |file-pdf-box|Export to PDF|
@@ -225,6 +225,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |alphabetical|Glossary|
 |account-group|Groups|
 |account|User account/Users tool|
+|human-male-board|Teacher|
 |form-dropdown|Survey|
 |incognito|Anonymous user/Make anonymous|
 |video|Videoconference|
