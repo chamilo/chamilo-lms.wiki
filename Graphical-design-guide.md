@@ -230,3 +230,19 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |video|Videoconference|
 |book-alphabet|Dictionary|
 |shield-star|Badges|
+
+#### Fourth: States
+
+States represent states of objects, visibilities, etc. This should not be used for buttons (actions) but for display (expressing the current state).
+
+|Icon name | Object state |
+|----------|-------------|
+|eye|Public (used for courses visibility)|
+|eye-outline|Open (used for courses visibility)|
+|eye-off|Private (used for courses visibility)|
+|eye-off-outline|Closed (used for courses visibility)|
+|eye-closed|Hidden (used for courses visibility)|
+||Active|
+||Inactive|
+||Expired (used for user accounts automatically expired)|
+
