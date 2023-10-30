@@ -230,6 +230,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |video|Videoconference|
 |book-alphabet|Dictionary|
 |shield-star|Badges|
+|file-tree-outline|Categories (of anything)|
 
 #### Fourth: States
 
