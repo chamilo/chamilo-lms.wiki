@@ -151,6 +151,8 @@ The names given in the "icon name" column below are the names that will be given
 |dots-vertical|Three vertical dots to indicate the possibility to extend a menu/set of options|
 |information|Information icon - Get more info|
 |account-key|Login as|
+|cloud-download|Take backup|
+|cloud-upload|Restore backup|
 
 #### Second: Tools
 
