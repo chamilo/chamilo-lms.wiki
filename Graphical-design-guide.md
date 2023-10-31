@@ -162,8 +162,8 @@ These are the tools usually found on the course homepage. These are managed most
 |----------|-------------|
 |calendar-text|Agenda|
 |bullhorn|Announcement|
-|inbox-full|Assignment|
-|inbox-full|Attendance|
+|inbox-full|Assignment/Work/Student publication|
+|av-timer|Attendance|
 |chat-processing|Chat|
 |apple-safari|Course description|
 |home|Course homepage|
