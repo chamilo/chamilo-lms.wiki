@@ -24,7 +24,6 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [Web services](webservices)
 
 ### Chamilo 2.*
-- [[c_item_property to nodes conversion]]
 - [[Clean-up choices for v1 to v2]]
 - [[Converting legacy SQL]]
 - [[Code quality checkers]]
@@ -33,6 +32,9 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Graphical design guide]]
 - [[Internationalization]]
 - [[Technical design decisions]]
+#### Procedures
+- [[c_item_property to nodes conversion]]
+- [[Adding page types]] (CMS feature)
 
 ## Extra
 - [[Supported versions]]
