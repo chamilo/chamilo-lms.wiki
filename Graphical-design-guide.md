@@ -245,7 +245,7 @@ States represent states of objects, visibilities, etc. This should not be used f
 |----------|-------------|
 |eye|Public (used for courses visibility)|
 |eye-outline|Open (used for courses visibility)|
-|eye-off|Private (used for courses visibility)|
+|eye-off|Private (used for courses visibility) / Invisible resource|
 |eye-off-outline|Closed (used for courses visibility)|
 |eye-closed|Hidden (used for courses visibility)|
 ||Active|
