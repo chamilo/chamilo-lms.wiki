@@ -312,4 +312,6 @@ Search and replace syntax:
 Search: Display::return_icon\(\s*'(.*?)\.png',\s*(get_lang\(.*?\)?)(,\s*(.*?),\s*(.*?)\s*)?\)
 Replace: Display::getMdiIcon('$1', 'ch-tool-icon', null, 32, $2)
 ```
-Note: make sure you vary the size depending on whether it's originally `ICON_SIZE_SMALL`(22) or `ICON_SIZE_MEDIUM`(32)
+Notes: 
+1- make sure you vary the size depending on whether it's originally `ICON_SIZE_SMALL`(22) or `ICON_SIZE_MEDIUM`(32)
+2- if the icon includes "_na", this usually means the icon must be in "disabled" mode, which translates in Chamilo to 'ch-tool-icon-disabled' (see the "Classes" section above)
