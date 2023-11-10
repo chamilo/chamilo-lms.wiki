@@ -237,6 +237,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |book-alphabet|Dictionary|
 |shield-star|Badges|
 |file-tree-outline|Categories (of anything)|
+|package-variant-closed|Resource (in the large sence, usually an object or set of objects that do not qualify as an existing object)|
 
 #### Fourth: States
 
