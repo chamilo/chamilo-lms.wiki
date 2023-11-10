@@ -157,6 +157,7 @@ The names given in the "icon name" column below are the names that will be given
 |file-delimited-outline|CSV export|
 |fast-forward-outline|See details/View details|
 |broom|Clean/Reset|
+|music-note-plus|Add audio|
 
 #### Second: Tools
 
@@ -239,6 +240,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |shield-star|Badges|
 |file-tree-outline|Categories (of anything)|
 |package-variant-closed|Resource (in the large sence, usually an object or set of objects that do not qualify as an existing object)|
+|music-note|Audio file|
 
 #### Fourth: States
 
