@@ -172,7 +172,7 @@ These are the tools usually found on the course homepage. These are managed most
 |apple-safari|Course description|
 |home|Course homepage|
 |progress-upload|Course progress|
-|file-link|Course tool (might be duplicate of ToolIntro)|
+|book-open-page-variant|Course tool|
 |bookshelf|Documents|
 |order-bool-ascending-variant|Exercise/Test|
 |comment-quote|Forum|
