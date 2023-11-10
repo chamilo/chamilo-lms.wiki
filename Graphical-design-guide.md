@@ -195,7 +195,7 @@ These are the tools usually found on the course homepage. These are managed most
 
 These can be used anywhere in the interface (menu, course homepage to represent tools, table of contents of learning paths, action bars, etc)
 
-|Icon name | Object type |
+|Icon name | Object type/Resource |
 |----------|-------------|
 |bookshelf|Documents|
 |order-bool-ascending-variant|Tests|
@@ -247,4 +247,33 @@ States represent states of objects, visibilities, etc. This should not be used f
 ||Active|
 ||Inactive|
 ||Expired (used for user accounts automatically expired)|
+
+#### Converting legacy icons to material design icons
+
+While converting Chamilo to use the new icons, there are 3 cases to take into account:
+
+##### Template + Font Awesome to MDI
+
+Convert
+```
+<a href="{{ something }}" class="btn ...">
+  <i class="fa fa-plus" aria-hidden="true"></i>
+</a>
+```
+to
+```
+<a href="{{ something }}" class="btn ...">
+  {{ 'plus'|mdi_icon(64) }}
+</a>
+```
+
+##### Inside PHP code, part of a link
+
+```
+Display::url(Display::return_icon('teacher_na.png', get_lang('Trainer view'), [], ICON_SIZE_MEDIUM), '#');
+```
+to 
+```
+Display::url(Display::return_icon('user_na.png', 'ch-tool-icon-disabled', null, 32, get_lang('Trainer view')),'#');
+```
 
