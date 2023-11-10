@@ -254,6 +254,25 @@ States represent states of objects, visibilities, etc. This should not be used f
 
 While converting Chamilo to use the new icons, there are 3 cases to take into account:
 
+##### As a standard img tag in a Twig template
+
+Convert
+```
+<img src="{{ 'edit.png'|icon(22) }}"/>
+```
+to
+```
+{{ 'pencil'|mdi_icon(22) }}
+```
+
+In an editor, you can use the following replace formula (with regexp enabled) to alliviate a little of the pain converting one syntax to the other:
+```
+Search: \<img src="\{\{\s*'(.*?)\.png'|icon\(22\)\s*\}\}"\/\>
+Replace: {{ '$1'|mdi_icon(22) }}
+```
+You will still have to adapt to icon size and the real icon name in MDI, but at least it saves you from editing the lines one by one.
+
+
 ##### Template + Font Awesome to MDI
 
 Convert
@@ -268,6 +287,12 @@ to
   {{ 'plus'|mdi_icon(64) }}
 </a>
 ```
+Search and replace syntax:
+```
+Search: \<i class="fa fa-(.*?)"(\s*aria-hidden="true")?\s*\>\<\/i\>
+Replace: {{ '$1'|mdi_icon(22) }}
+```
+
 
 ##### Inside PHP code, part of a link
 
@@ -279,9 +304,8 @@ to
 Display::url(Display::return_icon('user_na.png', 'ch-tool-icon-disabled', null, 32, get_lang('Trainer view')),'#');
 ```
 
-In PHPStorm, you can use the following replace formula (with regexp enabled) to alliviate a little of the pain converting one syntax to the other:
+Search and replace syntax:
 ```
 Search: Display::return_icon\(\s*(.*?),\s*(.*?),\s*(.*?),\s*(.*?)\s*\)
 Replace: Display::getMdiIcon($1, 'ch-tool-icon', null, 32, $2)
 ```
-You will still have to adapt to icon size and the real icon name in MDI, but at least it saves you from editing the lines one by one.
