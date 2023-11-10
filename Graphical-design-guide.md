@@ -158,6 +158,8 @@ The names given in the "icon name" column below are the names that will be given
 |fast-forward-outline|See details/View details|
 |broom|Clean/Reset|
 |music-note-plus|Add audio|
+|arrow-collapse-all|Collapse/Contract|
+|arrow-expand-all|Expand|
 
 #### Second: Tools
 
