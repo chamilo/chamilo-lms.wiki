@@ -155,6 +155,7 @@ The names given in the "icon name" column below are the names that will be given
 |cloud-upload|Restore backup|
 |printer|Print|
 |file-delimited-outline|CSV export|
+|fast-forward-outline|See details/View details|
 
 #### Second: Tools
 
