@@ -308,6 +308,6 @@ Display::url(Display::return_icon('user_na.png', 'ch-tool-icon-disabled', null, 
 
 Search and replace syntax:
 ```
-Search: Display::return_icon\(\s*(.*?),\s*(.*?),\s*(.*?),\s*(.*?)\s*\)
-Replace: Display::getMdiIcon($1, 'ch-tool-icon', null, 32, $2)
+Search: Display::return_icon\(\s*'(.*?)\.png',\s*(get_lang\(.*\)?)(,\s*(.*?),\s*(.*?)\s*)?\)
+Replace: Display::getMdiIcon('$1', 'ch-tool-icon', null, 32, $2)
 ```
