@@ -153,6 +153,8 @@ The names given in the "icon name" column below are the names that will be given
 |account-key|Login as|
 |cloud-download|Take backup|
 |cloud-upload|Restore backup|
+|printer|Print|
+|file-delimited-outline|CSV export|
 
 #### Second: Tools
 
