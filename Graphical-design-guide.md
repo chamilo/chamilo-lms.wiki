@@ -279,3 +279,9 @@ to
 Display::url(Display::return_icon('user_na.png', 'ch-tool-icon-disabled', null, 32, get_lang('Trainer view')),'#');
 ```
 
+In PHPStorm, you can use the following replace formula (with regexp enabled) to alliviate a little of the pain converting one syntax to the other:
+```
+Search: Display::return_icon\(\s*(.*?),\s*(.*?),\s*(.*?),\s*(.*?)\s*\)
+Replace: Display::getMdiIcon($1, 'ch-tool-icon', null, 32, $2)
+```
+You will still have to adapt to icon size and the real icon name in MDI, but at least it saves you from editing the lines one by one.
