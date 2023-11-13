@@ -189,7 +189,7 @@ These are the tools usually found on the course homepage. These are managed most
 |book-alphabet|Mobidico (extension)|
 |note|Notebook|
 |cog|Settings|
-|-|Shortcut|
+|flash-outline|Shortcut|
 |form-dropdown|Survey|
 |certificate|Tool intro|
 |chart-box|Tracking/Reporting|
