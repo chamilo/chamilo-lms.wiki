@@ -162,6 +162,7 @@ The names given in the "icon name" column below are the names that will be given
 |music-note-plus|Add audio|
 |arrow-collapse-all|Collapse/Contract|
 |arrow-expand-all|Expand|
+|checkbox-marked-circle-plus-outline|Give grades to work/learner|
 
 #### Second: Tools
 
