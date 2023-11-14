@@ -310,13 +310,14 @@ Display::url(Display::return_icon('teacher_na.png', get_lang('Trainer view'), []
 ```
 to 
 ```
-Display::url(Display::return_icon('user_na.png', 'ch-tool-icon-disabled', null, 32, get_lang('Trainer view')),'#');
+Display::url(Display::return_icon('human-male-board', 'ch-tool-icon-disabled', null, ICON_SIZE_MEDIUM, get_lang('Trainer view')),'#');
 ```
+For action icons, a "translator" class is available to use a similar taxonomy to the one used in Chamilo 1.11 for the icon names: https://github.com/chamilo/chamilo-lms/blob/master/src/CoreBundle/Component/Utils/ActionIcon.php
 
 Search and replace syntax:
 ```
 Search: Display::return_icon\(\s*'(.*?)\.png',\s*(get_lang\(.*?\)?)(,\s*(.*?),\s*(.*?)\s*)?\)
-Replace: Display::getMdiIcon('$1', 'ch-tool-icon', null, 32, $2)
+Replace: Display::getMdiIcon('$1', 'ch-tool-icon', null, ICON_SIZE_MEDIUM, $2)
 ```
 Notes: 
 1- make sure you vary the size depending on whether it's originally `ICON_SIZE_SMALL`(22) or `ICON_SIZE_MEDIUM`(32)
