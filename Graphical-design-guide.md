@@ -264,13 +264,14 @@ States represent states of objects, visibilities, etc. This should not be used f
 ||Inactive|
 ||Expired (used for user accounts automatically expired)|
 
-### Fifth: Misc
+### Fifth: Presentation styles
 
-Elements we want to represent but have not found a way to categorize yet.
+View types for list of items.
 
-|Icon name | Element|
+|Icon name | View type|
 |----------|--------|
 |percent-box|Percentage|
+|format-list-text|List of items|
 
 
 
