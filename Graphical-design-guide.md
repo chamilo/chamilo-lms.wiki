@@ -264,6 +264,16 @@ States represent states of objects, visibilities, etc. This should not be used f
 ||Inactive|
 ||Expired (used for user accounts automatically expired)|
 
+### Fifth: Misc
+
+Elements we want to represent but have not found a way to categorize yet.
+
+|Icon name | Element|
+|----------|--------|
+|percent-box|Percentage|
+
+
+
 #### Converting legacy icons to material design icons
 
 While converting Chamilo to use the new icons, there are 3 cases to take into account:
