@@ -144,6 +144,9 @@ The names given in the "icon name" column below are the names that will be given
 |text-box-plus|Copy content|
 |rocket-launch|Enable/Disable auto-launch of some content|
 |file-pdf-box|Export to PDF|
+|file-delimited-outline|CSV export|
+|microsoft-excel|Spreadsheet export|
+|microsoft-word|Document export|
 |content-save|Save the current form|
 |send|Send a message|
 |file-plus|Add an attachment|
@@ -154,7 +157,6 @@ The names given in the "icon name" column below are the names that will be given
 |cloud-download|Take backup|
 |cloud-upload|Restore backup|
 |printer|Print|
-|file-delimited-outline|CSV export|
 |fast-forward-outline|See details/View details|
 |broom|Clean/Reset|
 |music-note-plus|Add audio|
