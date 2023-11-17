@@ -231,6 +231,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |book-open-page-variant|Courses|
 |google-classroom|Sessions (not yet final choice of icon)|
 |calendar-text|Calendar/Agenda|
+|calendar-month|Calendar event|
 |account-multiple|List of users|
 |cogs|Admin settings|
 |cog|Normal settings|
