@@ -127,8 +127,8 @@ The names given in the "icon name" column below are the names that will be given
 |alert|Alert the user of something important/unexpected/undesired|
 |checkbox-marked|Inform of something completed|
 |pencil-off|Crossed pencil to show the inability to edit for the current user|
-|eye|Visible state|
-|eye-off|Invisible state|
+|eye|Make invisible (by showing the current visible state)|
+|eye-off|Make visible (by showing the current invisible state)|
 |checkbox-multiple-blank|Hide from course homepage (unpublish)|
 |checkbox-multiple-blank-outline|Show on course homepage|
 |sync|Disable multiple attempts (or show multiple attempts are currently enabled)|
@@ -265,6 +265,9 @@ States represent states of objects, visibilities, etc. This should not be used f
 ||Inactive|
 ||Expired (used for user accounts automatically expired)|
 |alert-circle|Error|
+|alert|Warning|
+|check-circle|Complete/Success|
+|close-circle|Incomplete/Failure|
 
 ### Fifth: Presentation styles
 
