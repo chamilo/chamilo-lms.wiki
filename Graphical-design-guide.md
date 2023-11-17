@@ -106,6 +106,7 @@ The names given in the "icon name" column below are the names that will be given
 
 |Icon name | Action |
 |----------|--------|
+|plus-box|Add/Create a resource|
 |pencil|Edit|
 |delete|Delete|
 |hammer-wrench|Configure|
