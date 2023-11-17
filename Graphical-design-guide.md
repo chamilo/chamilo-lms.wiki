@@ -165,6 +165,7 @@ The names given in the "icon name" column below are the names that will be given
 |checkbox-marked-circle-plus-outline|Give grades to work/learner|
 |lock|Lock|
 |lock-open-variant|Unlock|
+|file-document-refresh| Refresh/Reload some resource|
 
 #### Second: Tools
 
