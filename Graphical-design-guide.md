@@ -181,7 +181,9 @@ These are the tools usually found on the course homepage. These are managed most
 |chat-processing|Chat|
 |apple-safari|Course description|
 |home|Course homepage|
-|progress-upload|Course progress|
+|progress-star|Course progress/Thematic advance|
+|progress-check|Course progress' lesson plan|
+|progress-clock|Course progress' lesson plan schedule|
 |book-open-page-variant|Course tool|
 |bookshelf|Documents|
 |order-bool-ascending-variant|Exercise/Test|
