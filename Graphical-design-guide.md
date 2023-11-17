@@ -250,7 +250,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |package-variant-closed|Resource (in the large sence, usually an object or set of objects that do not qualify as an existing object)|
 |music-note|Audio file|
 
-#### Fourth: States
+#### Fourth: States/Events/Alerts
 
 States represent states of objects, visibilities, etc. This should not be used for buttons (actions) but for display (expressing the current state).
 
@@ -264,6 +264,7 @@ States represent states of objects, visibilities, etc. This should not be used f
 ||Active|
 ||Inactive|
 ||Expired (used for user accounts automatically expired)|
+|alert-circle|Error|
 
 ### Fifth: Presentation styles
 
