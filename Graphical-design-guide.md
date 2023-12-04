@@ -272,6 +272,7 @@ States represent states of objects, visibilities, etc. This should not be used f
 |alert|Warning|
 |check-circle|Complete/Success|
 |close-circle|Incomplete/Failure|
+|email-alert|Notification/Alert by mail|
 
 ### Fifth: Presentation styles
 
