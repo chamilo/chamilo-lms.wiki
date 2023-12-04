@@ -150,7 +150,7 @@ The names given in the "icon name" column below are the names that will be given
 |microsoft-word|Document export|
 |content-save|Save the current form|
 |send|Send a message|
-|file-plus|Add an attachment|
+|paperclip-plus|Add an attachment|
 |cloud-upload| ?|
 |dots-vertical|Three vertical dots to indicate the possibility to extend a menu/set of options|
 |information|Information icon - Get more info|
@@ -253,6 +253,7 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |file-tree-outline|Categories (of anything)|
 |package-variant-closed|Resource (in the large sence, usually an object or set of objects that do not qualify as an existing object)|
 |music-note|Audio file|
+|paperclip|Attachment|
 
 #### Fourth: States/Events/Alerts
 
