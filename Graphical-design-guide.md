@@ -200,7 +200,7 @@ These are the tools usually found on the course homepage. These are managed most
 |cog|Settings|
 |flash-outline|Shortcut|
 |form-dropdown|Survey|
-|certificate|Tool intro|
+|image-text|Tool intro|
 |chart-box|Tracking/Reporting|
 |user|User|
 |account-group|UserGroup|
