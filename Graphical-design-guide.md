@@ -217,7 +217,8 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |file-link|Links|
 |inbox-full|Assignments|
 |comment-quote|Forums|
-|format-quote-open|Forum thread|
+|format-quote-open-outline|Forum thread|
+|format-quote-open|Forum post|
 |bookmark-multiple|Chapter (e.g. in learning paths)|
 |certificate|Gradebooks/Certificates|
 |chart-box|Tracking/Reporting/Statistics alternative|
