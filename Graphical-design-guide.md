@@ -202,8 +202,6 @@ These are the tools usually found on the course homepage. These are managed most
 |form-dropdown|Survey|
 |image-text|Tool intro|
 |chart-box|Tracking/Reporting|
-|user|User|
-|account-group|UserGroup|
 |video|Videoconference|
 |view-dashboard-edit|Wiki|
 |security|Security-related settings, security section|
