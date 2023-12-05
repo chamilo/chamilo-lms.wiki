@@ -81,6 +81,8 @@ their parameters might still change in the future (to improve understandability 
 * User-related
   * [[delete_user|Rest-WebServices#delete_user]]
   * [[get_user_api_key|Rest-WebServices#get_user_api_key]]
+  * [[get_user_last_connexion|Rest-WebServices#get_user_last_connexion]]
+  * [[get_user_total_connexion_time|Rest-WebServices#get_user_total_connexion_time]]
   * [[get_users|Rest-WebServices#get_users]]
   * [[get_users_api_keys|Rest-WebServices#get_users_api_keys]]
   * [[message_users|Rest-WebServices#message_users]]
@@ -1471,6 +1473,98 @@ Example
         "id": "6",
         "username": "fapple",
         "api_key": "fe5be67b12345671d9a0da9af6f4fcd5"
+    }
+}
+```
+
+## get_user_last_connexion
+
+Get the last connexion date for a specific user.
+It requires to be enabled by a configuration setting in `configuration.php` file.
+```php
+$_configuration['webservice_enable_adminonly_api'] = true;
+```
+
+**Request:**
+
+| Key      | Value                                                         |
+|:---------|:--------------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                                |
+| api_key  | _The apiKey you received from the call to authenticate._      |
+| action   | `get_user_last_connexion'                                            |
+| user     | _The user username to get the last connexion date for._       |
+
+```
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_last_connexion&user=fapple'
+```
+
+**Successful response:**
+
+|  Key  | Value                 | 
+|:-----:|:----------------------|
+| error | `false`               |
+| data  | _An array of results_ |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+|    id    | _The user id_       |
+| username | _The user username_ |
+| last_connexion_date  | _The user last connexion date_ |
+
+Example
+```json
+{
+    "error": false,
+    "data": {
+        "id": "6",
+        "username": "fapple",
+        "last_connexion_date": "Mon 02 april 2021"
+    }
+}
+```
+
+## get_user_total_connexion_time
+
+Get the total connexion time on platform for a specific user.
+It requires to be enabled by a configuration setting in `configuration.php` file.
+```php
+$_configuration['webservice_enable_adminonly_api'] = true;
+```
+
+**Request:**
+
+| Key      | Value                                                         |
+|:---------|:--------------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                                |
+| api_key  | _The apiKey you received from the call to authenticate._      |
+| action   | `get_user_total_connexion_time'                                            |
+| user     | _The user username to get the last connexion date for._       |
+
+```
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_total_connexion_time&user=fapple'
+```
+
+**Successful response:**
+
+|  Key  | Value                 | 
+|:-----:|:----------------------|
+| error | `false`               |
+| data  | _An array of results_ |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+|    id    | _The user id_       |
+| username | _The user username_ |
+| total_connexion_time  | _The user total connexion time_ |
+
+Example
+```json
+{
+    "error": false,
+    "data": {
+        "id": "6",
+        "username": "fapple",
+        "last_connexion_date": "02:26:32"
     }
 }
 ```
