@@ -1480,10 +1480,6 @@ Example
 ## get_user_last_connexion
 
 Get the last connexion date for a specific user.
-It requires to be enabled by a configuration setting in `configuration.php` file.
-```php
-$_configuration['webservice_enable_adminonly_api'] = true;
-```
 
 **Request:**
 
@@ -1526,10 +1522,6 @@ Example
 ## get_user_total_connexion_time
 
 Get the total connexion time on platform for a specific user.
-It requires to be enabled by a configuration setting in `configuration.php` file.
-```php
-$_configuration['webservice_enable_adminonly_api'] = true;
-```
 
 **Request:**
 
