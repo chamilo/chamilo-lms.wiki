@@ -1237,6 +1237,7 @@ https://github.com/chamilo/chamilo-lms/commit/84bba539d632957447832a01cf2e2c4035
 
 Or, in more details:
 
+```
 diff --git a/main/inc/lib/link.lib.php b/main/inc/lib/link.lib.php
 index 875f048..eb3b156 100755
 --- a/main/inc/lib/link.lib.php
@@ -1300,6 +1301,7 @@ index 75163bb..101967f 100755
 -// To be sure that the script stops running after the redirection
 +header("Location: $linkUrl");
  exit;
+```
 
 The fix has already been applied in prevision of version 1.10.0 and future versions.
 
