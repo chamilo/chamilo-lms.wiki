@@ -11,7 +11,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Chamilo Development Principles]]
 - [[Chamilo Developer's Starting Guide for v1.*]]
 - [[Secure Development Policy]]
-- [[Security Issues]]
+- [[Security Issues|security-issues]]
 
 ### Chamilo 1.*
 - [[Coding conventions]]
