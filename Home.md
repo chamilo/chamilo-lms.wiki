@@ -10,6 +10,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[How to report issues]] also [in French](https://github.com/chamilo/chamilo-lms/wiki/Comment-rapporter-une-erreur) or [in Spanish](https://github.com/chamilo/chamilo-lms/wiki/Como-reportar-errores)
 - [[Chamilo Development Principles]]
 - [[Chamilo Developer's Starting Guide for v1.*]]
+- [[Secure Development Policy]]
 
 ### Chamilo 1.*
 - [[Coding conventions]]
