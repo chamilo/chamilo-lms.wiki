@@ -161,6 +161,7 @@ their parameters might still change in the future (to improve understandability 
   * [[delete_campus|Rest-WebServices#delete_campus]]
   * [[edit_campus|Rest-WebServices#edit_campus]]
   * [[gcm_id|Rest-WebServices#gcm_id]]
+  * [[get_audit_items|Rest-WebServices#get_audit_items]]
 
 ## authenticate
 
