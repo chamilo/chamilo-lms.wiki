@@ -6021,7 +6021,7 @@ Get a list of group ids to which the given user is subscribed to
 Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_users</td></tr>
+<tr><td>action</td><td>get_user_sub_group</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
 <tr><td>user_id (POST)</td><td>Required: user ID.</td></tr>
@@ -6045,10 +6045,65 @@ Response example:
     }
 ```
 
+## get_audit_items
+
+Get data from the track_e_default table (which enables some WS debugging through specific event types, like access_ws_[the name of the service]).
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td></td>get_audit_items</tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>event_type (POST)</td><td>Required: the type of event we want. A list is available at the beginning of api.lib.php (https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php) around line 180 as "LOG_"-prefixed constants.</td></tr>
+<tr><td>c_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>session_id (POST)</td><td>Required: the id of the session.</td></tr>
+<tr><td>user_id (POST)</td><td>Optional: the user id of the session.</td></tr>
+<tr><td>after_date (POST)</td><td>Optional: start of time period to scan (e.g. "2023-06-06" or "2023-06-06 10:03:33").</td></tr>
+<tr><td>before_date (POST)</td><td>Optional: end of time period to scan (e.g. "2023-06-07" or "2023-06-07 10:03:33").</td></tr>
+<tr><td>offset (POST)</td><td>Optional. Defaults to 0.</td></tr>
+<tr><td>limit (POST)</td><td>Optional. Defaults to 100.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_audit_items&username={USERNAME}&api_key={API_KEY}&event_type=access_ws_get_courses'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+{
+    "error": false,
+    "data": [
+        {
+            "user_id": "1",
+            "c_id": "0",
+            "date": "2023-06-06 10:03:33",
+            "event_type": "access_ws_get_courses",
+            "value_type": "id_campus",
+            "value": "1",
+            "session_id": "0"
+        },
+        {
+            "user_id": "1",
+            "c_id": "0",
+            "date": "2023-02-17 11:05:09",
+            "event_type": "access_ws_get_courses",
+            "value_type": "id_campus",
+            "value": "1",
+            "session_id": "0"
+        }
+    ]
+}
+```
+
+
+
 # Document versions
 
 | Date | API Version | Chamilo version after which it was modified | Commit |
 |------|-------------|-----------------|--------|
+| 20231219 | v2.4 | v1.11.26 | [386d8cd44656fcb2ee4213f4394af4e8a5480f0f](https://github.com/chamilo/chamilo-lms/commit/386d8cd44656fcb2ee4213f4394af4e8a5480f0f) and 7e4d11f5d4bd0989440a37630faba34da0365e7b |
 | 20231113 | v2.3 | v1.11.26 | [3ecb3e20226ae6f4d828eec21b0cbd71f610feec](https://github.com/chamilo/chamilo-lms/commit/3ecb3e20226ae6f4d828eec21b0cbd71f610feec) |
 | 20230925 | v2.2 | v1.11.26 | [e4d8655a614d08e59eca783ce61005e5a082da73](https://github.com/chamilo/chamilo-lms/commit/e4d8655a614d08e59eca783ce61005e5a082da73) |
 | 20230919 | v2.1 | v1.11.26 | [2a4008872b200d74d0f136c6db82b40ed28516bc](https://github.com/chamilo/chamilo-lms/commit/2a4008872b200d74d0f136c6db82b40ed28516bc) |
