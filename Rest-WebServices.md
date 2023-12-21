@@ -3439,6 +3439,7 @@ Call:
 <tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
 <tr><td>expiration_date (POST)</td><td></td></tr>
 <tr><td>send_mail (POST) (from 1.11.28)</td><td>Optional: Whether to send an e-mail to the newly created user (use "1") or not (use "0"). Default is 0 (not sending e-mail).</td></tr>
+<tr><td>check_email_duplicates (POST) (from 1.11.28)</td><td>Optional: Reject creation if this e-mail is already in use in the database.</td></tr>
 </tr>
 </table>
 
@@ -5083,6 +5084,7 @@ Call:
 <tr><td>expiration_date (POST)</td><td>Optional: Set the expiration date of the account. Format  yyyy-mm-dd hh:ii:ss</td></tr>
 <tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
 <tr><td>enabled (POST)</td><td>Deprecated: do not use</td></tr>
+<tr><td>new_login_name (POST) (from 1.11.28)</td><td>Optional: new username for the user to be updated (WARNING: this requires keeping track of the update on the calling system, as username used as unique identifier in other web services)</td></tr>
 </table>
 
 Successful response:
@@ -6104,6 +6106,7 @@ Response example (encapsulated boolean in "data"):
 
 | Date | API Version | Chamilo version after which it was modified | Commit |
 |------|-------------|-----------------|--------|
+| 20231221 | v2.5 | v1.11.26 | 402025eeedfd0004ce919cc602e9f0ee158e67b8 and 2e9296832480a876f0391b4f6dfe184497433d52 |
 | 20231219 | v2.4 | v1.11.26 | [386d8cd44656fcb2ee4213f4394af4e8a5480f0f](https://github.com/chamilo/chamilo-lms/commit/386d8cd44656fcb2ee4213f4394af4e8a5480f0f) and 7e4d11f5d4bd0989440a37630faba34da0365e7b |
 | 20231113 | v2.3 | v1.11.26 | [3ecb3e20226ae6f4d828eec21b0cbd71f610feec](https://github.com/chamilo/chamilo-lms/commit/3ecb3e20226ae6f4d828eec21b0cbd71f610feec) |
 | 20230925 | v2.2 | v1.11.26 | [e4d8655a614d08e59eca783ce61005e5a082da73](https://github.com/chamilo/chamilo-lms/commit/e4d8655a614d08e59eca783ce61005e5a082da73) |
