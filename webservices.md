@@ -34,5 +34,5 @@ If you don't have an API key (which is specific to the username), don't worry, y
 
 ## Where can I find a list of web services and their responses ?
 
-* For SOAP web services, check [SOAP Web Services](https://campus.chamilo.org/main/webservices/registration.soap.php)
 * For REST web services, check [REST Web Services](rest-webservices)
+* For SOAP web services (older API but offers more data reading options), check [SOAP Web Services](https://campus.chamilo.org/main/webservices/registration.soap.php)
