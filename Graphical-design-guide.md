@@ -130,7 +130,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |arrow-down-bold|DOWN|Move something down or show some unfolded interface component|
 |arrow-right-bold|MOVE|Move something (from one folder to another) or unfold some interface component|
 |magnify-plus-outline|PREVIEW_CONTENT|Preview some content|
-|archive-arrow-up|ARCHIVE_IMPORT|Import some kind of archive/packaged|
+|archive-arrow-up|IMPORT_ARCHIVE|Import some kind of archive/packaged|
 |folder-multiple-plus|CREATE_CATEGORY|Create a category|
 |folder-plus|CREATE_FOLDER|Create a folder|
 |alert|ALERT|Alert the user of something important/unexpected/undesired|
