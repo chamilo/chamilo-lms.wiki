@@ -175,6 +175,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |lock-open-variant|UNLOCK|Unlock|
 |file-document-refresh|REFRESH|Refresh/Reload some resource|
 |account-plus|ADD_USER|Add a user |
+|format-color-fill|FILL|Fill (group with members, etc)|
 
 #### Second: Tools
 
