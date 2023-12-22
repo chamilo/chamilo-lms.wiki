@@ -254,6 +254,8 @@ These can be used anywhere in the interface (menu, course homepage to represent 
 |package-variant-closed|Resource (in the large sence, usually an object or set of objects that do not qualify as an existing object)|
 |music-note|Audio file|
 |paperclip|Attachment|
+|note-outline|Single element (single squared white sheet as opposed to multiple)|
+|note-multiple-outline|Multiple element (two squared white sheets as opposed to single one)|
 
 #### Fourth: States/Events/Alerts
 
