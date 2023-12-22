@@ -283,9 +283,9 @@ States represent states of objects, visibilities, etc. This should not be used f
 |eye-off|Private (used for courses visibility) / Invisible resource|
 |eye-off-outline|Closed (used for courses visibility)|
 |eye-closed|Hidden (used for courses visibility)|
-||Active|
-||Inactive|
-||Expired (used for user accounts automatically expired)|
+|toggle-switch|Active|
+|toggle-switch-off|Inactive|
+|timer-alert-outline|Expired (used for user accounts automatically expired)|
 |alert-circle|Error|
 |alert|Warning|
 |check-circle|Complete/Success|
