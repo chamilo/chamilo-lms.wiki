@@ -180,39 +180,47 @@ The second column in the table below shows how to call the icon from your PHP co
 
 These are the tools usually found on the course homepage. These are managed mostly through classes here: https://github.com/chamilo/chamilo-lms/tree/master/src/CoreBundle/Tool, so this list is relatively useless for development purposes (just instanciate the class and call $this->getIcon()).
 
-|Icon name | Tool |
-|----------|-------------|
-|calendar-text|Agenda|
-|bullhorn|Announcement|
-|inbox-full|Assignment/Work/Student publication|
-|av-timer|Attendance|
-|chat-processing|Chat|
-|apple-safari|Course description|
-|home|Course homepage|
-|progress-star|Course progress/Thematic advance|
-|progress-check|Course progress' lesson plan|
-|progress-clock|Course progress' lesson plan schedule|
-|book-open-page-variant|Course tool|
-|bookshelf|Documents|
-|order-bool-ascending-variant|Exercise/Test|
-|comment-quote|Forum|
-|alphabetical|Glossary|
-|certificate|Gradebook|
-|account-group|Group|
-|map-marker-path|Learning path|
-|file-link|Link|
-|wrench-cog|Maintenance|
-|account|Member (was: Users)|
-|book-alphabet|Mobidico (extension)|
-|note|Notebook|
-|cog|Settings|
-|flash-outline|Shortcut|
-|form-dropdown|Survey|
-|image-text|Tool intro|
-|chart-box|Tracking/Reporting|
-|video|Videoconference|
-|view-dashboard-edit|Wiki|
-|security|Security-related settings, security section|
+A class exists to provide shortcuts to those icons: https://github.com/chamilo/chamilo-lms/blob/master/src/CoreBundle/Component/Utils/ToolIcon.php
+
+You can call it through:
+```
+use Chamilo\CoreBundle\Component\Utils\ToolIcon;
+```
+The second column in the table below shows how to call the icon from your PHP code (`Display::getMdiIcon(ToolIcon::[shortcut])`).
+
+|Icon name | Shortcut | Tool |
+|----------|-----|--------|
+|calendar-text|AGENDA|Agenda|
+|bullhorn|ANNOUNCEMENT|Announcement|
+|inbox-full|ASSIGNMENT|Assignment/Work/Student publication|
+|av-timer|ATTENDANCE|Attendance|
+|chat-processing|CHAT|Chat|
+|apple-safari|COURSE_DESCRIPTION|Course description|
+|home|COURSE_HOME|Course homepage|
+|progress-star|COURSE_PROGRESS|Course progress/Thematic advance|
+|progress-check|COURSE_PROGRESS_PLAN|Course progress' lesson plan|
+|progress-clock|COURSE_PROGRESS_SCHEDULE|Course progress' lesson plan schedule|
+|book-open-page-variant|COURSE|Course tool|
+|bookshelf|DOCUMENT|Documents|
+|order-bool-ascending-variant|QUIZ|Exercise/Test|
+|comment-quote|FORUM|Forum|
+|alphabetical|GLOSSARY|Glossary|
+|certificate|GRADEBOOK|Gradebook|
+|account-group|GROUP|Group|
+|map-marker-path|LP|Learning path|
+|file-link|LINK|Link|
+|wrench-cog|MAINTENANCE|Maintenance|
+|account|MEMBER|Member (was: Users)|
+|book-alphabet||Mobidico (extension)|
+|note|NOTEBOOK|Notebook|
+|cog|SETTINGS|Settings|
+|flash-outline|SHORTCUT|Shortcut|
+|form-dropdown|SURVEY|Survey|
+|image-text|INTRO|Tool intro|
+|chart-box|TRACKING|Tracking/Reporting|
+|video|VIDEOCONFERENCE|Videoconference|
+|view-dashboard-edit|WIKI|Wiki|
+|security|SECURITY|Security-related settings, security section|
 
 #### Third: Objects
 
