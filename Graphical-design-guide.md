@@ -104,70 +104,78 @@ The names given in the "icon name" column below are the names that will be given
 
 #### First: common actions
 
-|Icon name | Action |
-|----------|--------|
-|plus-box|Add/Create a resource|
-|pencil|Edit|
-|delete|Delete|
-|hammer-wrench|Configure|
-|download|Download|
-|download-box|Download multiple items|
-|upload|Upload|
-|arrow-left-bold-box|Go back one page|
-|account-multiple-plus|Assign groups of users to some resource|
-|cursor-move|Handle to move an element by drag & drop|
-|chevron-left|Move backward one page (learning paths)|
-|chevron-right|Move forward one page (learning paths)|
-|arrow-up-bold|Move something up|
-|arrow-down-bold|Move something down or show some unfolded interface component|
-|arrow-right-bold|Move something (from one folder to another) or unfold some interface component|
-|magnify-plus-outline|Preview some content|
-|archive-arrow-up|Import some kind of archive/packaged|
-|folder-multiple-plus|Create a category|
-|folder-plus|Create a folder|
-|alert|Alert the user of something important/unexpected/undesired|
-|checkbox-marked|Inform of something completed|
-|pencil-off|Crossed pencil to show the inability to edit for the current user|
-|eye|Make invisible (by showing the current visible state)|
-|eye-off|Make visible (by showing the current invisible state)|
-|checkbox-multiple-blank|Hide from course homepage (unpublish)|
-|checkbox-multiple-blank-outline|Show on course homepage|
-|sync|Disable multiple attempts (or show multiple attempts are currently enabled)|
-|sync-circle|Enable multiple attempts (or show multiple attempts are currently disabled)|
-|fullscreen|Display mode 1|
-|fullscreen-exit|Display mode 2|
-|overscan|Display mode 3|
-|play-box-outline|Display mode 4|
-|fit-to-screen|Equivalent to fullscreen-exit?|
-|bug-check|Enable debug|
-|bug-outline|Disable debug|
-|archive-arrow-down|Export in some type of archive/package|
-|text-box-plus|Copy content|
-|rocket-launch|Enable/Disable auto-launch of some content|
-|file-pdf-box|Export to PDF|
-|file-delimited-outline|CSV export|
-|microsoft-excel|Spreadsheet export|
-|microsoft-word|Document export|
-|content-save|Save the current form|
-|send|Send a message|
-|paperclip-plus|Add an attachment|
-|cloud-upload| ?|
-|dots-vertical|Three vertical dots to indicate the possibility to extend a menu/set of options|
-|information|Information icon - Get more info|
-|account-key|Login as|
-|cloud-download|Take backup|
-|cloud-upload|Restore backup|
-|printer|Print|
-|fast-forward-outline|See details/View details|
-|broom|Clean/Reset|
-|music-note-plus|Add audio|
-|arrow-collapse-all|Collapse/Contract|
-|arrow-expand-all|Expand|
-|checkbox-marked-circle-plus-outline|Give grades to work/learner|
-|lock|Lock|
-|lock-open-variant|Unlock|
-|file-document-refresh| Refresh/Reload some resource|
-|account-plus| Add a user |
+A class exists to provide shortcuts to those icons: https://github.com/chamilo/chamilo-lms/blob/master/src/CoreBundle/Component/Utils/ActionIcon.php
+
+You can call it through:
+```
+use Chamilo\CoreBundle\Component\Utils\ActionIcon;
+```
+The second column in the table below shows how to call the icon from your PHP code (`Display::getMdiIcon(ActionIcon::[shortcut])`).
+
+|Icon name | Shortcut | Action |
+|----------|----|--------|
+|plus-box|ADD|Add/Create a resource|
+|pencil|EDIT|Edit|
+|delete|DELETE|Delete|
+|hammer-wrench|CONFIGURE|Configure|
+|download|DOWNLOAD|Download|
+|download-box|DOWNLOAD_MULTIPLE|Download multiple items|
+|upload|UPLOAD|Upload|
+|arrow-left-bold-box|BACK|Go back one page|
+|account-multiple-plus|ASSIGN_GROUP_USERS_TO_RESOURCE|Assign groups of users to some resource|
+|cursor-move|MOVE_DRAG_DROP|Handle to move an element by drag & drop|
+|chevron-left|LP_MOVE_BACKWARD|Move backward one page (learning paths)|
+|chevron-right|LP_MOVE_FORWARD|Move forward one page (learning paths)|
+|arrow-up-bold|UP|Move something up|
+|arrow-down-bold|DOWN|Move something down or show some unfolded interface component|
+|arrow-right-bold|MOVE|Move something (from one folder to another) or unfold some interface component|
+|magnify-plus-outline|CONTENT_PREVIEW|Preview some content|
+|archive-arrow-up|ARCHIVE_IMPORT|Import some kind of archive/packaged|
+|folder-multiple-plus|CATEGORY_CREATE|Create a category|
+|folder-plus|FOLDER_CREATE|Create a folder|
+|alert|ALERT|Alert the user of something important/unexpected/undesired|
+|checkbox-marked|INFORM|Inform of something completed|
+|pencil-off|EDIT_OFF|Crossed pencil to show the inability to edit for the current user|
+|eye|VISIBLE|Make invisible (by showing the current visible state)|
+|eye-off|INVISIBLE|Make visible (by showing the current invisible state)|
+|checkbox-multiple-blank|COURSE_TOOL_UNPUBLISH|Hide from course homepage (unpublish)|
+|checkbox-multiple-blank-outline|COURSE_TOOL_PUBLISH|Show on course homepage|
+|sync|MULTIPLE_ATTEMPTS_DISABLE|Disable multiple attempts (or show multiple attempts are currently enabled)|
+|sync-circle|MULTIPLE_ATTEMPTS_ENABLE|Enable multiple attempts (or show multiple attempts are currently disabled)|
+|fullscreen|DISPLAY_MODE_1|Display mode 1|
+|fullscreen-exit|LP_DISPLAY_MODE_2|Display mode 2|
+|overscan|LP_DISPLAY_MODE_3|Display mode 3|
+|play-box-outline|LP_DISPLAY_MODE_4|Display mode 4|
+|fit-to-screen|LP_FULLSCREEN_EXIT|Equivalent to fullscreen-exit?|
+|bug-check|DEBUG_ENABLE|Enable debug|
+|bug-outline|DEBUG_DISABLE|Disable debug|
+|archive-arrow-down|ARCHIVE_EXPORT|Export in some type of archive/package|
+|text-box-plus|CONTENT_COPY|Copy content|
+|rocket-launch|AUTO_LAUNCH|Enable/Disable auto-launch of some content|
+|file-pdf-box|EXPORT_PDF|Export to PDF|
+|file-delimited-outline|EXPORT_CSV|CSV export|
+|microsoft-excel|EXPORT_SPREADSHEET|Spreadsheet export|
+|microsoft-word|EXPORT_DOC|Document export|
+|content-save|FORM_SAVE|Save the current form|
+|send|MESSAGE_SEND|Send a message|
+|paperclip-plus|ATTACHMENT_ADD|Add an attachment|
+|cloud-upload|CLOUD_UPLOAD|?|
+|dots-vertical|VERTICAL_DOTS|Three vertical dots to indicate the possibility to extend a menu/set of options|
+|information|INFORMATION|Information icon - Get more info|
+|account-key|LOGIN_AS|Login as|
+|cloud-download|TAKE_BACKUP|Take backup|
+|cloud-upload|RESTORE_BACKUP|Restore backup|
+|printer|PRINT|Print|
+|fast-forward-outline|VIEW_DETAILS|See details/View details|
+|broom|RESET|Clean/Reset|
+|music-note-plus|AUDIO_ADD|Add audio|
+|arrow-collapse-all|COLLAPSE|Collapse/Contract|
+|arrow-expand-all|EXPAND|Expand|
+|checkbox-marked-circle-plus-outline|GRADE|Give grades to work/learner|
+|lock|LOCK|Lock|
+|lock-open-variant|UNLOCK|Unlock|
+|file-document-refresh|REFRESH|Refresh/Reload some resource|
+|account-plus|ADD_USER|Add a user |
 
 #### Second: Tools
 
