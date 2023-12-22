@@ -122,44 +122,43 @@ The second column in the table below shows how to call the icon from your PHP co
 |download-box|DOWNLOAD_MULTIPLE|Download multiple items|
 |upload|UPLOAD|Upload|
 |arrow-left-bold-box|BACK|Go back one page|
-|account-multiple-plus|ASSIGN_GROUP_USERS_TO_RESOURCE|Assign groups of users to some resource|
+|account-multiple-plus|SUBSCRIBE_GROUP_USERS_TO_RESOURCE|Assign groups of users to some resource|
 |cursor-move|MOVE_DRAG_DROP|Handle to move an element by drag & drop|
-|chevron-left|LP_MOVE_BACKWARD|Move backward one page (learning paths)|
-|chevron-right|LP_MOVE_FORWARD|Move forward one page (learning paths)|
+|chevron-left|MOVE_LP_BACKWARD|Move backward one page (learning paths)|
+|chevron-right|MOVE_LP_FORWARD|Move forward one page (learning paths)|
 |arrow-up-bold|UP|Move something up|
 |arrow-down-bold|DOWN|Move something down or show some unfolded interface component|
 |arrow-right-bold|MOVE|Move something (from one folder to another) or unfold some interface component|
-|magnify-plus-outline|CONTENT_PREVIEW|Preview some content|
+|magnify-plus-outline|PREVIEW_CONTENT|Preview some content|
 |archive-arrow-up|ARCHIVE_IMPORT|Import some kind of archive/packaged|
-|folder-multiple-plus|CATEGORY_CREATE|Create a category|
-|folder-plus|FOLDER_CREATE|Create a folder|
+|folder-multiple-plus|CREATE_CATEGORY|Create a category|
+|folder-plus|CREATE_FOLDER|Create a folder|
 |alert|ALERT|Alert the user of something important/unexpected/undesired|
 |checkbox-marked|INFORM|Inform of something completed|
 |pencil-off|EDIT_OFF|Crossed pencil to show the inability to edit for the current user|
 |eye|VISIBLE|Make invisible (by showing the current visible state)|
 |eye-off|INVISIBLE|Make visible (by showing the current invisible state)|
-|checkbox-multiple-blank|COURSE_TOOL_UNPUBLISH|Hide from course homepage (unpublish)|
-|checkbox-multiple-blank-outline|COURSE_TOOL_PUBLISH|Show on course homepage|
-|sync|MULTIPLE_ATTEMPTS_DISABLE|Disable multiple attempts (or show multiple attempts are currently enabled)|
-|sync-circle|MULTIPLE_ATTEMPTS_ENABLE|Enable multiple attempts (or show multiple attempts are currently disabled)|
-|fullscreen|DISPLAY_MODE_1|Display mode 1|
-|fullscreen-exit|LP_DISPLAY_MODE_2|Display mode 2|
-|overscan|LP_DISPLAY_MODE_3|Display mode 3|
-|play-box-outline|LP_DISPLAY_MODE_4|Display mode 4|
-|fit-to-screen|LP_FULLSCREEN_EXIT|Equivalent to fullscreen-exit?|
-|bug-check|DEBUG_ENABLE|Enable debug|
-|bug-outline|DEBUG_DISABLE|Disable debug|
-|archive-arrow-down|ARCHIVE_EXPORT|Export in some type of archive/package|
-|text-box-plus|CONTENT_COPY|Copy content|
-|rocket-launch|AUTO_LAUNCH|Enable/Disable auto-launch of some content|
+|checkbox-multiple-blank|UNPUBLISH_COURSE_TOOL|Hide from course homepage (unpublish)|
+|checkbox-multiple-blank-outline|PUBLISH_COURSE_TOOL|Show on course homepage|
+|sync|DISABLE_MULTIPLE_ATTEMPTS|Disable multiple attempts (or show multiple attempts are currently enabled)|
+|sync-circle|ENABLE_MULTIPLE_ATTEMPTS|Enable multiple attempts (or show multiple attempts are currently disabled)|
+|fullscreen|SET_DISPLAY_MODE_1|Display mode 1|
+|fullscreen-exit|SET_DISPLAY_MODE_2|Display mode 2|
+|overscan|SET_DISPLAY_MODE_3|Display mode 3|
+|play-box-outline|SET_DISPLAY_MODE_4|Display mode 4|
+|fit-to-screen|EXIT_FULLSCREEN|Equivalent to fullscreen-exit?|
+|bug-check|ENABLE_DEBUG|Enable debug|
+|bug-outline|DISABLE_DEBUG|Disable debug|
+|archive-arrow-down|EXPORT_ARCHIVE|Export in some type of archive/package|
+|text-box-plus|COPY_CONTENT|Copy content|
+|rocket-launch|AUTOLAUNCH|Enable/Disable auto-launch of some content|
 |file-pdf-box|EXPORT_PDF|Export to PDF|
 |file-delimited-outline|EXPORT_CSV|CSV export|
 |microsoft-excel|EXPORT_SPREADSHEET|Spreadsheet export|
 |microsoft-word|EXPORT_DOC|Document export|
-|content-save|FORM_SAVE|Save the current form|
-|send|MESSAGE_SEND|Send a message|
-|paperclip-plus|ATTACHMENT_ADD|Add an attachment|
-|cloud-upload|CLOUD_UPLOAD|?|
+|content-save|SAVE_FORM|Save the current form|
+|send|SEND_MESSAGE|Send a message|
+|paperclip-plus|ADD_ATTACHMENT|Add an attachment|
 |dots-vertical|VERTICAL_DOTS|Three vertical dots to indicate the possibility to extend a menu/set of options|
 |information|INFORMATION|Information icon - Get more info|
 |account-key|LOGIN_AS|Login as|
@@ -168,7 +167,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |printer|PRINT|Print|
 |fast-forward-outline|VIEW_DETAILS|See details/View details|
 |broom|RESET|Clean/Reset|
-|music-note-plus|AUDIO_ADD|Add audio|
+|music-note-plus|ADD_AUDIO|Add audio|
 |arrow-collapse-all|COLLAPSE|Collapse/Contract|
 |arrow-expand-all|EXPAND|Expand|
 |checkbox-marked-circle-plus-outline|GRADE|Give grades to work/learner|
