@@ -271,6 +271,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |account|USER|User account/Users tool|
 |human-male-board|TEACHER|Teacher|
 |form-dropdown|SURVEY|Survey|
+|calendar-multiselect|SURVEY_DOODLE|Doodle-type survey|
 |incognito|ANONYMOUS|Anonymous user/Make anonymous|
 |video|VIDEOCONFERENCE|Videoconference|
 |book-alphabet|DICTIONARY|Dictionary|
