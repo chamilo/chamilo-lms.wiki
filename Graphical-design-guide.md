@@ -225,53 +225,63 @@ The second column in the table below shows how to call the icon from your PHP co
 
 #### Third: Objects
 
-These can be used anywhere in the interface (menu, course homepage to represent tools, table of contents of learning paths, action bars, etc)
+These can be used anywhere in the interface (menu, course homepage to represent tools, table of contents of learning paths, action bars, etc). Although many of the "objects" replicate "tools", a forum tool has many threads and posts within, so the same icon that represents the forum tool (which inherently might contain many forums/fora) will not necessarily be the same as one forum object.
 
-|Icon name | Object type/Resource |
-|----------|-------------|
-|bookshelf|Documents|
-|order-bool-ascending-variant|Tests|
-|file-link|Links|
-|inbox-full|Assignments|
-|comment-quote|Forums|
-|format-quote-open-outline|Forum thread|
-|format-quote-open|Forum post|
-|bookmark-multiple|Chapter (e.g. in learning paths)|
-|certificate|Gradebooks/Certificates|
-|chart-box|Tracking/Reporting/Statistics alternative|
-|bookmark-multiple|Folder type (as opposed to document type)|
-|graph|Prerequisites (e.g. in learning paths)|
-|map-marker-path|Learning paths|
-|file-powerpoint|PowerPoint/Impress type document|
-|pdf|PDF format|
-|star|Indicator that the resource belongs to a specific session, or is an admin user|
-|home|Homepage|
-|book-open-page-variant|Courses|
-|google-classroom|Sessions (not yet final choice of icon)|
-|calendar-text|Calendar/Agenda|
-|calendar-month|Calendar event|
-|account-multiple|List of users|
-|cogs|Admin settings|
-|cog|Normal settings|
-|bullhorn|Announcements|
-|av-timer|Attendances|
-|apple-safari|Course description|
-|progress-upload|Course progress|
-|alphabetical|Glossary|
-|account-group|Groups|
-|account|User account/Users tool|
-|human-male-board|Teacher|
-|form-dropdown|Survey|
-|incognito|Anonymous user/Make anonymous|
-|video|Videoconference|
-|book-alphabet|Dictionary|
-|shield-star|Badges|
-|file-tree-outline|Categories (of anything)|
-|package-variant-closed|Resource (in the large sence, usually an object or set of objects that do not qualify as an existing object)|
-|music-note|Audio file|
-|paperclip|Attachment|
-|note-outline|Single element (single squared white sheet as opposed to multiple)|
-|note-multiple-outline|Multiple element (two squared white sheets as opposed to single one)|
+A class exists to provide shortcuts to those icons: https://github.com/chamilo/chamilo-lms/blob/master/src/CoreBundle/Component/Utils/ObjectIcon.php
+
+You can call it through:
+
+```
+use Chamilo\CoreBundle\Component\Utils\ObjectIcon;
+```
+
+The second column in the table below shows how to call the icon from your PHP code (Display::getMdiIcon(ObjectIcon::[shortcut])).
+
+|Icon name | Shortcut |  Object type/Resource |
+|----------|------|-------------|
+|bookshelf|DOCUMENT|Documents|
+|order-bool-ascending-variant|TEST|Tests|
+|file-link|LINK|Links|
+|inbox-full|ASSIGNMENT|Assignments|
+|comment-quote|FORUM|Forums|
+|format-quote-open-outline|FORUM_THREAD|Forum thread|
+|format-quote-open|FORUM_POST|Forum post|
+|bookmark-multiple|CHAPTER|Chapter (e.g. in learning paths)|
+|certificate|CERTIFICATE|Gradebooks/Certificates|
+|chart-box|REPORT|Tracking/Reporting/Statistics alternative|
+|bookmark-multiple|FOLDER_TYPE|Folder type (as opposed to document type)|
+|graph|PREREQUISITE|Prerequisites (e.g. in learning paths)|
+|map-marker-path|LP|Learning paths|
+|file-powerpoint|PPT|PowerPoint/Impress type document|
+|pdf|PDF|PDF format|
+|star|STAR|Indicator that the resource belongs to a specific session, or is an admin user|
+|home|HOME|Homepage|
+|book-open-page-variant|COURSE|Courses|
+|google-classroom|SESSION|Sessions (not yet final choice of icon)|
+|calendar-text|AGENDA|Calendar/Agenda|
+|calendar-month|AGENDA_EVENT|Calendar event|
+|account-multiple|USER_LIST|List of users|
+|cogs|ADMIN_SETTINGS|Admin settings|
+|cog|SETTINGS|Normal settings|
+|bullhorn|ANNOUNCEMENT|Announcements|
+|av-timer|ATTENDANCE|Attendances|
+|apple-safari|DESCRIPION|Course description|
+|progress-upload|COURSE_PROGRESS|Course progress|
+|alphabetical|GLOSSARY|Glossary|
+|account-group|GROUP|Groups|
+|account|USER|User account/Users tool|
+|human-male-board|TEACHER|Teacher|
+|form-dropdown|SURVEY|Survey|
+|incognito|ANONYMOUS|Anonymous user/Make anonymous|
+|video|VIDEOCONFERENCE|Videoconference|
+|book-alphabet|DICTIONARY|Dictionary|
+|shield-star|BADGE|Badges|
+|file-tree-outline|CATEGORY|Categories (of anything)|
+|package-variant-closed|RESOURCE|Resource (in the large sence, usually an object or set of objects that do not qualify as an existing object)|
+|music-note|AUDIO|Audio file|
+|paperclip|ATTACHMENT|Attachment|
+|note-outline|SINGLE_ELEMENT|Single element (single squared white sheet as opposed to multiple)|
+|note-multiple-outline|MULTIPLE_ELEMENT|Multiple element (two squared white sheets as opposed to single one)|
 
 #### Fourth: States/Events/Alerts
 
