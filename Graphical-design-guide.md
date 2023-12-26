@@ -176,6 +176,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |file-document-refresh|REFRESH|Refresh/Reload some resource|
 |account-plus|ADD_USER|Add a user |
 |format-color-fill|FILL|Fill (group with members, etc)|
+|magnify|SEARCH|Search/find something, or search tool|
 
 #### Second: Tools
 
