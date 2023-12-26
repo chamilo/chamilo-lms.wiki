@@ -276,7 +276,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |book-alphabet|DICTIONARY|Dictionary|
 |shield-star|BADGE|Badges|
 |file-tree-outline|CATEGORY|Categories (of anything)|
-|package-variant-closed|RESOURCE|Resource (in the large sence, usually an object or set of objects that do not qualify as an existing object)|
+|package-variant-closed|RESOURCE|Resource (in the large sense, usually an object or set of objects that do not qualify as an existing object)|
 |music-note|AUDIO|Audio file|
 |paperclip|ATTACHMENT|Attachment|
 |note-outline|SINGLE_ELEMENT|Single element (single squared white sheet as opposed to multiple)|
