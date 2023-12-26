@@ -246,10 +246,9 @@ The second column in the table below shows how to call the icon from your PHP co
 |comment-quote|FORUM|Forums|
 |format-quote-open-outline|FORUM_THREAD|Forum thread|
 |format-quote-open|FORUM_POST|Forum post|
-|bookmark-multiple|CHAPTER|Chapter (e.g. in learning paths)|
+|bookmark-multiple|CHAPTER|Chapter (e.g. in learning paths) / folder type (as opposed to document type)|
 |certificate|CERTIFICATE|Gradebooks/Certificates|
 |chart-box|REPORT|Tracking/Reporting/Statistics alternative|
-|bookmark-multiple|FOLDER_TYPE|Folder type (as opposed to document type)|
 |graph|PREREQUISITE|Prerequisites (e.g. in learning paths)|
 |map-marker-path|LP|Learning paths|
 |file-powerpoint|PPT|PowerPoint/Impress type document|
