@@ -264,7 +264,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |cog|SETTINGS|Normal settings|
 |bullhorn|ANNOUNCEMENT|Announcements|
 |av-timer|ATTENDANCE|Attendances|
-|apple-safari|DESCRIPION|Course description|
+|apple-safari|DESCRIPTION|Course description|
 |progress-upload|COURSE_PROGRESS|Course progress|
 |alphabetical|GLOSSARY|Glossary|
 |account-group|GROUP|Groups|
@@ -280,7 +280,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |music-note|AUDIO|Audio file|
 |paperclip|ATTACHMENT|Attachment|
 |note-outline|SINGLE_ELEMENT|Single element (single squared white sheet as opposed to multiple)|
-|note-multiple-outline|MULTIPLE_ELEMENT|Multiple element (two squared white sheets as opposed to single one)|
+|note-multiple-outline|MULTI_ELEMENT|Multiple element (two squared white sheets as opposed to single one)|
 
 #### Fourth: States/Events/Alerts
 
