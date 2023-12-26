@@ -237,7 +237,7 @@ use Chamilo\CoreBundle\Component\Utils\ObjectIcon;
 
 The second column in the table below shows how to call the icon from your PHP code (Display::getMdiIcon(ObjectIcon::[shortcut])).
 
-|Icon name | Shortcut |  Object type/Resource |
+|Icon name | Shortcut | Object type/Resource |
 |----------|------|-------------|
 |bookshelf|DOCUMENT|Documents|
 |order-bool-ascending-variant|TEST|Tests|
@@ -286,21 +286,31 @@ The second column in the table below shows how to call the icon from your PHP co
 
 States represent states of objects, visibilities, etc. This should not be used for buttons (actions) but for display (expressing the current state).
 
-|Icon name | Object state |
-|----------|-------------|
-|eye|Public (used for courses visibility)|
-|eye-outline|Open (used for courses visibility)|
-|eye-off|Private (used for courses visibility) / Invisible resource|
-|eye-off-outline|Closed (used for courses visibility)|
-|eye-closed|Hidden (used for courses visibility)|
-|toggle-switch|Active|
-|toggle-switch-off|Inactive|
-|timer-alert-outline|Expired (used for user accounts automatically expired)|
-|alert-circle|Error|
-|alert|Warning|
-|check-circle|Complete/Success|
-|close-circle|Incomplete/Failure|
-|email-alert|Notification/Alert by mail|
+A class exists to provide shortcuts to those icons: https://github.com/chamilo/chamilo-lms/blob/master/src/CoreBundle/Component/Utils/StateIcon.php
+
+You can call it through:
+
+```
+use Chamilo\CoreBundle\Component\Utils\StateIcon;
+```
+
+The second column in the table below shows how to call the icon from your PHP code (Display::getMdiIcon(StateIcon::[shortcut])).
+
+|Icon name | Shortcut | Object state |
+|----------|-----|-------------|
+|eye| PUBLIC_VISIBILITY |Public (used for courses visibility)|
+|eye-outline| OPEN_VISIBILITY |Open (used for courses visibility)|
+|eye-off| PRIVATE_VISIBILITY |Private (used for courses visibility) / Invisible resource|
+|eye-off-outline| CLOSED_VISIBILITY |Closed (used for courses visibility)|
+|eye-closed| HIDDEN_VISIBILITY |Hidden (used for courses visibility)|
+|toggle-switch| ACTIVE |Active|
+|toggle-switch-off| INACTIVE |Inactive|
+|timer-alert-outline| EXPIRED |Expired (used for user accounts automatically expired)|
+|alert-circle| ERROR |Error|
+|alert| WARNING |Warning|
+|check-circle| COMPLETE |Complete/Success|
+|close-circle| INCOMPLETE |Incomplete/Failure|
+|email-alert| MAIL_NOTIFICATION |Notification/Alert by mail|
 
 ### Fifth: Presentation styles
 
