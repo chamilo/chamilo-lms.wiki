@@ -283,6 +283,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |paperclip|ATTACHMENT|Attachment|
 |note-outline|SINGLE_ELEMENT|Single element (single squared white sheet as opposed to multiple)|
 |note-multiple-outline|MULTI_ELEMENT|Multiple element (two squared white sheets as opposed to single one)|
+|timetable|TIME_REPORT|A report that specifically deals with time|
 
 #### Fourth: States/Events/Alerts
 
