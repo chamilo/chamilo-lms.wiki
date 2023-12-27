@@ -165,7 +165,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |cloud-download|TAKE_BACKUP|Take backup|
 |cloud-upload|RESTORE_BACKUP|Restore backup|
 |printer|PRINT|Print|
-|fast-forward-outline|VIEW_DETAILS|See details/View details|
+|fast-forward-outline|VIEW_DETAILS|See details/View details (previously 2rightarrow.png)|
 |broom|RESET|Clean/Reset|
 |music-note-plus|ADD_AUDIO|Add audio|
 |arrow-collapse-all|COLLAPSE|Collapse/Contract|
