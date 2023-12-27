@@ -223,6 +223,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |video|VIDEOCONFERENCE|Videoconference|
 |view-dashboard-edit|WIKI|Wiki|
 |security|SECURITY|Security-related settings, security section|
+|puzzle|PLUGIN|Plugins in general (the set of plugins) (inherited from the puzzle icon in 1.11 that suggests that plugins complete Chamilo)|
 
 #### Third: Objects
 
