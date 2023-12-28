@@ -302,11 +302,11 @@ The second column in the table below shows how to call the icon from your PHP co
 
 |Icon name | Shortcut | Object state |
 |----------|-----|-------------|
-|eye| PUBLIC_VISIBILITY |Public (used for courses visibility)|
-|eye-outline| OPEN_VISIBILITY |Open (used for courses visibility)|
-|eye-off| PRIVATE_VISIBILITY |Private (used for courses visibility) / Invisible resource|
-|eye-off-outline| CLOSED_VISIBILITY |Closed (used for courses visibility)|
-|eye-closed| HIDDEN_VISIBILITY |Hidden (used for courses visibility)|
+|eye| PUBLIC_VISIBILITY |Public (used for courses visibility) (previously bullet-blue.png)|
+|eye-outline| OPEN_VISIBILITY |Open (used for courses visibility) (previously bullet-green.png)|
+|eye-off| PRIVATE_VISIBILITY |Private (used for courses visibility) / Invisible resource (previously bullet-orange.png)|
+|eye-off-outline| CLOSED_VISIBILITY |Closed (used for courses visibility) (previously bullet-red.png)|
+|eye-closed| HIDDEN_VISIBILITY |Hidden (used for courses visibility) (previously bullet-grey.png)|
 |toggle-switch| ACTIVE |Active|
 |toggle-switch-off| INACTIVE |Inactive|
 |timer-alert-outline| EXPIRED |Expired (used for user accounts automatically expired)|
