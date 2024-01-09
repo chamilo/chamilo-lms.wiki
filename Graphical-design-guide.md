@@ -101,7 +101,7 @@ We distinguish 3 categories:
 The following table presents the visual differences between those and the classes to be used:
 
 | Category of action | Action | Description | Class |
-|------|------|------|--------|--------|
+|------|------|------|--------|
 | Creation | add | green | ch-button-action-create |
 |          | import | green | ch-button-action-create |
 |          | edit | green | ch-button-action-create |
