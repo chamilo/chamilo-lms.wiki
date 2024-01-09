@@ -79,11 +79,48 @@ Because Tailwind mostly uses "rem" as distance units, it is important to note th
 
 We use DejaVu Sans for its permissive license (see https://commons.wikimedia.org/wiki/File:DejaVu_Sans_font.svg) and for its rounded shape that blends well into the general rounded design of Chamilo 2.
 
-## Icons
+## Icons & buttons
+
+As design language, we are separating actions (add, edit, delete, move, configure, grade, export, import, save, enable, disable, ...) from links (to reporting pages, to tools, to specific areas of the interface) and descriptions (showing an indication of what an object is).
+
+- actions should be shown as text or icons, or both, on top of coloured buttons
+- links should be shown as simple icons, or text, or both
+- descriptions should be shown as a non-clickable icon. When icons are used to show tooltip documentation, these icons can be clicked/tapped to trigger the display of the tooltip
+
+No non-action link should be shown on top o a button. Buttons are for actions only.
+
+### Buttons
+
+Buttons should be colour-differenciated to allow users to quickly identify the type of action they represent.
+
+We distinguish 3 categories:
+- creation/edition related
+- destruction related
+- others
+
+The following table presents the visual differences between those and the classes to be used:
+
+| Category of action | Action | Description | Class |
+|------|------|------|--------|--------|
+| Creation | add | green | ch-button-action-create |
+|          | import | green | ch-button-action-create |
+|          | edit | green | ch-button-action-create |
+|          | save | green | ch-button-action-create |
+|          | enable | green | ch-button-action-create |
+| Destruction | delete | red | ch-button-action-destroy |
+|           | disable | red | ch-button-action-destroy |
+| Others | move | orange | ch-button-action-destroy |
+|        | configure | orange | ch-button-action-destroy |
+|        | grade | orange | ch-button-action-destroy |
+|        | export | orange | ch-button-action-destroy |
+
+### Icons
 
 All "non-legacy" icons are coming from the excellent [Material Design Icons](https://materialdesignicons.com/) library. They are usually loaded either through a Vuetify component called `<v-icon>`[(more)](https://vuetifyjs.com/en/api/v-icon/#props), or through a legacy-hack method (so only for legacy code) called `Display::getMdiIcon()` [(more)](https://github.com/chamilo/chamilo-lms/blob/master/public/main/inc/lib/display.lib.php#L2223).
 
 We have already established a few standard uses for icons, and we believe establishing this standard list of icons here will simplify the process for designers and developers to implement new interfaces with a common look.
+
+
 
 ### Classes
 
