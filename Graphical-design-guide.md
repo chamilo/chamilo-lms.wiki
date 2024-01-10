@@ -305,6 +305,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |Icon name | Shortcut | Object type/Resource |
 |----------|------|-------------|
 |bookshelf|DOCUMENT|Documents|
+|folder|FOLDER|Folder|
 |order-bool-ascending-variant|TEST|Tests|
 |file-link|LINK|Links|
 |inbox-full|ASSIGNMENT|Assignments|
@@ -317,13 +318,18 @@ The second column in the table below shows how to call the icon from your PHP co
 |graph|PREREQUISITE|Prerequisites (e.g. in learning paths)|
 |map-marker-path|LP|Learning paths|
 |file-powerpoint|PPT|PowerPoint/Impress type document|
-|pdf|PDF|PDF format|
+|arrow-down-bold|PDF|PDF format|
 |star|STAR|Indicator that the resource belongs to a specific session, or is an admin user|
+|star-outline|STAR_EMPTY|Something new|
 |home|HOME|Homepage|
 |book-open-page-variant|COURSE|Courses|
 |google-classroom|SESSION|Sessions (not yet final choice of icon)|
 |calendar-text|AGENDA|Calendar/Agenda|
 |calendar-month|AGENDA_EVENT|Calendar event|
+|calendar-star-outline|AGENDA_PLATFORM_EVENT||
+|calendar-filter|AGENDA_USER_EVENT||
+|calendar-end|AGENDA_PLAN||
+|calendar-week|AGENDA_WEEK||
 |account-multiple|USER_LIST|List of users|
 |cogs|ADMIN_SETTINGS|Admin settings|
 |cog|SETTINGS|Normal settings|
@@ -334,9 +340,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |alphabetical|GLOSSARY|Glossary|
 |certificate|GRADEBOOK||
 |account-group|GROUP|Groups|
-|map-marker-path|LP||
-|
-|account|MEMBER|User account/Users tool|
+|account|USER|User account/Users tool|
 |human-male-board|TEACHER|Teacher|
 |form-dropdown|SURVEY|Survey|
 |calendar-multiselect|SURVEY_DOODLE|Doodle-type survey|
@@ -345,12 +349,21 @@ The second column in the table below shows how to call the icon from your PHP co
 |book-alphabet|DICTIONARY|Dictionary|
 |shield-star|BADGE|Badges|
 |file-tree-outline|CATEGORY|Categories (of anything)|
-|package-variant-closed|RESOURCE|Resource (in the large sense, usually an object or set of objects that do not qualify as an existing object)|
+|cube-scan|RESOURCE|Resource (in the large sense, usually an object or set of objects that do not qualify as an existing object)|
 |music-note|AUDIO|Audio file|
 |paperclip|ATTACHMENT|Attachment|
 |note-outline|SINGLE_ELEMENT|Single element (single squared white sheet as opposed to multiple)|
 |note-multiple-outline|MULTI_ELEMENT|Multiple element (two squared white sheets as opposed to single one)|
 |timetable|TIME_REPORT|A report that specifically deals with time|
+|file-cad-box|TEMPLATE|A template file of some kind|
+|card-account-details-outline|VCARD||
+|tire|WHEEL|Skills wheel||
+|list-box-outline|LIST||
+|text-box-outline|DEFAULT VIEW||
+|pin|PIN|For special courses|
+|ticket-confirmation|TICKET||
+|email|EMAIL||
+|cellphone|PHONE||
 
 #### Fourth: States/Events/Alerts
 
