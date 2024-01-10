@@ -93,34 +93,42 @@ No non-action link should be shown on top o a button. Buttons are for actions on
 
 Buttons should be colour-differenciated to allow users to quickly identify the type of action they represent.
 
-We distinguish 3 categories:
-- creation/edition related
+We distinguish 4 categories of buttons that serve to act on resources (which match CRUD events):
+- creation related
+- reading related (special views, exports, etc)
+- updating related (other than creation/edition/destruction)
 - destruction related
-- others
+
+Some additional buttons may not have to do with resources. For example, on a screen where you have to accept or reject a certain work flow, we can use similar colors as the ones used for creation and deletion, but these do not hold the same meaning. As such, they should bear different CSS classes.
 
 The following table presents the visual differences between those and the classes to be used:
 
 | Category of action | Action | Description | Class |
 |------|------|------|--------|
-| Creation | add | green | ch-button-action-create |
-|          | import | green | ch-button-action-create |
-|          | edit | green | ch-button-action-create |
-|          | save | green | ch-button-action-create |
-|          | enable | green | ch-button-action-create |
-| Destruction | delete | red | ch-button-action-destroy |
-|           | disable | red | ch-button-action-destroy |
-| Others | move | orange | ch-button-action-destroy |
-|        | configure | orange | ch-button-action-destroy |
-|        | grade | orange | ch-button-action-destroy |
-|        | export | orange | ch-button-action-destroy |
+| Create | add | green | ch-button-create |
+|           | import | green | ch-button-create |
+|           | grade | green | ch-button-create |
+|           | save (even if during edition) | green | ch-button-create |
+| Read      | export | blue | ch-button-read |
+|           | view (lists, details) | blue | ch-button-read |
+| Update    | edit | orange | ch-button-update |
+|           | enable | green | ch-button-update |
+|           | move | orange | ch-button-update |
+|           | configure | orange | ch-button-update |
+|           | export | orange | ch-button-update |
+| Delete    | delete | red | ch-button-destroy |
+|           | disable | red | ch-button-destroy |
+| Accept    | accept | green | ch-button-accept |
+| Reject    | reject | red | ch-button-reject |
+| Cancel    | cancel | gray | ch-button-cancel |
+
 
 ### Icons
 
-All "non-legacy" icons are coming from the excellent [Material Design Icons](https://materialdesignicons.com/) library. They are usually loaded either through a Vuetify component called `<v-icon>`[(more)](https://vuetifyjs.com/en/api/v-icon/#props), or through a legacy-hack method (so only for legacy code) called `Display::getMdiIcon()` [(more)](https://github.com/chamilo/chamilo-lms/blob/master/public/main/inc/lib/display.lib.php#L2223).
+All "non-legacy" icons are coming from the excellent (but somewhat limited in our case) [Material Design Icons](https://materialdesignicons.com/) library.
+They are usually loaded either through a Vuetify component called `<v-icon>`[(more)](https://vuetifyjs.com/en/api/v-icon/#props), or through a legacy-hack method (so only for legacy code) called `Display::getMdiIcon()` [(more)](https://github.com/chamilo/chamilo-lms/blob/master/public/main/inc/lib/display.lib.php#L2223).
 
 We have already established a few standard uses for icons, and we believe establishing this standard list of icons here will simplify the process for designers and developers to implement new interfaces with a common look.
-
-
 
 ### Classes
 
@@ -139,6 +147,8 @@ Because there are so many icons in the MDI library, and because we want to keep 
 
 The names given in the "icon name" column below are the names that will be given to `Display::getMdiIcon()` or, with an `mdi-` prefix, the names given to the `<v-icon>` component, in the `icon` attribute (e.g. `<v-icon icon="mdi-pencil"/>`).
 
+The following tables are offered for convenience. While we will reasonably try to maintain those tables updated, we recommend using the dynamic script at /main/admin/list_icons.php (as admin on your portal) to get a visual list of all icons used, their respective PHP constant and the name of the icon in MDI.
+
 #### First: common actions
 
 A class exists to provide shortcuts to those icons: https://github.com/chamilo/chamilo-lms/blob/master/src/CoreBundle/Component/Utils/ActionIcon.php
@@ -154,6 +164,8 @@ The second column in the table below shows how to call the icon from your PHP co
 |plus-box|ADD|Add/Create a resource|
 |pencil|EDIT|Edit|
 |delete|DELETE|Delete|
+|close-octagon-outline|REJECT|Reject|
+|clipboard-check|ACCEPT|Accept|
 |hammer-wrench|CONFIGURE|Configure|
 |download|DOWNLOAD|Download|
 |download-box|DOWNLOAD_MULTIPLE|Download multiple items|
@@ -166,6 +178,8 @@ The second column in the table below shows how to call the icon from your PHP co
 |arrow-up-bold|UP|Move something up|
 |arrow-down-bold|DOWN|Move something down or show some unfolded interface component|
 |arrow-right-bold|MOVE|Move something (from one folder to another) or unfold some interface component|
+|arrow-left-bold-circle-outline|PREVIOUS|Previous element|
+|arrow-right-bold-circle-outline|NEXT|Next element|
 |magnify-plus-outline|PREVIEW_CONTENT|Preview some content|
 |archive-arrow-up|IMPORT_ARCHIVE|Import some kind of archive/packaged|
 |folder-multiple-plus|CREATE_CATEGORY|Create a category|
@@ -214,6 +228,11 @@ The second column in the table below shows how to call the icon from your PHP co
 |account-plus|ADD_USER|Add a user |
 |format-color-fill|FILL|Fill (group with members, etc)|
 |magnify|SEARCH|Search/find something, or search tool|
+|comment-arrow-right-outline|COMMENT|Leave a comment|
+|sort-alphabetical-ascending|SORT_ALPHA|Sort by alphabetical order (asc or desc)|
+|sort-calendar-descending|SORT_DATE|Sort by date (asc or desc)|
+|unfold-more-horizontal|VIEW_MORE||
+|unfold-less-horizontal|VIEW_LESS||
 
 #### Second: Tools
 
@@ -233,9 +252,10 @@ The second column in the table below shows how to call the icon from your PHP co
 |bullhorn|ANNOUNCEMENT|Announcement|
 |inbox-full|ASSIGNMENT|Assignment/Work/Student publication|
 |av-timer|ATTENDANCE|Attendance|
+|post-outline|BLOG|Blog|
 |chat-processing|CHAT|Chat|
 |apple-safari|COURSE_DESCRIPTION|Course description|
-|home|COURSE_HOME|Course homepage|
+|upload|COURSE_HOME|Course homepage|
 |progress-star|COURSE_PROGRESS|Course progress/Thematic advance|
 |progress-check|COURSE_PROGRESS_PLAN|Course progress' lesson plan|
 |progress-clock|COURSE_PROGRESS_SCHEDULE|Course progress' lesson plan schedule|
@@ -250,7 +270,6 @@ The second column in the table below shows how to call the icon from your PHP co
 |file-link|LINK|Link|
 |wrench-cog|MAINTENANCE|Maintenance|
 |account|MEMBER|Member (was: Users)|
-|book-alphabet||Mobidico (extension)|
 |note|NOTEBOOK|Notebook|
 |cog|SETTINGS|Settings|
 |flash-outline|SHORTCUT|Shortcut|
@@ -261,6 +280,13 @@ The second column in the table below shows how to call the icon from your PHP co
 |view-dashboard-edit|WIKI|Wiki|
 |security|SECURITY|Security-related settings, security section|
 |puzzle|PLUGIN|Plugins in general (the set of plugins) (inherited from the puzzle icon in 1.11 that suggests that plugins complete Chamilo)|
+|library-shelves|CAREER||
+|school-outline|PROMOTION||
+|translate|TRANSLATION||
+|face-agent|HELP||
+|bug-check|BUG_REPORT||
+|inbox|MESSAGE||
+|account-box-outline|SHARED_PROFILE||
 
 #### Third: Objects
 
@@ -306,8 +332,11 @@ The second column in the table below shows how to call the icon from your PHP co
 |apple-safari|DESCRIPTION|Course description|
 |progress-upload|COURSE_PROGRESS|Course progress|
 |alphabetical|GLOSSARY|Glossary|
+|certificate|GRADEBOOK||
 |account-group|GROUP|Groups|
-|account|USER|User account/Users tool|
+|map-marker-path|LP||
+|
+|account|MEMBER|User account/Users tool|
 |human-male-board|TEACHER|Teacher|
 |form-dropdown|SURVEY|Survey|
 |calendar-multiselect|SURVEY_DOODLE|Doodle-type survey|
