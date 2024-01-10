@@ -394,6 +394,19 @@ The second column in the table below shows how to call the icon from your PHP co
 |check-circle| COMPLETE |Complete/Success|
 |close-circle| INCOMPLETE |Incomplete/Failure|
 |email-alert| MAIL_NOTIFICATION |Notification/Alert by mail|
+|briefcase-eye|SHARED_VISIBILITY||
+|checkbox-marked-outline|CHECKBOX_MARKED||
+|checkbox-blank-outline|BLANK||
+|checkbox-intermediate|CHECKBOX_INTERMEDIATE1||
+|checkbox-intermediate-variant|CHECKBOX_INTERMEDIATE2||
+|checkbox-blank-off-outline|CHECKBOX_INTERMEDIATE3||
+|radiobox-marked|RADIOBOX_MARKED||
+|radiobox-blank|RADIOBOX_BLANK||
+|format-list-bulleted|LIST_VIEW||
+|format-list-text|DETAILED_VIEW||
+|filter-variant|NESTED_VIEW||
+|account-check|ONLINE||
+|account-off|OFFLINE||
 
 ### Fifth: Presentation styles
 
@@ -403,8 +416,6 @@ View types for list of items.
 |----------|--------|
 |percent-box|Percentage|
 |format-list-text|List of items|
-
-
 
 #### Converting legacy icons to material design icons
 
