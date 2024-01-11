@@ -287,6 +287,7 @@ The second column in the table below shows how to call the icon from your PHP co
 |bug-check|BUG_REPORT||
 |inbox|MESSAGE||
 |account-box-outline|SHARED_PROFILE||
+|dropbox|DROPBOX|Dropbox tool|
 
 #### Third: Objects
 
