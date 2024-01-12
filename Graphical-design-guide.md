@@ -426,12 +426,13 @@ While converting Chamilo to use the new icons, there are 3 cases to take into ac
 
 Convert
 ```
-<img src="{{ 'edit.png'|icon(22) }}"/>
+<img src="{{ 'edit.png'|icon(22) }}" title="{{ 'Edit'|get_lang }}"/>
 ```
 to
 ```
-{{ 'pencil'|mdi_icon(22) }}
+{{ 'ActionIcon::EDIT'|mdi_icon(22,'ch-tool-icon','Edit') }}
 ```
+(the 3 parameters to mdi_icon() are all optional).
 
 In an editor, you can use the following replace formula (with regexp enabled) to alliviate a little of the pain converting one syntax to the other:
 ```
