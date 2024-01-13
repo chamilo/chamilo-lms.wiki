@@ -233,6 +233,8 @@ The second column in the table below shows how to call the icon from your PHP co
 |sort-calendar-descending|SORT_DATE|Sort by date (asc or desc)|
 |unfold-more-horizontal|VIEW_MORE||
 |unfold-less-horizontal|VIEW_LESS||
+|exit-run|EXIT|To unsubscribe from a course, a group, etc (as a user)|
+|shield-edit-outline|EDIT_BADGE|For badges/skills edition|
 
 #### Second: Tools
 
@@ -365,6 +367,14 @@ The second column in the table below shows how to call the icon from your PHP co
 |ticket-confirmation|TICKET||
 |email|EMAIL||
 |cellphone|PHONE||
+|email-open-heart-outline|INVITATION||
+|email-heart-outline|PENDING_INVITATION||
+|package|PROJECT||
+|clipboard-list-outline|WAITING_LIST||
+|view-gallery-outline|GALLERY||
+|clipboard-check-outline|RESULTS||
+|arrow-decision|SEQUENCE||
+|map-marker|MAP_MARKER||
 
 #### Fourth: States/Events/Alerts
 
@@ -430,9 +440,11 @@ Convert
 ```
 to
 ```
-{{ 'ActionIcon::EDIT'|mdi_icon(22,'ch-tool-icon','Edit') }}
+{{ 'ActionIcon::EDIT'|mdi_icon_t(22,'ch-tool-icon','Edit') }}
 ```
 (the 3 parameters to mdi_icon() are all optional).
+
+Note: The `mdi_icon_t` filter (as opposed to `mdi_icon` without `_t`) has been designed to automatically pass the title argument through the translator function. If you want to show the title of a resource there, use `mdi_icon`, as you don't want that to be translated.
 
 In an editor, you can use the following replace formula (with regexp enabled) to alliviate a little of the pain converting one syntax to the other:
 ```
