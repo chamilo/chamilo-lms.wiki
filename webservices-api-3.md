@@ -16,3 +16,7 @@ To be added
 # Changelog
 
 This changelog starts pre-alpha for v2.0, on 2024-01-18. Any change that affect the API are reported here.
+
+| Date | API version | Description | Commit |
+|------|-------------|-------------|--------|
+| 2024-01-18 | v0.1 | Starting point | 173e359b |
