@@ -17,6 +17,8 @@ To be added
 
 This changelog starts pre-alpha for v2.0, on 2024-01-18. Any change that affect the API are reported here.
 
+Note: version 3.0.0 will only be coined on the date of the Chamilo v2.0 stable release, which has not happened yet.
+
 | Date | API version | Description | Commit |
 |------|-------------|-------------|--------|
-| 2024-01-18 | v0.1 | Starting point | 173e359b |
+| 2024-01-18 | v1.0.0 | Starting point | 173e359b |
