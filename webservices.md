@@ -36,4 +36,4 @@ If you don't have an API key (which is specific to the username), don't worry, y
 
 * For REST web services, check [REST Web Services](rest-webservices)
 * For SOAP web services (older API but offers more data reading options), check [SOAP Web Services](https://campus.chamilo.org/main/webservices/registration.soap.php)
-* For Chamilo 2.0, new web services are available in the form of [Web Services API v3](webservices-api-3)
+* For Chamilo 2.0, new web services are available in the form of [Web Services API v3](webservices-api-latest)
