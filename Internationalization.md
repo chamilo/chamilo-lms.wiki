@@ -11,6 +11,9 @@ We will leave out of this document (for now) the internationalization elements t
 ### Adding new terms
 
 The process of adding new terms has not been defined for Chamilo 2.0 just yet. We will update this page soon.
+The current process is to add them *at least* to translations/messages.en.po. If needed in Vue, then *also* add the term id (same as in messages.en.po) to assets/locales/en.json and run the commands below to update all languages.
+
+*New terms syntax*: As tempting as it might be to define a title using caps for all words like this "My Super Duper Title", please refrain from doing so as this is a stylistic feature, not a grammatical requirement of the English language. Use "My super duper title" instead.
 
 ### Translating a term
 
