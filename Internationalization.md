@@ -49,6 +49,8 @@ There is a way to avoid adding terms manually, using npx, but we don't use it fr
 
 `npx vue-i18n-extract report --vueFiles './assets/vue/**/*.?(js|vue)' --languageFiles './assets/locales/en.json'`
 
+Use --add to add them to en.json, then launch update_vue_translations to update other languages (this will also complete empty English strings in en.json).
+
 See https://github.com/pixari/vue-i18n-extract
 
 At the pure front-end level, you can also use (in JS) the `window.languages` variable (an array) to get details on the language IDs, ISO codes and original/english names. In the browser console, type `window.languages` to get the array.
