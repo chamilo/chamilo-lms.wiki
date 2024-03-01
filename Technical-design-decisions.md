@@ -22,37 +22,42 @@ Most settings were moved from app/config/configuration.php to the settings_curre
 
 # Files management
 
-## Files structure
+It is important to note that, in Chamilo 2+, we differenciate files between assets (files with public, uncontrolled access) and resources (variable stuff with access control which imply management from the database).
 
-Files management has always been a bit of an issue in Chamilo. For efficiency and ease of use, we never wanted to put files as blobs inside the database. We believe the database should be fast even on small servers, and as such that we prefer to let the filesystem deal with files reads and writes than adding the extra stress to the database of delivering high weight files to the remote user.
+It is also important to understand that the `/assets` directory at the root of Chamilo is not used to store uploaded files. Instead, it serves as a repository of mostly-public files that are shipped with Chamilo (most of the frontend part).
 
-As such, files are stored on disk. However, our implementation has been... evolving over the years (Chamilo exists since 2010 and several in our team have worked on its ancestor Dokeos for several years before that, making our team's total history inside the project more than 15 years old already).
+Instead, "assets" and "resources" that can be uploaded are all stored in `/var/upload/{assets/resource}`. The sections below mostly refer to "uploadable" files.
 
-For example, when we developed the social network inside Chamilo, we were faced with the issue that other files were always linked to a course, while files uploaded on the social network were not. As such, we decided (because course files were initially stored in a /courses/ directory at the root) to store them somewhere else. They ended up in /main/upload/users (main/ is where the main code of the software lies), and then moved to /app/upload/users.
+## Uploadable Files structure
 
-The same can be said about the files used to illustrate the homepage, which initially ended up in the /home/ directory and later on in /app/home.
+Files management has always been a bit of an issue in Chamilo. For efficiency and ease of use, we never wanted to put files as blobs inside the database. We believe the database should be fast even on small servers, and as such we prefer letting the filesystem deal with file reads and writes to adding the extra stress (to the database) of delivering high weight files to the remote user.
 
-We did succeed in re-ordering it more cleanly over time, though (most user-uploaded files are now in /app/), but we still had issues requiring other directories to be writeable (for example CSS stylesheets uploaded afterwards are stored in /web/css/ in version 1.11).
+As such, files are stored on disk. However, our implementation has been... evolving over the years (Chamilo exists since 2010 and several in our team have worked on its ancestor Dokeos since at least 2004, making our team's total history inside the project more than 20 years old already).
 
-In 1.11, for different reasons, several directories have to remain "writeable" by the web server: /app/, /web/css/, /main/default_course_document/images/ and optionally /main/lang/
+For example, when we developed the social network inside Chamilo, we were faced with the issue that other files were always linked to a course, while files uploaded on the social network were not. As such, we decided (because course files were initially stored in a `/courses` directory at the root) to store them somewhere else. They ended up in `/main/upload/users` (`/main` is where the main code of the software lies), and then moved to `/app/upload/users` when the course files moved to `/app/courses`. In Chamilo 2, we have all uploadable files into some subfolder of `/var`.
 
-This, in turn, led to impracticalities when cloud offerings started to appear, because they tend to complicate things when you have to access several different directories when using your application. For example, Amazon Web Services would require you to declare several block storage devices to store each of those separate directories in order for multiple EC2 instances to share them.
+The same can be said about the files used to illustrate the homepage, which initially ended up in the `/home` directory and later on in `/app/home`.
+
+We did succeed in re-ordering it more cleanly over time, though (most user-uploaded files are in `/app` in Chamilo 1.11 and in `/var` in Chamilo 2.0), but we still had issues requiring other directories to be writeable (for example the CSS stylesheets uploaded afterwards are stored in `/app/Resources/public/css/themes` and copied to `/web/css` on cache refreshes in version 1.11).
+
+In 1.11, for different reasons, several directories had to remain "writeable" by the web server: `/app`, `/web/css`, `/main/default_course_document/images` and optionally `/main/lang`, which complicated security rules and setting up a scaleable infrastructure.
+
+In Chamilo 2+, this should be solved by having all web-uploadable files rest in `/var` (for "variable folder").
 
 ## Files access method
 
-Also, having a standardized method for files access (whereas currently we use several custom-developed methods to read or write files on disk) makes it easier to move to cloud-based infrastructures. Using a files management layer that supports REST-type services helps us deploy large scalable cloud systems that offer object files storage (like S3 in the case of AWS).
+Having a standardized method for files access (whereas currently we use several custom-developed methods to read or write files on disk) makes it easier to move to cloud-based infrastructures. Using a files management layer that supports REST-type services helps us deploy large scalable cloud systems that offer object files storage (like S3 in the case of AWS).
 
 This is why we decided to use [VichUploaderBundle](https://github.com/dustin10/VichUploaderBundle) starting from Chamilo 2.0.
 This uploader considers several naming strategies, called "Namers".
-Chamilo can sometimes have considerable amounts of files in a specific directory. For example, some of our customers have more than 80K courses, meaning the /app/courses/ directory gets filled with more than 80K entries, which is commonly considered a bad idea (because of inodes management limitations).
-Some others have more than 600K student directories, meaning that (if it wasn't for our planning around the release of 1.10) we could have 600K entries in the /app/upload/users/ directory. Luckily, we thought about that early and spread those directories by prefix of the user ID (only one level, so we can still have about 200K entries in one single directory in some scenarii).
+Chamilo can sometimes have considerable amounts of files in a specific directory. For example, some of our customers have more than 80K courses, meaning the /app/courses/ directory gets filled with more than 80K entries, which is commonly considered a bad idea (because of inodes management limitations on Linux standard filesystems).
+Some others have more than 600K student directories, meaning that we could have 600K entries in the /app/upload/users/ directory. Luckily, we thought about that early and spread those directories by prefix of the user ID (only one level, so we can still have about 200K entries in one single directory in some cases).
 
-As such, we need a strategy that will allow us to have an ideal spread of files so as not to clutter the filesystem. Using hashed is a practical way to do that, as files will can be distributed randomly (and thus ideally) on the basis of the first characters of their hashes.
-However, we know for a fact that many Chamilo administrators still get onto the filesystem manually from time to time to find files or clean things up, and that having files replaced by hashes make it very complicated to find them based on what their name shows in Chamilo. This would suggest keeping part of the name inside the final converted filename.
+As such, we need a strategy that will allow us to have an ideal spread of files so as not to clutter the filesystem. Using hashes is a practical way to do that, as files can be distributed randomly (and thus ideally) on the basis of the first characters of their hashes, although we know many administrators like to check stuff directly on disk (this would be an issue for them, which can be fixed by providing a command-line option to translate a hash into details of the file).
 
-So having a naming convention that contains both a hash and a file name would be even better.
+Having a naming convention that contains both a hash and a file name would be even better, at least when the filename represents something about the content itself (for example, a filename is not relevant in the case of an image file uploaded to illustrate some topic - it will usually rather be named by the context in which is was downloaded or generated, like a sequential number for a picture taken from a phone or camera).
 
-Also, we want to avoid special characters in the original file name that would make it less manageable (Windows has some invisible spaces that are not the default ASCII invisible space, for example, and we've already had issues with several crazy stuff like that).
+Also, we want to avoid special characters in the original filename that would make it less manageable (Windows has some invisible spaces that are not the default ASCII invisible space, for example, and we've already had issues with several crazy stuff like that).
 
 And this is exactly what [VichUploaderBundle's SmartUniqueNamer namer](https://github.com/dustin10/VichUploaderBundle/blob/master/Resources/doc/namers.md) offers.
 
