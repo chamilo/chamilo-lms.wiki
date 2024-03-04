@@ -105,21 +105,21 @@ The following table presents the visual differences between those and the classe
 
 | Category of action | Action | Description | Tailwind color | Class |
 |------|------|------|--------|--------|
-| Create | add | green | | ch-button-create |
-|           | import | green | | ch-button-create |
-|           | grade | green | | ch-button-create |
-|           | save (even if during edition) | green | | ch-button-create |
-| Read      | export | blue | | ch-button-read |
-|           | view (lists, details) | blue | | ch-button-read |
-| Update    | edit | orange | | ch-button-update |
-|           | enable | green | | ch-button-update |
-|           | move | orange | | ch-button-update |
-|           | configure | orange | | ch-button-update |
-|           | disable | orange | | ch-button-destroy |
-| Delete    | delete | red | | ch-button-destroy |
-| Accept    | accept | green | | ch-button-accept |
-| Reject    | reject | red | | ch-button-reject |
-| Cancel    | cancel | gray | | ch-button-cancel |
+| Create | add | green | success | ch-button-create |
+|           | import | green | success | ch-button-create |
+|           | grade | green | success | ch-button-create |
+|           | save (even if during edition) | green | success | ch-button-create |
+| Read      | export | blue | primary | ch-button-read |
+|           | view (lists, details) | blue | primary | ch-button-read |
+| Update    | edit | orange | secondary | ch-button-update |
+|           | enable | green | success | ch-button-update |
+|           | move | orange | secondary | ch-button-update |
+|           | configure | orange | secondary | ch-button-update |
+|           | disable | orange | secondary | ch-button-destroy |
+| Delete    | delete | red | error | ch-button-destroy |
+| Accept    | accept | green | success | ch-button-accept |
+| Reject    | reject | red | error | ch-button-reject |
+| Cancel    | cancel | gray | gray (or gray-50) | ch-button-cancel |
 
 
 ### Icons
