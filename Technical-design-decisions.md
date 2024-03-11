@@ -74,7 +74,11 @@ This last table in particular is just what we need, because when we define in wh
 
 The `resource_link` table thus now includes a `display_order` field that is essentially managed with Gedmo's "[Sortable](https://github.com/doctrine-extensions/DoctrineExtensions/blob/main/doc/sortable.md)" and "[SoftDeleteable](https://github.com/doctrine-extensions/DoctrineExtensions/blob/main/doc/softdeleteable.md)" Doctrine extensions (Gedmo is a group of such extensions for Doctrine).
 
-So now, when you delete a *resource* (this does not apply to things that are not resources yet, like survey questions), its display_order is unaffected but the resource_link is marked with a `deleted_at` field that indicates that it was removed. This is a "soft delete", as the resource itself is not deleted (rather, it goes to an internal "bin"), but disappears from all lists.
+So now, when you delete a *resource* (this does not apply to things that are not resources yet, like survey questions), its `resource_link.display_order` is changed to the last item of the list, and the `resource_link` is marked with a `deleted_at` field that indicates that it was removed and when.
+
+This is a "soft delete", as the resource itself is not deleted (rather, it goes to an internal "bin"), but disappears from all lists.
+
+A special "bin" page will be made available soon to really delete items (or recover them) as needed.
 
 # Plugins as bundles
 
