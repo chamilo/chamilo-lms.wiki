@@ -63,6 +63,19 @@ And this is exactly what [VichUploaderBundle's SmartUniqueNamer namer](https://g
 
 So in Chamilo we're using the SmartUniqueNamer for files and the SubdirDirectoryNamer for some directories. The latter is only active when there is a potential for many files in a same directory. For example, for the user files (/app/upload/users/). The rest is natively spread enough to not be requiring any special subdirectorization. For example, if tasks ("student_publication" in Chamilo) can store many files in the context of sessions, they are already split by directories that contain the name of the task and the ID of the session, which highly reduces the probability of having a large number of files in the same directory.
 
+# Resources sorting and soft deletion
+
+We are trying to make sorting of elements inside of lists a little more uniform in Chamilo 2.
+In Chamilo 1.*, some tables had a `display_order` or `sort` field which would give the order of the element on screen, when these elements can be sorted. For example, we allow learning paths and forums to be sorted manually, but not documents (yet). In this case, both the c_forum and c_lp tables had a `display_order` field.
+
+But as we progress in time and want to generalize the idea of sorting elements manually, having a `display_order` in each table separately doesn't make a lot of sense. Even less so when you factor in the fact that we have a `resource_node` table that is a central reference to any resource on the system, and a `resource_link` table that indicates where each element is made available.
+
+This last table in particular is just what we need, because when we define in which order elements should be shown, we define that *in a context* (in this course, in this session, in this group), which is already defined in the `resource_link` table.
+
+The `resource_link` table thus now includes a `display_order` field that is essentially managed with Gedmo's "[Sortable](https://github.com/doctrine-extensions/DoctrineExtensions/blob/main/doc/sortable.md)" and "[SoftDeleteable](https://github.com/doctrine-extensions/DoctrineExtensions/blob/main/doc/softdeleteable.md)" Doctrine extensions (Gedmo is a group of such extensions for Doctrine).
+
+So now, when you delete a *resource* (this does not apply to things that are not resources yet, like survey questions), its display_order is unaffected but the resource_link is marked with a `deleted_at` field that indicates that it was removed. This is a "soft delete", as the resource itself is not deleted (rather, it goes to an internal "bin"), but disappears from all lists.
+
 # Plugins as bundles
 
 Coming soon(-ish)...
