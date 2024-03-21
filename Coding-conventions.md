@@ -617,9 +617,11 @@ To avoid this, always make sure your forms are protected by a mechanism of contr
 
 Note: We will be moving to gettext for the release of Chamilo 2.0, which should happen in 2018. We will migrate all current translations to it at this point, so don't worry about loosing efforts translating: nothing will be lost.
 
-At the moment, the translation system is located at <https://translate.chamilo.org>. Once Chamilo 2.0 is in active development, we will move to [CrowdIn](https://crowdin.com/project/chamilo-lms) to reduce our workload and collaborate with other Open Source projects for common translations.
+At the moment, the translation system is located at <https://translate.chamilo.org>. Strings must be added and translated there, *NOT* sent through PRs to the code. We then regularly "pull" the translation changes into Chamilo.
 
-In general terms, language terms have to follow these rules until we move to gettext:
+Once Chamilo 2.0 is in active development, we will move to another platform at <https://translation.chamilo.org>, but the translation workflow will then be different from the one below.
+
+In general terms, language terms have to follow these rules in 1.11.x:
 * always start with an uppercase letter [A-Z]: e.g. $Alert;
 * use uppercase letters (not underscores) to mark different words: e.g. $AlertIncomingAttack;
 * when requiring a complex, variable string, use "%s" to enable a substitution, and mention it in the variable title with an X, Y or Z. For example:
