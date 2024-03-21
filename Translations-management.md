@@ -1,5 +1,7 @@
 # History
 
+WARNING: This page is deprecated. Please use [[Internationalization]] instead.
+
 ## How to translate Chamilo
 
 Starting from the alpha version of Chamilo 2.0, you can help translating at https://crowdin.com/project/chamilo-lms
