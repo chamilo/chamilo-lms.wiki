@@ -128,6 +128,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | tags | portfolio | tag | Let users mark their contribution for later categorization | Portfolio reports |
 | tags | user | tag | Tags representing interests of the user | Social network |
 | tamano_empresa | user | text | Organization size of user | SEPE plugin |
+| termactivated | user | | specific implementation related to $_configuration['disable_user_conditions_sender_id'] | |
 | terms_villedustage | user | | specific implementation related to $_configuration['allow_social_map_fields'] |  |
 | terms_ville | user | | specific implementation related to $_configuration['allow_social_map_fields'] |  |
 | time | quiz question | | Requires enabling $_configuration['allow_time_per_question'] to enable limiting the time per question in a test (rather than time per test) |  |
