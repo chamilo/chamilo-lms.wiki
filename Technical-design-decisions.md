@@ -63,6 +63,11 @@ And this is exactly what [VichUploaderBundle's SmartUniqueNamer namer](https://g
 
 So in Chamilo we're using the SmartUniqueNamer for files and the SubdirDirectoryNamer for some directories. The latter is only active when there is a potential for many files in a same directory. For example, for the user files (/app/upload/users/). The rest is natively spread enough to not be requiring any special subdirectorization. For example, if tasks ("student_publication" in Chamilo) can store many files in the context of sessions, they are already split by directories that contain the name of the task and the ID of the session, which highly reduces the probability of having a large number of files in the same directory.
 
+# cid/sid/gid listener
+
+Any request made to a file using REQUEST parameters of cid or sid or gid will go through the cidReqListener.
+Ohterwise, resources are treated by ResourceNodeVoter.
+
 # Resources sorting and soft deletion
 
 We are trying to make sorting of elements inside of lists a little more uniform in Chamilo 2.
