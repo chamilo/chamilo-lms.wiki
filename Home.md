@@ -47,6 +47,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Tools and sessions]]
 - [[Visual design|visuals]]
 - [[(near) Real Time Communications|RTC]]
+- [[Common Cartridge]] support
 
 ## Policies
 - [[Privacy Policy]] of the Chamilo software
