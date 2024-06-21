@@ -17,5 +17,5 @@ Despite [defining 6 question "profile" types](https://github.com/moodle/moodle/b
 Common Cartridge 1.3 defines a "special token" to represent a root path for file paths (for web content/assets), that will be used to replace the local path and make it easy to create a new path on the destination system.
 Only that this token was initially `$IMS-CC-FILEBASE$` but then when IMS Global changed name to 1EdTech, they also changed the token to `$1EdTech-CC-FILEBASE$`. This is not only confusing, it is also potentially breaking the restoration of Common Cartridge embedded files on the destination system, if they are not aware of this change.
 
-In Chamilo, we format the links inside the .imscc package with the new token, but during import, we also tolerate the previous token.
+In Chamilo (since 1.11.28), we format the links inside the .imscc package with the new token, but during import, we also tolerate the previous token.
 We also submitted an issue to Canvas to update their import code to tolerate both: https://github.com/instructure/canvas-lms/issues/2376
