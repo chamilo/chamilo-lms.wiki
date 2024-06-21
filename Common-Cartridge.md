@@ -12,7 +12,7 @@ Due to naming conventions, the classes have been considerably refactored, as Moo
 
 Despite [defining 6 question "profile" types](https://github.com/moodle/moodle/blob/375a1163378f4fd5af36aa633c08c0431c9ad74b/backup/cc/cc_lib/cc_asssesment.php#L51), however ([as the standard specifies](https://www.imsglobal.org/cc/ccv1p3/imscc_Implementation-v1p3.html#toc-56)), this implementation only supported [5 types](https://github.com/moodle/moodle/blob/375a1163378f4fd5af36aa633c08c0431c9ad74b/backup/cc/cc_lib/cc_asssesment.php#L1993) and [we only implemented 2](https://github.com/chamilo/chamilo-lms/blob/03e1960b1d83e4df59f1203cdfaa7380d9104ba4/main/common_cartridge/export/src/lib/assesment/CcAssesmentHelper.php#L120) of those so far (unique answer and multiple answer), the rest being left for another opportunity with specific demand for this. Instead, we focused on supporting documents, forums, links and assets/resources, additionally to the exercises which can already be exported to QTI (another IMS-supported standard).
 
-Several issues with .imscc exports of questions in 1.11.26 were fixed in 1.11.28 and media export was improved.
+Several issues with .imscc exports of questions in 1.11.26 were fixed in 1.11.28, support for open questions ("essays" in CC1.3) was added and media export was improved.
 
 ## Special path token
 
