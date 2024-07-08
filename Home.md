@@ -38,6 +38,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 #### Procedures
 - [[c_item_property to nodes conversion]]
 - [[Adding page types]] (CMS feature)
+- [[Permissions]]
 
 ## Extra
 - [[Supported versions]]
