@@ -1,6 +1,6 @@
-h1. Permissions and roles
+# Permissions and roles
 
-h2. Permissions
+## Permissions
 
 Permissions appear from version 2.0.
 
@@ -96,7 +96,7 @@ Here is the (evolving) list of permissions for Chamilo 2:
 | user:assignsession | |
 | user:editrole | |
 
-h2. Roles
+## Roles
 
 Roles are defined in `config/packages/security.yaml` under the array `role_hierarchy`. These roles are assigned through the `roles` field in the `user` table. 
 
@@ -135,11 +135,11 @@ This is a non-updated list of roles, from security.yaml:
 
 Each role is assigned permissions by default and through the permissions management panel.
 
-h2. Contributing
+## Contributing
 
 If you would like to suggest the incorporation of a new permission, please simply open a new issue and start with "Permissions: ".
 
-h2. On cross-LMS standardization
+## On cross-LMS standardization
 
 Given we started later to implement permissions, we tried to keep similarities with [capabilities in Moodle](https://docs.moodle.org/404/en/Permissions), but after trying to understand the structure of those, we had to give up to avoid having inconsistency all over in the permissions naming. Also, sorry for people hoping for standardization, but our systems are so different and it wouldn't make sense.
 
