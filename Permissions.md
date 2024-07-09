@@ -42,30 +42,30 @@ In the following table, a `-` means no permission is granted to this role by def
 | badge:create |This allows a user to create and import badges | - | - | - | x | x | x | - | - | x | - |
 | badge:edit       | Edit badges definition | - | - | - | x | x | x | - | - | x | - |
 | badge:delete     | Delete badges | - | - | - | x | x | x | - | - | x | - |
-| badge:view       | | x | x | x | x | x | x | - | - | x | x |
+| badge:view       | View badges' definition| x | x | x | x | x | x | - | - | x | x |
 | calendar:create | Create global calendar events | | - | - | - | x | x | x | - | - | - |
 | calendar:edit      | (global calendar) | - | - | - | x | x | x | - | - | - | - |
 | calendar:delete    | (global calendar) | - | - | - | x | x | x | - | - | - | - |
 | catalogue:view | View the courses catalogue | x | x | x | x | x | x | x | x | x | x |
-| certificate:create | | - | - | x | - | - | - | - | - | x | - |
-| certificate:delete | | - | - | x | - | - | - | - | - | x | - |
-| certificate:edit   | | - | - | x | - | - | - | - | - | x | - |
+| certificate:create | Create a new certificate template | - | - | x | - | - | - | - | - | x | - |
+| certificate:delete | Delete a certificate template | - | - | x | - | - | - | - | - | x | - |
+| certificate:edit   | Edit a certificate templace | - | - | x | - | - | - | - | - | x | - |
 | certificate:generate | Generate one's own certificate | - | x | x | - | - | - | - | - | x | - |
 | certificate:generateall | Generate all certificates in a gradebook | - | - | x | - | - | - | x | - | x | - |
 | certificate:viewall| View all instances of one certificate issued to all users in my context | - | - | x | - | - | - | x | - | x | x |
-| class:assigncourse | | - | - | x | x | x | x | - | - | - | - |
-| class:assignsession| | - | - | - | x | x | x | - | - | x | - |
-| class:assignuser   | | - | - | - | x | x | x | - | - | x | - |
+| class:assigncourse | Assign a course to a class | - | - | x | x | x | x | - | - | - | - |
+| class:assignsession| Assign a session to a class | - | - | - | x | x | x | - | - | x | - |
+| class:assignuser   | Assign a user to a class | - | - | - | x | x | x | - | - | x | - |
 | class:create | Manage global classes of users | - | - | - | x | x | x | - | - | x | - |
-| class:delete       | | - | - | - | x | x | x | - | - | x | - |
-| class:edit         | | - | - | - | x | x | x | - | - | x | - |
-| class:view         | | - | x | x | x | x | x | - | - | x | - |
-| cms:create         | | - | - | - | x | x | x | - | - | - | - |
-| cms:delete         | | - | - | - | x | x | x | - | - | - | - |
-| cms:edit | Edit and change publication status | - | - | - | x | x | x | - | - | - | - |
-| course:create      | | - | - | x | x | x | x | - | - | x | - |
-| course:delete      | | - | - | x | x | x | x | - | - | - | - |
-| course:downloadcoursecontent | | - | - | x | x | x | x | - | - | x | - |
+| class:delete       | Delete classes | - | - | - | x | x | x | - | - | x | - |
+| class:edit         | Edit classes | - | - | - | x | x | x | - | - | x | - |
+| class:view         | View classes | - | x | x | x | x | x | - | - | x | - |
+| cms:create         | Create a CMS page | - | - | - | x | x | x | - | - | - | - |
+| cms:delete         | Delete a CMS page | - | - | - | x | x | x | - | - | - | - |
+| cms:edit | Edit and change CMS page publication status | - | - | - | x | x | x | - | - | - | - |
+| course:create      | Create a course space | - | - | x | x | x | x | - | - | x | - |
+| course:delete      | Delete a course space | - | - | x | x | x | x | - | - | - | - |
+| course:downloadcoursecontent | Download all course content | - | - | x | x | x | x | - | - | x | - |
 | course:edit        | Edit own course's properties | - | - | x | - | - | - | - | - | x | - |
 | course:editall     | Edit all course's properties | - | - | - | x | x | x | - | - | - | - |
 | plugin:manage      | Enable/disable/configure plugins | - | - | - | x | x | x | - | - | | |
