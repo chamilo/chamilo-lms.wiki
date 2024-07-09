@@ -47,6 +47,7 @@ In the following table, a `-` means no permission is granted to this role by def
 | calendar:create | Create global calendar events | | - | - | - | x | x | x | - | - | - |
 | calendar:edit      | (global calendar) | - | - | - | x | x | x | - | - | - | - |
 | calendar:delete    | (global calendar) | - | - | - | x | x | x | - | - | - | - |
+| catalogue:view | View the courses catalogue | x | x | x | x | x | x | x | x | x | x |
 | certificate:create | | - | - | x | - | - | - | - | - | x | - |
 | certificate:delete | | - | - | x | - | - | - | - | - | x | - |
 | certificate:edit   | | - | - | x | - | - | - | - | - | x | - |
