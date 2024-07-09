@@ -40,9 +40,8 @@ In the following table, a `-` means no permission is granted to this role by def
 | backup:restore   | | - | - | x | x | x | x | - | - | x | - |
 | badge:configurecriteria | | - | - | - | x | x | x | - | - | x | - |
 | badge:create |This allows a user to create and import badges | - | - | - | x | x | x | - | - | x | - |
-| badge:edit       | | - | - | - | x | x | x | - | - | x | - |
-| badge:delete     | | - | - | - | x | x | x | - | - | x | - |
-| badge:issue      | | - | - | - | x | x | x | - | - | x | - |
+| badge:edit       | Edit badges definition | - | - | - | x | x | x | - | - | x | - |
+| badge:delete     | Delete badges | - | - | - | x | x | x | - | - | x | - |
 | badge:view       | | x | x | x | x | x | x | - | - | x | x |
 | calendar:create | Create global calendar events | | - | - | - | x | x | x | - | - | - |
 | calendar:edit      | (global calendar) | - | - | - | x | x | x | - | - | - | - |
@@ -87,6 +86,7 @@ In the following table, a `-` means no permission is granted to this role by def
 | site:maintenanceaccess | not yet implemented | - | - | - | x | x | x | - | - | - | - |
 | skill:coursecompetencymanage | Assign skills through course gradebooks | - | - | x | x | x | x | x | - | - | - |
 | skill:usercompetencyreview | Add comments on other user's acquired skills | - | x | x | x | x | x | - | - | - | - |
+| skill:assign       | Assign a skill to a user | - | - | - | x | x | x | - | - | - | - |
 | skill:create       | Create skills (shared b/w URLs, so only GLO can) | - | - | - | - | - | x | - | - | - | - |
 | skill:delete       | | - | - | - | - | - | x | - | - | - | - |
 | skill:edit         | | - | - | - | - | - | x | - | - | - | - |
