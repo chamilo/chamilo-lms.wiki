@@ -104,9 +104,9 @@ In the following table, a `-` means no permission is granted to this role by def
 | ticket:viewallissues | | - | - | - | x | x | x | - | - | x | - |
 | tool:editvisibility | Allow setting the visibility of a tool in a course (depends on context) | - | - | x | x | x | x | - | - | x | - |
 | url:manage         | Manage Multi-URL configuration | - | - | - | - | - | x | - | - | - | - |
-| url:assignusers    | | - | - | - | - | - | x | - | - | - | - |
-| url:assigncourses  | | - | - | - | - | - | x | - | - | - | - |
-| url:assignclasses  | | - | - | - | - | - | x | - | - | - | - |
+| url:assignclass    | | - | - | - | - | - | x | - | - | - | - |
+| url:assigncourse   | | - | - | - | - | - | x | - | - | - | - |
+| url:assignuser     | | - | - | - | - | - | x | - | - | - | - |
 | user:assignclass   | | - | - | - | x | x | x | - | - | x | - |
 | user:assigncourse  | | - | - | x | x | x | x | - | - | - | - |
 | user:assignsession | | - | - | - | x | x | x | - | - | x | - |
