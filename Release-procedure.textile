@@ -2,6 +2,176 @@ Note: To know more about *when* we decide to release, please check the [[Release
 
 This page is meant as a checklist for the packager.
 
+h1. Chamilo 2
+
+h2. Steps to release
+
+h3. Quality assurance
+
+Before preparing the release, a few things have to be taken care of:
+* Updated changelog
+* Updated installation guide
+* WAI/WCAG AAA level approval (https://achecks.org/achecker/ -> options: check AAA)
+** Optionally, WAI/ATAG and WAI/ARIA checks
+*** "ATAG":http://www.w3.org/WAI/intro/atag.php
+*** "ARIA":https://www.w3.org/WAI/intro/aria
+* Try to have more automated tests than in the previous version, and that they return positive results (see https://github.com/chamilo/chamilo-lms/actions)
+
+h3. Version numbering
+
+Version number specification: "SemVer":http://semver.org/
+
+Making sure the correct version number *and stability* is used in:
+* the various readmes, installation guides, ...
+* main/install/version.php
+
+h3. Language files
+
+Don't forget to commit the latest language files from the Chamilo translation tool before checking the git code to create the release package.
+
+* download updated language files from https://translation.chamilo.org/
+* overwrite translations/messages.*.po with those
+* `php bin/console chamilo:update_vue_translations`
+* git commit -m "Language: Update language terms" assets/locales translations
+* git push origin master
+
+
+h3. Compiling
+
+Composer is launched during packaging, in a new pristine clone of the project:
+* git clone -b master --depth 1 https://github.com/chamilo/chamilo-lms chamilo
+* cd chamilo
+* vim .env.dist # change APP_ENV from 'dev' to 'prod'
+* composer update -o
+* yarn install && yarn encore prod
+* touch .env #empty file
+* sudo chmod -R 0777 var/ config/ .env
+* cd ..
+* tar zcf chamilo2.0.0-alpha.1.tar.gz chamilo
+* zip -r -9 chamilo2.0.0-alpha.1.zip chamilo
+
+Launch the composer update command using the lowest supported PHP version. This will increase the portability of the package.
+
+h3. Release date
+
+Try not to *officially* announce a release on a Monday or a Friday. Monday is the day the most people will come to you about something that doesn't work so you will be busy answering them, plus you might still be recovering from that crazy week-end. Friday doesn't give you any chance to fix something in a hurry if you missed something out.
+
+h3. Git tagging
+
+bc. git tag (to see all tags)
+git tag -a v2.0.0-alpha.1 -m "Tagging 2.0.0 code - creating Alpha 1"
+
+Tags in git are local, so if you don't push them, they won't be on the server
+
+bc. git push origin v2.0.0-alpha.1
+
+h4. Deleting a tag
+
+bc. git tag -d v2.0.0-alpha.1
+git push origin :refs/tags/v2.0.0-alpha.1
+
+h4. Renaming a tag
+
+bc. git tag NEW OLD
+git tag v2.0.0 CHAMILO_2_0_0_STABLE
+git push origin v2.0.0
+git push origin :refs/tags/CHAMILO_2_0_0
+
+h3. Github releases
+
+Once you have tagged your release and pushed the tag, you'll have to take another extra step to officialize this tag as a release on Github.
+Go to https://github.com/chamilo/chamilo-lms/releases/new and select your tag (i.e. v2.0.0) then set a title (i.e. 2.0.0) and save.
+If this is not a stable release, tick the box at the end of this small form ("This is a pre-release").
+
+Ideally, the description of your release will contain the same text as your changelog introduction for this version, and the new features available.
+
+Github will take care of basic zipping and taring of your package automatically (based on a tag). However, to enable the measurement of the number of downloads and their subsequent tracking here:
+https://api.github.com/repos/chamilo/chamilo-lms/releases
+You will need to upload these same files as "Assets". This is done by simply downloading the files and uploading them again, but you will need a high bandwidth to do so because Github closes the connection after a few minutes (5', we think).
+
+This requires the packaging to be either made with the "platform" setting of composer.json, or by running composer on the corresponding platform.
+
+As an example, composer.json has a "config" section near the end. You should add the "platform" component, like so:
+```
+    "config": {
+        "component-dir": "web/assets",
+        "platfom": {
+            "php": "5.6"
+        }
+    }
+}
+
+h3. Publish (STABLE versions only)
+
+* Update version in www.chamilo.org/version.txt (only on stable releases) - make sure it doesn't contain unnecessary blank spaces
+* Update the milestones on https://github.com/chamilo/chamilo-lms/milestones
+
+h4. Promotion/Announcements
+
+* update news in every language on [http://www.chamilo.org]
+* update download page in every language on [http://www.chamilo.org]
+* update pages on "Wikipedia":http://en.wikipedia.org/wiki/Chamilo (and links to French/Spanish/Dutch/German at the very least)
+* send announcement in Chamilo's newsletter
+* change details on this wiki
+* announce in the forum (possibly change forum names)
+* announce on Twitter
+* announce on Facebook https://www.facebook.com/chamilolms
+* announce on LinkedIn https://www.linkedin.com/company/888068
+* Link from digg
+* announce on e-magister
+* announce on Xing
+* Press release to the "eLearning Guild":http://www.elearningguild.com/content.cfm?selection=doc.1152
+* Press release to "PCWorld":http://pcworld.pe/contacto/
+* info at americasistemas dot com dot pe
+* Also notify these bloggers: 
+* http://pipwerks.com/2010/01/19/not-so-crazy-about-moodle-try-chamilo/
+* http://ojulearning.wordpress.com/2010/11/17/la-plataforma-mas-opensource-de-las-opensource-chamilo-org/
+* http://www.rtvciplima.com/2011/07/05/marketeando-e-–-learning-ensenanza-a-distancia/
+* [http://osmoney.com/education/chamilo/ Review: Chamilo one of the best e-learning collaboration platforms]
+* http://www.awt.be/ info at awt dot be
+* la liste Interlug de l'AFUL <interlug at aful dot org> (français)
+* LinuxFR: http://linuxfr.org/
+* Bsoco
+* G2Crowd
+
+h4. Public packaging
+
+* Edit the image on DigitalOcean's marketplace
+* Edit the image on Docker hub
+* Edit the AWS image
+
+Although not public, the following link might be useful as well: https://support.chamilo.org/projects/board/wiki/Press_communications_contacts
+
+h3. Testing/packaging procedure
+
+Once all the technical steps above have been completed, you are ready to setup the environment to test and package Chamilo.
+Build a virtual machine (Ubuntu server 20.04 or something like that) and execute the following commands as root.
+```
+apt update && apt -y upgrade && apt install apache2 libapache2-mod-php mariadb-client mariadb-server php-dev php-gd php-curl php-intl php-mysql php-mbstring php-zip php-xml php-cli php-apcu git unzip && mysql_secure_installation
+mysql -u root
+grant all privileges on chamilo.* to chamilo@localhost identified by 'chamilo';
+exit
+cd /var/www/ && rm html/index.html && git clone --single-branch --depth 1 -b 1.11.x https://github.com/chamilo/chamilo-lms html
+cd /root/ && mkdir composer && cd composer && php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && php composer-setup.php && php -r "unlink('composer-setup.php');" && mv composer.phar /usr/local/bin/composer && cd .. && rm -rf composer
+cd /var/www/html && git checkout tags/v1.11.14
+composer update
+;; long process here
+chown -R www-data: app main/lang main/default_course_document/images/ web
+vim /etc/apache2/sites-available/000-default.conf
+;; Add the following block anywhere inside the vhost block:
+RewriteEngine on
+<Directory /var/www/html>
+    Options Indexes FollowSymLinks MultiViews
+    Require all granted
+    AllowOverride All
+</Directory>
+^esc:wq
+a2enmod rewrite
+service apache2 restart
+```
+At this point you can install Chamilo and test it.
+
+
 h1. Chamilo 1.11.x
 
 h2. Steps to release
