@@ -46,6 +46,7 @@ Composer is launched during packaging, in a new pristine clone of the project:
 * yarn install && yarn encore prod
 * touch .env #empty file
 * sudo chmod -R 0777 var/ config/ .env
+* rm -rf tests
 * cd ..
 * tar zcf chamilo2.0.0-alpha.1.tar.gz chamilo
 * zip -r -9 chamilo2.0.0-alpha.1.zip chamilo
