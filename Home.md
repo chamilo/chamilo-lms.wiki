@@ -35,6 +35,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Internationalization]]
 - [[Technical design decisions]]
 - [[Message queue]], emails, etc
+- [[Password Management 2]]
 - [[Permissions]]
 
 #### Procedures
