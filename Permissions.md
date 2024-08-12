@@ -68,6 +68,7 @@ In the following table, a `-` means no permission is granted to this role by def
 | course:downloadcoursecontent | Download all course content | - | - | x | x | x | x | - | - | x | - |
 | course:edit        | Edit own course's properties | - | - | x | - | - | - | - | - | x | - |
 | course:editall     | Edit all course's properties | - | - | - | x | x | x | - | - | - | - |
+| course:editsettings | Manage course settings | - | - | x | x | x | x | - | - | - | - |
 | plugin:manage      | Enable/disable/configure plugins | - | - | - | x | x | x | - | - | | |
 | quiz:create        | Create a quiz | - | - | x | - | - | - | - | x | - | - |
 | quiz:delete        | | - | - | x | - | - | - | - | x | - | - |
