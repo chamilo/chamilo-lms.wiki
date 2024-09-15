@@ -31,7 +31,7 @@ The **Chamilo to Moodle Exporter** allows you to easily transfer activities and 
 ### Export Pages and URLs
 - Export informational pages and external links, ensuring all study materials are available in Moodle.
 
-## Feedback
+### Export Feedback
 
 In Chamilo, surveys are used to collect responses from users, and Moodle Feedback serves a similar purpose. The export process converts Chamilo survey data into Moodle Feedback format.
 
