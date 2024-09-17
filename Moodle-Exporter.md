@@ -51,4 +51,4 @@ In Chamilo, surveys are used to collect responses from users, and Moodle Feedbac
 
 The exporter generates structured XML files that Moodle can directly read. The files are organized into folders, making it easy to import and ensuring all activities and resources are fully transferred and organized in Moodle.
 
-With this exporter, you can migrate your courses from Chamilo to Moodle without losing any information, minimizing the time needed for manual adjustments after the migration.
+With this exporter, you can migrate your courses from Chamilo to Moodle loosing only reduced amounts of information, minimizing the time needed for manual adjustments after the migration.
