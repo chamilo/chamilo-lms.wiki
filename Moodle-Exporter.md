@@ -1,6 +1,6 @@
 # Chamilo to Moodle Exporter
 
-The **Chamilo to Moodle Exporter** allows you to easily transfer activities and resources from Chamilo to Moodle. It’s designed to make the migration process between the two platforms smooth, keeping all important information intact.
+The **Chamilo 1.11 to Moodle (3 & 4) Exporter** allows you to easily transfer activities and resources from Chamilo to Moodle. It’s designed to make the migration process between the two platforms smooth, keeping all important information intact.
 
 ## Features
 
