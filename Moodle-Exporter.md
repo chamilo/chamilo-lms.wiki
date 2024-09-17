@@ -44,8 +44,9 @@ In Chamilo, surveys are used to collect responses from users, and Moodle Feedbac
 - **Open Questions (Chamilo: open):** Mapped to Moodle's Textarea, allowing users to type long responses.
 - **Page Breaks (Chamilo: pagebreak):** Mapped directly to Moodle's Page Breaks, dividing the survey into sections.
 
-## Grade and User Data
-- Export grading information, grade history, and user roles, ensuring proper assignment in Moodle.
+## Grade and User Data not exported
+
+- Exporting grading information, grade history, and user roles is NOT AVAILABLE at the moment. No teacher or learner information is transferred. Only admin details entered in the export form are set as the owner of the content.
 
 ## How It Works
 
