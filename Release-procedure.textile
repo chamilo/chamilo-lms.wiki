@@ -100,7 +100,7 @@ As an example, composer.json has a "config" section near the end. You should add
             "php": "5.6"
         }
     }
-}
+```
 
 h3. Publish (STABLE versions only)
 
@@ -143,10 +143,11 @@ h4. Public packaging
 
 Although not public, the following link might be useful as well: https://support.chamilo.org/projects/board/wiki/Press_communications_contacts
 
-h3. Testing/packaging procedure
+h3. Testing / packaging procedure
 
 Once all the technical steps above have been completed, you are ready to setup the environment to test and package Chamilo.
 Build a virtual machine (Ubuntu server 20.04 or something like that) and execute the following commands as root.
+
 ```
 apt update && apt -y upgrade && apt install apache2 libapache2-mod-php mariadb-client mariadb-server php-dev php-gd php-curl php-intl php-mysql php-mbstring php-zip php-xml php-cli php-apcu git unzip && mysql_secure_installation
 mysql -u root
@@ -170,14 +171,18 @@ RewriteEngine on
 a2enmod rewrite
 service apache2 restart
 ```
+
 At this point you can install Chamilo and test it.
 
 
 h1. Chamilo 1.11.x
 
+
 h2. Steps to release
 
+
 h3. Quality assurance
+
 
 Before preparing the release, a few things have to be taken care of:
 * Updated changelog
