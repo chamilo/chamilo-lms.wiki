@@ -45,9 +45,10 @@ Please note that, although we encourage reporters to ask for a CVE number, we do
 Chamilo 1.11.x (up to 1.11.26) allows an authenticated user to craft a portfolio post or comment with XSS.
 
 Reported by: BeezNest
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/7a72f095fac7128be36118b8e1748b9dbb69c599
+- https://github.com/chamilo/chamilo-lms/commit/7a72f095fac7128be36118b8e1748b9dbb69c599
 
 
 ### Issue "#179" - 2024-10-16 - High impact, Moderate risk - XSS in messages
@@ -55,10 +56,11 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 Chamilo 1.11.x (up to 1.11.26) allows an authenticated user to craft a message to an admin with XSS.
 
 Reported by: Sameer Jyani @ redhuntlabs
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/2c32fdef693e6340feacc65d3591ee29d5028c07
-    https://github.com/chamilo/chamilo-lms/commit/b544020d8c36d84fed55c6b6b23e021cc911cfda
+- https://github.com/chamilo/chamilo-lms/commit/2c32fdef693e6340feacc65d3591ee29d5028c07
+- https://github.com/chamilo/chamilo-lms/commit/b544020d8c36d84fed55c6b6b23e021cc911cfda
 
 ### Issue "#178" - 2024-09-27 - Low impact, Moderate risk - HTML Injection in course chat
 
@@ -86,9 +88,10 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 Chamilo 1.11.x (up to 1.11.26) allows carefully crafted SOAP request to upload files to executable directories if 
 
 Reported by: https://github.com/012git012
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/b939fc859ff8f61c816e29ddb9421f5b70a13dcd
+- https://github.com/chamilo/chamilo-lms/commit/b939fc859ff8f61c816e29ddb9421f5b70a13dcd
 
 
 ### Issue "#175" - 2024-09-11 - Moderate impact, Moderate risk - Unauthenticated data injection (AJAX in LP)
@@ -96,37 +99,41 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 Chamilo 1.11.x (up to 1.11.26) a logical failure in checking user's authentication status lead to possible data injection in one specific table. Although no SQL injection was possible, strings including XSS could then be sent and shown on other users' pages.
 
 Reported by: @s1kr10s
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/58c54f4631d461a3091cffc919a1701387f7c192
-    https://github.com/chamilo/chamilo-lms/commit/d30adc7bcf0b42c1c02bb9991ccfbb94dc26921e
+- https://github.com/chamilo/chamilo-lms/commit/58c54f4631d461a3091cffc919a1701387f7c192
+- https://github.com/chamilo/chamilo-lms/commit/d30adc7bcf0b42c1c02bb9991ccfbb94dc26921e
 
 ### Issue "#174" - 2024-09-09 - Moderate impact, High risk - Potential unauthenticated blind SSRF via openid function
 
 Chamilo 1.11.x (up to 1.11.26) allows unauthenticated users to forge requests to have unaware users send credentials to a remote servers.
 
 Reported by: https://github.com/asesidaa
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    
+-     
 
 ### Issue "#173" - 2024-08-08 - High impact, Low risk - RCE by admin users
 
 Chamilo 1.11.x (up to 1.11.26) allows users with admin privilege to craft files to execute arbitrary code on the server.
 
 Reported by: Louka jacques-Chevallier / https://github.com/laluka
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/0ee56d480c5b6f3fb8245dc72b7ac3054e1ab0be
+- https://github.com/chamilo/chamilo-lms/commit/0ee56d480c5b6f3fb8245dc72b7ac3054e1ab0be
 
 ### Issue "#172" - 2024-04-04 - Low impact, High risk - Authenticated stored XSS
 
 Chamilo 1.11.x (up to 1.11.26) allows authenticated users with minimal privileges to send calendar event to other users (including admins) with crafted HTML to trigger stored XSS attacks.
 
 Reported by: Mathieu Farrell @ Quarkslab
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/42566a09c487d8df4ecfca7ecc56794ff7e42b01
+- https://github.com/chamilo/chamilo-lms/commit/42566a09c487d8df4ecfca7ecc56794ff7e42b01
 
 
 ### Issue "#171" - 2024-04-04 - Low impact, High risk - Unauthenticated reflected XSS
@@ -134,156 +141,172 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 Chamilo 1.11.x (up to 1.11.26) allows unauthenticated users to trigger XSS attacks in the sessions catalogue and file upload form.
 
 Reported by: Mathieu Farrell @ Quarkslab
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/7080b9be8b008ac5ac7a31269d237105534b479c
-    https://github.com/chamilo/chamilo-lms/commit/2b83d158201a42786e5eb1c541adb97b9641c2f0
+- https://github.com/chamilo/chamilo-lms/commit/7080b9be8b008ac5ac7a31269d237105534b479c
+- https://github.com/chamilo/chamilo-lms/commit/2b83d158201a42786e5eb1c541adb97b9641c2f0
 
 ### Issue "#170" - 2024-04-04 - Moderate impact, High risk - Server Side Request Forgery (SSRF) and Cross Site Scription (XSS) in HTML to PDF conversion
 
 Chamilo 1.11.x (1.11.26) allows authenticated users with minimum privileges to write crafted HTML which, when exported to PDF, can contain a SSRF and/or XSS attack.
 
 Reported by: Mathieu Farrell @ Quarkslab
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/7f6837678cd151a04854b2417574475f35927268
+- https://github.com/chamilo/chamilo-lms/commit/7f6837678cd151a04854b2417574475f35927268
 
 ### Issue "#169" - 2024-04-04 - High impact, High risk - Path traversal in plugin by authenticated users
 
 Chamilo 1.11.x (up to 1.11.26) allows authenticated users to include/display arbitrary files.
 
 Reported by: Mathieu Farrell @ Quarkslab
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/884d9b396b5dac62dc5ac6876bb90ebd2f442329
-    https://github.com/chamilo/chamilo-lms/commit/e6999a97c4698ecc98dc97744608038cb85b25a5
+- https://github.com/chamilo/chamilo-lms/commit/884d9b396b5dac62dc5ac6876bb90ebd2f442329
+- https://github.com/chamilo/chamilo-lms/commit/e6999a97c4698ecc98dc97744608038cb85b25a5
 
 ### Issue "#168" - 2024-04-04 - High impact, High risk - Arbitrary File Write in user edit by admin users
 
 Chamilo 1.11.x (up to 1.11.26) allows authenticated users with admin privileges to write files in arbitrary paths.
 
 Reported by: Mathieu Farrell @ Quarkslab
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/d7ead2f920bcf147834b6f4225c94c334ae8e12f
+- https://github.com/chamilo/chamilo-lms/commit/d7ead2f920bcf147834b6f4225c94c334ae8e12f
 
 ### Issue "#167" - 2024-04-04 - High impact, High risk - Arbitrary File Write in documents by authenticated users
 
 Chamilo 1.11.x (up to 1.11.26) allows authenticated users with documents tool access to write files in arbitrary paths.
 
 Reported by: Mathieu Farrell @ Quarkslab
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/c9f912ba2e22fb4778dccd4d47b069531ad4ecc7
+- https://github.com/chamilo/chamilo-lms/commit/c9f912ba2e22fb4778dccd4d47b069531ad4ecc7
    
 ### Issue "#166" - 2024-04-03 - Low impact, High risk - Directory Listing Vulnerability
 
 Chamilo 1.11.x (up to 1.11.26) did not prevent listing the contents of the vendor/ directory by default.
 
 Reported by: Confidential (L) (CVSS Score: 8.2 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/408cdb45e71341f31f03e41119bddcf57bc7c82a
+- https://github.com/chamilo/chamilo-lms/commit/408cdb45e71341f31f03e41119bddcf57bc7c82a
 
 ### Issue "#165" - 2024-04-01 - Low impact, Moderate risk - Missing Content-Type Header
 
 Chamilo 1.11.x (up to 1.11.26) did not set a header but allowed for the download (under Linux servers) of web.config, which is a configuration file for IIS. The fix prevents access to this file if not on IIS.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/1d9166524419bc7f6cf294bb5917b1064ffcae97
+- https://github.com/chamilo/chamilo-lms/commit/1d9166524419bc7f6cf294bb5917b1064ffcae97
     
 ### Issue "#164" - 2024-04-01 - Low impact, Moderate risk - Internal server error
 
 Chamilo 1.11.x (up to 1.11.26) generated an error when providing an unexisting course code. Errors (if portal is too verbose) can undesirably provide information to potential hackers.
 
 Reported by: Confidential (L) 
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/b4400125ac6e02dd8f7ab2958c90470428ad7bfe
+- https://github.com/chamilo/chamilo-lms/commit/b4400125ac6e02dd8f7ab2958c90470428ad7bfe
 
 ### Issue "#163" - 2024-04-01 - Low impact, Low risk - 3 XSS in personal courses sorting
 
 Chamilo 1.11.x (up to 1.11.26) allows users to craft requests inside their own sorting screen to set an self-XSS.
 
 Reported by: Confidential (L) (CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N) (1.1, 1.2, 2.1)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/78bc0da7b399499264780e558183762e16f5bc4a
+- https://github.com/chamilo/chamilo-lms/commit/78bc0da7b399499264780e558183762e16f5bc4a
 
 ### Issue "#162" - 2024-03-15 - Low impact, Low risk - Unauthenticated endpoints
 
 Chamilo 1.11.x (up to 1.11.26) has 2 AJAX endpoints that allows unauthenticated users to get an answer. One can be blocked by the settings "whoisonline_only_for_admin" and "allow_online_users_by_status" that already exist in Chamilo, and the second one did return "0" (not a true count) for anonymous users, but we made sure it was now blocked.
 
 Reported by: Baha Doumi
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/bef68ffe0552cd25b0ef760e582e1188f0f6bf4b
+- https://github.com/chamilo/chamilo-lms/commit/bef68ffe0552cd25b0ef760e582e1188f0f6bf4b
 
 ### Issue "#161" - 2024-03-15 - Low impact, Moderate risk - Stored XSS in social group messages
 
 Chamilo 1.11.x (up to 1.11.26) allows authenticated users to introduce crafted HTML in their social groups forum.
 
 Reported by: Baha Doumi
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/3b98682199049ebfb170ace16ada9a7c8e9a6622
+- https://github.com/chamilo/chamilo-lms/commit/3b98682199049ebfb170ace16ada9a7c8e9a6622
 
 ### Issue "#160" - 2024-03-15 - Low impact, Moderate risk - Stored XSS in messages
 
 Chamilo 1.11.x (up to 1.11.26) allows authenticated users to craft HTML to include XSS in their messages.
 
 Reported by: Baha Doumi
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/df47eac9b93700bdf3a73e2596e956e14ab1e4f2 (same as #159)
+- https://github.com/chamilo/chamilo-lms/commit/df47eac9b93700bdf3a73e2596e956e14ab1e4f2 (same as #159)
 
 ### Issue "#159" - 2024-03-15 - Low impact, Moderate risk - Stored XSS in course home
 
 Chamilo 1.11.x (up to 1.11.26) allows teachers to introduce crafted HTML in their courses' homepages.
 
 Reported by: Baha Doumi
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/df47eac9b93700bdf3a73e2596e956e14ab1e4f2
+- https://github.com/chamilo/chamilo-lms/commit/df47eac9b93700bdf3a73e2596e956e14ab1e4f2
 
 ### Issue "#158" - 2024-03-15 - Moderate impact, Low risk - CSRF by authenticated user in social
 
 Chamilo 1.11.x (up to 1.11.26) allows authenticated users to introduce CSRF on their social network page.
 
 Reported by: Baha Doumi
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/7a0e10cccc92eadae9403925f995b0a8d2d1305e
-    
+- https://github.com/chamilo/chamilo-lms/commit/7a0e10cccc92eadae9403925f995b0a8d2d1305e  
 
 ### Issue "#157" - 2024-03-15 - Moderate impact, Moderate risk - Authorization bypass
 
 Chamilo 1.11.x (up to 1.11.26) allows users to modify a request to change some fields in the admin profile, which can lead to data integrity issues.
 
 Reported by: Baha Doumi
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/a1a1e4df70dc65ae4fc7857135f4d3ee185548e7
+- https://github.com/chamilo/chamilo-lms/commit/a1a1e4df70dc65ae4fc7857135f4d3ee185548e7
 
 ### Issue "#156" - 2024-02-12 - Low impact, Low risk - Stored XSS in tickets (CVE-2024-27524)
 
 Chamilo 1.11.x (up to 1.11.26) included a filtering issue allowing authenticated users to upload an image with a crafted name to trigger a stored-XSS.
 
 Reported by: George Roumeliotis at TwelveSec (CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:H - Base: 7.1 (High))
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/53275c152275958b33a1f87a21843daa52fb543a
+- https://github.com/chamilo/chamilo-lms/commit/53275c152275958b33a1f87a21843daa52fb543a
 
 ### Issue "#155" - 2024-02-12 - Low impact, Low risk - Self XSS in social network (CVE-2024-27525)
 
 Chamilo 1.11.x (up to 1.11.26) included a filtering issue allowing authenticated users to upload an image with a crafted name to trigger an auto-XSS.
 
 Reported by: George Roumeliotis at TwelveSec (CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:L - Base: 4.6 (Medium))
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/a63e03ef961e7bf2dab56f4ede6f87edef40ba0c
+- https://github.com/chamilo/chamilo-lms/commit/a63e03ef961e7bf2dab56f4ede6f87edef40ba0c
 
 ### Issue "#154" - 2024-01-19 - High impact, Low risk - Adminer script included
 
@@ -295,7 +318,7 @@ Reported by: @ir0nb1t
 
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/830bc7a135822970d45a8ce7c9a2e9ac8150f9bc
+- https://github.com/chamilo/chamilo-lms/commit/830bc7a135822970d45a8ce7c9a2e9ac8150f9bc
 
 
 ### Issue "#153" - 2024-01-15 - Low impact, Low risk - Possible CSRF in cookie message warning
@@ -303,38 +326,41 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 Chamilo 1.11.x (up to 1.11.26) had a potential CSRF in the banner showing the warning about using cookies.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/58d3647c901de7763719de7ee7489ad232a3fa3c
-    https://github.com/chamilo/chamilo-lms/commit/c88d336d0d23c36ca01ec8fea2a6fe4bf1f5c88f
+- https://github.com/chamilo/chamilo-lms/commit/58d3647c901de7763719de7ee7489ad232a3fa3c
+- https://github.com/chamilo/chamilo-lms/commit/c88d336d0d23c36ca01ec8fea2a6fe4bf1f5c88f
 
 ### Issue "#152" - 2024-01-15 - Low impact, Low risk - Internal server error in plugin dir
 
 Chamilo 1.11.x (up to 1.11.26) showed an internal server error on one page. Impact may vary depending on configuration but standard configuration avoids showing sensible info.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/702672c2aa1248144580d7d6da5bc93f532902a0
-
+- https://github.com/chamilo/chamilo-lms/commit/702672c2aa1248144580d7d6da5bc93f532902a0
 
 ### Issue "#151" - 2024-01-15 - Moderate impact, Low risk - BREACH vulnerability in admin settings
 
 Chamilo 1.11.x (up to 1.11.26) allowed people in control of an admin account to exploit a BREACH type vulnerability. Due to elements that make BREACH attack possible, SSL/TLS protected traffic remains vulnerable and can be attacked to uncover information from the website.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/6ed175710ef5bad4e314f2f1cb98a01707c6a78c
+- https://github.com/chamilo/chamilo-lms/commit/6ed175710ef5bad4e314f2f1cb98a01707c6a78c
 
 ### Issue "#150" - 2024-01-15 - Low impact, High risk - XSS in course catalogue search
 
 Chamilo 1.11.x (up to 1.11.26) allowed XSS to be introduced in the course catalogue.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/29357ac54879ee3b6ba05946b77502cee90c941e
+- https://github.com/chamilo/chamilo-lms/commit/29357ac54879ee3b6ba05946b77502cee90c941e
 
 
 ### Issue "#149" - 2024-01-15 - Low impact, Low risk - XSS accessible to admin accounts
@@ -342,174 +368,191 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 Chamilo 1.11.x (up to 1.11.26) allowed admin users to introduce XSS in user search.
 
 Reported by: BeezNest
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/3740eece4cdc31ff44b314f1114f9ff5b09fe034
+- https://github.com/chamilo/chamilo-lms/commit/3740eece4cdc31ff44b314f1114f9ff5b09fe034
 
 ### Issue "#148" - 2024-01-15 - Low impact, High risk - XSS in course catalogue search
 
 Chamilo 1.11.x (up to 1.11.26) allowed XSS to be introduced in the course catalogue.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/29357ac54879ee3b6ba05946b77502cee90c941e
+- https://github.com/chamilo/chamilo-lms/commit/29357ac54879ee3b6ba05946b77502cee90c941e
 
 ### Issue "#147" - 2024-01-15 - Low impact, Low risk - XSS accessible to admin accounts
 
 Chamilo 1.11.x (up to 1.11.26) allowed admin users to craft a URL to introduce an XSS.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/5a66124922fadb0c0a233aace817791dc3db7d3f
+- https://github.com/chamilo/chamilo-lms/commit/5a66124922fadb0c0a233aace817791dc3db7d3f
 
 ### Issue "#146" - 2024-01-15 - Low impact, Moderate risk - XSS in file upload visualization
 
 Chamilo 1.11.x (up to 1.11.26) allowed privileged users to craft the name of some uploaded files to include XSS, which would affect pages where the name of the file was shown unmodified from the original.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/a63e03ef961e7bf2dab56f4ede6f87edef40ba0c
-    https://github.com/chamilo/chamilo-lms/commit/53275c152275958b33a1f87a21843daa52fb543a
+- https://github.com/chamilo/chamilo-lms/commit/a63e03ef961e7bf2dab56f4ede6f87edef40ba0c
+- https://github.com/chamilo/chamilo-lms/commit/53275c152275958b33a1f87a21843daa52fb543a
 
 ### Issue "#145" - 2023-12-27 - Low impact, Low risk - Authenticated but unauthorized access to users' details (announcements)
 
 Chamilo 1.11.x (up to 1.11.26) allowed unprivileged users to access results listings with a custom-crafted request, leading to personal data leakage (firstname/lastname/username/email).
 
 Reported by: Confidential (D)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/e40e36def6aed034ec1640f8391bed989c0f9ecd
-    https://github.com/chamilo/chamilo-lms/commit/7baea1c2a5d1f345209a179b470911b09099e648
+- https://github.com/chamilo/chamilo-lms/commit/e40e36def6aed034ec1640f8391bed989c0f9ecd
+- https://github.com/chamilo/chamilo-lms/commit/7baea1c2a5d1f345209a179b470911b09099e648
 
 ### Issue "#144" - 2023-12-27 - Low impact, Low risk - Authenticated but unauthorized access to users' details (usermanager)
 
 Chamilo 1.11.x (up to 1.11.26) allowed unprivileged users to access results listings with a custom-crafted request, leading to personal data leakage (firstname/lastname/username and results).
 
 Reported by: Confidential (D)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/c5c9b33787199689fc46200670868b4f6f3512d3
+- https://github.com/chamilo/chamilo-lms/commit/c5c9b33787199689fc46200670868b4f6f3512d3
 
 ### Issue "#143" - 2023-12-22 - Moderate impact, Moderate risk - Unauthorized access to users' details
 
 Chamilo 1.11.x (up to 1.11.26) allowed authenticated users to obtain a list of all users through request manipulation.
 
 Reported by: Confidential (D)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/015cbccff2bcac8c691805903112240701ef9887
-    https://github.com/chamilo/chamilo-lms/commit/8b49c4f2c47055a2c3c0f18c6a46ff959df8ec15
-    https://github.com/chamilo/chamilo-lms/commit/9da090da8756fa56ee4b6741e42c00e1b4506688
+- https://github.com/chamilo/chamilo-lms/commit/015cbccff2bcac8c691805903112240701ef9887
+- https://github.com/chamilo/chamilo-lms/commit/8b49c4f2c47055a2c3c0f18c6a46ff959df8ec15
+- https://github.com/chamilo/chamilo-lms/commit/9da090da8756fa56ee4b6741e42c00e1b4506688
 
 ### Issue "#142" - 2023-12-15 - Low impact, Low risk - Unauthorized access to course & session description page (catalogue)
 
 Chamilo 1.11.x (up to 1.11.26) allowed anonymous users to see the course & session description page from the catalogue (despite course_catalogue_published = false) through a direct link.
 
 Reported by: Confidential (D)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/d0cea35728bd50a565e6d43d1ff01db6b53577fa
-    https://github.com/chamilo/chamilo-lms/commit/36dd77af5716d90ee68e3c1135fd6479386770dd
+- https://github.com/chamilo/chamilo-lms/commit/d0cea35728bd50a565e6d43d1ff01db6b53577fa
+- https://github.com/chamilo/chamilo-lms/commit/36dd77af5716d90ee68e3c1135fd6479386770dd
 
 ### Issue "#141" - 2023-12-15 - Low impact, Low risk - Unauthorized access to questions review
 
 Chamilo 1.11.x (up to 1.11.26) had a vulnerability allowing other users to craft a request to access question exam reviews.
 
 Reported by: Confidential (D)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/0b4df28e995875def9f9f4df25ab119a48aafcb8
+- https://github.com/chamilo/chamilo-lms/commit/0b4df28e995875def9f9f4df25ab119a48aafcb8
 
 ### Issue "#140" - 2023-12-13 - Moderate impact, Low risk - XSS/CSRF in import of usergroups
 
 Chamilo 1.11.x (up to 1.11.26) presented vulnerabilities in the admin interface to manage user groups, which could have led to XSS/CSRF.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/34c3357f4a7ef4af9002a9040e4e352b92e8bcf1
+- https://github.com/chamilo/chamilo-lms/commit/34c3357f4a7ef4af9002a9040e4e352b92e8bcf1
 
 ### Issue "#139" - 2023-12-13 - High impact, Low risk - BREACH vulnerability when db_manager_enabled is set
 
 Chamilo 1.11.x (up to 1.11.26) pre-filled some of the database connexion details in admin form.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/cdc12f99560dd686a396dec27f35317632c4e803
-
+- https://github.com/chamilo/chamilo-lms/commit/cdc12f99560dd686a396dec27f35317632c4e803
 
 ### Issue "#138" - 2023-12-13 - Low impact, Low risk - Risk of tabnabbing / Phishing by Navigating Browser Tabs
 
 Chamilo 1.11.x (up to 1.11.26) allowed for tabnabbing if used maliciously by a user with edition privileges.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/56ac8ca2287da63064b5689beaaeaf9b4ec9a6c6
+- https://github.com/chamilo/chamilo-lms/commit/56ac8ca2287da63064b5689beaaeaf9b4ec9a6c6
 
 ### Issue "#137" - 2023-12-13 - Low impact, Low risk - Autocomplete allowed in login form
 
 Chamilo 1.11.x (up to 1.11.26) allowed the login form to autocomplete the username and password, which is not recommended for high security level systems with shared environments.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26 (requires setting a new parameter in configuration.php to enable):
 
-    https://github.com/chamilo/chamilo-lms/commit/b3afaf6bc8088ab911cbf7c28363c855ea5758ed
+- https://github.com/chamilo/chamilo-lms/commit/b3afaf6bc8088ab911cbf7c28363c855ea5758ed
 
 ### Issue "#136" - 2023-12-13 - Moderate impact, Low risk - Cookie allowed in HTTP for HTTPS setups
 
 Chamilo 1.11.x (up to 1.11.26) allowed cookies to be set as HTTP on an HTTPS connexion.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/9da3f3bac251393db66b6f7c9bdaeb064d4d4db2
-    https://github.com/chamilo/chamilo-lms/commit/060b1e3eedf03ba62d4bddcf40ded135af3c775d
-    https://github.com/chamilo/chamilo-lms/commit/f18067843e65670ee651f4725c9f5f842c6ef488
+- https://github.com/chamilo/chamilo-lms/commit/9da3f3bac251393db66b6f7c9bdaeb064d4d4db2
+- https://github.com/chamilo/chamilo-lms/commit/060b1e3eedf03ba62d4bddcf40ded135af3c775d
+- https://github.com/chamilo/chamilo-lms/commit/f18067843e65670ee651f4725c9f5f842c6ef488
 
 ### Issue "#135" - 2023-12-13 - Low impact, Low risk - Fix external vendors vulnerabilities
 
 Chamilo 1.11.x (up to 1.11.26) was using outdated external libraries with vulnerabilities, potentially affecting the overall security of Chamilo.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/3ce8c31cdf05986c03af08ffd71bc2c822c3244c
-    https://github.com/chamilo/chamilo-lms/commit/9dc3653137529a46e2f0153ce432f9b219236d9a
-    https://github.com/chamilo/chamilo-lms/commit/aa2e97b18bc2ab9cb0276b6f7ef1f27f9b2752f4
-    https://github.com/chamilo/chamilo-lms/commit/72aa7604ddbd7fb4105450080d4cc42df3b18b72
+- https://github.com/chamilo/chamilo-lms/commit/3ce8c31cdf05986c03af08ffd71bc2c822c3244c
+- https://github.com/chamilo/chamilo-lms/commit/9dc3653137529a46e2f0153ce432f9b219236d9a
+- https://github.com/chamilo/chamilo-lms/commit/aa2e97b18bc2ab9cb0276b6f7ef1f27f9b2752f4
+- https://github.com/chamilo/chamilo-lms/commit/72aa7604ddbd7fb4105450080d4cc42df3b18b72
 
 ### Issue "#134" - 2023-12-13 - Moderate impact, Low risk - CSRF in cookie warning
 
 Chamilo 1.11.x (up to 1.11.26) allowed for CSRF injection in the cookie usage warning message.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/ca2e7a58ac226ee9d46ae75549511b350e97519c
-    https://github.com/chamilo/chamilo-lms/commit/e5ff1de400613c816c0f4ee399ace33465c30fb7
+- https://github.com/chamilo/chamilo-lms/commit/ca2e7a58ac226ee9d46ae75549511b350e97519c
+- https://github.com/chamilo/chamilo-lms/commit/e5ff1de400613c816c0f4ee399ace33465c30fb7
 
 ### Issue "#133" - 2023-12-13 - Low impact, Low risk - XSS via file upload
 
 Chamilo 1.11.x (up to 1.11.26) had a lack of filtering on users import (made by admins) of CSV files with usernames to anonymize.
 
 Reported by: Confidential (L)
+
 Fix for Chamilo 1.11.* up to 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/f2df5d3c9cdb423247c2dc558b23816bc5bdfeaf
+- https://github.com/chamilo/chamilo-lms/commit/f2df5d3c9cdb423247c2dc558b23816bc5bdfeaf
 
 ### Issue "#132" - 2023-11-14 - Low impact, Low risk - Inconsistent data can lock legitimate users out
 
 Chamilo 1.11.26 might cause issues logging in when 'password_updated_at' was not set properly in previous versions.
 
 Reported by: BeezNest
+
 Fix for Chamilo 1.11.26:
 
-    https://github.com/chamilo/chamilo-lms/commit/79856c329d3df5a1265a5d8a453c07c4b6c57721
+- https://github.com/chamilo/chamilo-lms/commit/79856c329d3df5a1265a5d8a453c07c4b6c57721
 
 
 ### Issue "#131" - 2023-09-14 - Low impact, Low risk - XSS through user creation form (by admin)
@@ -517,179 +560,198 @@ Fix for Chamilo 1.11.26:
 Chamilo 1.11.x (up to 1.11.24) allows admin users (allowed to create users) to exploit a vulnerability in field filtering to create an XSS attack.
 
 Reported by: Juan Lu
+
 Fix for Chamilo 1.11.* up to 1.11.24:
 
-    https://github.com/chamilo/chamilo-lms/commit/e0bd0978b240d69ac707802e1555e95fb80f0430
+- https://github.com/chamilo/chamilo-lms/commit/e0bd0978b240d69ac707802e1555e95fb80f0430
 
 ### Issue "#130" - 2023-09-04 - Critical impact, High risk - Unauthenticated users may gain XSS and unauthenticated RCE (CVE-2023-4220)
 
 Chamilo 1.11.x (up to 1.11.24) allows unauthenticated users to exploit a vulnerability in the upload of files, leading to XSS and RCE. The risk is reduced if Chamilo had already been updated to 1.11.24.
 
 Reported by: Ngo Wei Lin (@Creastery) of STAR Labs SG Pte. Ltd. (@starlabs_sg)
+
 Fixes for Chamilo 1.11.* up to 1.11.24:
 
-    https://github.com/chamilo/chamilo-lms/commit/3b487a55076fb06f96809b790a35dcdd42f8ec49
-    https://github.com/chamilo/chamilo-lms/commit/0d1ac4f93eb1aa09558a98d6ae589d8c030be0b0
+- https://github.com/chamilo/chamilo-lms/commit/3b487a55076fb06f96809b790a35dcdd42f8ec49
+- https://github.com/chamilo/chamilo-lms/commit/0d1ac4f93eb1aa09558a98d6ae589d8c030be0b0
 
 ### Issue "#129" - 2023-09-04 - Critical impact, Moderate risk - Authenticated users may gain unauthenticated RCE (CVE-2023-4223/CVE-2023-4224/CVE-2023-4225/CVE-2023-4226)
 
 Chamilo 1.11.x (up to 1.11.24) allows authenticated users (students) to exploit a vulnerability in the upload of files.
 
 Reported by: Ngo Wei Lin (@Creastery) of STAR Labs SG Pte. Ltd. (@starlabs_sg)
+
 Fixes for Chamilo 1.11.* up to 1.11.24:
 
-    https://github.com/chamilo/chamilo-lms/commit/6f32625a012d5de2dfe8edbccb4ed14a85e310d4
-    https://github.com/chamilo/chamilo-lms/commit/3d74fb7d99bd2e287730552f7a66562417a55047
-    https://github.com/chamilo/chamilo-lms/commit/f3d62b65ad60d68096c2674d5695339f04de0b8a
-    https://github.com/chamilo/chamilo-lms/commit/e864127a440c2cab0eb62c113a04e2e904543a1f
+- https://github.com/chamilo/chamilo-lms/commit/6f32625a012d5de2dfe8edbccb4ed14a85e310d4
+- https://github.com/chamilo/chamilo-lms/commit/3d74fb7d99bd2e287730552f7a66562417a55047
+- https://github.com/chamilo/chamilo-lms/commit/f3d62b65ad60d68096c2674d5695339f04de0b8a
+- https://github.com/chamilo/chamilo-lms/commit/e864127a440c2cab0eb62c113a04e2e904543a1f
 
 ### Issue "#128" - 2023-09-04 - Critical impact, Moderate risk - Authenticated users may gain unauthenticated RCE (CVE-2023-4221/CVE-2023-4222)
 
 Chamilo 1.11.x (up to 1.11.24) allows authenticated authenticated users (teachers) to exploit a vulnerability in the upload of learning paths when Chamilo RAPID/Oogie is enabled and to localhost.
 
 Reported by: Ngo Wei Lin (@Creastery) of STAR Labs SG Pte. Ltd. (@starlabs_sg)
+
 Fixes for Chamilo 1.11.* up to 1.11.24:
 
-    https://github.com/chamilo/chamilo-lms/commit/ed72914608d2a07ee2eb587c1a654480d08201db
-    https://github.com/chamilo/chamilo-lms/commit/841a07396fed0ef27c5db13a1b700eac02754fc7
+- https://github.com/chamilo/chamilo-lms/commit/ed72914608d2a07ee2eb587c1a654480d08201db
+- https://github.com/chamilo/chamilo-lms/commit/841a07396fed0ef27c5db13a1b700eac02754fc7
 
 ### Issue "#127" - 2023-08-23 - Moderate impact, High risk - IDOR in messages
 
 Chamilo 1.11.x (up to 1.11.22) allows attackers to use IDOR with authenticated user accounts. Due to the nature of the Chamilo application, messages are generally not used for very personal or confidential messages, but obviously uses of the software may vary, so we recommend all admins to update.
 
 Reported by: Utkarsh Agrawal
+
 Fix for Chamilo 1.11.* up to 1.11.22:
 
-    https://github.com/chamilo/chamilo-lms/commit/a4561d7efa62a238e9e30765d3ec5aeefb9cfb61
+- https://github.com/chamilo/chamilo-lms/commit/a4561d7efa62a238e9e30765d3ec5aeefb9cfb61
 
 ### Issue "#126" - 2023-07-18 - High impact, Low risk - SQL injection by admin users
 
 Chamilo 1.11.x (up to 1.11.20) allows attackers with admin privileges to use SQL injections in the sessions import process.
 
 Reported by: Mekan Bairyev of MadDevs.io
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/258eb11aee0b04dbbeac99792d9e2b639d0835de
+- https://github.com/chamilo/chamilo-lms/commit/258eb11aee0b04dbbeac99792d9e2b639d0835de
 
 Issue "#125" - 2023-07-13 - Critical impact, Moderate risk - Htaccess File Upload Security Bypass on Windows (CVE-2023-3545)
 
 Chamilo 1.11.x (up to 1.11.20) allows authenticated attackers (or unauthenticated attackers if combined with previous vulnerability such as n°124) to obtain remote code execution.
 
 Reported by: Ngo Wei Lin (@Creastery) of STAR Labs SG Pte. Ltd. (@starlabs_sg)
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/dc7bfce429fbd843a95a57c184b6992c4d709549
+- https://github.com/chamilo/chamilo-lms/commit/dc7bfce429fbd843a95a57c184b6992c4d709549
 
 ### Issue "#124" - 2023-07-13 - Critical impact, High risk - Unauthenticated Arbitrary File Write RCE (CVE-2023-3533)
 
 Chamilo 1.11.x (up to 1.11.20) allows unauthenticated attackers to perform stored cross-site scripting attacks and obtain remote code execution via arbitrary file write.
 
 Reported by: Ngo Wei Lin (@Creastery) of STAR Labs SG Pte. Ltd. (@starlabs_sg)
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/37be9ce7243a30259047dd4517c48ff8b21d657a
+- https://github.com/chamilo/chamilo-lms/commit/37be9ce7243a30259047dd4517c48ff8b21d657a
 
 ### Issue "#123" - 2023-07-08 - Moderate impact, Moderate risk - CSRF through admin account (forum posts)
 
 Chamilo 1.11.x (up to 1.11.20) allows accounts with admin privileges to be victim of CSRF attacks to delete forum posts.
 
 Reported by: Utkarsh Agrawal
+
 Fix to Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/3650e4463de22412b1de11962ecf6f30d0eef7d2
+- https://github.com/chamilo/chamilo-lms/commit/3650e4463de22412b1de11962ecf6f30d0eef7d2
 
 ### Issue "#122" - 2023-07-08 - Moderate impact, Moderate risk - CSRF through admin account (courses management)
 
 Chamilo 1.11.x (up to 1.11.20) allows accounts with admin privileges to be victim of CSRF attacks to delete courses.
 
 Reported by: Utkarsh Agrawal
+
 Fix to Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/68025447a06218e72eacb2ec79f30a0f42e8721d
+- https://github.com/chamilo/chamilo-lms/commit/68025447a06218e72eacb2ec79f30a0f42e8721d
 
 ### Issue "#121" - 2023-07-05 - Critical impact, High risk - Unauthenticated Command Injection (CVE-2023-3368)
 
 Chamilo 1.11.x (up to 1.11.20) allows unauthenticated attackers to execute commands on the server under the permissions of the web server. This is why this issue is considered critical.
 
 Reported by: Ngo Wei Lin (@Creastery) of STAR Labs SG Pte. Ltd. (@starlabs_sg)
+
 Fixes for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/37be9ce7243a30259047dd4517c48ff8b21d657a
-    https://github.com/chamilo/chamilo-lms/commit/4c69b294f927db62092e01b70ac9bd6e32d5b48b
+- https://github.com/chamilo/chamilo-lms/commit/37be9ce7243a30259047dd4517c48ff8b21d657a
+- https://github.com/chamilo/chamilo-lms/commit/4c69b294f927db62092e01b70ac9bd6e32d5b48b
 
 ### Issue "#120" - 2023-06-07 - Low impact, Low risk - XSS through admin account (classes/usergroups management)
 
 Chamilo 1.11.x (up to 1.11.20) allows users with admin privilege account to insert XSS in the classes/usergroups management section.
 
 Reported by: Alejandro Amorín
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/c75ff227bcf00e9f88e9477b78eaeed9e0668905
+- https://github.com/chamilo/chamilo-lms/commit/c75ff227bcf00e9f88e9477b78eaeed9e0668905
 
 ### Issue "#119" - 2023-06-06 - Low impact, Low risk - XSS through admin account (extra fields management)
 
 Chamilo 1.11.x (up to 1.11.20) allows users with admin privilege account to insert XSS in the extra fields management section.
 
 Reported by: Alejandro Amorín
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/91ecc6141de6de9483c5a31fbb9fa91450f24940
+- https://github.com/chamilo/chamilo-lms/commit/91ecc6141de6de9483c5a31fbb9fa91450f24940
 
 ### Issue "#118" - 2023-06-06 - Low impact, Low risk - XSS through admin account (session category management)
 
 Chamilo 1.11.x (up to 1.11.20) allows users with admin privilege account to insert XSS in the session category management section.
 
 Reported by: Alejandro Amorín
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/da61f287d2e508a5e940953b474051d0f21e91c0
+- https://github.com/chamilo/chamilo-lms/commit/da61f287d2e508a5e940953b474051d0f21e91c0
 
 ### Issue "#117" - 2023-06-06 - Low impact, Low risk - XSS through admin account (careers & promotions management)
 
 Chamilo 1.11.x (up to 1.11.20) allows users with admin privilege account to insert XSS in the careers & promotions management section.
 
 Reported by: Alejandro Amorín
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/546a18b0bd1446123f4e29f81f42e71b761f51b7
+- https://github.com/chamilo/chamilo-lms/commit/546a18b0bd1446123f4e29f81f42e71b761f51b7
 
 ### Issue "#116" - 2023-06-06 - Low impact, Low risk - XSS through admin account (languages management)
 
 Chamilo 1.11.x (up to 1.11.20) allows users with admin privilege account to insert XSS in the languages management section.
 
 Reported by: Alejandro Amorín
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/75e9b3e0acac6f7a643da6ff19a00d55a94417a1
+- https://github.com/chamilo/chamilo-lms/commit/75e9b3e0acac6f7a643da6ff19a00d55a94417a1
 
 ### Issue "#115" - 2023-06-06 - Low impact, Low risk - XSS through admin account (course category)
 
 Chamilo 1.11.x (up to 1.11.20) allows users with admin privilege account to insert XSS in the course categories' definition.
 
 Reported by: Alejandro Amorín
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/c263933d1d958edee3999820f636c8cb919d03d1
+- https://github.com/chamilo/chamilo-lms/commit/c263933d1d958edee3999820f636c8cb919d03d1
 
 ### Issue "#114" - 2023-06-06 - Low impact, Low risk - XSS through admin account (skills)
 
 Chamilo 1.11.x (up to 1.11.20) allows users with admin privilege account to insert XSS in the skills wheel.
 
 Reported by: Alejandro Amorín
+
 Fix for Chamilo 1.11.* up to 1.11.20:
 
-    https://github.com/chamilo/chamilo-lms/commit/4f7b5ebf90c35999917c231276e47a4184275690
+- https://github.com/chamilo/chamilo-lms/commit/4f7b5ebf90c35999917c231276e47a4184275690
 
 ### Issue "#113" - 2023-05-31 - Low impact, Low risk - XSS through SVG
 
 Chamilo 1.11.x (up to 1.11.18) allows uploaded or edited SVG files to include JS and abuse them through XSS. This requires upload permissions (students or teachers, in specific contexts) and a place to show the hacked SVG.
 
 Reported by: Miguel Segovia
+
 Fix for Chamilo 1.11.* up to 1.11.18:
 
-    https://github.com/chamilo/chamilo-lms/commit/f6e83550c2d17fc93a65ec4be602a78312289f37 (+ issue composer update)
-    https://github.com/chamilo/chamilo-lms/commit/0d0c88c4806280ac9b70a299d6e3099269c9bc54
-    or update to 1.11.20
+- https://github.com/chamilo/chamilo-lms/commit/f6e83550c2d17fc93a65ec4be602a78312289f37 (+ issue composer update)
+- https://github.com/chamilo/chamilo-lms/commit/0d0c88c4806280ac9b70a299d6e3099269c9bc54
+- or update to 1.11.20
 
 ### Issue "#112" - 2023-04-20 - Critical impact, High risk - Remote Code Execution
 
@@ -697,18 +759,21 @@ Chamilo 1.11.x (up to 1.11.18) allows an unauthenticated attacker to execute com
 
 Reported by: Aituglo @ Randorisec
 
-Fix for Chamilo 1.11.* up to 1.11.18: Update to 1.11.20 (recommended) or apply this change: https://github.com/chamilo/chamilo-lms/commit/7ecc0c9cb002c6fc44a973a6e770de8fadea444c
+Fix for Chamilo 1.11.* up to 1.11.18: 
+
+- Update to 1.11.20 (recommended) or apply this change: https://github.com/chamilo/chamilo-lms/commit/7ecc0c9cb002c6fc44a973a6e770de8fadea444c
 
 ### Issue "#111" - 2023-04-20 - Moderate impact, Low risk - Multiple blind SSRF in links and social tools
 
 Chamilo 1.11.x (up to 1.11.18) allows an attacker to do Server Side Request Forgery and obtain information on the services running on the server through unauthenticated crafted requests in the social and links tools.
 
 Reported by: Aituglo @ Randorisec
+
 Fix for Chamilo 1.11.*:
 
-    https://github.com/chamilo/chamilo-lms/commit/ed946908fef23e8aa4cefc28f745f3cd6710099f
-    https://github.com/chamilo/chamilo-lms/commit/cc278f01864948b1fb160e03f0a3dc0875d5f81f
-    https://github.com/chamilo/chamilo-lms/commit/ea5791ff8ce6ea45148a171b0da5348a7c415e6f
+- https://github.com/chamilo/chamilo-lms/commit/ed946908fef23e8aa4cefc28f745f3cd6710099f
+- https://github.com/chamilo/chamilo-lms/commit/cc278f01864948b1fb160e03f0a3dc0875d5f81f
+- https://github.com/chamilo/chamilo-lms/commit/ea5791ff8ce6ea45148a171b0da5348a7c415e6f
 
 ### Issue "#110" - 2023-04-20 - Moderate impact, Low risk - Multiple CSRF to change visibility of files
 
@@ -716,7 +781,9 @@ Chamilo 1.11.x (up to 1.11.18) allows an attacker to fool a teacher into followi
 
 Reported by: Aituglo @ Randorisec
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/66a1d21131f8d6155fe0e4dd1b3f68e9a72e1de2
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/66a1d21131f8d6155fe0e4dd1b3f68e9a72e1de2
 
 ### Issue "#109" - 2023-04-15 - Moderate impact, Moderate risk - IDOR in work/student publication
 
@@ -724,7 +791,9 @@ Chamilo 1.11.x (up to 1.11.18) allows a student in a given course to download th
 
 Reported by: Aituglo @ Randorisec
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/0c1c29db18856a6f25e21d0405dda2c20b35ff3a
+Fix for Chamilo 1.11.*:
+
+- https://github.com/chamilo/chamilo-lms/commit/0c1c29db18856a6f25e21d0405dda2c20b35ff3a
 
 ### Issue "#108" - 2023-04-15 - Low impact, Low risk - CSRF in gradebook as teacher
 
@@ -732,7 +801,9 @@ Chamilo 1.11.x (up to 1.11.18) allows a teacher account to be fooled by a specia
 
 Reported by: Aituglo @ Randorisec
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/408651cf34f8e1b6ba6633a42df423b2592bbf84
+Fix for Chamilo 1.11.*:
+
+- https://github.com/chamilo/chamilo-lms/commit/408651cf34f8e1b6ba6633a42df423b2592bbf84
 
 ### Issue "#107" - 2023-04-15 - Low impact, Low risk - CSRF in course chat
 
@@ -740,7 +811,9 @@ Chamilo 1.11.x (up to 1.11.18) allows a user fooled by a specially crafted link 
 
 Reported by: Aituglo @ Randorisec
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/1ddff468bc7f6fb5e068c2aabd2a147d252f92b9
+Fix for Chamilo 1.11.*:
+
+- https://github.com/chamilo/chamilo-lms/commit/1ddff468bc7f6fb5e068c2aabd2a147d252f92b9
 
 ### Issue "#106" - 2023-04-15 - Moderate impact, Moderate risk - A student can access and modify another student's personal notes
 
@@ -748,7 +821,10 @@ Chamilo 1.11.x (up to 1.11.18) allows a student to access and modify someone els
 
 Reported by: Aituglo @ Randorisec
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/f9a17bfaf05994383bca5f4b65eb6897acc60d41 (limits edition to own user) and https://github.com/chamilo/chamilo-lms/commit/19af444d2da9e5a60f02b4ebe7755cdff36709cd (limits access to same course)
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/f9a17bfaf05994383bca5f4b65eb6897acc60d41 (limits edition to own user)
+- https://github.com/chamilo/chamilo-lms/commit/19af444d2da9e5a60f02b4ebe7755cdff36709cd (limits access to same course)
 
 ### Issue "#105" - 2023-04-15 - Low impact, Moderate risk - XSS in student work comments
 
@@ -756,7 +832,9 @@ Chamilo 1.11.x (up to 1.11.18) allows a student to update a work with an XSS in 
 
 Reported by: Aituglo @ Randorisec
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/80d1a8c9063a20f286b0195ef537c84a1a11875a (and clean cache)
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/80d1a8c9063a20f286b0195ef537c84a1a11875a (and clean cache)
 
 ### Issue "#104" - 2023-04-11 - Moderate impact, High risk - XSS in personal profile
 
@@ -764,7 +842,9 @@ Chamilo 1.11.x (up to 1.11.18) allows a user to add XSS to his/her own profile o
 
 Reported by: Miguel Segovia
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
 
 ### Issue "#103" - 2023-04-11 - Low impact, Moderate risk - XSS in "My progress" tab
 
@@ -772,7 +852,9 @@ Chamilo 1.11.x (up to 1.11.18) allows anyone to build a malicious link to a repo
 
 Reported by: Miguel Segovia
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
 
 ### Issue "#102" - 2023-04-11 - Low impact, Moderate risk - XSS in forum titles
 
@@ -780,7 +862,10 @@ Chamilo 1.11.x (up to 1.11.18) allows teachers to add XSS into a forum title, or
 
 Reported by: Miguel Segovia
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c and https://github.com/chamilo/chamilo-lms/commit/a41095b764421c0950d025b7fa3892d7b2f81534 (note: this last commit is mixed with another with no impact on this vulnerability, sorry about that - only the forumfunction.inc.php change of one word is to be used).
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
+- https://github.com/chamilo/chamilo-lms/commit/a41095b764421c0950d025b7fa3892d7b2f81534 (note: this last commit is mixed with another with no impact on this vulnerability, sorry about that - only the forumfunction.inc.php change of one word is to be used).
 
 ### Issue "#101" - 2023-04-11 - Low impact, Low risk - XSS in personal notes and teacher notes
 
@@ -788,7 +873,9 @@ Chamilo 1.11.x (up to 1.11.18) allows a user to add XSS into its personal notes.
 
 Reported by: Miguel Segovia
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
+Fix for Chamilo 1.11.*:
+
+- https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
 
 ### Issue "#100" - 2023-04-11 - Low impact, Low risk - XSS in resources sequencing
 
@@ -796,7 +883,9 @@ Chamilo 1.11.x (up to 1.11.18) allows an administrator to edit resources sequenc
 
 Reported by: Miguel Segovia
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
 
 ### Issue "#99" - 2023-04-11 - Low impact, Low risk - XSS in system announcements
 
@@ -804,7 +893,9 @@ Chamilo 1.11.x (up to 1.11.18) allows an administrator to edit system announceme
 
 Reported by: Miguel Segovia
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
 
 ### Issue "#98" - 2023-04-11 - Low impact, Low risk - XSS in homepage edition
 
@@ -812,7 +903,9 @@ Chamilo 1.11.x (up to 1.11.18) allows an administrator to edit links on the home
 
 Reported by: Miguel Segovia
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/4a587707b0b88954eaf4a607bb1a908279c6072c
 
 ### Issue "#97" - 2023-04-11 - Low impact, High risk - XSS in skills wheel
 
@@ -820,7 +913,9 @@ Chamilo 1.11.x (up to 1.11.18) allows XSS attacks through links pointing at the 
 
 Reported by: Miguel Segovia
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/fe28c31185f8d47d36ad325cf942390d5bb36db7
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/fe28c31185f8d47d36ad325cf942390d5bb36db7
 
 ### Issue "#96" - 2023-04-06 - Low impact, Moderate risk - XSS in course categories
 
@@ -828,7 +923,9 @@ Chamilo 1.11.x (up to 1.11.18) allows XSS attacks in course category edition, sp
 
 Reported by: Miguel Segovia
 
-Fix for Chamilo 1.11.*: https://github.com/chamilo/chamilo-lms/commit/b3f92b0885ef183a5aa6c587ab5e6a6f9780d850
+Fix for Chamilo 1.11.*: 
+
+- https://github.com/chamilo/chamilo-lms/commit/b3f92b0885ef183a5aa6c587ab5e6a6f9780d850
 
 ### Issue "#95" - 2022-09-14 - High impact, Moderate risk - Authenticated Local file inclusion
 
@@ -836,7 +933,9 @@ Chamilo 1.11.16 allows big file uploads to copy/move local files out of the Cham
 
 Reported by: Eddie Zhang @ Willow Inc
 
-Fix for Chamilo 1.11.6: https://github.com/chamilo/chamilo-lms/commit/b92887c6deb6a802607a071aecb519417e6024fc
+Fix for Chamilo 1.11.6: 
+
+- https://github.com/chamilo/chamilo-lms/commit/b92887c6deb6a802607a071aecb519417e6024fc
 
 ### Issue "#94" - 2022-09-06 - High impact, Moderate risk - Authenticated RCE via zipslip attack in file upload (CVE-2022-40407)
 
@@ -844,17 +943,19 @@ Chamilo uses the PclZip library since a very long time ago (so this affects many
 
 Reported by: Alex Mackey
 
-    Fix for 1.11.* in environments with git/composer: just run "composer update"
-    Fix for 1.11.* without support for git/composer:
-        Download the fixed PclZip library from here: https://github.com/chamilo/pclzip/releases/tag/v2.8.5 (.zip or .tar.gz, your choice)
-        Uncompress
-        Copy pclzip.lib.php to [your-chamilo-folder]/vendor/chamilo/pclzip/pclzip.lib.php
-        Done
-    Fix for 1.10.* and earlier (note: also please update to 1.11)
-        Download the fixed PclZip library from here: https://github.com/chamilo/pclzip/releases/tag/v2.8.5 (.zip or .tar.gz, your choice)
-        Uncompress
-        Copy pclzip.lib.php to [your-chamilo-folder]/main/inc/lib/pclzip/pclzip.lib.php
-        Done
+Fix for 1.11.* in environments with git/composer: just run "composer update"
+
+Fix for 1.11.* without support for git/composer:
+- Download the fixed PclZip library from here: https://github.com/chamilo/pclzip/releases/tag/v2.8.5 (.zip or .tar.gz, your choice)
+- Uncompress
+- Copy pclzip.lib.php to [your-chamilo-folder]/vendor/chamilo/pclzip/pclzip.lib.php
+- Done
+
+Fix for 1.10.* and earlier (note: also please update to 1.11)
+- Download the fixed PclZip library from here: https://github.com/chamilo/pclzip/releases/tag/v2.8.5 (.zip or .tar.gz, your choice)
+- Uncompress
+- Copy pclzip.lib.php to [your-chamilo-folder]/main/inc/lib/pclzip/pclzip.lib.php
+- Done
 
 
 ### Issue "#93" - 2022-03-01 - High impact, Low risk - SSRF and Phar Deserialization vulnerability that lead to remote code execution
@@ -865,8 +966,10 @@ This probably affects all 1.11.* versions.
 Reported by: Anna Violet
 
 Fix for 1.11.16:
-https://github.com/chamilo/chamilo-lms/commit/640ba55e6c50973e5771969ad9eee71e57024f5c
-https://github.com/chamilo/chamilo-lms/commit/935f037972e8e465f51a3dcc56a69d9dcd37acd0
+
+- https://github.com/chamilo/chamilo-lms/commit/640ba55e6c50973e5771969ad9eee71e57024f5c
+- https://github.com/chamilo/chamilo-lms/commit/935f037972e8e465f51a3dcc56a69d9dcd37acd0
+
 It is necessary to execute the "composer update" command after the update, to upgrade Mpdf from v6 to v8 (which contains complementary fixes).
 
 ### Risk "R#1" - 2022-02-16 - Low impact, Low risk - XSS Vulnerability in SVG files
@@ -882,15 +985,15 @@ Filtering the JS code inside SVG is very tricky, as JS is allowed as part of SVG
 
 This puts us in a delicate situation, but we believe the following elements are sufficient to cover most, if not all, cases of SVG/XSS attack incidents.
 
-    SVG can be used as uploaded files or inline SVG, embedded in HTML. We allow teachers and students to upload files and edit HTML files, and even create SVG files through an online tool, but all accesses to these tools are relatively limited.
-    Editing SVG files through the online tool (SVGEdit) is only allowed to teachers or users with higher privileges than teachers, or in the case of the documents tool being shared through a users group.
-    Uploading SVG files is allowed to students in several places (message attachments, wiki, dropbox, assignments), but the only places where these can be seen as SVG (and not as an uninterpreted attachment) are the forum and, if in groups, the document tool. The first tools are not affected by this SVG vulnerability because they only offer files as attachments. Final users could be affected only if they downloaded the files and then uploaded them to a web application, or if the opened it in a browser locally (which would be a very rare event and shouldn't have much impact). The document and forum tools will show the images and, as such, represent a risk, but also require the users to be identified on the platform. As such, we believe the risk is considerably reduced.
-    Adding SVG inside the source of an HTML document is also bound to a user authentication, so an attack of this kind could be traced back to the original user.
-    Viewing documents from the course require you to either be a student subscribed to the course, or requires the course to have been set as "public", which can only be done by a user with teacher privileges or above. Usually, courses set as "public" are only ever edited by teachers, so again... risk highly reduced. Other parts of the application which allow you to see images are either not editable by students or require authentication to access them. Risk highly reduced.
-    File extensions can be filtered through blacklist or whitelist in the administration, so uploading SVGs can be prevented (editing HTML and creating SVG diagrams do not follow this rule, though).
-    The SVG Editor in the documents tool can be disabled from the administration options.
-    JS inside an inline SVG inside an HTML document will be filtered by the HTMLPurifier filter on HTML for non-teacher users (for teachers too, unless the course_introduction_html_strict_filtering setting has been turned off)
-    Chamilo admins with SFTP or SSH access have the possibility to add Content Security Policy settings to configuration.php, as can be seen here https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/install/configuration.dist.php#L559 and here https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/install/configuration.dist.php#L588
+- SVG can be used as uploaded files or inline SVG, embedded in HTML. We allow teachers and students to upload files and edit HTML files, and even create SVG files through an online tool, but all accesses to these tools are relatively limited.
+- Editing SVG files through the online tool (SVGEdit) is only allowed to teachers or users with higher privileges than teachers, or in the case of the documents tool being shared through a users group.
+- Uploading SVG files is allowed to students in several places (message attachments, wiki, dropbox, assignments), but the only places where these can be seen as SVG (and not as an uninterpreted attachment) are the forum and, if in groups, the document tool. The first tools are not affected by this SVG vulnerability because they only offer files as attachments. Final users could be affected only if they downloaded the files and then uploaded them to a web application, or if the opened it in a browser locally (which would be a very rare event and shouldn't have much impact). The document and forum tools will show the images and, as such, represent a risk, but also require the users to be identified on the platform. As such, we believe the risk is considerably reduced.
+- Adding SVG inside the source of an HTML document is also bound to a user authentication, so an attack of this kind could be traced back to the original user.
+- Viewing documents from the course require you to either be a student subscribed to the course, or requires the course to have been set as "public", which can only be done by a user with teacher privileges or above. Usually, courses set as "public" are only ever edited by teachers, so again... risk highly reduced. Other parts of the application which allow you to see images are either not editable by students or require authentication to access them. Risk highly reduced.
+- File extensions can be filtered through blacklist or whitelist in the administration, so uploading SVGs can be prevented (editing HTML and creating SVG diagrams do not follow this rule, though).
+- The SVG Editor in the documents tool can be disabled from the administration options.
+- JS inside an inline SVG inside an HTML document will be filtered by the HTMLPurifier filter on HTML for non-teacher users (for teachers too, unless the course_introduction_html_strict_filtering setting has been turned off)
+- Chamilo admins with SFTP or SSH access have the possibility to add Content Security Policy settings to configuration.php, as can be seen here https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/install/configuration.dist.php#L559 and here https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/install/configuration.dist.php#L588
 
 For all these reasons combined, we believe it is acceptable to not prevent the upload of SVG file, in the context of the educational purpose of Chamilo, and in the context of the many options that exist to mitigate that risk.
 
@@ -902,9 +1005,8 @@ A XSS Vulnerability in a parameter printed in a form by the jCapture plugin (a p
 
 Reported by: Feras AL-KASSAR (SAP) in the context of the EU research project TESTABLE.
 
-    Fix for 1.11.14+
-    https://github.com/chamilo/chamilo-lms/commit/c3585401b5215bba48971c7346832d3e55420b28
-    (in later commit messages, we also disabled the plugin as we believe no one uses it)
+- Fix for 1.11.14+
+- https://github.com/chamilo/chamilo-lms/commit/c3585401b5215bba48971c7346832d3e55420b28 (in later commit messages, we also disabled the plugin as we believe no one uses it)
 
 ### Issue "#91" - 2021-09-11 - Low impact, Medium risk - XSS Vulnerability in HTML5 strings sanitization
 
@@ -912,8 +1014,9 @@ A XSS Vulnerability in HTML5 strings sanitization was found in Chamilo in the KS
 
 Reported by: Research team in KAIST WSP Lab
 
-    Fix for 1.11.16
-    https://github.com/chamilo/chamilo-lms/commit/56df018a8481e65e8c2f0f3f8858a78aca6c3782
+Fix for 1.11.16: 
+
+- https://github.com/chamilo/chamilo-lms/commit/56df018a8481e65e8c2f0f3f8858a78aca6c3782
 
 ### Issue "#90" - 2021-09-02 - Low impact, Medium risk - Blind Server-Side Request Forgery (SSRF) in the social network
 
@@ -921,9 +1024,10 @@ A Blind Server-Side Request Forgery vulnerability was found in the social networ
 
 Reported by: Dylan Lawhon, Ava Cole, Declan Oberzan, Aidan Quimby @ X-Force Red team, IBM
 
-    Fix for 1.11.16
-    Disable the social network tool.
-    We also registered a feature request for future versions: https://github.com/chamilo/chamilo-lms/issues/3962
+Fix for 1.11.16:
+
+- Disable the social network tool.
+- We also registered a feature request for future versions: https://github.com/chamilo/chamilo-lms/issues/3962
 
 ### Issue "#89" - 2021-09-02 - Low impact, High risk - XSS in documents
 
@@ -931,8 +1035,9 @@ An XSS vulnerability was found in the documents tool, allowing a user to include
 
 Reported by: Dylan Lawhon, Ava Cole, Declan Oberzan, Aidan Quimby @ X-Force Red team, IBM
 
-    Fix for 1.11.16
-    https://github.com/chamilo/chamilo-lms/commit/8196eb8e708add895229ac8c3a7688133f23da97
+Fix for 1.11.16:
+
+- https://github.com/chamilo/chamilo-lms/commit/8196eb8e708add895229ac8c3a7688133f23da97
 
 ### Issue "#88" - 2021-09-02 - Low impact, Medium risk - XSS in learning paths
 
@@ -940,8 +1045,9 @@ An XSS vulnerability was found in the learning paths tool, when embedding some c
 
 Reported by: Dylan Lawhon, Ava Cole, Declan Oberzan, Aidan Quimby @ X-Force Red team, IBM
 
-    Fix for 1.11.16
-    https://github.com/chamilo/chamilo-lms/commit/ee755bdd3908d9e5689031ccb7fe87e82cd631b5
+Fix for 1.11.16
+
+- https://github.com/chamilo/chamilo-lms/commit/ee755bdd3908d9e5689031ccb7fe87e82cd631b5
 
 ### Issue "#87" - 2021-09-02 - Moderate impact, Low risk - CSRF an XSS in exercises
 
@@ -949,8 +1055,9 @@ A CSRF and an XSS vulnerability were found in the exercises tool, results page, 
 
 Reported by: Dylan Lawhon, Ava Cole, Declan Oberzan, Aidan Quimby @ X-Force Red team, IBM
 
-    Fix for 1.11.16
-    https://github.com/chamilo/chamilo-lms/commit/ba8cafc372136b55796098259518acc0205ad34c
+Fix for 1.11.16:
+
+- https://github.com/chamilo/chamilo-lms/commit/ba8cafc372136b55796098259518acc0205ad34c
 
 ### Issue "#86" - 2021-08-11 - Moderate impact, Moderate risk - Reflected Cross-site Scripting (XSS)
 
@@ -958,8 +1065,9 @@ Multiple instances of Reflected XSS were found throughout the application. This 
 
 Reported by: Poh Jia Hao, STAR Labs <[info@starlabs.sg](mailto:info@starlabs.sg)>
 
-    Fix for 1.11.14
-    https://github.com/chamilo/chamilo-lms/commit/03a80ae798644b942ecd15f603eb4b809e10553c
+Fix for 1.11.14:
+
+- https://github.com/chamilo/chamilo-lms/commit/03a80ae798644b942ecd15f603eb4b809e10553c
 
 ### Issue "#85" - 2021-08-11 - High impact, Low risk - Broken Access Control leading to Vertical Privilege Escalation
 
@@ -968,8 +1076,9 @@ Because session admins are already very high-privileged users, we consider this 
 
 Reported by: Poh Jia Hao, STAR Labs <[info@starlabs.sg](mailto:info@starlabs.sg)>
 
-    Fix for 1.11.14
-    https://github.com/chamilo/chamilo-lms/commit/d2be86122e5bc9f86c7b05a350c49d27989bf099
+Fix for 1.11.14:
+
+- https://github.com/chamilo/chamilo-lms/commit/d2be86122e5bc9f86c7b05a350c49d27989bf099
 
 ### Issue "#84" - 2021-08-11 - High impact, Moderate risk - Authenticated Blind SQL Injection
 
@@ -977,8 +1086,9 @@ Multiple instances of SQL injection were discovered due to the lack of user inpu
 
 Reported by: Poh Jia Hao, STAR Labs <[info@starlabs.sg](mailto:info@starlabs.sg)>
 
-    Fixes for 1.11.14
-    https://github.com/chamilo/chamilo-lms/commit/d501af7f9db4d7185f4e44416679f7bda0352c66
+Fixes for 1.11.14:
+
+- https://github.com/chamilo/chamilo-lms/commit/d501af7f9db4d7185f4e44416679f7bda0352c66
 
 ### Issue "#83" - 2021-08-11 - High impact, Moderate risk - Cross Site Request Forgery (CSRF) leading to Remote Code Execution
 
@@ -986,10 +1096,11 @@ It was discovered that the Chamilo administrative panel did not have sufficient 
 
 Reported by: Poh Jia Hao, STAR Labs <[info@starlabs.sg](mailto:info@starlabs.sg)>
 
-    Fixes for 1.11.14
-    https://github.com/chamilo/chamilo-lms/commit/e757c63ac8d154ada4bd3c1ebc9628dc1105537f
-    https://github.com/chamilo/chamilo-lms/commit/bb3e4b149dbc627e7055f739ceb9bcc86c28c0f3
-    https://github.com/chamilo/chamilo-lms/commit/4c36bbc83312bb43197a02d0232d5dbba12ca529
+Fixes for 1.11.14:
+
+- https://github.com/chamilo/chamilo-lms/commit/e757c63ac8d154ada4bd3c1ebc9628dc1105537f
+- https://github.com/chamilo/chamilo-lms/commit/bb3e4b149dbc627e7055f739ceb9bcc86c28c0f3
+- https://github.com/chamilo/chamilo-lms/commit/4c36bbc83312bb43197a02d0232d5dbba12ca529
 
 ### Issue "#82" - 2021-08-11 - High impact, Low risk - Insecure Deserialization and Insecure File Upload leading to Remote Code Execution
 
@@ -997,8 +1108,9 @@ It was discovered that an authenticated Trainer role user is able to force the s
 
 Reported by: Poh Jia Hao, STAR Labs <[info@starlabs.sg](mailto:info@starlabs.sg)>
 
-    Fix for 1.11.14
-    https://github.com/chamilo/chamilo-lms/commit/2c8c0ad950c57958fddaccf3116ada9a74c57eff
+Fix for 1.11.14:
+
+- https://github.com/chamilo/chamilo-lms/commit/2c8c0ad950c57958fddaccf3116ada9a74c57eff
 
 ### Issue "#81" - 2021-07-26 - High impact, Low risk - Zero Code RCE in admin
 
@@ -1006,10 +1118,10 @@ A zero-code Remote Code Injection vulnerability issue was reported with a featur
 
 Reported almost simultaneously by: Poh Jia Hao, STAR Labs <[info@starlabs.sg](mailto:info@starlabs.sg)> and Febin Mon Saji (https://twitter.com/febinrev)
 
-    Fixes for 1.11.14 (which may require fixes for [#79](https://support.chamilo.org/issues/79) to have been applied first)
+Fixes for 1.11.14 (which may require fixes for [#79](https://support.chamilo.org/issues/79) to have been applied first)
 
-https://github.com/chamilo/chamilo-lms/commit/0aa0dab9624ed0211edf85f4b50deebc23123421
-https://github.com/chamilo/chamilo-lms/commit/46fe4685cc64d12c81ea26b40342e77e53c0e39e
+- https://github.com/chamilo/chamilo-lms/commit/0aa0dab9624ed0211edf85f4b50deebc23123421
+- https://github.com/chamilo/chamilo-lms/commit/46fe4685cc64d12c81ea26b40342e77e53c0e39e
 
 ### Issue "#80" - 2021-07-26 - Low impact, Low risk - Authenticated XSS
 
@@ -1017,36 +1129,36 @@ A series of authenticated XSS vulnerabilities were reported in Chamilo forms.
 
 Reported by: Poh Jia Hao, STAR Labs <[info@starlabs.sg](mailto:info@starlabs.sg)>
 
-    Fixes for 1.11.x (to be included in 1.11.16)
+Fixes for 1.11.x (to be included in 1.11.16):
 
-https://github.com/chamilo/chamilo-lms/commit/e7ebc1db4341eb22b3ccee2ea269baa4202453a1
-https://github.com/chamilo/chamilo-lms/commit/0d9add8ec381aa7aedd9c14c9e6cc556093a2e6c
-https://github.com/chamilo/chamilo-lms/commit/6c935a64be12c39f25d0009fac482acbe78ab598
-https://github.com/chamilo/chamilo-lms/commit/93e89d853ab91548865dd91b41863a77b06d3adc
-https://github.com/chamilo/chamilo-lms/commit/78f74d31ea020da718c7ec2fb0da63b1e2c483a0
-https://github.com/chamilo/chamilo-lms/commit/ac1b4725c7b4efc457b708a58166eb51c0ab38ea
-https://github.com/chamilo/chamilo-lms/commit/55bc1e3bccfbef87dc06e8f9300adf24d3966ba4
-https://github.com/chamilo/chamilo-lms/commit/e561531a74b0ea75223bbf5b8eeea0ad7f5cb688
-https://github.com/chamilo/chamilo-lms/commit/9815db1ff9aa8f983602d87f820b1970ac0a2a7c
-https://github.com/chamilo/chamilo-lms/commit/aa359f9df63fb477fec3f4679de86f667199bf59
-https://github.com/chamilo/chamilo-lms/commit/51d2ec0d7697d5052fa1bcb984d01d7bbd15a17a
-https://github.com/chamilo/chamilo-lms/commit/58a5c46dc1da4da3210a42ed32890563c07cf64a
-https://github.com/chamilo/chamilo-lms/commit/278416857838f80a15c2efb09872fd1529cd6725
-https://github.com/chamilo/chamilo-lms/commit/41963f1ddd6012c55b71433444c10346dd9a26a8
-https://github.com/chamilo/chamilo-lms/commit/0d8c731a9784ab263aba9ac6bbf056b34c4f3cb2
-https://github.com/chamilo/chamilo-lms/commit/93c087fb3f58198f9fa77be9dfb3ed3300439f44
-https://github.com/chamilo/chamilo-lms/commit/df68cef1551ee43af5631fc55cc15d55093e1163
-https://github.com/chamilo/chamilo-lms/commit/95eef5d3245ec41c2ade4285b4a1b192c29bed9a
-https://github.com/chamilo/chamilo-lms/commit/cedce09205408e348811318146c5b9c4c45c9c96
-https://github.com/chamilo/chamilo-lms/commit/094fef4af478d71f0b5488b58ceb260376df28f0
-https://github.com/chamilo/chamilo-lms/commit/9b16ad40dfb0233f7b461df0b39fc610dba9f26d
-https://github.com/chamilo/chamilo-lms/commit/f94d9f6ed709ee93629f1c0654a2a17e2a3042a3
-https://github.com/chamilo/chamilo-lms/commit/08b1ae871013660e8f5dd635fc6a064b56286fc3
-https://github.com/chamilo/chamilo-lms/commit/83e994cf586366f4bed4cf24a857644e1777a131
-https://github.com/chamilo/chamilo-lms/commit/28dc591162272e8ffdcf1afef95b4aa34de6acc3
-https://github.com/chamilo/chamilo-lms/commit/ee28c927cf308613781940e3297c51b8eee64096
-https://github.com/chamilo/chamilo-lms/commit/122f7bc26793a46d141a9d6919f317f8025f2484
-https://github.com/chamilo/chamilo-lms/commit/140f58709926a5c5fea5e49f35be1acba433821d
+- https://github.com/chamilo/chamilo-lms/commit/e7ebc1db4341eb22b3ccee2ea269baa4202453a1
+- https://github.com/chamilo/chamilo-lms/commit/0d9add8ec381aa7aedd9c14c9e6cc556093a2e6c
+- https://github.com/chamilo/chamilo-lms/commit/6c935a64be12c39f25d0009fac482acbe78ab598
+- https://github.com/chamilo/chamilo-lms/commit/93e89d853ab91548865dd91b41863a77b06d3adc
+- https://github.com/chamilo/chamilo-lms/commit/78f74d31ea020da718c7ec2fb0da63b1e2c483a0
+- https://github.com/chamilo/chamilo-lms/commit/ac1b4725c7b4efc457b708a58166eb51c0ab38ea
+- https://github.com/chamilo/chamilo-lms/commit/55bc1e3bccfbef87dc06e8f9300adf24d3966ba4
+- https://github.com/chamilo/chamilo-lms/commit/e561531a74b0ea75223bbf5b8eeea0ad7f5cb688
+- https://github.com/chamilo/chamilo-lms/commit/9815db1ff9aa8f983602d87f820b1970ac0a2a7c
+- https://github.com/chamilo/chamilo-lms/commit/aa359f9df63fb477fec3f4679de86f667199bf59
+- https://github.com/chamilo/chamilo-lms/commit/51d2ec0d7697d5052fa1bcb984d01d7bbd15a17a
+- https://github.com/chamilo/chamilo-lms/commit/58a5c46dc1da4da3210a42ed32890563c07cf64a
+- https://github.com/chamilo/chamilo-lms/commit/278416857838f80a15c2efb09872fd1529cd6725
+- https://github.com/chamilo/chamilo-lms/commit/41963f1ddd6012c55b71433444c10346dd9a26a8
+- https://github.com/chamilo/chamilo-lms/commit/0d8c731a9784ab263aba9ac6bbf056b34c4f3cb2
+- https://github.com/chamilo/chamilo-lms/commit/93c087fb3f58198f9fa77be9dfb3ed3300439f44
+- https://github.com/chamilo/chamilo-lms/commit/df68cef1551ee43af5631fc55cc15d55093e1163
+- https://github.com/chamilo/chamilo-lms/commit/95eef5d3245ec41c2ade4285b4a1b192c29bed9a
+- https://github.com/chamilo/chamilo-lms/commit/cedce09205408e348811318146c5b9c4c45c9c96
+- https://github.com/chamilo/chamilo-lms/commit/094fef4af478d71f0b5488b58ceb260376df28f0
+- https://github.com/chamilo/chamilo-lms/commit/9b16ad40dfb0233f7b461df0b39fc610dba9f26d
+- https://github.com/chamilo/chamilo-lms/commit/f94d9f6ed709ee93629f1c0654a2a17e2a3042a3
+- https://github.com/chamilo/chamilo-lms/commit/08b1ae871013660e8f5dd635fc6a064b56286fc3
+- https://github.com/chamilo/chamilo-lms/commit/83e994cf586366f4bed4cf24a857644e1777a131
+- https://github.com/chamilo/chamilo-lms/commit/28dc591162272e8ffdcf1afef95b4aa34de6acc3
+- https://github.com/chamilo/chamilo-lms/commit/ee28c927cf308613781940e3297c51b8eee64096
+- https://github.com/chamilo/chamilo-lms/commit/122f7bc26793a46d141a9d6919f317f8025f2484
+- https://github.com/chamilo/chamilo-lms/commit/140f58709926a5c5fea5e49f35be1acba433821d
 
 ### Issue "#79" - 2021-07-17 - Moderate impact, Low risk - CSRF in global chat and social wall
 
@@ -1054,8 +1166,9 @@ A CSRF was reported in the users search feature in the social network, allowing 
 
 Reported by: Febin Mon Saji (https://twitter.com/febinrev)
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/c75b06adb816565e63f0738c028bd870c49b4de9
+Fix for 1.11.x:
+
+- https://github.com/chamilo/chamilo-lms/commit/c75b06adb816565e63f0738c028bd870c49b4de9
 
 ### Issue "#78" - 2021-07-12 - Low impact, Moderate risk - Reflected XSS in users search in social network
 
@@ -1063,8 +1176,9 @@ A reflected XSS vulnerability was reported in the users search feature in the so
 
 Reported by: Pedro Tavares - https://seguranca-informatica.pt/
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/3fcc751d5cc7da311532a8756fba5a8778f50ca0
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/3fcc751d5cc7da311532a8756fba5a8778f50ca0
 
 ### Issue "#77" - 2021-07-12 - Low impact, Moderate risk - Stored XSS in invitation
 
@@ -1072,8 +1186,9 @@ A stored XSS vulnerability was reported in social network invitation inside Cham
 
 Reported by: Pedro Tavares - https://seguranca-informatica.pt/
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/de43a77049771cce08ea7234c5c1510b5af65bc8
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/de43a77049771cce08ea7234c5c1510b5af65bc8
 
 ### Issue "#76" - 2021-07-12 - Low impact, Low risk - XSS in install form
 
@@ -1081,8 +1196,9 @@ An XSS vulnerability was reported in the install procedure of Chamilo 1.11.14. C
 
 Reported by: Pedro Tavares - https://seguranca-informatica.pt/
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/dfae49f5dc392c00cd43badcb3043db3a646ff0c
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/dfae49f5dc392c00cd43badcb3043db3a646ff0c
 
 ### Issue "#75" - 2021-06-18 - Low impact, High risk - Unnecessary information disclosure
 
@@ -1090,8 +1206,9 @@ The possibility to see and click the breadcrumb navigation element on a page wit
 
 Reported by: Undisclosed
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/9ec3007d29733fca72f97be1d9cbbc4185aa363d
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/9ec3007d29733fca72f97be1d9cbbc4185aa363d
 
 ### Issue "#74" - 2021-06-11 - Low impact, low risk - Weak protection of password at account creation
 
@@ -1099,8 +1216,9 @@ The lack of requirement, by Chamilo 1.11.x, for the user to change his/her passw
 
 Reported by: Undisclosed
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/f06ca10afb17c2af718d362861473276078a236a
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/f06ca10afb17c2af718d362861473276078a236a
 
 ### Issue "#73" - 2021-06-10 - Low impact, low risk - Multiple IP use in single connected user feature
 
@@ -1108,8 +1226,9 @@ The possibility to use different IP addresses to cheat the "single connected use
 
 Reported by: Undisclosed
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/8e0d4032082d2259ed84f4976ad1c19a40868a24
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/8e0d4032082d2259ed84f4976ad1c19a40868a24
 
 ### Issue "#72" - 2021-06-10 - Low impact, low risk - Unprotected access to course files
 
@@ -1117,8 +1236,9 @@ Unauthorized access to the app/cache/ folder was reported as a security risk, co
 
 Reported by: Undisclosed
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/e70b243b30c1968a9b2d47b158c30937b631e56e
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/e70b243b30c1968a9b2d47b158c30937b631e56e
 
 ### Issue "#71" - 2021-06-08 - Low impact, high risk - Unnecessary availability of web services
 
@@ -1126,9 +1246,10 @@ The availability of web services was reported as an unnecessary risk for portals
 
 Reported by: Undiscloed
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/fcb8bfcf8b947eafbadbd0d629951bba87a1e7fa
-    https://github.com/chamilo/chamilo-lms/commit/98d2668e271f554d3bd9e8e433176da3b3eb675a
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/fcb8bfcf8b947eafbadbd0d629951bba87a1e7fa
+- https://github.com/chamilo/chamilo-lms/commit/98d2668e271f554d3bd9e8e433176da3b3eb675a
 
 ### Issue "#70" - 2021-06-04 - Low impact, high risk - XSS in web service script
 
@@ -1136,8 +1257,9 @@ An XSS vulnerability was reported on a script used for practical purposes in the
 
 Reported by: Undisclosed
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/b9bb577010a0e111e1a9e6ef37a2001619b131a8
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/b9bb577010a0e111e1a9e6ef37a2001619b131a8
 
 ### Issue "#69" - 2021-05-25 - Moderate impact, moderate risk - Server info disclosure
 
@@ -1145,8 +1267,9 @@ A server info disclosure vulnerability has been discovered in 1.11, allowing non
 
 Reported by: Undisclosed
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/6946b7c93e17d59cecf7b5cd7b5ba67aeaa7874a
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/6946b7c93e17d59cecf7b5cd7b5ba67aeaa7874a
 
 ### Issue "#68" - 2021-05-21 - Low impact, low risk - XSS in forum
 
@@ -1154,8 +1277,9 @@ An XSS vulnerability was reported in Chamilo 1.11 in the forum, allowing authent
 
 Reported by: Undisclosed
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/63bf4ad8481e9d53c10bb1ed5f5e45837a98145b
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/63bf4ad8481e9d53c10bb1ed5f5e45837a98145b
 
 ### Issue "#67" - 2021-05-27 - High impact, very high risk - Unauthenticated SQL injection - CVE-2021-34187
 
@@ -1163,9 +1287,11 @@ An unauthenticated SQL injection was reported in Chamilo 1.11 and (dev version o
 
 Reported by Kutlymurat Mambetniyazov (@manfromkz from NitroTeam.kz).
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/f7f93579ed64765c2667910b9c24d031b0a00571 (this creates an issue with sessions search, corrected by the following)
-    https://github.com/chamilo/chamilo-lms/commit/26e9b8f90838913564fa65db67dfa94b576ec54c
+
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/f7f93579ed64765c2667910b9c24d031b0a00571 (this creates an issue with sessions search, corrected by the following)
+- https://github.com/chamilo/chamilo-lms/commit/26e9b8f90838913564fa65db67dfa94b576ec54c
 
 ### Issue "#66" - 2021-05-21 - High impact, very low risk - Authenticated RCE in accessory script
 
@@ -1173,10 +1299,11 @@ An authenticated RCE (uploading htaccess files) was reported in Chamilo 1.11.x
 
 Reported by Andrej Spuler (@netw0r)
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/2e5c004b57d551678a1815500ef91524ba7bb757
-    https://github.com/chamilo/chamilo-lms/commit/8ba572397445477d67ca55453fd8f29885bb19e5
-    https://github.com/chamilo/chamilo-lms/commit/905a21037ebc9bc5369f0fb380177cb56f496f5c
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/2e5c004b57d551678a1815500ef91524ba7bb757
+- https://github.com/chamilo/chamilo-lms/commit/8ba572397445477d67ca55453fd8f29885bb19e5
+- https://github.com/chamilo/chamilo-lms/commit/905a21037ebc9bc5369f0fb380177cb56f496f5c
 
 ### Issue "#65" - 2021-05-15 - High impact, very high risk - Unauthenticated SQL injection in plugin
 
@@ -1184,8 +1311,9 @@ An unauthenticated SQL injection was reported in a Chamilo 1.11.x plugin.
 
 Reported by Andrej Spuler (@netw0r)
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/6a98e32bb04aa66cbd0d29ad74d7d20cc7e7e9c5
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/6a98e32bb04aa66cbd0d29ad74d7d20cc7e7e9c5
 
 ### Issue "#64" - 2021-05-14 - Low impact, low risk - XSS in course document title on upload
 
@@ -1193,8 +1321,9 @@ An XSS vulnerability requiring at least student access and course groups access,
 
 Reported by Andrej Spuler (@netw0r)
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/cf84be1ca1d9a08ad1341dfbf8df475b13a89072
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/cf84be1ca1d9a08ad1341dfbf8df475b13a89072
 
 ### Issue "#63" - 2021-05-14 - Low impact, moderate risk - XSS in course documents
 
@@ -1210,8 +1339,9 @@ An XSS vulnerability requiring teacher access was reported on the course descrip
 
 Reported by Andrej Spuler (@netw0r)
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/19189a91d1eac9aa204b9439b82e3e73c8ac2e03
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/19189a91d1eac9aa204b9439b82e3e73c8ac2e03
 
 ### Issue "#61" - 2021-05-14 - Low impact, very low risk - XSS in course name
 
@@ -1219,8 +1349,9 @@ An XSS vulnerability requiring admin access was reported on the course name in C
 
 Reported by Andrej Spuler (@netw0r)
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/fd54f6194285f949c86060d3b2a7967b43689480
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/fd54f6194285f949c86060d3b2a7967b43689480
 
 ### Issue "#60" - 2021-05-13 - High impact, very low risk - SQL injection vulnerability in sessions (requires admin perms)
 
@@ -1228,8 +1359,9 @@ An authenticated SQL injection requiring admin permissions was reported on Chami
 
 Reported by Andrej Spuler (@netw0r)
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/93ed46451927dd7d5826cde9e08a2b438b9220e0
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/93ed46451927dd7d5826cde9e08a2b438b9220e0
 
 ### Issue "#59" - 2021-05-13 - High impact, low risk - Unauthenticated SQL injection vulnerability when a module is enabled
 
@@ -1237,9 +1369,10 @@ An unauthenticated SQL injection only exploitable when a specific module is enab
 
 Reported by Andrej Spuler (@netw0r)
 
-    Fix for 1.11.14
-    https://github.com/chamilo/chamilo-lms/commit/36149c1ff99973840a809bb865f23e1b23d6df00
-    https://github.com/chamilo/chamilo-lms/commit/f398b5b45c019f873a54fe25c815dbaaf963728b
+Fix for 1.11.14
+
+- https://github.com/chamilo/chamilo-lms/commit/36149c1ff99973840a809bb865f23e1b23d6df00
+- https://github.com/chamilo/chamilo-lms/commit/f398b5b45c019f873a54fe25c815dbaaf963728b
 
 ### Issue "#58' - 2021-05-12 - High impact, very low risk - LFI/RCE vulnerability in users import
 
@@ -1248,8 +1381,9 @@ An authenticated LFI (leading to remote code execution if a specific wrapper is 
 Reported by Andrej Spuler (@netw0r)
 CVE-2021-32925
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/e71437c8de809044ba3ae1b181d70857c050a3e9
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/e71437c8de809044ba3ae1b181d70857c050a3e9
 
 ### Issue "#57" - 2021-04-20 - High impact, very low risk - Command Injection vulnerability in course_intro_pdf_import.php
 
@@ -1257,8 +1391,9 @@ A vulnerable section of code has been commented out in previous versions, but it
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/120f37ccfb61eec87550357179964672fe0a4dea
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/120f37ccfb61eec87550357179964672fe0a4dea
 
 ### Issue "#56" - 2021-04-20 - Low impact, high risk - Scripts accessible without authentication
 
@@ -1266,9 +1401,10 @@ Some scripts were accessible without authentication, that could lead to some dat
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/e32020722cbafe08a96bb26a8972c32371334bc6
-    https://github.com/chamilo/chamilo-lms/commit/64cc7e8bd3ab3cd7d9c840036166a8834dc2184d
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/e32020722cbafe08a96bb26a8972c32371334bc6
+- https://github.com/chamilo/chamilo-lms/commit/64cc7e8bd3ab3cd7d9c840036166a8834dc2184d
 
 ### Issue "#55" - 2021-04-20 - Moderate impact, high risk - Unauthenticated SSRF and open redirect in proxy.php
 
@@ -1276,8 +1412,9 @@ Server side request forgery and open redirect in proxy.php, a minor script used 
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/e32020722cbafe08a96bb26a8972c32371334bc6
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/e32020722cbafe08a96bb26a8972c32371334bc6
 
 ### Issue "#54" - 2021-04-20 - Moderate impact, low risk - Reflected XSS in access_url.php
 
@@ -1285,9 +1422,10 @@ Reflected XSS vulnerability in access_url.php, a minor script to get the list of
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/640a40ea7838545e49e7215791737cf4b50ae0b8
-    https://github.com/chamilo/chamilo-lms/commit/025577a541c9ed92dbd5bb24f14b3c3b26c0c9b3
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/640a40ea7838545e49e7215791737cf4b50ae0b8
+- https://github.com/chamilo/chamilo-lms/commit/025577a541c9ed92dbd5bb24f14b3c3b26c0c9b3
 
 ### Issue "#53" - 2021-04-20 - Moderate impact, moderate risk - Reflected XSS in template.lib.php
 
@@ -1295,8 +1433,9 @@ Reflected XSS vulnerability in template.lib.php.
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/a669ca3204f54f1fa9d105ac4ad8e593fb951951
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/a669ca3204f54f1fa9d105ac4ad8e593fb951951
 
 ### Issue "#52" - 2021-04-20 - Moderate impact, low risk - Authenticated reflected XSS
 
@@ -1304,8 +1443,9 @@ It is possible to trigger an XSS vulnerability in documents through a specially 
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/c04a9199fb7c25d266bb7fae578c61ee3f838a76
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/c04a9199fb7c25d266bb7fae578c61ee3f838a76
 
 ### Issue "#51" - 2021-04-20 - High impact, high risk - Multiple unauthenticated SQL injections
 
@@ -1313,10 +1453,12 @@ SQL injections possible through AJAX calls.
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/473035f3a2e01b3b8a5e8c6a47bb62320fb750a5
-    https://github.com/chamilo/chamilo-lms/commit/58bbe957a416e56dd9e8d0c39fd7199a8f9aa615
-    https://github.com/chamilo/chamilo-lms/commit/9fb379cab5cf8235e08719fa825cab6c3cc0f068
+
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/473035f3a2e01b3b8a5e8c6a47bb62320fb750a5
+- https://github.com/chamilo/chamilo-lms/commit/58bbe957a416e56dd9e8d0c39fd7199a8f9aa615
+- https://github.com/chamilo/chamilo-lms/commit/9fb379cab5cf8235e08719fa825cab6c3cc0f068
 
 ### Issue "#50" - 2021-04-20 - High impact, moderate risk - Webservices authenticated arbitrary file upload
 
@@ -1324,8 +1466,10 @@ Security key improperly checked in API calls.
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/dd33807b3d0cc237cdc08aa4c219d71cb2972533
+
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/dd33807b3d0cc237cdc08aa4c219d71cb2972533
 
 ### Issue "#49" - 2021-04-20 - High impact, high risk - API authentication bypass
 
@@ -1333,9 +1477,11 @@ Security key improperly checked in API calls.
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/d467daefd4dcd05bbe3b3050938ee2c8fe1a0aa8
-    https://github.com/chamilo/chamilo-lms/commit/a4ffdc315dfe4a059cfb0cd8e9c49780dd0c1a0f
+
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/d467daefd4dcd05bbe3b3050938ee2c8fe1a0aa8
+- https://github.com/chamilo/chamilo-lms/commit/a4ffdc315dfe4a059cfb0cd8e9c49780dd0c1a0f
 
 ### Issue "#48" - 2021-04-17 - Critical impact, high risk - Remote Code Execution
 
@@ -1346,9 +1492,11 @@ Rating: https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S
 Reported by M. Cory Billington (@_th3y).
 CVE: http://cve.mitre.org/cgi-bin/cvename.cgi?name=2021-31933
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/f65d065061a77bb2e84f73217079ce3998cf3453
-    https://github.com/chamilo/chamilo-lms/commit/229302139e8d23bf6862183cf219b967f6e2fbc1
+
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/f65d065061a77bb2e84f73217079ce3998cf3453
+- https://github.com/chamilo/chamilo-lms/commit/229302139e8d23bf6862183cf219b967f6e2fbc1
 
 ### Issue "#47" - 2021-01-28 - Critical impact, high risk - SQL injection
 
@@ -1356,8 +1504,10 @@ An unauthenticated SQL injection vulnerability has been detected in Chamilo 1.11
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/e8332fd9d5607ae7866e27936b4376ea1053ae03
+
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/e8332fd9d5607ae7866e27936b4376ea1053ae03
 
 ### Issue "#46" - 2021-01-28 - High impact, moderate risk - Path traversal
 
@@ -1365,9 +1515,11 @@ Authenticated path traversal. Requires authentication but can read files on the 
 
 Reported by {undisclosed}.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/eb823e7ff52cf9062205a58ffd9d9991975be6d8
-    https://github.com/chamilo/chamilo-lms/commit/5f39ba7c8dae8cb19e4e86718f09c396a4f26bec (this one fixes an issue introduced by the previous commit)
+
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/eb823e7ff52cf9062205a58ffd9d9991975be6d8
+- https://github.com/chamilo/chamilo-lms/commit/5f39ba7c8dae8cb19e4e86718f09c396a4f26bec (this one fixes an issue introduced by the previous commit)
 
 ### Issue "#45" - 2021-01-21 - Moderate impact, moderate risk - XSS vulnerability in agenda
 
@@ -1376,8 +1528,10 @@ An authenticated user with the right to edit calendar items can introduce an XSS
 Reported by Ali Oğuz from https://www.netsparker.com/.
 CVE: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-26746
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/d939402d83bf68af5377b629883d8e5437d843ec
+
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/d939402d83bf68af5377b629883d8e5437d843ec
 
 ### Issue "#44" - 2021-01-14 - Moderate impact, moderate risk - Cross Site Request Forgery in calendar
 
@@ -1386,8 +1540,9 @@ This requires privileged access, but could be abused by low-access level users i
 
 Thanks to Maheshkumar Darji for reporting the issue to us.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/e4781a7d15aa4df1564be4bae5d5db554d2941c8
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/e4781a7d15aa4df1564be4bae5d5db554d2941c8
 
 ### Issue "#43" - 2020-05-04 - Moderate impact, moderate risk - XSS in personal profile and messages
 
@@ -1395,9 +1550,11 @@ Chamilo LMS version 1.11.10 contains several additional XSS vulnerabilities in t
 
 Thanks to Emil Virkki for reporting the issue to us.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/ce56951fc3c22178b1bb0b499fe8a3c108f8502d
-    https://github.com/chamilo/chamilo-lms/commit/c32499e239531f7e99f872d68827b6f7cc66146c
+
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/ce56951fc3c22178b1bb0b499fe8a3c108f8502d
+- https://github.com/chamilo/chamilo-lms/commit/c32499e239531f7e99f872d68827b6f7cc66146c
 
 ### Issue "#42" - 2020-04-23 - High risk, low impact - XSS in extended user's profile fields
 
@@ -1405,8 +1562,9 @@ Chamilo LMS version 1.11.10 contains an XSS vulnerability in the personal profil
 
 Thanks to Vu Van Tien for reporting the issue to us.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/aced30eaed1cb491c44aec1c37d5b3fc1c28f434
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/aced30eaed1cb491c44aec1c37d5b3fc1c28f434
 
 ### Issue "#41" - 2020-04-22 - Medium risk, high impact - CSRF and privilege escalation via CSRF
 
@@ -1414,8 +1572,9 @@ Chamilo LMS version 1.11.10 contains a CSRF vulnerability and a privilege escala
 
 Thanks to Toản Đăng for reporting the issue to us.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/bf50545e848805c9f123e6736eeba2edd7327bbc
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/bf50545e848805c9f123e6736eeba2edd7327bbc
 
 ### Issue "#40" - 2019-04-14 - Low risk, moderate impact - XSS
 
@@ -1423,8 +1582,9 @@ Chamilo LMS version 1.11.8 contains an XSS vulnerability in the course forum tit
 
 Thanks to HexPandaa for reporting the issue to us.
 
-    Fixes for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/ee878212d691d2f3c6bab92002afb599846d3e0f
+Fixes for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/ee878212d691d2f3c6bab92002afb599846d3e0f
 
 ### Issue "#39" - 2019-02-25 - High risk, high impact - RCE, File upload
 
@@ -1432,8 +1592,9 @@ Chamilo LMS version 1.11.8 contains a remote code execution and a file upload vu
 
 Thanks to 0xecute for reporting the issue to us.
 
-    Fixes for 1.11.x (through a set of commits)
-    https://github.com/chamilo/chamilo-lms/pull/2821/files
+Fixes for 1.11.x (through a set of commits)
+
+- https://github.com/chamilo/chamilo-lms/pull/2821/files
 
 ### Issue "#38" - 2018-12-17 - Low risk, high impact - XXE
 
@@ -1441,8 +1602,9 @@ This is a special case because the issue was reported on the 2018-12-17 but took
 
 We thank Pierre Pailleux for reporting the issue to us.
 
-    Fixes for 1.11.x
-    https://github.com/chamilo/chamilo-lms/pull/2778 (this page contains a list of fixes that all need to be applied)
+Fixes for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/pull/2778 (this page contains a list of fixes that all need to be applied)
 
 ### Issue "#37" - 2018-12-18 - Low risk, moderate impact - XSS
 
@@ -1451,9 +1613,11 @@ Chamilo LMS version 1.11.8 contains an XSS vulnerability in the tickets module.
 
 We thank Pierre Pailleux for reporting the issue to us.
 
-    Fixes for 1.11.x
-    https://github.com/chamilo/chamilo-lms/tree/54d05c11b97b20e5286b9cb5ce9e9670a96d3c64
-    https://github.com/chamilo/chamilo-lms/tree/bec1fd1681fc1edf21e697a3b561897f7a3ea9f5
+
+Fixes for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/tree/54d05c11b97b20e5286b9cb5ce9e9670a96d3c64
+- https://github.com/chamilo/chamilo-lms/tree/bec1fd1681fc1edf21e697a3b561897f7a3ea9f5
 
 ### Issue "#36" - 2019-02-25 - Moderate risk, high impact - Privilege escalation/RCE
 
@@ -1461,8 +1625,9 @@ Chamilo LMS version 1.11.8 contains a privilege escalation risk enabled by the e
 
 Thanks to 0xecute for reporting the issue to us.
 
-    Fixes for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/2164d36f0b0f61f342dff08d7ef977634e05e876
+Fixes for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/2164d36f0b0f61f342dff08d7ef977634e05e876
 
 ### Issue '#35" - 2019-01-23 - High risk, moderate impact - Unauthenticated personal data leak
 
@@ -1472,13 +1637,15 @@ Chamilo LMS version 1.11.8 contains the following flaws (additional to the previ
 
 Thanks to 0xecute for reporting the issue to us.
 
-    Fixes for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/481267293eba109ae329ff201565577fcf5b2202
-    https://github.com/chamilo/chamilo-lms/commit/2937cf24cf6842c2f6ce9422028a1e5f9842ef09
-    https://github.com/chamilo/chamilo-lms/commit/e46377515fb33eb573c4bfcbcee173aac60c1393
-    https://github.com/chamilo/chamilo-lms/commit/40560f93229595bd1465c71e57abe0563b166597
-    https://github.com/chamilo/chamilo-lms/commit/1c82459f142e67636b9241cef1d46b2b927547dd
-    https://github.com/chamilo/chamilo-lms/commit/c245b03308f8274b93f2a39e5435d5e9e4b6aecf
+
+Fixes for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/481267293eba109ae329ff201565577fcf5b2202
+- https://github.com/chamilo/chamilo-lms/commit/2937cf24cf6842c2f6ce9422028a1e5f9842ef09
+- https://github.com/chamilo/chamilo-lms/commit/e46377515fb33eb573c4bfcbcee173aac60c1393
+- https://github.com/chamilo/chamilo-lms/commit/40560f93229595bd1465c71e57abe0563b166597
+- https://github.com/chamilo/chamilo-lms/commit/1c82459f142e67636b9241cef1d46b2b927547dd
+- https://github.com/chamilo/chamilo-lms/commit/c245b03308f8274b93f2a39e5435d5e9e4b6aecf
 
 These security patches will be part of version 1.11.10 and versions 2.0 and up.
 
@@ -1488,8 +1655,9 @@ Chamilo LMS version 1.11.8 contains a few XSS vulnerabilities in the social mess
 
 Thanks to João Arnaut, Dognaedis for reporting the issue to us.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/33e2692a37b5b6340cf5bec1a84e541460983c03
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/33e2692a37b5b6340cf5bec1a84e541460983c03
 
 These security patches will be part of version 1.11.10 and versions 2.0 and up.
 
@@ -1499,8 +1667,9 @@ Chamilo LMS version 1.11.8 contains an SQL injection, allowing users with access
 
 We thank Pierre Pailleux for reporting the issue to us.
 
-    Fix for 1.11.x
-    https://github.com/chamilo/chamilo-lms/commit/bfa1eccfabb457b800618d9d115f12dc614a55df
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/bfa1eccfabb457b800618d9d115f12dc614a55df
 
 These security patches will be part of version 1.11.10 and versions 2.0 and up.
 
@@ -1510,11 +1679,12 @@ Chamilo LMS version 1.11.8 contains two XSS vulnerabilities, one in the gradeboo
 
 We thank Pierre Pailleux for reporting the issues to us.
 
-    Fix for 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/5e61c2b0fcc938ca687b8d4e593b1500aa52a034
-        https://github.com/chamilo/chamilo-lms/commit/da8a93eea4b438e9d0433b7cb989d3ecafbaf65e
-        https://github.com/chamilo/chamilo-lms/commit/15e49c1737b27f78aca7f948c6634c68753e51cf
-        https://github.com/chamilo/chamilo-lms/commit/814049e5bd5317d761dda0ebbbc519cb2a64ab6c
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/5e61c2b0fcc938ca687b8d4e593b1500aa52a034
+- https://github.com/chamilo/chamilo-lms/commit/da8a93eea4b438e9d0433b7cb989d3ecafbaf65e
+- https://github.com/chamilo/chamilo-lms/commit/15e49c1737b27f78aca7f948c6634c68753e51cf
+- https://github.com/chamilo/chamilo-lms/commit/814049e5bd5317d761dda0ebbbc519cb2a64ab6c
 
 These security patches will be part of version 1.11.10 and versions 2.0 and up.
 
@@ -1528,8 +1698,9 @@ One stored XSS vulnerability was found on a course description page that require
 
 We thank Zekvan Arslan and the [Netsparker Web Application Security Scanner](https://www.netsparker.com/) team for their work finding and reporting these issues. A first advisory was sent to the wrong e-mail in July but we only caught it in November. A special thank to the Netsparker team for finding the right channels and being persistent on that one. We couldn't have made this safe report without you.
 
-    Fix for 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/d13365c19486d0783426a8c5315310a406d5be01
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/d13365c19486d0783426a8c5315310a406d5be01
 
 This security patch will be part of version 1.11.10 and versions 2.0 and up.
 
@@ -1539,9 +1710,10 @@ Chamilo LMS version 1.11.8 contains an additional series of XSS vulnerabilities 
 
 We thank Pierre Pailleux for reporting the issues to us.
 
-    Fix for 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/099ec4117ed4aa6bd966f1928718fe69a0773723
-        https://github.com/chamilo/chamilo-lms/commit/d9c37bf1f3e43b67b4f5b54938af2c45a51db309
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/099ec4117ed4aa6bd966f1928718fe69a0773723
+- https://github.com/chamilo/chamilo-lms/commit/d9c37bf1f3e43b67b4f5b54938af2c45a51db309
 
 These security patches will be part of version 1.11.10 and versions 2.0 and up.
 
@@ -1558,8 +1730,9 @@ Despite these 2 latest detected vulnerabilities, we believe (based on security r
 
 Initially published by "Cakes".
 
-    Fix for 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/a248539a5d9af7d4c261faa5adfc7f0394e9fd48
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/a248539a5d9af7d4c261faa5adfc7f0394e9fd48
 
 This security patch will be part of version 1.11.10 and versions 2.0 and up.
 
@@ -1573,8 +1746,9 @@ While we thank the author ("Cakes") for reporting this issue, we disapprove of t
 
 Initially reported by "Cakes".
 
-    Fix for 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/39b3162698455246dbfe791b2f9415c629f52120
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/39b3162698455246dbfe791b2f9415c629f52120
 
 This security patch will be part of version 1.11.10 and versions 2.0 and up.
 
@@ -1586,8 +1760,9 @@ This affects versions 1.11 of Chamilo only.
 
 Initially reported by e-mail by a contact self-called "shuimugan".
 
-    Fix for 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/ecb18907a7fec22402411aa873382a4bd06cb07d
+Fix for 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/ecb18907a7fec22402411aa873382a4bd06cb07d
 
 This security patches will be made available as part of Chamilo 1.11.8 and superior.
 
@@ -1599,8 +1774,9 @@ This affects versions 1.11 of Chamilo only.
 
 Initially reported by Indiana Moreau on https://github.com/chamilo/chamilo-lms/issues/2532
 
-    For 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/0de84700648f098c1fbf6b807dee28ec640efe62
+For 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/0de84700648f098c1fbf6b807dee28ec640efe62
 
 This security patches will be made available as part of Chamilo 1.11.8 and superior.
 
@@ -1612,8 +1788,9 @@ This affects versions 1.11 of Chamilo and possibly previous versions.
 
 This was kindly mentioned by Jurjen de Jonge of HVA.nl on 23/5/2018 but only received by us (due to e-mail issues on our side) on the 31/5/2018. A fix was provided a few hours after finally receiving the report. The fix removes the information if the option "see connected users from the portal homepage" has been disabled. By default, this option is enabled in Chamilo, so for security reasons, we recommend admins to disable it when installing their portal.
 
-    For 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/d400657bfa7ca08ca7a26abb73f607244cc48e73
+For 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/d400657bfa7ca08ca7a26abb73f607244cc48e73
 
 No fix was provided for 1.10.x at this point as we consider this security issue a moderate risk.
 
@@ -1627,8 +1804,9 @@ This affects versions 1.11 of Chamilo (and probably previous versions), but you 
 
 This was kindly reported by Jan Derriks of HVA.nl on the 9/4/2018. A fix for 1.11 was provided 40 minutes later.
 
-    For 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/00f3e4a6506035674a58ccdf4ebe098bd6f607e3
+For 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/00f3e4a6506035674a58ccdf4ebe098bd6f607e3
 
 No fix was provided for 1.10.x at this point as we consider this security issue a low risk.
 
@@ -1642,11 +1820,14 @@ This affects versions 1.10 and 1.11 of Chamilo, but you need a user account, tha
 
 We have made patches available to development versions of both 1.10 and 1.11:
 
-    For 1.10.x
-        https://github.com/chamilo/chamilo-lms/commit/501d19fed7773c7f5749cfa8d97cc8c7441fc7b1
-    For 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/337c3e6d254a2eae161f6e1405b8ab2fc01ef35f
-        https://github.com/chamilo/chamilo-lms/commit/ac8a66b240bcf92a9e83ec2f4c7e829747269a00
+For 1.10.x
+
+- https://github.com/chamilo/chamilo-lms/commit/501d19fed7773c7f5749cfa8d97cc8c7441fc7b1
+
+For 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/337c3e6d254a2eae161f6e1405b8ab2fc01ef35f
+- https://github.com/chamilo/chamilo-lms/commit/ac8a66b240bcf92a9e83ec2f4c7e829747269a00
 
 These security patches will be made available as part of Chamilo 1.11.4.
 
@@ -1656,12 +1837,17 @@ A flaw in the PHPMailer library, used in Chamilo LMS <=1.* was reported to us by
 
 Fixes for different versions of Chamilo are provided below, matching our max 72h response time policy:
 
-    For 1.9.x
-        https://github.com/chamilo/chamilo-lms/commit/816a809da5446866fbb4b2101898027ec328e9b9
-    For 1.10.x
-        https://github.com/chamilo/chamilo-lms/commit/ea335267dd96e6a3ea2bec53022c86115f55fe32
-    For 1.11.x
-        https://github.com/chamilo/chamilo-lms/commit/069845f08759cce4aa3693235e8d0a9a131ca35b
+For 1.9.x
+
+- https://github.com/chamilo/chamilo-lms/commit/816a809da5446866fbb4b2101898027ec328e9b9
+
+For 1.10.x
+
+- https://github.com/chamilo/chamilo-lms/commit/ea335267dd96e6a3ea2bec53022c86115f55fe32
+
+For 1.11.x
+
+- https://github.com/chamilo/chamilo-lms/commit/069845f08759cce4aa3693235e8d0a9a131ca35b
 
 ### Issue '#21' - 2016-07-15 - Moderate risk - User Input Sanitation
 
@@ -1677,20 +1863,28 @@ These fixes have been included in Chamilo 1.10.8 and all future versions.
 A rogue (not reported through official canals and include a public exploit) security issue was reported on 17/02/2016 by Lawrence Amer about being able to hijack another person's session through the handling of a crafted work in the assignments tool. This requires low-permissions access (student in a course) but could allow a student to hijack a teacher or admin's session.
 Fixes for different versions of Chamilo are provided below, matching our max 72h response time policy:
 
-    For 1.9.x
-        https://github.com/chamilo/chamilo-lms/commit/d24f81b60e0a788a1dea4272ebe4a342f8874623
-    For 1.10.x
-        https://github.com/chamilo/chamilo-lms/commit/c3b9a10e7c9ad04e1cc3437848a99867cb5067ad
+
+For 1.9.x
+
+- https://github.com/chamilo/chamilo-lms/commit/d24f81b60e0a788a1dea4272ebe4a342f8874623
+
+For 1.10.x
+
+- https://github.com/chamilo/chamilo-lms/commit/c3b9a10e7c9ad04e1cc3437848a99867cb5067ad
 
 ### Issue '#19' - 2016-02-15 - Moderate risk - (messageId) Delete Post Vulnerability
 
 A rogue (not reported through official canals and include a public procedure on how to exploit) security issue was reported on 15/02/2016 by Lawrence Amer about accessing other people's messages in the Chamilo social network, and giving the ability to delete the others' messages. Given the fact that messages are also sent by e-mail, we do not consider the deletion of other people's messages a high risk. However, accessing the messages themselves can be considered a high private information access vulnerability.
 Fixes for different versions of Chamilo are provided below, matching our max 72h response time policy:
 
-    For 1.9.x
-        https://github.com/chamilo/chamilo-lms/commit/9b9de176d3651f5a9a59fd3ae0bf63a098392027
-    For 1.10.x
-        https://github.com/chamilo/chamilo-lms/commit/e45079df7a1bf31bbcdd9b1d22d8c23cf76fd1db
+
+For 1.9.x
+
+- https://github.com/chamilo/chamilo-lms/commit/9b9de176d3651f5a9a59fd3ae0bf63a098392027
+
+For 1.10.x
+
+- https://github.com/chamilo/chamilo-lms/commit/e45079df7a1bf31bbcdd9b1d22d8c23cf76fd1db
 
 ### Issue '#18' - 2015-05-02 - Low-Moderate risk - URL hijacking/spoofing
 
@@ -1702,10 +1896,10 @@ A URL spoofing vulnerability has been reported by Luis Eduardo Jácome V. in Cha
 
 Because the change is clearly visible in the URL, we don't consider this vulnerability to represent a high risk to the user, but we still consider this a valid vulnerability, which is why we have provided the following fix, that you can freely apply to your 1.9.* installation. These changes will effectively ignore the link_url parameter and only take into account the link_id which is stored in the database, making it impossible to hack through the same channel. Very complicated circumstances prevented us from publishing the fix on this page in a timely manner, but the commits were sent several days ago already.
 
-https://github.com/chamilo/chamilo-lms/commit/aa052c08b9f4bbde686572c66dc0301ac7a480b8
-https://github.com/chamilo/chamilo-lms/commit/23f2e7520be2c0c9e77e58d508023f39afb82f6c
-https://github.com/chamilo/chamilo-lms/commit/aeac10a06115a810bd630f04d55f452c51be35d5
-https://github.com/chamilo/chamilo-lms/commit/84bba539d632957447832a01cf2e2c4035ed6dbf
+- https://github.com/chamilo/chamilo-lms/commit/aa052c08b9f4bbde686572c66dc0301ac7a480b8
+- https://github.com/chamilo/chamilo-lms/commit/23f2e7520be2c0c9e77e58d508023f39afb82f6c
+- https://github.com/chamilo/chamilo-lms/commit/aeac10a06115a810bd630f04d55f452c51be35d5
+- https://github.com/chamilo/chamilo-lms/commit/84bba539d632957447832a01cf2e2c4035ed6dbf
 
 Or, in more details:
 
@@ -1808,9 +2002,9 @@ Affected versions: These vulnerabilities are likely to affect all previous versi
 If you are using any 1.9.x version of Chamilo, 1.9.10 is a minor version, so upgrading is only a matter of overwriting the current Chamilo code (removing the home/ directory in the new version package is recommended before you overwrite, in case you have a customized homepage).
 If you would like to apply a patch manually (and although we don't have a complete and secure patch at the moment), you can use the 3 main changes that were applied to fix it. This might not be an exhaustive list and, as always, Chamilo or BeezNest are not responsible for what might happen to your platform (see the GNU/GPLv3 license for details):
 
-    https://github.com/chamilo/chamilo-lms/commit/3463b0465f60e07ae03d41c6bd9fd8a8d030de4d
-    https://github.com/chamilo/chamilo-lms/commit/e01f044d58a7698b44fdda3a73c83eb8181a4910
-    https://github.com/chamilo/chamilo-lms/commit/28baec78d282baec9aaa2c85f4736921375c3f6a
+- https://github.com/chamilo/chamilo-lms/commit/3463b0465f60e07ae03d41c6bd9fd8a8d030de4d
+- https://github.com/chamilo/chamilo-lms/commit/e01f044d58a7698b44fdda3a73c83eb8181a4910
+- https://github.com/chamilo/chamilo-lms/commit/28baec78d282baec9aaa2c85f4736921375c3f6a
 
 ### Issue '#15' - 2014-08-25 - Moderate-high risk - SQL injection in mySpace/users.php
 
@@ -1838,9 +2032,9 @@ As always, being a minor version, you can just overwrite your previous installat
 Javier Bloem, independent white hat hacker from Venezuela, reported multiple possible attack vectors in description fields of Chamilo. Although these attacks require at minimum an access as a registered user to the portal, they do represent a vulnerability for those portals that are accepting open registration.
 Patches have been commited to Github as commits:
 
-    https://github.com/chamilo/chamilo-lms/commit/94706d7f99f7cb563c2a4f201c016caf7589fce1
-    https://github.com/chamilo/chamilo-lms/commit/dd9bcd64fee588637914eec529cb489a8e89f2df
-    https://github.com/chamilo/chamilo-lms/commit/a22589a9b909b32c89fe532d07b621d84b77fb34
+- https://github.com/chamilo/chamilo-lms/commit/94706d7f99f7cb563c2a4f201c016caf7589fce1
+- https://github.com/chamilo/chamilo-lms/commit/dd9bcd64fee588637914eec529cb489a8e89f2df
+- https://github.com/chamilo/chamilo-lms/commit/a22589a9b909b32c89fe532d07b621d84b77fb34
 
 Please update your portal(s) if you are in this case.
 The fix is available in Chamilo 1.9.8 starting from Beta 1.
@@ -1941,10 +2135,10 @@ We considered the report was sufficiently serious for us to publish a new minor 
 Petr Skoda (<security at skodak dot org>) recently reported a series of flaws in Chamilo 1.8.8.2, which have been duly reported here http://support.chamilo.org/issues/3600 and here http://support.chamilo.org/issues/3601 and fixed in prevision for a special corrective 1.8.8.4 release within a few days (probably on the 18th of June). This release will come together with a series of improvements to the code and no upgrade procedure needed.
 Patches are already available here:
 
-    http://code.google.com/p/chamilo/source/detail?r=9ab36506b7099d29c005f4d4860a600e6734c166&repo=classic
-    http://code.google.com/p/chamilo/source/detail?r=2b9e225f1659d253a8e458dabea5b71e4b57ac9b&repo=classic
-    http://code.google.com/p/chamilo/source/detail?r=eef0cf45ceb4da084b3c61651fefae61d4e49fe2&repo=classic
-    http://code.google.com/p/chamilo/source/detail?r=7ccba74a526d52c7831781e05ed52311439cf922&repo=classic
+- http://code.google.com/p/chamilo/source/detail?r=9ab36506b7099d29c005f4d4860a600e6734c166&repo=classic
+- http://code.google.com/p/chamilo/source/detail?r=2b9e225f1659d253a8e458dabea5b71e4b57ac9b&repo=classic
+- http://code.google.com/p/chamilo/source/detail?r=eef0cf45ceb4da084b3c61651fefae61d4e49fe2&repo=classic
+- http://code.google.com/p/chamilo/source/detail?r=7ccba74a526d52c7831781e05ed52311439cf922&repo=classic
 
 ### Issue '#5' - 2011-01-31 - High risk - Filesystem traversal flaw
 
@@ -2004,7 +2198,7 @@ you benefit from contributions from many others. Contribute to the Chamilo proje
 Best regards,
 
 Yannick Warnier
-Lead developer for Chamilo 1.8
+IT Manager for Chamilo
 
 ### Issue '#1' - 2010-08-02 - Wiki issues
 
