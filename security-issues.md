@@ -270,13 +270,17 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 
 ### Issue "#158" - 2024-03-15 - Moderate impact, Low risk - CSRF by authenticated user in social
 
-Chamilo 1.11.x (up to 1.11.26) allows authenticated users to introduce CSRF on their social network page.
+Chamilo 1.11.x (up to 1.11.28 for parts) allows authenticated users to introduce CSRF on their social network page.
 
 Reported by: Baha Doumi
 
-Fix for Chamilo 1.11.* up to 1.11.26:
+Fix for Chamilo 1.11.* up to 1.11.28:
 
-- https://github.com/chamilo/chamilo-lms/commit/7a0e10cccc92eadae9403925f995b0a8d2d1305e  
+- https://github.com/chamilo/chamilo-lms/commit/7a0e10cccc92eadae9403925f995b0a8d2d1305e
+- https://github.com/chamilo/chamilo-lms/commit/5fadf075429329aff59133e833fae715b6de6b4e
+- https://github.com/chamilo/chamilo-lms/commit/0c4dae40c0b126d77930543fa03ac081d6f38693
+- https://github.com/chamilo/chamilo-lms/commit/ad03014235c6f55a4b5d1d9c56e203af525a2280
+- https://github.com/chamilo/chamilo-lms/commit/387808b5e23963cea126414cf068b05e4c31ede8
 
 ### Issue "#157" - 2024-03-15 - Moderate impact, Moderate risk - Authorization bypass
 
