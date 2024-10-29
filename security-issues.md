@@ -115,7 +115,7 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 
 - https://github.com/chamilo/chamilo-lms/commit/43a9bd1fb8b3f57e7935a6a6bc48975e2063b01b
 
-### Issue "#173" - 2024-08-08 - High impact, Low risk - RCE by admin users
+### Issue "#173" - 2024-08-08 - High impact, Low risk - RCE by admin users (CVE-2024-47886)
 
 Chamilo 1.11.x (up to 1.11.26) allows users with admin privilege to craft files to execute arbitrary code on the server.
 
