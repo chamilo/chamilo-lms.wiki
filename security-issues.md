@@ -105,7 +105,7 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 - https://github.com/chamilo/chamilo-lms/commit/58c54f4631d461a3091cffc919a1701387f7c192
 - https://github.com/chamilo/chamilo-lms/commit/d30adc7bcf0b42c1c02bb9991ccfbb94dc26921e
 
-### Issue "#174" - 2024-09-09 - Moderate impact, High risk - Potential unauthenticated blind SSRF via openid function
+### Issue "#174" - 2024-09-09 - Moderate impact, High risk - Potential unauthenticated blind SSRF via openid function (CVE-2024-50337)
 
 Chamilo 1.11.x (up to 1.11.26) allows unauthenticated users to forge requests to have unaware users send credentials to a remote servers.
 
