@@ -119,7 +119,7 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 
 Chamilo 1.11.x (up to 1.11.26) allows users with admin privilege to craft files to execute arbitrary code on the server.
 
-Reported by: Louka jacques-Chevallier / https://github.com/laluka
+Reported by: Louka Jacques-Chevallier / https://github.com/laluka
 
 Fix for Chamilo 1.11.* up to 1.11.26:
 
