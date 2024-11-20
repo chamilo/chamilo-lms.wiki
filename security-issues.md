@@ -87,7 +87,7 @@ Fix for Chamilo 1.11.* up to 1.11.26:
 
 Chamilo 1.11.x (up to 1.11.26) allows carefully crafted SOAP request to upload files to executable directories if 
 
-Reported by: https://github.com/012git012
+Reported by: Vladimir Vlasov (Positive Technologies)
 
 Fix for Chamilo 1.11.* up to 1.11.26:
 
