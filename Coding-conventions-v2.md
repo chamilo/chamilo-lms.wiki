@@ -5,6 +5,7 @@
   - [Default conventions](#default-conventions)
   - [Language](#language)
   - [Code documentation](#code-documentation)
+    - [Documenting object instances](#documenting-object-instances)
   - [Syntax](#syntax)
     - [require vs include](#require-vs-include)
     - [Short PHP tags](#short-php-tags)
