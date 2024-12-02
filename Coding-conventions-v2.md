@@ -44,6 +44,7 @@
     - [Language terms](#language-terms)
     - [Error obfuscation](#error-obfuscation)
     - [Fatal, Warning and Notice -level error messages](#fatal-warning-and-notice-level-error-messages)
+  - [Error Management](#error-management)
   - [Git and Contribution process](#git-and-contribution-process)
   - [Git](#git)
     - [Git and inclusion of external libs: commit original first](#git-and-inclusion-of-external-libs-commit-original-first)
@@ -89,6 +90,22 @@ All PHP files in the Chamilo code should always show licensing terms reference o
 ```
 
 All code in Chamilo must be written and shared under the GNU/GPLv3+ license or a compatible license (excluding the case of including external libraries which already have their own, compatible, license). No software that has a license incompatible with GNU/GPLv3+ will be accepted in the Chamilo code.
+
+### Documenting object instances
+
+With the inclusion of entities and their relationships, it is now common to have objects of a certain class being instanciated in a way that prevents other developers to quickly identify which child class is being instanciated. This is true with resources, between other object types, in Chamilo.
+
+To improve readability, developers making use of such classes where, for example, the IDE cannot guess which subclass is being instanciated, *MUST* add either a PHPDoc `@var` line on top of the instanciation, or (if the instance can be of several different child classes) indicate which children classes it might be instanciating at that point in the code. Below are two (fake) examples of what we mean:
+
+```
+/* @var DocumentResource $document */
+$document = new ResourceTool('document');
+
+/**
+ * $tool below can be of class DocumentTool, AssignmentTool, WikiTool or TestTool, depending on $toolType
+ */
+$tool = new ResourceTool($toolType);
+```
 
 ## Syntax
 
