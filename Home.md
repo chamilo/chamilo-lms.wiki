@@ -26,7 +26,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [Web services](webservices)
 
 ### Chamilo 2.*
-- [[authentication.yaml]]
+- [[Authentication methods|authentication.yaml]]
 - [[Clean-up choices for v1 to v2]]
 - [[Converting legacy SQL]]
 - [[Code quality checkers]]
