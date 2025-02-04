@@ -5065,6 +5065,7 @@ Response:
 ## get_session_info_from_extra_field
 
 Get the internal session details of the corresponding session.
+Available from v1.11.30.
 
 Call:
 <table>
