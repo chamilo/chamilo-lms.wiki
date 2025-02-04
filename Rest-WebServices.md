@@ -137,6 +137,7 @@ their parameters might still change in the future (to improve understandability 
   * [[unsubscribe_users_from_session|Rest-WebServices#unsubscribe_users_from_session]]
   * [[create_session_from_model|Rest-WebServices#create_session_from_model]]
   * [[get_session_from_extra_field|Rest-WebServices#get_session_from_extra_field]]
+  * [[get_session_info_from_extra_field|Rest-WebServices#get_session_info_from_extra_field]]
   * [[save_session|Rest-WebServices#save_session]]
   * [[subscribe_user_to_session_from_username|Rest-WebServices#subscribe_user_to_session_from_username]]
   * [[update_session|Rest-WebServices#update_session]]
@@ -5042,11 +5043,72 @@ Call:
 <tr><td>field_value (POST)</td><td>value that will be searched for</td></tr>
 </table>
 
+```curl
+curl --location --request POST 'http://localhost/main/webservices/api/v2.php' \
+--form 'action=get_session_from_extra_field' \
+--form 'username=admin' \
+--form 'api_key=dc5be67b57217631d9a0da9af6f4fab5' \
+--form 'field_name=external_session_id' \
+--form 'field_value=23' \
+```
+
 Response:
+```
+{
+    "error": false,
+    "data": [
+        4
+    ]
+}
+```
+
+## get_session_info_from_extra_field
+
+Get the internal session details of the corresponding session.
+
+Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array with searched session id</td></tr>
+<tr><td>action</td><td>get_session_info_from_extra_field</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>field_name (POST)</td><td>Name of the extra field to search the session on</td></tr>
+<tr><td>field_value (POST)</td><td>value that will be searched for</td></tr>
 </table>
+
+```curl
+curl --location --request POST 'http://localhost/main/webservices/api/v2.php' \
+--form 'action=get_session_info_from_extra_field' \
+--form 'username=admin' \
+--form 'api_key=dc5be67b57217631d9a0da9af6f4fab5' \
+--form 'field_name=external_session_id' \
+--form 'field_value=23' \
+```
+
+Response:
+```
+{
+    "error": false,
+    "data": [
+        {
+            "id": 4,
+            "name": "All English",
+            "access_start_date": "2022-12-27 13:43:00",
+            "access_end_date": "2023-04-29 22:00:00",
+            "extra_fields": [
+                {
+                    "value": "23",
+                    "variable": "external_session_id",
+                    "field_type": 1,
+                    "id": 28,
+                    "display_text": "External session id"
+                }
+            ]
+        }
+    ]
+}
+```
+
 
 ## update_user_from_username
 
@@ -6106,6 +6168,7 @@ Response example (encapsulated boolean in "data"):
 
 | Date | API Version | Chamilo version after which it was modified | Commit |
 |------|-------------|-----------------|--------|
+| 20250204 | v2.6 | v1.11.30 | |
 | 20231221 | v2.5 | v1.11.26 | 402025eeedfd0004ce919cc602e9f0ee158e67b8 and 2e9296832480a876f0391b4f6dfe184497433d52 |
 | 20231219 | v2.4 | v1.11.26 | [386d8cd44656fcb2ee4213f4394af4e8a5480f0f](https://github.com/chamilo/chamilo-lms/commit/386d8cd44656fcb2ee4213f4394af4e8a5480f0f) and 7e4d11f5d4bd0989440a37630faba34da0365e7b |
 | 20231113 | v2.3 | v1.11.26 | [3ecb3e20226ae6f4d828eec21b0cbd71f610feec](https://github.com/chamilo/chamilo-lms/commit/3ecb3e20226ae6f4d828eec21b0cbd71f610feec) |
