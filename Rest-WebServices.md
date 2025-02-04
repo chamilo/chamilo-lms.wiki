@@ -5038,8 +5038,8 @@ Call:
 <tr><td>action</td><td>get_session_from_extra_field</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>fieldName (POST)</td><td>Name of the extra field to search the session on</td></tr>
-<tr><td>fieldValue (POST)</td><td>value that will be searched for</td></tr>
+<tr><td>field_name (POST)</td><td>Name of the extra field to search the session on</td></tr>
+<tr><td>field_value (POST)</td><td>value that will be searched for</td></tr>
 </table>
 
 Response:
