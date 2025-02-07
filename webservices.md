@@ -35,5 +35,5 @@ If you don't have an API key (which is specific to the username), don't worry, y
 ## Where can I find a list of web services and their responses ?
 
 * For REST web services, check [REST Web Services](rest-webservices)
-* For SOAP web services (older API but offers more data reading options), check [SOAP Web Services](https://campus.chamilo.org/main/webservices/registration.soap.php)
+* For SOAP web services (older API but offers more data reading options), check [SOAP Web Services](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/registration.soap.php). You can also set `$_configuration['disable_webservices'] = false;` in your configuration.php file and load the WSDL at the following URL on your own Chamilo portal: /main/webservices/registration.soap.php?wdsl
 * For Chamilo 2.0, new web services are available in the form of [Web Services API v3](webservices-api-latest)
