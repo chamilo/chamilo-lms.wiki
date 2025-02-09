@@ -84,6 +84,7 @@ their parameters might still change in the future (to improve understandability 
   * [[get_user_last_connexion|Rest-WebServices#get_user_last_connexion]]
   * [[get_user_total_connexion_time|Rest-WebServices#get_user_total_connexion_time]]
   * [[get_users|Rest-WebServices#get_users]]
+  * [[get_user_info_from_username|Rest-WebServices#get_user_info_from_username]]
   * [[get_users_api_keys|Rest-WebServices#get_users_api_keys]]
   * [[message_users|Rest-WebServices#message_users]]
   * [[save_user|Rest-WebServices#save_user]]
@@ -4128,6 +4129,39 @@ Response example:
 ```
 Note: "username" is only available since 1.11.20.
 Note: "active" is only available since a few days *after* 1.11.20 in the Git version.
+
+## get_user_info_from_username
+
+Get information about a user given by username. Doesn't include extra fields.
+Available in 1.11 from v1.11.30.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_user_info_from_username</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>loginname (POST)</td><td>Required: username of the user you want info on.</td></tr>
+</table>
+
+Example
+
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_user_info_from_username&username={USERNAME}&api_key={API_KEY}&loginname=martin'
+```
+
+Response example:
+```
+    "error": false,
+    "data": {
+        "id": "43135",
+        "firstname": "Martin",
+        "lastname": "McFly",
+         "email": "martin@example.com",
+         "username": "martin",
+         "active": 1
+    }
+```
 
 ## get_courses
 
