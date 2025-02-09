@@ -6203,7 +6203,8 @@ Response example (encapsulated boolean in "data"):
 
 | Date | API Version | Chamilo version after which it was modified | Commit |
 |------|-------------|-----------------|--------|
-| 20250204 | v2.6 | v1.11.30 | |
+| 20250209 | v2.7 | v1.11.30 | Added get_user_info_from_username c8ff566ff0e6c385e5fe70a789b26ea6e5e94a14  |
+| 20250204 | v2.6 | v1.11.30 | be0cceabfa43509b90b86c83607aa36799638c49 bc2e5fde6e46a224c92a9d244dd64c15aff138d6 f4f6e1ee9383538308fcd82c5eb51562f2e6abab |
 | 20231221 | v2.5 | v1.11.26 | 402025eeedfd0004ce919cc602e9f0ee158e67b8 and 2e9296832480a876f0391b4f6dfe184497433d52 |
 | 20231219 | v2.4 | v1.11.26 | [386d8cd44656fcb2ee4213f4394af4e8a5480f0f](https://github.com/chamilo/chamilo-lms/commit/386d8cd44656fcb2ee4213f4394af4e8a5480f0f) and 7e4d11f5d4bd0989440a37630faba34da0365e7b |
 | 20231113 | v2.3 | v1.11.26 | [3ecb3e20226ae6f4d828eec21b0cbd71f610feec](https://github.com/chamilo/chamilo-lms/commit/3ecb3e20226ae6f4d828eec21b0cbd71f610feec) |
