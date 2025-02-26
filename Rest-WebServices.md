@@ -4927,6 +4927,7 @@ Call:
 <tr><td>receivers (POST)</td><td>Array of internal user IDs for the users we want to send the message to</td></tr>
 <tr><td>subject (POST)</td><td>(string)</td></tr>
 <tr><td>text (POST)</td><td>(string)</td></tr>
+<tr><td>only_local (POST)</td><td>0/1: Whether to notify the user (by e-mail) by default the user is notified, set it to 1 for the mail notification of new message not to be sent.</td></tr>
 </table>
 
 Response:
