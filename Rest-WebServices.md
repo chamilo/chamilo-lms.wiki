@@ -1564,6 +1564,47 @@ Example
 }
 ```
 
+## get_user_progress_and_time_in_session
+
+Get the average progress and time spent in all the courses on a specific session for a specific user.
+
+**Request:**
+
+| Key         | Value                                                         |
+|:------------|:--------------------------------------------------------------|
+| username    | _Your username, i.e. `jperry`_                                |
+| api_key     | _The apiKey you received from the call to authenticate._      |
+| action      | `get_user_progress_and_time_in_session'                       |
+| user_id     | _The user's user_id to get the progress and time for._        |
+| session_id  | _The session's id for whoch to get the progress and time._    |
+
+```
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_progress_and_time_in_session&user_id=61&session_id=56'
+```
+
+**Successful response:**
+
+|  Key  | Value                 | 
+|:-----:|:----------------------|
+| error | `false`               |
+| data  | _An array of results_ |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+| userAverageCoursesTime | _The average time spent by the user_ |
+| userAverageProgress | _The average progress of the user_ |
+
+Example
+```json
+{
+    "error": false,
+    "data": {
+        "userAverageCoursesTime": 77,
+        "userAverageProgress": 50
+    }
+}
+```
+
 ## view_my_courses
 
 It allows the user to view his courses list in "My Courses" page .
