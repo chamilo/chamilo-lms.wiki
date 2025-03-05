@@ -83,6 +83,7 @@ their parameters might still change in the future (to improve understandability 
   * [[get_user_api_key|Rest-WebServices#get_user_api_key]]
   * [[get_user_last_connexion|Rest-WebServices#get_user_last_connexion]]
   * [[get_user_total_connexion_time|Rest-WebServices#get_user_total_connexion_time]]
+  * [[get_user_progress_and_time_in_session|Rest-WebServices#get_user_progress_and_time_in_session]]
   * [[get_users|Rest-WebServices#get_users]]
   * [[get_user_info_from_username|Rest-WebServices#get_user_info_from_username]]
   * [[get_users_api_keys|Rest-WebServices#get_users_api_keys]]
