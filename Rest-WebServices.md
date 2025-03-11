@@ -3482,7 +3482,7 @@ Call:
 <tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
 <tr><td>language (POST)</td><td>The English name of the language of the user (english, french, spanish, etc) as a string</td></tr>
 <tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
-<tr><td>official_code (POST)</td><td>Optional: The official code</td></tr>
+<tr><td>official_code (POST)</td><td>(Available since version 1.11.30) Optional: The official code</td></tr>
 <tr><td>expiration_date (POST)</td><td></td></tr>
 <tr><td>send_mail (POST) (from 1.11.28)</td><td>Optional: Whether to send an e-mail to the newly created user (use "1") or not (use "0"). Default is 0 (not sending e-mail).</td></tr>
 <tr><td>check_email_duplicates (POST) (from 1.11.28)</td><td>Optional: Reject creation if this e-mail is already in use in the database.</td></tr>
