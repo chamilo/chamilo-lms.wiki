@@ -6248,6 +6248,9 @@ Response example (encapsulated boolean in "data"):
 
 | Date | API Version | Chamilo version after which it was modified | Commit |
 |------|-------------|-----------------|--------|
+| 20250306 | v2.10 | v1.11.30 | Added official_code parameter to the save_user [0dd652811e00108115811e5f4e540470db3ffe62](https://github.com/chamilo/chamilo-lms/commit/0dd652811e00108115811e5f4e540470db3ffe62)  |
+| 20250305 | v2.9 | v1.11.30 | Added get_user_progress_and_time_in_session [1ec72a419f48a8e5c27d2095c83ea0ffee2e043c](https://github.com/chamilo/chamilo-lms/commit/1ec72a419f48a8e5c27d2095c83ea0ffee2e043c)  |
+| 20250206 | v2.8 | v1.11.30 | Added only_local option to save_user_message [0786df76a53455b0712a4605df11b1de27e6379e](https://github.com/chamilo/chamilo-lms/commit/0786df76a53455b0712a4605df11b1de27e6379e)  |
 | 20250209 | v2.7 | v1.11.30 | Added get_user_info_from_username [c8ff566ff0e6c385e5fe70a789b26ea6e5e94a14](https://github.com/chamilo/chamilo-lms/commit/c8ff566ff0e6c385e5fe70a789b26ea6e5e94a14)  |
 | 20250204 | v2.6 | v1.11.30 | [be0cceabfa43509b90b86c83607aa36799638c49](https://github.com/chamilo/chamilo-lms/commit/be0cceabfa43509b90b86c83607aa36799638c49) [bc2e5fde6e46a224c92a9d244dd64c15aff138d6](https://github.com/chamilo/chamilo-lms/commit/bc2e5fde6e46a224c92a9d244dd64c15aff138d6) [f4f6e1ee9383538308fcd82c5eb51562f2e6abab](https://github.com/chamilo/chamilo-lms/commit/f4f6e1ee9383538308fcd82c5eb51562f2e6abab) |
 | 20231221 | v2.5 | v1.11.26 | [402025eeedfd0004ce919cc602e9f0ee158e67b8](https://github.com/chamilo/chamilo-lms/commit/402025eeedfd0004ce919cc602e9f0ee158e67b8) and [2e9296832480a876f0391b4f6dfe184497433d52](https://github.com/chamilo/chamilo-lms/commit/2e9296832480a876f0391b4f6dfe184497433d52) |
