@@ -89,6 +89,54 @@ But there's an issue with that:
 
 This is why we ask all new strings to be self-contained, so that the developer *only* has to replace the variable (the name) inside the string, and not deal with so many conditionals to deal with all languages.
 
+### Combining front-end terms with self-contained back-end translations
+
+Given the front-end translations depend on the terms being defined in the back-end, there is a special case that we think is worth describing here, which is when the front-end needs to display a self-contained term (in a larger string).
+
+For example, consider one of the strings used at installation time:
+```
+For more details, {check this link}
+```
+where the link is left as a variable because it could change in the long run and we don't want translators to need to come back to a term they previously translated, just to update the link.
+
+In order to have the link part be auto-generated, we will have something like that in the front-end code:
+```
+    <i18n-t
+      class="mb-4"
+      keypath="For more details {0}"
+      tag="p"
+    >
+      <a
+        v-t="'read the installation guide'"
+        href="/main/documentation/installation_guide.html"
+        target="_blank"
+      />
+    </i18n-t>
+```
+
+The syntax for the variable part here (`{0}`) is correct for VueJS, but doesn't mean anything if we want to use this same string in the back-end, plus part of our translation system handles the `{0}` as an expression.
+So we have to use a little trick, which is to register the Gettext variable name "For mode details %s" and have it translate (in English) to "For more details %s".
+This will then be transformed by the `chamilo:update_vue_translations` process above into "For more details {0}".
+So the contents of `assets/locales/en.json` for that string will be:
+```
+    "For more details %s": "For more details {0}",
+```
+And the way to call it from a .vue script will be:
+```
+    <i18n-t
+      class="mb-4"
+      keypath="For more details %s"
+      tag="p"
+    >
+      <a
+        v-t="'read the installation guide'"
+        href="/main/documentation/installation_guide.html"
+        target="_blank"
+      />
+    </i18n-t>
+```
+This is a bit complex to understand, but simply remember: **always use `%s` in your code and language variable names**, and everything else will be fine.
+
 ## History/legacy
 
 In the past (versions 1.11 and earlier), we used our own system at https://translate.chamilo.org.
