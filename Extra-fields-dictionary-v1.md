@@ -144,6 +144,7 @@ Although the following table shows a few exceptions, we recommend extra fields t
 | start_date | lp_item | datetime | If a start date is set then students cannot view this item until the date has arrived. | Learnpath |
 | end_date | lp_item | datetime | If an end date is set then students cannot view this item after this date. | Learnpath |
 | whispeak_quiz_question | quiz question | checkbox | Whether this quiz question should be signed by a voice signature | Whispeak plugin |
+| can_be_downloaded | document | checkbox | It adds option to define if a document can be downloaded or not when the option documents_hide_download_icon is activated |  |
 
 ## Miscellaneous references
 
