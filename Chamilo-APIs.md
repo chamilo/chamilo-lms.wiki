@@ -1,5 +1,7 @@
 # Web services / APIv1
 
+Note: the webservices listed below are now deprecated. Please check [[Rest-WebServices]] for updated web services on Chamilo 1.11.*.
+
 ## Introduction
 
 The following documentation gives a description (although somewhat outdated) of the behaviour of the Chamilo Web Services.
