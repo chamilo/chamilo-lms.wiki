@@ -40,6 +40,289 @@ Please note that, although we encourage reporters to ask for a CVE number, we do
 
 ## Reported flaws
 
+### Issue "#204" - 2025-06-24 - Low impact, Low risk - Client-side open redirect / request forgery
+
+Chamilo 1.11.x (up to 1.11.28) allows a teacher user to do a client-side open redirect / request forgery in the users tool.
+
+Reported by: Hugo Giorgione (Hugoat)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/d672d11871628a68f9948b40d0a5ed1a87013bfa
+
+### Issue "#203" - 2025-06-24 - Low impact, Low risk - Stored XSS vulnerability in the Tests tool
+
+Chamilo 1.11.x (up to 1.11.28) allows a teacher user to do a stored XSS vulnerability in a specific question type.
+
+Reported by: Hugo Giorgione (Hugoat)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/1aaa53da9bc358c5493c5e6de71be825fd8de4f8
+
+### Issue "#202" - 2025-05-13 - Low impact, Low risk - PHAR deserialization bypass in vChamilo (CVE-2025-52998)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to do a PHAR deserialization bypass in vChamilo.
+
+Reported by: Aleksey Solovev (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/ba7e15d8cfefcd451de939e98d461b17e72eb627
+
+### Issue "#201" - 2025-05-13 - Low impact, Low risk - Stored Cross-Site Scripting (XSS) via Session Category (CVE-2025-52470)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to store XSS via Session Category.
+
+Reported by: Nakleh Zeidan Silva https://github.com/NaklehZeidan21
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/ead79db4eb034b8c11a3d6036759d083de37530c
+
+### Issue "#200" - 2025-05-13 - Low impact, Low risk - Stored XSS via Malicious CSV Filename (CVE-2025-50186)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to store XSS via Malicious CSV Filename in user import.
+
+Reported by: Nakleh Zeidan Silva https://github.com/NaklehZeidan21
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/9fef8f30b41d586cb4f4fc823906c16a12ae0ff4
+
+### Issue "#199" - 2025-05-11 - Low impact, Low risk - Friend Request Workflow Bypass (CVE-2025-52469)
+
+Chamilo 1.11.x (up to 1.11.28) allows an authenticated user to forcibly add any user as a friend.
+
+Reported by: Nakleh Zeidan Silva https://github.com/NaklehZeidan21
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/39e0fa88a2ba5dd197e0d8ce7335730b666992a6
+
+### Issue "#198" - 2025-05-10 - Low impact, Low risk - Stored XSS Vulnerability in CSV user import (CVE-2025-52468)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger a Stored XSS Vulnerability in CSV user import.
+
+Reported by: Nakleh Zeidan Silva https://github.com/NaklehZeidan21
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/790ef513aceacae6fe5b6641145901f04c7992dd
+
+### Issue "#197" - 2025-04-21 - Low impact, Low risk - HTML injection via open parameter (CVE-2025-52564)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger an HTML injection in FAQ scripts.
+
+Reported by: https://github.com/4rdr
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/083b1d2b0c29b0cc0313a28165ad47bebae9dcb2
+- https://github.com/chamilo/chamilo-lms/commit/1ee2d8bb61b67e08946cd80b1a9b92c1a9959c7b
+
+### Issue "#196" - 2025-04-21 - Low impact, Low risk - Reflected XSS via keyword_active parameter (CVE-2025-52476)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger a Reflected XSS in users management.
+
+Reported by: https://github.com/4rdr
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/349062d31533d464feea78d41996bc0857f90f61
+
+### Issue "#195" - 2025-04-21 - Low impact, Low risk - Reflected XSS via keyword_inactive parameter (CVE-2025-52475)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger a Reflected XSS in users management.
+
+Reported by: https://github.com/4rdr
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/349062d31533d464feea78d41996bc0857f90f61
+
+### Issue "#194" - 2025-04-21 - Low impact, Low risk - Reflected XSS via page parameter (CVE-2025-52563)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger a Reflected XSS via page parameter in users management.
+
+Reported by: https://github.com/4rdr
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/aaf975467213bbd340fc7493513fd9570eb5cf9f
+
+### Issue "#193" - 2025-04-17 - Moderate impact, Low risk - Blind Server-Side Request Forgery (Unauth Blind SSRF) (CVE-2025-50199)
+
+Chamilo 1.11.x (up to 1.11.28) allows an external user to trigger a blind Server-Side Request Forgery when the openID plugin is enabled (disabled by default).
+
+Reported by: Aleksey Solovev (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/43a9bd1fb8b3f57e7935a6a6bc48975e2063b01b
+
+
+### Issue "#193" - 2025-04-17 - Moderate impact, Low risk - Deserialization of untrusted data (CVE-2025-50198)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger a deserialization of untrusted data in vchamilo.
+
+Reported by: Aleksey Solovev (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- https://github.com/chamilo/chamilo-lms/commit/8bd86913a89fec084053e2c2916df19f15d03d95
+- https://github.com/chamilo/chamilo-lms/commit/89c67e6630852cf94d288499e2cd6f6a06f9c6f1
+- https://github.com/chamilo/chamilo-lms/commit/07f7954f2dd18c4f5a307b2a6fa802d9ce36b827
+
+### Issue "#192" - 2025-04-17 - High impact, Low risk - OS command Injection in vchamilo (CVE-2025-50197)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger an OS command Injection in sublanguages management.
+
+Reported by: Vladimir Vlasov (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/e1c7879d63172cd7e5e47c9a03ade0e32023e134
+
+### Issue "#191" - 2025-04-17 - High impact, Low risk - OS command Injection in vchamilo (CVE-2025-50196)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger an OS command Injection in vchamilo module.
+
+Reported by: Nikolay Archakov (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/afdbd4bb9a9ea17b7740559dd4e05aa13b16480d
+- https://github.com/chamilo/chamilo-lms/commit/e343c764493b457c82d1e85b91a3655b093767ed
+
+### Issue "#190" - 2025-04-17 - High impact, Low risk - OS command Injection in vchamilo (CVE-2025-50195)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger an OS command Injection in vchamilo module.
+
+Reported by: Nikolay Archakov (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/afdbd4bb9a9ea17b7740559dd4e05aa13b16480d
+
+### Issue "#189" - 2025-04-16 - High impact, Low risk - OS command Injection in cron script (CVE-2025-50194)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger an OS command Injection in cron script.
+
+Reported by: Vladimir Vlasov (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/4d07349340543b9c913e76f8cb436a4570500ce2
+
+### Issue "#188" - 2025-04-16 - High impact, Low risk - OS command Injection in vchamilo (CVE-2025-50193)
+
+Chamilo 1.11.x (up to 1.11.28) allows an admin user to trigger an OS command Injection in vchamilo.
+
+Reported by: Nikolay Archakov (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/afdbd4bb9a9ea17b7740559dd4e05aa13b16480d
+
+### Issue "#187" - 2025-04-16 - High impact, Low risk - Time-based SQL Injection in webservices (CVE-2025-50192)
+
+Chamilo 1.11.x (up to 1.11.28) allows an authenticated user with webservice access to trigger an SQL Injection in webservices.
+
+Reported by: Aleksey Solovev (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/fd0f2a95b21fa28da47d785c88b879a77951b0f7
+
+### Issue "#186" - 2025-04-16 - High impact, Low risk - Error-based SQL Injection in exercises (CVE-2025-50191)
+
+Chamilo 1.11.x (up to 1.11.28) allows an external user to trigger an SQL Injection in exercises.
+
+Reported by: Aleksey Solovev (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/06155f128395acc6745af826150a0bb2b4a68496
+
+### Issue "#185" - 2025-04-16 - High impact, Low risk - Error-based SQL Injection in OpenID module (CVE-2025-50190)
+
+Chamilo 1.11.x (up to 1.11.28) allows an external user to trigger an SQL Injection through OpenID authentication (if enabled).
+
+Reported by: Aleksey Solovev (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/613eb19a0fac6dd49c233f32ad5428cd29d5a468
+
+### Issue "#184" - 2025-04-16 - High impact, Moderate risk - Error-based SQL Injection in course copy (CVE-2025-50189)
+
+Chamilo 1.11.x (up to 1.11.28) allows an authenticated users to craft a request to trigger an SQL Injection in the course copy tool.
+
+Reported by: Aleksey Solovev (Positive Technologies)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/22bb81df8f7062da20a2f6248789f47b221ca705
+- https://github.com/chamilo/chamilo-lms/commit/75ab03c938adc48a3cd8234d98fc340e1998aa81
+- https://github.com/chamilo/chamilo-lms/commit/7903cef2eb41817c11a52ba6ac34a1d454bc5ef7
+
+### Issue "#183" - 2025-04-04 - High impact, Low risk - Error-based SQL Injection in vChamilo plugin (CVE-2025-50188)
+
+Chamilo 1.11.x (up to 1.11.28) allows an authenticated users to craft a request to trigger an SQL Injection. This requires the plugin vChamilo to be enabled, which is not the default.
+
+Reported by: [012git012](https://github.com/012git012)
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/ef54cc0906a3caaa3e7ac9b640b044f03b1fe733
+
+### Issue "#182" - 2024-12-02 - Moderate impact, Low risk - Stored XSS in glossary function (CVE-2025-52482)
+
+Chamilo 1.11.x (up to 1.11.28) allows an authenticated user to craft a glossary term with XSS.
+
+Reported by: Elyse Ruyssen @ BZHunt
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/241c569dde0ad0e34d558ae51271f70438189b0e
+- https://github.com/chamilo/chamilo-lms/commit/82cc07edd8ef316e6b36da7c501120d5c0aeb151
+- https://github.com/chamilo/chamilo-lms/commit/f9150075246df4ed9755a4a150e25edb468767be
+
+### Issue "#181" - 2024-10-21 - Moderate impact, Low risk - Stored XSS in glossary function (CVE-2025-52482)
+
+Chamilo 1.11.x (up to 1.11.28) allows an authenticated user to craft a glossary term with XSS.
+
+Reported by: Elyse Ruyssen @ BZHunt
+
+Fix for Chamilo 1.11.* up to 1.11.28:
+
+- upgrade to 1.11.30 or
+- https://github.com/chamilo/chamilo-lms/commit/8ff67c3ad239b1668279e0be3f334b333927a445
+
 ### Issue "#180" - 2024-10-16 - Moderate impact, Moderate risk - Possible XSS in portfolio
 
 Chamilo 1.11.x (up to 1.11.26) allows an authenticated user to craft a portfolio post or comment with XSS.
