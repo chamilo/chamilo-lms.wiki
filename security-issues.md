@@ -53,7 +53,7 @@ Fix for Chamilo 1.11.* up to 1.11.28:
 
 ### Issue "#203" - 2025-06-24 - Low impact, Low risk - Stored XSS vulnerability in the Tests tool
 
-Chamilo 1.11.x (up to 1.11.28) allows a teacher user to do a stored XSS vulnerability in a specific question type.
+Chamilo 1.11.x (up to 1.11.28) allows an authenticated user to do a stored XSS vulnerability in a specific question type.
 
 Reported by: Hugo Giorgione (Hugoat)
 
