@@ -292,7 +292,7 @@ Fix for Chamilo 1.11.* up to 1.11.28:
 
 Chamilo 1.11.x (up to 1.11.28) allows an authenticated users to craft a request to trigger an SQL Injection. This requires the plugin vChamilo to be enabled, which is not the default.
 
-Reported by: [012git012](https://github.com/012git012)
+Reported by: Aleksey Solovev (Positive Technologies)
 
 Fix for Chamilo 1.11.* up to 1.11.28:
 
