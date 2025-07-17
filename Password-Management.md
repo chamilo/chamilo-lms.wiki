@@ -96,4 +96,4 @@ Not implemented yet.
 
 ## Multi-Factor Authentication
 
-Not implemented yet.
+Available in Chamilo 2.0.
