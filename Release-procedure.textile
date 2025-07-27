@@ -35,23 +35,30 @@ Don't forget to commit the latest language files from the Chamilo translation to
 * git commit -m "Language: Update language terms" assets/locales translations
 * git push origin master
 
+h3. Dependencies
 
-h3. Compiling
+Before releasing, make sure you update `composer.lock` with the latest version of the dependencies:
+```
+composer update -o
+```
+Launch the composer update command using the lowest supported PHP version. This will increase the portability of the package.
+
+h3. Compiling/Packaging
 
 Composer is launched during packaging, in a new pristine clone of the project:
-* git clone -b master --depth 1 https://github.com/chamilo/chamilo-lms chamilo
-* cd chamilo
-* vim .env.dist # change APP_ENV from 'dev' to 'prod'
-* composer update -o
-* yarn install && yarn encore prod
-* touch .env #empty file
-* sudo chmod -R 0777 var/ config/ .env
-* rm -rf tests
-* cd ..
-* tar zcf chamilo2.0.0-alpha.1.tar.gz chamilo
-* zip -r -9 chamilo2.0.0-alpha.1.zip chamilo
-
-Launch the composer update command using the lowest supported PHP version. This will increase the portability of the package.
+```
+git clone -b master --depth 1 https://github.com/chamilo/chamilo-lms chamilo
+cd chamilo
+vim .env.dist # change APP_ENV from 'dev' to 'prod'
+composer install
+yarn install && yarn encore prod
+touch .env #empty file
+sudo chmod -R 0777 var/ config/ .env
+rm -rf tests
+cd ..
+tar zcf chamilo2.0.0-alpha.1.tar.gz chamilo
+zip -r -9 chamilo2.0.0-alpha.1.zip chamilo
+```
 
 h3. Release date
 
