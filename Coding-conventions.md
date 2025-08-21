@@ -111,7 +111,7 @@ Unless you want to try out inclusion of some files, and you actually catch the w
 
  - Do not use `<?`
 
-Use the correct, complete php tags: start with <code><?php</code> and end with <code>?></code> (except at the end of a file). Do **not** use short tags like <code><?</code>, <code><?=</code> or ASP-style tags <code><%</code>, <code><%=</code> as these rely on php.ini configuration settings [short_open_tag](http://www.php.net/manual/en/ini.core.php#ini.short-open-tag) and [asp_tags](http://www.php.net/manual/en/ini.core.php#ini.asp-tags). These settings can cause errors when they are off and Chamilo code assumes that they are set to on.
+Use the correct, complete php tags: start with `<?php` and end with `?>` (except at the end of a file). Do **not** use short tags like `<?`, `<?=` or ASP-style tags `<%`, `<%=` as these rely on php.ini configuration settings [short_open_tag](http://www.php.net/manual/en/ini.core.php#ini.short-open-tag) and [asp_tags](http://www.php.net/manual/en/ini.core.php#ini.asp-tags). These settings can cause errors when they are off and Chamilo code assumes that they are set to on.
 
 The php.ini comments advise not to use short tags or ASP-style tags:
 ```
