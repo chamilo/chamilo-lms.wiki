@@ -546,7 +546,7 @@ In the different implementations of SQL, some words happen to be reserved for sp
 
 An easy trick to avoid using reserved keywords by mistake is to simply put the name of the table (or any short version of it) as a prefix to the field.
 
-An essential part of not using reserved keywords is to avoid using the special MySQL character "backtick" (`) which doesn't work in any other database management system, and is specially made to allow you to use reserved keywords in MySQL. We don't want that, so we don't want to see any ` in a SQL query. Backticks are generally added because you made a copy-paste from phpMyAdmin. Avoid that. Care about your queries!
+An essential part of not using reserved keywords is to avoid using the special MySQL character "backtick" (\`) which doesn't work in any other database management system, and is specially made to allow you to use reserved keywords in MySQL. We don't want that, so we don't want to see any ` in a SQL query. Backticks are generally added because you made a copy-paste from phpMyAdmin. Avoid that. Care about your queries!
 
 ## Security
 
