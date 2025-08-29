@@ -491,11 +491,16 @@ Search: Display::return_icon\(\s*'(.*?)\.png',\s*(get_lang\(.*?\)?)(,\s*(.*?),\s
 Replace: Display::getMdiIcon('$1', 'ch-tool-icon', null, ICON_SIZE_MEDIUM, $2)
 ```
 
-In .vue files, you have two choices:
+##### In .vue files
+
+You have two choices (provided with some variations here).
+
+1. Direct HTML tag with mdi prefix
 ```
 <i class="mdi mdi-plus mr-2"></i>
 ```
-or
+
+2. BaseIcon or BaseButton component with the "icon" property
 ```
             <BaseIcon
               class="text-green-500"
