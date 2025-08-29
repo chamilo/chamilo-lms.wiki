@@ -490,6 +490,22 @@ Search and replace syntax:
 Search: Display::return_icon\(\s*'(.*?)\.png',\s*(get_lang\(.*?\)?)(,\s*(.*?),\s*(.*?)\s*)?\)
 Replace: Display::getMdiIcon('$1', 'ch-tool-icon', null, ICON_SIZE_MEDIUM, $2)
 ```
+
+In .vue files, you have two choices:
+```
+<i class="mdi mdi-plus mr-2"></i>
+```
+or
+```
+            <BaseIcon
+              class="text-green-500"
+              icon="plus"
+              size="small"
+            />
+```
+The choice will depend on your context (try to use syntaxes that are similar to the code around your change).
+
+
 Notes: 
 1- make sure you vary the size depending on whether it's originally `ICON_SIZE_SMALL`(22) or `ICON_SIZE_MEDIUM`(32)
 2- if the icon includes "_na", this usually means the icon must be in "disabled" mode, which translates in Chamilo to 'ch-tool-icon-disabled' (see the "Classes" section above)
