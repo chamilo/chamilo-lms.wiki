@@ -19,9 +19,9 @@ So you will still find config/configuration.php (instead of app/config/configura
 
 This file contains a few settings that have some critical meaning (see end of previous section).
 
-## .env.local
+## .env
 
-The `.env.local` file is created on installation (or upgrade) of Chamilo 2.0. It is created using `.env` as a template, and it gets filled with, between other stuff:
+The `.env` file is created on installation (or upgrade) of Chamilo 2.0. It is created using `.env.dist` as a template, and it gets filled with, between other stuff:
  - database credentials
  - operating environment ('prod', 'test' or 'dev')
  - locale
@@ -29,7 +29,7 @@ The `.env.local` file is created on installation (or upgrade) of Chamilo 2.0. It
  - mail configuration
  - CORS rules
 
-However, the .env.local is not "interpreted" directly by the Symfony components of Chamilo 2. Instead, the contents are declared as environment variables which are later used to fill the real configuration files in config/packages/
+However, the .env is not "interpreted" directly by the Symfony components of Chamilo 2. Instead, the contents are declared as environment variables which are later used to fill the real configuration files in config/packages/
 
 ## config/packages/ YAML files
 
@@ -37,7 +37,7 @@ The config/packages/ directory contains a series of .yaml files which are interp
 
 If the files directly located in config/packages/ can be used as "default", Symfony will prioritize files that are located in the subfolder that matches your operating environment.
 
-For example, if `APP_ENV` was set to `'dev'` in `.env.local`, then Symfony will first look for its `.yaml` configuration files in `config/packages/dev/`. 
+For example, if `APP_ENV` was set to `'dev'` in `.env`, then Symfony will first look for its `.yaml` configuration files in `config/packages/dev/`. 
 
 This can lead to a high level of confusion, in particular if you change operating environments.
 
@@ -51,16 +51,16 @@ framework:
     mailer:
         dsn: 'null://null'
 ```
-(to avoid sending mails whatsoever in this development context) or it could use environment variables defined in `.env.local`, for example:
+(to avoid sending mails whatsoever in this development context) or it could use environment variables defined in `.env`, for example:
 ```
 framework:
     mailer:
         dsn: '%env(MAILER_DSN)%'
 ```
-In this case, you would find, in `.env.local` something like:
+In this case, you would find, in `.env` something like:
 
 ```
 MAILER_DSN=sendmail://default
 ```
 
-It is important to understand that, in a "production" environment, all settings should naturally be based on what can be found in `.env.local`. Other settings in config/packages/ should be considered fixed or only to be changed in case of a change in operating environment.
+It is important to understand that, in a "production" environment, all settings should naturally be based on what can be found in `.env`. Other settings in config/packages/ should be considered fixed or only to be changed in case of a change in operating environment.
