@@ -115,7 +115,7 @@ The following table presents the visual differences between those and the classe
 |           | enable | green | success | ch-button-create |
 |           | move | orange | secondary | ch-button-update |
 |           | configure | orange | secondary | ch-button-update |
-|           | disable | orange | secondary | ch-button-destroy |
+|           | disable | red | secondary | ch-button-destroy |
 | Delete    | delete | red | error | ch-button-destroy |
 | Accept    | accept | green | success | ch-button-accept |
 | Reject    | reject | red | error | ch-button-reject |
