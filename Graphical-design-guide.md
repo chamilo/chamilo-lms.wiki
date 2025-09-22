@@ -112,7 +112,7 @@ The following table presents the visual differences between those and the classe
 | Read      | export | blue | primary | ch-button-read |
 |           | view (lists, details) | blue | primary | ch-button-read |
 | Update    | edit | orange | secondary | ch-button-update |
-|           | enable | green | success | ch-button-update |
+|           | enable | green | success | ch-button-create |
 |           | move | orange | secondary | ch-button-update |
 |           | configure | orange | secondary | ch-button-update |
 |           | disable | orange | secondary | ch-button-destroy |
