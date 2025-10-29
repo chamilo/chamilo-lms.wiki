@@ -35,7 +35,7 @@ Everytime someone brings something new, we have to think about how to integrate 
 
 This means we might estimate a release date based on the progress of the debugging and development of new features, but we can never be sure about the date it will be published.
 
-Currently our release rate is _about_ one release every 6 months. There are _usually_ 4 minor versions for one major version, and you should get a new major version about every 24 months or so (at the current rate).
+In 2015 our release rate was _about_ one release every 6 months. There are _usually_ 4 minor versions for one major version, and you should get a new major version about every 24 months or so. In 2025, our release rate for minor versions is still about every 6 months. Major versions come every 4-5 years.
 
 A _release_ is the publication of a specific version of the software as a _package that people can download and install_, freely. We have a [[Release procedure]] established for every Chamilo package.
 
