@@ -160,9 +160,9 @@ apt update && apt -y upgrade && apt install apache2 libapache2-mod-php mariadb-c
 mysql -u root
 grant all privileges on chamilo.* to chamilo@localhost identified by 'chamilo';
 exit
-cd /var/www/ && rm html/index.html && git clone --single-branch --depth 1 -b 1.11.x https://github.com/chamilo/chamilo-lms html
+cd /var/www/ && rm html/index.html && git clone --single-branch --depth 1 -b master https://github.com/chamilo/chamilo-lms html
 cd /root/ && mkdir composer && cd composer && php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && php composer-setup.php && php -r "unlink('composer-setup.php');" && mv composer.phar /usr/local/bin/composer && cd .. && rm -rf composer
-cd /var/www/html && git checkout tags/v1.11.14
+cd /var/www/html && git checkout tags/v2.0.0-beta.1
 composer update
 ;; long process here
 chown -R www-data: app main/lang main/default_course_document/images/ web
