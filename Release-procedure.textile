@@ -165,7 +165,8 @@ cd /root/ && mkdir composer && cd composer && php -r "copy('https://getcomposer.
 cd /var/www/html && git checkout tags/v2.0.0-beta.1
 composer update
 ;; long process here
-chown -R www-data: app main/lang main/default_course_document/images/ web
+touch .env
+chown -R www-data: var config .env
 vim /etc/apache2/sites-available/000-default.conf
 ;; Add the following block anywhere inside the vhost block:
 RewriteEngine on
