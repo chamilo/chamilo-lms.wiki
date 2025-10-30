@@ -163,7 +163,6 @@ exit
 cd /var/www/ && rm html/index.html && git clone --single-branch --depth 1 -b master https://github.com/chamilo/chamilo-lms html
 cd /root/ && mkdir composer && cd composer && php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && php composer-setup.php && php -r "unlink('composer-setup.php');" && mv composer.phar /usr/local/bin/composer && cd .. && rm -rf composer
 cd /var/www/html && git checkout tags/v2.0.0-beta.1
-composer update
 ;; long process here
 touch .env
 chown -R www-data: var config .env
@@ -178,6 +177,8 @@ RewriteEngine on
 ^esc:wq
 a2enmod rewrite
 service apache2 restart
+composer install && yarn install && yarn encore prod
+;; load URL in browser
 ```
 
 At this point you can install Chamilo and test it.
