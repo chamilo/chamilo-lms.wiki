@@ -51,23 +51,10 @@ Finally, the "Frequency" column tries to reflect an expected frequency for the s
 
 | Category | Event | Volume | Frequency |
 | ---- | ---- | ---- | ---- |
-| Global | Global announcement| ALL | MANUAL |
-| Global | Installer e-mail testing page | ONE | MANUAL |
-| Global | Contact form submission (public!) | TWO | MANUAL |
-| Global | Notification to all admins | TWO | MANUAL |
-| User | Registration of user| TWO | MANUAL |
-| User | Edition of user (self-notification) | ONE | MANUAL |
-| User | Password reminder | ONE | MANUAL |
-| User | Password expiry | ONE | CUSTOM |
-| User | 2FA activation | ONE | MANUAL |
-| User | Suspicious access notification (N/A) | ONE | MANUAL |
-| User | GDPR/Privacy data request | TWO| MANUAL/CUSTOM |
-| User | Legal conditions acceptance request | ONE | MANUAL |
-| User | Account approved | ONE | MANUAL |
-| User | Account requires approval | TWO | MANUAL |
-| User | Assignation of subordinate (for student bosses) | ONE | MANUAL |
-| User | User diagnosis completed | TWO | MANUAL |
-| User | User accepted legal agreement | TWO | MANUAL |
+| Class | Group invitation | ONE | MANUAL |
+| Class | Group message addition | AFF | MANUAL |
+| Class | Group message edition | AFF | MANUAL |
+| Class | Message sent to group | AFF | MANUAL |
 | Course | Course Expiration emails/reminders | AFF | MANUAL |
 | Course | New course creation | TWO | MANUAL |
 | Course | Student started test notification | TWO | MANUAL |
@@ -90,28 +77,41 @@ Finally, the "Frequency" column tries to reflect an expected frequency for the s
 | Course | Assignments: new doc in assignment | AFF | MANUAL |
 | Course | Assignments: New assignment created | AFF | MANUAL |
 | Course | Test: Attempt notification to teacher | TWO | MANUAL |
+| Course | Survey: Invitation to participate | SEL | MANUAL |
+| Course | Assignment: Send notification to users not sending | SEL | MANUAL |
+| Course | Assignment: Send notification of new assignment to HRM | SEL | MANUAL |
+| Cron | Course spent time fix | TWO | CUSTOM |
+| Cron | LP spent time fix | TWO | CUSTOM |
+| Global | Global announcement| ALL | MANUAL |
+| Global | Installer e-mail testing page | ONE | MANUAL |
+| Global | Contact form submission (public!) | TWO | MANUAL |
+| Global | Notification to all admins | TWO | MANUAL |
+| Global | New promoted message | AFF | MANUAL |
+| Plugin | BuyCourses: Notification of bank transfer | TWO | MANUAL |
+| Plugin | CourseLegal: agreement approval link | AFF | MANUAL |
+| Plugin | PauseTraining: Inactivity reminder | ONE | MANUAL |
+| Scripts | Notify all inactive users of de-activation | AFF | CUSTOM |
 | Session | Scheduled announcements in session | AFF | CUSTOM |
 | Session | Subscription of my account to course in session | ONE | MANUAL |
 | Session | Notify superior of subscription to session | TWO | MANUAL |
 | Session | Subscription of my account to session | ONE | MANUAL |
-| Cron | Course spent time fix | TWO | CUSTOM |
-| Cron | LP spent time fix | TWO | CUSTOM |
+| Skills | Skills obtained allow for mother skill | TWO | MANUAL |
 | Tickets | New ticket created | TWO | MANUAL |
 | Tickets | Ticket updated | TWO | MANUAL |
-| Skills | Skills obtained allow for mother skill | TWO | MANUAL |
-| Plugin | BuyCourses: Notification of bank transfer | TWO | MANUAL |
-| Plugin | CourseLegal: agreement approval link | AFF | MANUAL |
-| Plugin | PauseTraining: Inactivity reminder | ONE | MANUAL |
-| Class | Group invitation | ONE | MANUAL |
-| Class | Group message addition | AFF | MANUAL |
-| Class | Group message edition | AFF | MANUAL |
-| Global | New promoted message | AFF | MANUAL |
-| Course | Survey: Invitation to participate | SEL | MANUAL |
-| Course | Assignment: Send notification to users not sending | SEL | MANUAL |
-| Course | Assignment: Send notification of new assignment to HRM | SEL | MANUAL |
-| Class | Message sent to group | AFF | MANUAL |
+| User | Registration of user| TWO | MANUAL |
+| User | Edition of user (self-notification) | ONE | MANUAL |
+| User | Password reminder | ONE | MANUAL |
+| User | Password expiry | ONE | CUSTOM |
+| User | 2FA activation | ONE | MANUAL |
+| User | Suspicious access notification (N/A) | ONE | MANUAL |
+| User | GDPR/Privacy data request | TWO| MANUAL/CUSTOM |
+| User | Legal conditions acceptance request | ONE | MANUAL |
+| User | Account approved | ONE | MANUAL |
+| User | Account requires approval | TWO | MANUAL |
+| User | Assignation of subordinate (for student bosses) | ONE | MANUAL |
+| User | User diagnosis completed | TWO | MANUAL |
+| User | User accepted legal agreement | TWO | MANUAL |
 | User | Social network: Message sent from user to user | TWO | MANUAL |
-| Scripts | Notify all inactive users of de-activation | AFF | CUSTOM |
 
 
 Note: Some settings or extra fields can affect the sending to individual users. For example, an extra field called "disable_emails" an disable all messages sent to one particular user, even if the user itself is not disabled. The PauseTraining plugin can put one user in "pause" and will thus use the "disable_emails" extra field to prevent e-mails from being sent to this use during the pause.
