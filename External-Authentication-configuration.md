@@ -25,6 +25,9 @@ parameters:
 
 ## 🛡️ Available authentication methods
 
+> All authentication methods include a `force_as_login_method` configuration key. When set to `true, this method becomes the exclusive authentication method for the user.
+Chamilo checks LDAP first, then enabled OAuth providers
+
 ### 🔗 oauth2.generic
 
 Generic OAuth2 authentication compatible with any provider that implements the OAuth2 protocol (i.e., Google, GitLab).
@@ -125,3 +128,31 @@ Key | Type | Required | Description
 `api_version` | string | No | The API version to run against. Defaul value: `1.6`
 `default_end_point_version` | string | No | The endpoint version to run against. Default value: `1.0`
  
+### 🟦 ldap
+
+Authentication that adheres to the LDAP protocol.
+
+Key | Type | Required | Description
+-- | -- | -- | --
+`enabled` | boolean | Yes | Enables or disables this method
+`title` | string | Yes | Display name for this method
+`force_as_login_method` | boolean | No | Forces LDAP to be the primary login method for the access URL
+`connection_string` | string | Yes | LDAP connection URL (e.g., `ldap://localhost:389` or `ldaps://localhost:636`)
+`protocol_version` | int | Yes |LDAP protocol version. Defaul value: `3`
+`referrals` | boolean | No | Specifies whether to automatically follow referrals returned by the LDAP server 
+`dn_string` | string | No | DN template used to bind users directly (e.g., if the user have DN string in the form uid=jdoe,dc=chamilo,dc=org, then the `dn_string` will be uid={user_identifier},dc=chamilo,dc=org). Default value: `{user_identifier}`
+`query_string` | string | No | Optional LDAP query template for searching users instead of direct bind
+`base_dn` | string | No | Base DN from which LDAP searches will start
+`search_dn` | string | No | DN used to bind for search operations (service account)
+`search_password` | string | No | Password of the service account used for LDAP searches (e.g., `CN=admin,dc=chamilo,dc=org`)
+`filter` | string | No | Optional additional LDAP filter (e.g., `(objectClass=person)`)
+`uid_key` | string | No | LDAP attribute used as the unique identifier (e.g., uid, sAMAccountName, etc.). Default value: `uid`
+`password_attribute` | string | No | LDAP attribute where the user's password is stored (commonly `userPassword`)
+`data_correspondence.firstname` | string | Yes | Mapping between Chamilo user's firstname and LDAP attribute
+`data_correspondence.lastname` | string | Yes | Mapping between Chamilo user's lastname and LDAP attribute
+`data_correspondence.email` | string | Yes | Mapping between Chamilo user's email and LDAP attribute
+`data_correspondence.locale` | string | No | Mapping between Chamilo user's locale and LDAP attribute
+`data_correspondence.role` | string | No | Mapping between Chamilo user's role and LDAP attribute
+`data_correspondence.phone` | string | No | Mapping between Chamilo user's phone and LDAP attribute
+`data_correspondence.active` | string | No | Mapping between Chamilo user's active and LDAP attribute
+`data_correspondence.admin` | string | No | Mapping between Chamilo user's admin and LDAP attribute
