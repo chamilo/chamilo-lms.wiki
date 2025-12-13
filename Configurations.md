@@ -64,3 +64,11 @@ MAILER_DSN=sendmail://default
 ```
 
 It is important to understand that, in a "production" environment, all settings should naturally be based on what can be found in `.env`. Other settings in config/packages/ should be considered fixed or only to be changed in case of a change in operating environment.
+
+### Logging
+
+The format, level of details and location where logs are written is configured in the config/packages/monolog.yaml file.
+
+We use the default configuration of Symfony here, so you should refer to the [monolog configuration documentation](https://symfony.com/doc/6.4/logging.html#handlers-writing-logs-to-different-locations) for more details.
+
+As explained in the installation guide for installations under IIS, this file needs to be modified for the IIS production environment so that the default logs are not written to `php://stderr` but rather to a log file.
