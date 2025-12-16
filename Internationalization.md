@@ -89,6 +89,26 @@ But there's an issue with that:
 
 This is why we ask all new strings to be self-contained, so that the developer *only* has to replace the variable (the name) inside the string, and not deal with so many conditionals to deal with all languages.
 
+### Self-contained terms in Twig templates
+
+For all .html.twig files, using a self-contained term is done this way:
+
+```
+    <p>{{ 'For more details visit %s'|trans({'%s': search_link}) }}</p>
+```
+If the template has to be shown in the language of a specific user (for example, the admin user is triggering a notification to a user who has a different language than the admin), then you need to ask specifically for this language to the trans modifier:
+```
+{% set user_locale = locale is defined ? locale : 'en' %}
+{% trans_default_domain 'messages' %}
+
+...
+
+    <p>{{ 'For more details visit %s'|trans({'%s': search_link}, 'messages', user_locale) }}</p>
+```
+(examples extracted from [this template](https://github.com/chamilo/chamilo-lms/blob/master/src/CoreBundle/Resources/views/Mailer/Legacy/content_registration_platform.html.twig))
+
+As you can see, this form only supports *one* variable element (as '%s' is used as an identifier).
+
 ### Combining front-end terms with self-contained back-end translations
 
 Given the front-end translations depend on the terms being defined in the back-end, there is a special case that we think is worth describing here, which is when the front-end needs to display a self-contained term (in a larger string).
