@@ -49,7 +49,7 @@ Key | Type | Required | Description
 `provider_options.scopeSeparator` |string  | No | Default value: `,`
 `provider_options.responseError` | string | No | Default value: `error`
 `provider_options.responseCode` | string | No |
-`provider_options.scopes` | array | No |
+`provider_options.scopes` | array | No | Defaul value: `['openid']`
 `provider_options.pkceMethod` | string | No | 
 `allow_create_new_users` | boolean | No | Automatically creates new users if not found
 `allow_update_user_info` | boolean | No | Updates user information from the provider
