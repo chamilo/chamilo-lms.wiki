@@ -3443,16 +3443,12 @@ For example,
 Defaults to 1 (which is the right one if not using multi-URL)</td></tr>
 <tr><td>title (POST)</td><td>(string) The title of the course</td></tr>
 <tr><td>wanted_code (POST)</td><td>(string) The code expected for the course (unique, so if a conflict occurs, Chamilo will try to generate a variation of that code)</td></tr>
-
 <tr><td>remove_campus_id_from_wanted_code (POST)</td><td>(int) Removes the 'CAMPUS_'.$idCampus.'_' from the wanted code. </td></tr>
-
-
 <tr><td>disk_quota (POST)</td><td>The maximum size of the course documents, expressed in *bytes*!!! (not MB)</td></tr>
 <tr><td>language (POST)</td><td>(string) Course language, i.e. english, french, spanish</td></tr>
 <tr><td>visibility (POST)</td><td>A visibility status (from 0 to 4). See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L61">corresponding code</a></td></tr>
-
 <tr><td>extra_ABC</td><td>Where ABC is the name of an extra field variable. </td></tr>
-
+<tr><td>course_template</td><td>The ID of the course to use as template. Only when the <code>teacher_can_select_course_template</code> setting is enabled</td></tr>
 </table>
 
 Response:
@@ -3460,6 +3456,35 @@ Response:
 <tr><th>Key</th><th>Value</th></tr>
 <tr><td>data</td><td>An array of results and course info. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
 </table>
+
+CURL example
+
+Request:
+```bash
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+  --form 'api_key=ADMIN_USER_API_KEY' \
+  --form 'username=admin' \
+  --form 'action=save_course' \
+  --form 'title=Course with template' \
+  --form 'language=spanish' \
+  --form 'wanted_code=SPANISH2026I' \
+  --form 'visibility=2' \
+  --form 'course_template=3'
+```
+Response:
+```json
+{
+    "error": false,
+    "data": {
+        "status": true,
+        "id": "23",
+        "code_course": "CAMPUS1SPANISH2026I",
+        "title_course": "Course with template",
+        "extra_fields": [],
+        "message": "Course CAMPUS1SPANISH2026I added."
+    }
+}
+```
 
 ## save_user
 
