@@ -4201,7 +4201,7 @@ Note: "active" is only available since a few days *after* 1.11.20 in the Git ver
 
 ## get_user_info_from_username
 
-Get information about a user given by username. Include extra fields if the request is made by a account with teacher role.
+Get information about a user given by username. Include (visible-to-self) extra fields if the request is made by a account with teacher role.
 Available in 1.11 from v1.11.30.
 
 Call:
