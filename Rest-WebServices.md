@@ -4201,7 +4201,7 @@ Note: "active" is only available since a few days *after* 1.11.20 in the Git ver
 
 ## get_user_info_from_username
 
-Get information about a user given by username. Doesn't include extra fields.
+Get information about a user given by username. Include extra fields if the request is made by a account with teacher role.
 Available in 1.11 from v1.11.30.
 
 Call:
@@ -4213,23 +4213,38 @@ Call:
 <tr><td>loginname (POST)</td><td>Required: username of the user you want info on.</td></tr>
 </table>
 
-Example
-
-``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_user_info_from_username&username={USERNAME}&api_key={API_KEY}&loginname=martin'
+cURL example:
+```bash
+curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --form 'api_key={USER_API_KEY}' \
+  --form 'username={USERNAME}' \
+  --form 'action=get_user_info_from_username' \
+  --form 'loginname=amartin'
 ```
-
-Response example:
-```
+```json
+{
     "error": false,
     "data": {
-        "id": "43135",
-        "firstname": "Martin",
-        "lastname": "McFly",
-         "email": "martin@example.com",
-         "username": "martin",
-         "active": 1
+        "id": 46,
+        "firstname": "Angel",
+        "lastname": "Martin",
+        "email": "amartin@example.com",
+        "username": "amartin",
+        "active": "1",
+        "extra": [
+            {
+                "variable": "skype",
+                "title": "Skype",
+                "value": "amartin"
+            },
+            {
+                "variable": "linkedin_url",
+                "title": "LinkedInUrl",
+                "value": ""
+            }
+        ]
     }
+}
 ```
 
 ## get_courses
