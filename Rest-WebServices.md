@@ -3360,12 +3360,14 @@ Response:
     "phone": "(000) 001 02 03",
     "extra": [
       {
-        "title": "Skype",
-        "value": ""
+        "display_text": "Skype",
+        "value": "",
+        "variable": "skype"
       },
       {
-        "title": "LinkedInUrl",
-        "value": ""
+        "display_text": "LinkedInUrl",
+        "value": "",
+        "variable": "linkedin_url"
       }
     ]
   }
@@ -4330,12 +4332,12 @@ curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.ph
         "extra": [
             {
                 "variable": "skype",
-                "title": "Skype",
+                "display_text": "Skype",
                 "value": "amartin"
             },
             {
                 "variable": "linkedin_url",
-                "title": "LinkedInUrl",
+                "display_text": "LinkedInUrl",
                 "value": ""
             }
         ]
@@ -5292,17 +5294,16 @@ Call:
 <tr><td>field_value (POST)</td><td>value that will be searched for</td></tr>
 </table>
 
-```curl
-curl --location --request POST 'http://localhost/main/webservices/api/v2.php' \
---form 'action=get_session_info_from_extra_field' \
---form 'username=admin' \
---form 'api_key=dc5be67b57217631d9a0da9af6f4fab5' \
---form 'field_name=external_session_id' \
---form 'field_value=23' \
+cURL example:
+```bash
+curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --form 'username={USERNAME}' \
+  --form 'api_key={USER_API_KEY}' \
+  --form 'action=get_session_info_from_extra_field' \
+  --form 'field_name=external_session_id' \
+  --form 'field_value=23'
 ```
-
-Response:
-```
+```json
 {
     "error": false,
     "data": [
@@ -5315,8 +5316,6 @@ Response:
                 {
                     "value": "23",
                     "variable": "external_session_id",
-                    "field_type": 1,
-                    "id": 28,
                     "display_text": "External session id"
                 }
             ]
