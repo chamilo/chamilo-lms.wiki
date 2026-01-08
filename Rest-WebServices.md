@@ -1665,59 +1665,20 @@ curl -G 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
   --data-urlencode 'username={USERNAME}' \
   --data-urlencode 'action=course_details_by_code' \
   --data-urlencode 'q=eng'
-
 ```
 ```json
 {
-    "error": false,
-    "data": [
-        {
-            "id": "INGLES",
-            "real_id": "2",
-            "code": "INGLES",
-            "name": "English for beginners",
-            "title": "English for beginners",
-            "official_code": "INGLES",
-            "visual_code": "INGLES",
-            "sysCode": "INGLES",
-            "path": "INGLES",
-            "directory": "INGLES",
-            "creation_date": "2025-04-24 23:01:18",
-            "titular": null,
-            "tutor_name": null,
-            "language": "english",
-            "extLink": {
-                "url": "",
-                "name": null
-            },
-            "categoryCode": null,
-            "category_code": null,
-            "categoryName": null,
-            "visibility": "2",
-            "subscribe_allowed": "1",
-            "subscribe": "1",
-            "unsubscribe": "0",
-            "course_language": "english",
-            "activate_legal": false,
-            "legal": null,
-            "show_score": "1",
-            "department_name": null,
-            "department_url": "",
-            "registration_code": null,
-            "disk_quota": "100000000",
-            "course_public_url": "http:\/\/{YOUR_CHAMILO}\/courses\/INGLES\/index.php",
-            "course_sys_path": "\/var\/www\/html\/app\/courses\/INGLES\/",
-            "add_teachers_to_sessions_courses": null,
-            "course_image_source": "",
-            "course_image": "http:\/\/{YOUR_CHAMILO}\/main\/img\/icons\/48\/course.png",
-            "course_image_large_source": "",
-            "course_image_large": "http:\/\/{YOUR_CHAMILO}\/main\/img\/session_default.png",
-            "course_email_image_source": "",
-            "course_email_image": null,
-            "course_email_image_large_source": "",
-            "course_email_image_large": null
-        }
-    ]
+  "error": false,
+  "data": [
+    {
+      "id": 2,
+      "title": "English for beginners",
+      "code": "INGLES",
+      "directory": "INGLES",
+      "urlPicture": null,
+      "teachers": "Jean Dupont"
+    }
+  ]
 }
 ```
 
