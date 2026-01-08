@@ -123,7 +123,8 @@ their parameters might still change in the future (to improve understandability 
   * [[save_forum_post|Rest-WebServices#save_forum_post]]
   * [[save_forum_thread|Rest-WebServices#save_forum_thread]]
 * Course-related
-  * [[course_info|Rest-WebServices#course_info]]
+  * [[course_details_by_code|Rest-WebServices#course_details_by_code]]
+  * [[course_info|Rest-WebServices#course_info]] 
   * [[courses_details_by_extra_field|Rest-WebServices#courses_details_by_extra_field]]
   * [[delete_course|Rest-WebServices#delete_course]]
   * [[get_courses|Rest-WebServices#get_courses]]
@@ -1624,6 +1625,101 @@ Method: GET
 **Response**
 
 302 Redirect.
+
+## course_details_by_code
+
+Get course information that matches your search term. This request works for platform administrators and teachers.
+
+Call:
+<table>
+    <tr>
+        <th>Key</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>username</td>
+        <td>Your username, i.e. <code>jperry</code></td>
+    </tr>
+    <tr>
+        <td>api_key</td>
+        <td>The apiKey you received from the call to <i>authenticate</i></td>
+    </tr>
+    <tr>
+        <td>action</td>
+        <td>`course_details_by_code`</td>
+    </tr>
+    <tr>
+        <td>q</td>
+        <td>Search tern. 3 chars as minimum</td>
+    </tr>
+    <tr>
+        <td>session_id</td>
+        <td>Optional: the internal ID of the session from which we want the info</td>
+    </tr>
+</table>
+
+cURL example:
+```bash
+curl -G 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --data-urlencode 'api_key={USER_API_KEY}' \
+  --data-urlencode 'username={USERNAME}' \
+  --data-urlencode 'action=course_details_by_code' \
+  --data-urlencode 'q=eng'
+
+```
+```json
+{
+    "error": false,
+    "data": [
+        {
+            "id": "INGLES",
+            "real_id": "2",
+            "code": "INGLES",
+            "name": "English for beginners",
+            "title": "English for beginners",
+            "official_code": "INGLES",
+            "visual_code": "INGLES",
+            "sysCode": "INGLES",
+            "path": "INGLES",
+            "directory": "INGLES",
+            "creation_date": "2025-04-24 23:01:18",
+            "titular": null,
+            "tutor_name": null,
+            "language": "english",
+            "extLink": {
+                "url": "",
+                "name": null
+            },
+            "categoryCode": null,
+            "category_code": null,
+            "categoryName": null,
+            "visibility": "2",
+            "subscribe_allowed": "1",
+            "subscribe": "1",
+            "unsubscribe": "0",
+            "course_language": "english",
+            "activate_legal": false,
+            "legal": null,
+            "show_score": "1",
+            "department_name": null,
+            "department_url": "",
+            "registration_code": null,
+            "disk_quota": "100000000",
+            "course_public_url": "http:\/\/{YOUR_CHAMILO}\/courses\/INGLES\/index.php",
+            "course_sys_path": "\/var\/www\/html\/app\/courses\/INGLES\/",
+            "add_teachers_to_sessions_courses": null,
+            "course_image_source": "",
+            "course_image": "http:\/\/{YOUR_CHAMILO}\/main\/img\/icons\/48\/course.png",
+            "course_image_large_source": "",
+            "course_image_large": "http:\/\/{YOUR_CHAMILO}\/main\/img\/session_default.png",
+            "course_email_image_source": "",
+            "course_email_image": null,
+            "course_email_image_large_source": "",
+            "course_email_image_large": null
+        }
+    ]
+}
+```
 
 ## course_info
 
