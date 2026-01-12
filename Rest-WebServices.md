@@ -145,6 +145,7 @@ their parameters might still change in the future (to improve understandability 
   * [[subscribe_user_to_session_from_username|Rest-WebServices#subscribe_user_to_session_from_username]]
   * [[update_session|Rest-WebServices#update_session]]
   * [[user_sessions|Rest-WebServices#user_sessions]]
+  * [[add_session_course_coaches|Rest-WebServices#add_session_course_coaches]]
 * Usergroup-related (social groups, classes)
   * [[get_groups|Rest-WebServices#get_groups]] to get a list of all groups
   * [[group_exists|Rest-WebServices#group_exists]] to check whether a group name already exists
@@ -5055,6 +5056,39 @@ $apiKey = authenticate();
 $userSessions = getUserSessions($apiKey);
 echo json_encode($userSessions);
 
+```
+
+## add_session_course_coaches
+
+Add coaches to a course in a session.
+
+Call:
+
+| Key        | Value                                                   |
+|------------|---------------------------------------------------------|
+| api_key    | The apiKey you received from the call to `authenticate` |
+| username   | Your username, i.e. `jperry`                            |
+| action     | `add_session_course_coaches`                            |
+| id_session | The internal (int) ID of the session                    |
+| course_id  | The internal (int) ID of the course                     |
+| coach_id   | Array of user IDs to be added as course coaches         |
+
+cURL example:
+```bash
+curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --form 'api_key={USER_API_KEY}' \
+  --form 'username={USERNAME}' \
+  --form 'action=add_session_course_coaches' \
+  --form 'id_session=1' \
+  --form 'course_id=1' \
+  --form 'coach_id[]=9' \
+  --form 'coach_id[]=7'
+```
+```json
+{
+    "error": false,
+    "data": []
+}
 ```
 
 ## save_user_message
