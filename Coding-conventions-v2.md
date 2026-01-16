@@ -20,6 +20,7 @@
     - [Use of internal functions](#use-of-internal-functions)
     - [api_get_setting('X') === 'true'](#api_get_settingx-true)
     - [Variables naming](#variables-naming)
+  - [Session management]
   - [Date and time management](#date-and-time-management)
   - [Database](#database)
     - [Entities](#entities)
@@ -296,6 +297,23 @@ Although you might find a lot of $lower-case-variables, these are remains of an 
 `Language variables` now use Gettext format, so they represent an "ID" which is identical or close to the full string translation in English, between quotes. In the past, language strings were represented as CamelCase Strings. Not anymore.
 
 `CONSTANTS` names MUST be in all-upper-case letters.
+
+## Session management
+
+The default PHP session handler (the one you have if you don't change `session.save_handler`) uses files on disk (usually /var/lib/php/sessions on Linux) to store session data.
+Whenever a user with an active (PHP) session loads a page, that page loads the session and maintains an open handler on the session file.
+This is because the script doesn't know in advance if we will want to *write* something to the session.
+
+This is an issue, because while the session file is locked by an open handler, a quasi-simultaneous request to the server by the browser of the same user (as is frequent with applications that allow you to interact with part of the page and not the whole page) will not be able to access this session until the current process has finished and released the session. If that takes just a millisecond too long, the second process reaching the server will abandon getting the session and consider *there is no session*, so the user, for this request, will be considered logged out. This can trigger the redirection of the entire page to the login page, which is super confusing to the final user.
+
+To avoid this, we ask our developers to adopt this simple practice:
+- when starting the script, decide whether the script will need to write to the session or not
+- if it will NOT, then make sure the session is copied into a global variable of some kind and close the session, issuing a simple call to `session_write_close()` 
+- if it will need to write to the session, then prioritize whatever process will need to write to the session, and close the session right after, with `session_write_close()`
+
+This will ensure we keep the session file locked the least amount of time possible, and push for better performance of dynamic page blocks.
+
+Note: yes, you can avoid or highly-reduce the issue by using other session management handlers, but this adds a requirement to the installation of Chamilo, which we want to avoid in order to keep our promise of making Chamilo the most portable possible.
 
 ## Date and time management
 
