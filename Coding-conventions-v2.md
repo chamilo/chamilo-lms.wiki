@@ -20,7 +20,7 @@
     - [Use of internal functions](#use-of-internal-functions)
     - [api_get_setting('X') === 'true'](#api_get_settingx-true)
     - [Variables naming](#variables-naming)
-  - [Session management]
+  - [Session management](#session-management)
   - [Date and time management](#date-and-time-management)
   - [Database](#database)
     - [Entities](#entities)
