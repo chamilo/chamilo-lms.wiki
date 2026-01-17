@@ -17,6 +17,9 @@ This legacy directory contains one directory per course tool, and the `public/ma
 
 You can find a schema of the database on the [[Database structure]] page.
 What you need to know, in short:
+* `resource_node` defines resources and their hierarchy (what they are attached to, at creation time)
+* `resource_link` defines where those resources can be seen/used (i.e. courses, sessions, groups, ...)
+* `resource_file` defines the files attached to those resources
 * `c_*` tables are course-tools related tables
 * `track_*` tables are user-data collection tables
 * all other tables (or almost all) are of global use (not specifically related to a course)
@@ -27,11 +30,11 @@ Our [[Coding conventions]] are very important to us, and several automated proce
 
 # Contributing code/features
 
-All public issues are registered in the https://github.com/chamilo/chamilo-lms/issues page. If you are going to work on a specific issue that is not publicly registered, we invite you to register it first on this page to ensure that multiple people will work on the same feature separately at the same time.
+All public issues are registered in the https://github.com/chamilo/chamilo-lms/issues page. If you are going to work on a specific issue that is not publicly registered, we invite you to register it first on this page to ensure that multiple people will not work on the same feature separately at the same time.
 
 Some private issues (usually bugs or new features some customer of an official provider asks them to work on) might be tracked on a separate system, but we encourage you to register an anonymized version in the issues list to get additional feedback.
 
-You are also encouraged to develop your code in a personal branch of the project.
+You are also encouraged to develop your code in a personal branch of the project, then submit them as a PR (Pull Request/Merge Request).
 To do that, start by forking the Chamilo project (branch 1.11.x) in your personal account on Github, then create a new branch.
 Once you are happy with your branch (you tested it locally), submit it as a Pull Request by connecting to your Github interface, on your branch's page, against the chamilo/1.11.x branch.
 
