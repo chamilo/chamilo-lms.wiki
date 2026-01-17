@@ -9,11 +9,11 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - Chamilo's [Installation guide](https://11.chamilo.org/documentation/installation_guide.html) for versions 1.11.*
 - [[How to report issues]] also [in French](https://github.com/chamilo/chamilo-lms/wiki/Comment-rapporter-une-erreur) or [in Spanish](https://github.com/chamilo/chamilo-lms/wiki/Como-reportar-errores)
 - [[Chamilo Development Principles]]
-- [[Chamilo Developer's Starting Guide for v1.*]]
 - [[Secure Development Policy]]
 - [[Security Issues|security-issues]]
 
 ### Chamilo 1.*
+- [[Chamilo Developer's Starting Guide for v1.*]]
 - [[Coding conventions]]
 - [[Database structure]]
 - [[Extra fields dictionary v1]]
@@ -26,6 +26,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [Web services](webservices)
 
 ### Chamilo 2.*
+- [[Chamilo Developer's Starting Guide for v2]]
 - [[Authentication methods|External-Authentication-configuration]]
 - [[Clean-up choices for v1 to v2]]
 - [[Converting legacy SQL]]
