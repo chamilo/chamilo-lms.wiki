@@ -119,7 +119,7 @@ The following table presents the visual differences between those and the classe
 | Delete    | delete | red | error | ch-button-destroy |
 | Accept    | accept | green | success | ch-button-accept |
 | Reject    | reject | red | error | ch-button-reject |
-| Cancel    | cancel | gray | gray (or gray-50) | ch-button-cancel |
+| Cancel    | cancel | gray | plain | ch-button-cancel |
 
 
 ### Icons
