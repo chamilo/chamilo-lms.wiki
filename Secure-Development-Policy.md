@@ -2,7 +2,7 @@
 
 Chamilo LMS is arguably one of the most secure LMSes on Earth. This will not be something that can be demonstrated until it reaches the same level of use as, say, Moodle or Blackboard, but you can easily compare the security tracks of all these on sites like http://www.securitytracker.com/ or http://cve.mitre.org/. Not all security reports are assigned a CVE, which means many more issues might have been reported than the ones shown.
 
-A security issues page is available for Chamilo LMS here: [Security issues](https://support.chamilo.org/projects/chamilo-18/wiki/Security_issues)
+A security issues page is available for Chamilo LMS here: [Security issues](https://github.com/chamilo/chamilo-lms/wiki/security-issues)
 
 As a result of increased attacks on the Internet at large, Chamilo LMS has defined a secure development policy that has to be respected by all contributors to Chamilo LMS.
 
