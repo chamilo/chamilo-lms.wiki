@@ -156,3 +156,41 @@ Key | Type | Required | Description
 `data_correspondence.phone` | string | No | Mapping between Chamilo user's phone and LDAP attribute
 `data_correspondence.active` | string | No | Mapping between Chamilo user's active and LDAP attribute
 `data_correspondence.admin` | string | No | Mapping between Chamilo user's admin and LDAP attribute
+
+### 🔄 SCIM
+
+SCIM (System for Cross-domain Identity Management) integration is used for automated user provisioning and synchronization from external identity providers.
+
+SCIM is **not an interactive login method**. It is designed to create, update, and deactivate users programmatically via the SCIM protocol.
+
+| Key           | Type    | Required | Description                                                                        |
+|---------------|---------|----------|------------------------------------------------------------------------------------|
+| `enabled`     | boolean | Yes      | Enables or disables this method                                                    |
+| `auth_source` | string  | No       | The authentication source associated with managed users. Default value: `platform` |
+
+#### SCIM v2 API Endpoints
+
+SCIM requests are authenticated using a **static token** defined in the application environment (`.env` file).
+
+```
+SCIM_TOKEN=your-secure-random-token
+```
+
+📦 Resource Types
+
+- `GET /scim/v2/ResourceTypes`
+- `GET /scim/v2/ResourceTypes/{resourceType}`
+
+🧬 Schemas
+
+- `GET /scim/v2/Schemas`
+- `GET /scim/v2/Schemas/{schemaId}`
+
+👤 Users
+
+- `GET    /scim/v2/Users`
+- `POST   /scim/v2/Users`
+- `GET    /scim/v2/Users/{uuid}`
+- `PUT    /scim/v2/Users/{uuid}`
+- `PATCH  /scim/v2/Users/{uuid}`
+- `DELETE /scim/v2/Users/{uuid}`
