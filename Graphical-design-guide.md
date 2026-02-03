@@ -9,10 +9,9 @@ Vue is a javascript framework meant to simplify the building of reactive interfa
 
 Vue is great to have the page work as semi-independent blocks of information. With Vue, we expect load times for many elements in Chamilo to be considerably reduced, as the whole page will not be reloaded after each action when the action only affect a piece of the page.
 
-## Primevue, Vuetify and Quasar
+## Primevue
 
-Primevue, Vuetify and Quasar are "components libraries" on top of Vue, that provide advanced interface components that can be re-used and extended through our interface.
-After some hesitation (so there might remain some traces of the others in the code) we are focusing on using Primevue.
+Primevue is a "components library" on top of Vue, that provide advanced interface components that can be re-used and extended through our interface.
 
 ## Tailwind
 
@@ -48,17 +47,21 @@ These additional styles can include pure CSS, as this is where we will customize
 
 If you want to modify styles in a development context (and until we provide a better mechanism), edit `/assets/css/app.scss`, then run `yarn run encore dev` to regenerate `app.css`, reload your browser page and... voilà!
 
-### Primevue/Vuetify
+### Primevue
 
-Vuetify is not "compiled" by any process on the server. Vue will detect and manage the elements declared by Vuetify, and Vuetify is simply made available through a few lines in `webpack.config.js`. To use Vuetify (or Quasar), simply use the Vuetify (or Quasar) components inside your `.vue` files.
+Primevue is not "compiled" by any process on the server. Vue will detect and manage the elements declared by Primevue, and Primevue is simply made available through a few lines in `webpack.config.js`. To use Primevue, simply use the Primevue components inside your `.vue` files.
 
-`.vue` files will be defined, mainly, in `/assets/vue/views/` (although some are defined in parallel folders). They define pages layouts and blocks of information that will have a style and a behaviour defined by a combination of Vuetify and Vue.
+`.vue` files will be defined, mainly, in `/assets/vue/views/` (although some are defined in parallel folders). They define pages layouts and blocks of information that will have a style and a behaviour defined by a combination of Primevue and Vue.
 
 ### Vue
 
 Vue "simply" offers JS features. You would have to watch the video tutorials (see https://www.vuemastery.com/courses/intro-to-vue-3/intro-to-vue3) for Vue to make sure you understand it, because it is quite the opposite of sequential backend PHP code.
 
 Vue is included into the loader stack through `/assets/vue/main.js`, loaded in `webpack.config.js`.
+
+### TinyMCE Styling
+
+The TinyMCE WYSIWYG editor uses its own default font except if defined otherwise in a file named `tiny-settings.js` in the theme folder in `var/themes/[your-theme]/`. This file can be aggressively cached into your browser, so we recommend defining a new theme completely if you want to change it.
 
 # Design guide
 
