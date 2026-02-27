@@ -3290,6 +3290,138 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 --form 'course={courseId}' 
 ```
 
+## course_gradebook
+
+Get results from the Assesments (Gradebook) tool for all students in a given course.
+Columns and rows from the list view of the results table.
+
+Call:
+<table>
+    <tr>
+        <th>Key</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>username</td>
+        <td>Your username, i.e. <code>jperry</code></td>
+    </tr>
+    <tr>
+        <td>api_key</td>
+        <td>The apiKey you received from the call to <i>authenticate</i></td>
+    </tr>
+    <tr>
+        <td>action</td>
+        <td><code>course_gradebook</code></td>
+    </tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session</td>
+	</tr>
+</table>
+
+cURL example:
+```bash
+curl -G 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --data-urlencode 'api_key={USER_API_KEY}' \
+  --data-urlencode 'username={USERNAME}' \
+  --data-urlencode 'action=course_gradebook' \
+  --data-urlencode 'course=1' \
+  --data-urlencode 'session=1'
+```
+```json
+{
+    "error": false,
+    "data": {
+        "headers": [
+            {
+                "key": "col_0",
+                "label": "Pr\u00e9nom",
+                "group_label": null
+            },
+            {
+                "key": "col_1",
+                "label": "Nom",
+                "group_label": null
+            },
+            {
+                "key": "col_2",
+                "label": "Nom d'utilisateur",
+                "group_label": null
+            },
+            {
+                "key": "col_3",
+                "label": "Skype",
+                "group_label": null
+            },
+            {
+                "key": "col_4",
+                "label": "Eval 02\n20 %",
+                "group_label": "Categor\u00eda 01\n40 %"
+            },
+            {
+                "key": "col_5",
+                "label": "Eval 03\n20 %",
+                "group_label": "Categor\u00eda 01\n40 %"
+            },
+            {
+                "key": "col_6",
+                "label": "sous-total",
+                "group_label": "Categor\u00eda 01\n40 %"
+            },
+            {
+                "key": "col_7",
+                "label": "Eval 01 10 %",
+                "group_label": null
+            },
+            {
+                "key": "col_8",
+                "label": "TOTAL",
+                "group_label": null
+            }
+        ],
+        "rows": [
+            {
+                "col_0": "Angelica",
+                "col_1": "Baggins",
+                "col_2": "abaggins",
+                "col_3": null,
+                "col_4": "70 %\n(14 \/ 20)",
+                "col_5": "85 %\n(17 \/ 20)",
+                "col_6": "78 %\n(31 \/ 40)",
+                "col_7": "60 %\n(12 \/ 20)",
+                "col_8": "74 %\n(37 \/ 50)"
+            },
+            {
+                "col_0": "Bilbo",
+                "col_1": "Baggins",
+                "col_2": "bbaggins",
+                "col_3": null,
+                "col_4": "80 %\n(16 \/ 20)",
+                "col_5": "85 %\n(17 \/ 20)",
+                "col_6": "83 %\n(33 \/ 40)",
+                "col_7": "100 %\n(20 \/ 20)",
+                "col_8": "86 %\n(43 \/ 50)"
+            },
+            {
+                "col_0": "Bodo",
+                "col_1": "Proudfoot",
+                "col_2": "bproudfoot",
+                "col_3": null,
+                "col_4": "0 %\n(0 \/ 20)",
+                "col_5": "0 %\n(0 \/ 20)",
+                "col_6": "0 %\n(0 \/ 40)",
+                "col_7": "0 %\n(0 \/ 20)",
+                "col_8": "0 %\n(0 \/ 50)"
+            }
+        ]
+    }
+}
+```
+
 
 ## user_profile
 
