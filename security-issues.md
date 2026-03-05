@@ -40,6 +40,104 @@ Please note that, although we encourage reporters to ask for a CVE number, we do
 
 ## Reported flaws
 
+### Issue "#213" - 2026-01-25 - Critical impact, High risk - Unauthenticated SQL injection (CVE requested)
+
+Chamilo 1.11.x allows an unauthenticated user to inject SQL through request parameters crafting.
+
+Reported by: Krishna Agarwal (@Kr1shna4garwal) at PrincipleBreach
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/df9002f99cd8ab7feeb62c64660cf4339b54bd0c (removal of 3 lines - can be applied manually)
+
+### Issue "#212" - 2026-01-14 - High impact, High risk - Authenticated RCE in personal file upload (CVE requested)
+
+Chamilo 1.11.x allows an authenticated user to upload malicious PHP files.
+
+Reported by: Meng Hokseng
+
+Fixes to 1.11.* up to 1.11.32:
+- apply recommended security measure in documentation/security.html section "5. Restricting files permissions" (`php_admin_value engine Off`) or
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/d96de9e75fa30b4b58d1383824e054e6c26aaa94
+
+### Issue "#211" - 2025-09-18 - Moderate impact, Low risk - Stored XSS (CVE-2025-59540)
+
+Chamilo 1.11.x allows a teacher to store XSS through exercise feedback.
+
+Reported by: Liyander Rishwanth L, ISRO team
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/172e9fad41a3783a910bc658a6fdab75bc378d9f
+
+### Issue "#210" - 2025-09-08 - Moderate impact, Low risk - CSRF in projects/blogs (CVE-2025-59541)
+
+Chamilo 1.11.x allows a teacher to inject a CSRF using the blogs tool in courses.
+
+Reported by: Prakhar Porwal (@prakhar0x01)
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/46d60597af923b5f5a7ae2190db7b6f70dd0fde8
+
+### Issue "#209" - 2025-09-06 - Moderate impact, Low risk - Stored XSS in learning paths (CVE-2025-59542)
+
+Chamilo 1.11.x allows a teacher to store XSS into the learning path title.
+
+Reported by: Prakhar Porwal (@prakhar0x01)
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/ba58b26ddad82749bf2b54dfdaed805f3e07c7d4
+
+### Issue "#208" - 2025-08-25 - Moderate impact, Low risk - Stored XSS in course description (CVE-2025-59543)
+
+Chamilo 1.11.x allows a teacher to store XSS into the course description.
+
+Reported by: Prakhar Porwal (@prakhar0x01)
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/pull/6662/changes/b21663fdf79cfd5cdba4d217133f296037d83670
+- https://github.com/chamilo/chamilo-lms/pull/6662/changes/3534fec909991a49267461e9e13738e433eca51f
+
+
+### Issue "#207" - 2025-08-14 - Moderate impact, Low risk - Stored XSS in skills (CVE-2025-55289)
+
+Chamilo 1.11.x allows admin or invited users to store XSS through skills argumentation.
+
+Reported by: Dishant Singh
+
+Fixes for 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/a6ce8fb3dc88525c1fcfc1a1e24dacb4ea033684
+
+
+### Issue "#206" - 2025-08-10 - Moderate impact, Moderate risk - Improper neytralization of input (XSS) (CVE-2025-55208)
+
+Chamilo 1.11.x allows authenticated users to generate XSS through SVG images
+
+Reported by: Dishant Singh
+
+Fix for Chamilo 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/5b9a68bbdb93a03f01d16aadcfb44a3d8488566c
+
+
+### Issue "#205" - 2025-08-08 - Low impact, Moderate risk - Missing authorization (CVE-2025-59544)
+
+Chamilo 1.11.x (up to 1.11.32) allows a user to change the name of another user's personal categories of courses.
+
+Reported by: Maheshkumar Darji, Bulwarkers Websecurity
+
+Fix for Chamilo 1.11.* up to 1.11.32:
+- Upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/71c35dedcfd4d1ea2fec4d77cdd29c32f5dc668c
+- https://github.com/chamilo/chamilo-lms/commit/8c74517a460f412c3e6c44368b0838ebcd031419
+- https://github.com/chamilo/chamilo-lms/commit/7b5bcc771179d47feebe042afeac0e2702a084ff
+- https://github.com/chamilo/chamilo-lms/commit/9c9a73170faad500ff4619c812d32cd7b1148bd8
+
 ### Issue "#204" - 2025-06-24 - Low impact, Low risk - Client-side open redirect / request forgery
 
 Chamilo 1.11.x (up to 1.11.28) allows a teacher user to do a client-side open redirect / request forgery in the users tool.
