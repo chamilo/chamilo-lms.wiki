@@ -12,31 +12,35 @@ Check [[Secure Development Policy]] for more info.
 
 ## Security flaws reporting procedure
 
-If you have found a new security flaw in Chamilo, please send us an e-mail at [security@chamilo.org](mailto:security@chamilo.org) and [info@chamilo.org](mailto:info@chamilo.org), including "Chamilo Vulnerability" in your topic line. You can also use Github's own form to report vulnerabilities privately: https://github.com/chamilo/chamilo-lms/security/advisories/new. We will respond quickly to these (usually within 24h), so if you don't receive an answer, please consider it might not have been received and send it again.
-In the worst case, open an issue in this issues tracking system to call for our attention, but please do not publish the flaw until a patch has been developed.
+If you have found a new security flaw in Chamilo, please use the Security tab here on Github to report it confidentially: https://github.com/chamilo/chamilo-lms/security/advisories/new. We will respond quickly to these (usually within 72h), so if you don't receive an answer, please consider it might not have been received and send it again.
 
-Due to strong budget limitations (the Chamilo Association is a non-profit with very little funding), we do not engage in any type of bounty/reward offer. We do recognize the enormous value that vulnerability reports represent for the Chamilo Association and the Chamilo software users, though, and will happily publish the sources of all confirmed vulnerability reports on this public page (whether they come with a CVE or not), but publishing them and giving them a high priority in our contributors schedule while continuing to release Chamilo entirely for free and as free software is the best we can do at this time. Thank you for your understanding.
+In the worst case, open an issue in this issues tracking system to call for our attention, but please *do not publish the flaw* until a patch has been developed.
+
+Before publishing a vulnerability, we will remove all Proof of Concept or Exploit demonstration, but we are indeed interested in seeing them in the advisories for testing purposes.
+
+Due to strong budget limitations (BeezNest is a small company), we do not engage in any type of bounty/reward offer. We do recognize the enormous value that vulnerability reports represent for the Chamilo software users, though, and will happily publish the sources of all confirmed vulnerability reports on this public page (whether they come with a CVE or not), but publishing them and giving them a high priority in our contributors schedule while continuing to release Chamilo entirely for free and as free software is the best we can do at this time. Thank you for your understanding.
 
 ## Security flaws fixing procedure
 
 Security matters to us. A lot. So when we receive a security flaw report, we will treat it very quickly (usually in a matter of 1 to 7 calendar days).
 Our procedure is as follows:
 
-- we will report these issues in a private part of this issue tracker
+- we report these issues in a private part of this issue tracker (Security Advisories)
 - one of us (developers) will be put in charge of providing a patch
 - the developers will publish the patch in our source code repository (that's the first publication)
-- if relevant credits information has been sent to us, we will add this information to the code and the commit message to
+- the developers will ask the reporter to confirm our patch fixes the vulnerability
+- if relevant credits information has been sent to us, we will add this information to the code and/or the commit message
 
 ## Security flaws publication procedure
 
 This follows the reporting events above.
 
-- we will then prepare (and publish below) a full report and the corresponding patch to secure your platform. We will also provide the patch in the form of a zip to unzip into your Chamilo directory for the latest stable version
+- we will prepare (and publish below) a full report (excluding PoC) and the corresponding patch to secure your platform. We will also provide the patch in the form of a zip to unzip into your Chamilo directory for the latest stable version
 - if you don't use the latest version, you will have to upgrade first or apply the patch by yourself in your version
 - if the security flaw has been passed to a security reporting authority, we will send them an e-mail
-- we will ask for a "publication + 60 days delay" before publishing details of the exploit: we will hurry to publish a new stable version (usually within 30 days of your report) that includes the fixes to the vulnerabilities reported, then we ask for a 60 calendar days period from the date of release for you to release details of the exploit. This is because, contrary to other software, Chamilo is mostly managed by non-tech teachers around the world, which both do that on their spare time and have a lack of understanding of the impact of vulnerabilities on their systems. As such, they usually take a very long time to update (most of the times several years) despite our super-easy update process (just overwriting files).
+- we will ask for a "release + 60 days delay" before publishing details of the exploit: we will hurry to publish a new stable version (usually within 30 days of your report) that includes the fixes to the vulnerabilities reported, then we ask for a 60 calendar days period from the date of release for you to release details of the exploit. This is because, contrary to other software, Chamilo is mostly managed by teachers around the world, which do that on their spare time *and* might have a lack of understanding of the impact of vulnerabilities on their systems. As such, they usually take a very long time to update (most of the times several years) despite our super-easy update process (just overwriting files).
 
-Please note that, although we encourage reporters to ask for a CVE number, we do not do that process ourselves (we lack the human resources and knowledge on how to do this properly), so we cannot assist in a CVE number request. As far as we know (and has been proven by several reporters listed below), you can use our publications below to report a vulnerability and obtain a CVE number by following these instructions: https://cve.mitre.org/CVEIDsAndHowToGetThem.pdf
+We use Github's Security Advisories mechanism to request CVEs.
 
 ## Reported flaws
 
