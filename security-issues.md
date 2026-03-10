@@ -12,33 +12,135 @@ Check [[Secure Development Policy]] for more info.
 
 ## Security flaws reporting procedure
 
-If you have found a new security flaw in Chamilo, please send us an e-mail at [security@chamilo.org](mailto:security@chamilo.org) and [info@chamilo.org](mailto:info@chamilo.org), including "Chamilo Vulnerability" in your topic line. You can also use Github's own form to report vulnerabilities privately: https://github.com/chamilo/chamilo-lms/security/advisories/new. We will respond quickly to these (usually within 24h), so if you don't receive an answer, please consider it might not have been received and send it again.
-In the worst case, open an issue in this issues tracking system to call for our attention, but please do not publish the flaw until a patch has been developed.
+If you have found a new security flaw in Chamilo, please use the Security tab here on Github to report it confidentially: https://github.com/chamilo/chamilo-lms/security/advisories/new. We will respond quickly to these (usually within 72h), so if you don't receive an answer, please consider it might not have been received and send it again.
 
-Due to strong budget limitations (the Chamilo Association is a non-profit with very little funding), we do not engage in any type of bounty/reward offer. We do recognize the enormous value that vulnerability reports represent for the Chamilo Association and the Chamilo software users, though, and will happily publish the sources of all confirmed vulnerability reports on this public page (whether they come with a CVE or not), but publishing them and giving them a high priority in our contributors schedule while continuing to release Chamilo entirely for free and as free software is the best we can do at this time. Thank you for your understanding.
+In the worst case, open an issue in this issues tracking system to call for our attention, but please *do not publish the flaw* until a patch has been developed.
+
+Before publishing a vulnerability, we will remove all Proof of Concept or Exploit demonstration, but we are indeed interested in seeing them in the advisories for testing purposes.
+
+Due to strong budget limitations (BeezNest is a small company), we do not engage in any type of bounty/reward offer. We do recognize the enormous value that vulnerability reports represent for the Chamilo software users, though, and will happily publish the sources of all confirmed vulnerability reports on this public page (whether they come with a CVE or not), but publishing them and giving them a high priority in our contributors schedule while continuing to release Chamilo entirely for free and as free software is the best we can do at this time. Thank you for your understanding.
 
 ## Security flaws fixing procedure
 
 Security matters to us. A lot. So when we receive a security flaw report, we will treat it very quickly (usually in a matter of 1 to 7 calendar days).
 Our procedure is as follows:
 
-- we will report these issues in a private part of this issue tracker
+- we report these issues in a private part of this issue tracker (Security Advisories)
 - one of us (developers) will be put in charge of providing a patch
 - the developers will publish the patch in our source code repository (that's the first publication)
-- if relevant credits information has been sent to us, we will add this information to the code and the commit message to
+- the developers will ask the reporter to confirm our patch fixes the vulnerability
+- if relevant credits information has been sent to us, we will add this information to the code and/or the commit message
 
 ## Security flaws publication procedure
 
 This follows the reporting events above.
 
-- we will then prepare (and publish below) a full report and the corresponding patch to secure your platform. We will also provide the patch in the form of a zip to unzip into your Chamilo directory for the latest stable version
+- we will prepare (and publish below) a full report (excluding PoC) and the corresponding patch to secure your platform. We will also provide the patch in the form of a zip to unzip into your Chamilo directory for the latest stable version
 - if you don't use the latest version, you will have to upgrade first or apply the patch by yourself in your version
 - if the security flaw has been passed to a security reporting authority, we will send them an e-mail
-- we will ask for a "publication + 60 days delay" before publishing details of the exploit: we will hurry to publish a new stable version (usually within 30 days of your report) that includes the fixes to the vulnerabilities reported, then we ask for a 60 calendar days period from the date of release for you to release details of the exploit. This is because, contrary to other software, Chamilo is mostly managed by non-tech teachers around the world, which both do that on their spare time and have a lack of understanding of the impact of vulnerabilities on their systems. As such, they usually take a very long time to update (most of the times several years) despite our super-easy update process (just overwriting files).
+- we will ask for a "release + 60 days delay" before publishing details of the exploit: we will hurry to publish a new stable version (usually within 30 days of your report) that includes the fixes to the vulnerabilities reported, then we ask for a 60 calendar days period from the date of release for you to release details of the exploit. This is because, contrary to other software, Chamilo is mostly managed by teachers around the world, which do that on their spare time *and* might have a lack of understanding of the impact of vulnerabilities on their systems. As such, they usually take a very long time to update (most of the times several years) despite our super-easy update process (just overwriting files).
 
-Please note that, although we encourage reporters to ask for a CVE number, we do not do that process ourselves (we lack the human resources and knowledge on how to do this properly), so we cannot assist in a CVE number request. As far as we know (and has been proven by several reporters listed below), you can use our publications below to report a vulnerability and obtain a CVE number by following these instructions: https://cve.mitre.org/CVEIDsAndHowToGetThem.pdf
+We use Github's Security Advisories mechanism to request CVEs.
 
 ## Reported flaws
+
+### Issue "#213" - 2026-01-25 - Critical impact, High risk - Unauthenticated SQL injection (CVE requested)
+
+Chamilo 1.11.x allows an unauthenticated user to inject SQL through request parameters crafting.
+
+Reported by: Krishna Agarwal (@Kr1shna4garwal) at PrincipleBreach
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/df9002f99cd8ab7feeb62c64660cf4339b54bd0c (removal of 3 lines - can be applied manually)
+
+### Issue "#212" - 2026-01-14 - High impact, High risk - Authenticated RCE in personal file upload (CVE requested)
+
+Chamilo 1.11.x allows an authenticated user to upload malicious PHP files.
+
+Reported by: Meng Hokseng
+
+Fixes to 1.11.* up to 1.11.32:
+- apply recommended security measure in documentation/security.html section "5. Restricting files permissions" (`php_admin_value engine Off`) or
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/d96de9e75fa30b4b58d1383824e054e6c26aaa94
+
+### Issue "#211" - 2025-09-18 - Moderate impact, Low risk - Stored XSS (CVE-2025-59540)
+
+Chamilo 1.11.x allows a teacher to store XSS through exercise feedback.
+
+Reported by: Liyander Rishwanth L, ISRO team
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/172e9fad41a3783a910bc658a6fdab75bc378d9f
+
+### Issue "#210" - 2025-09-08 - Moderate impact, Low risk - CSRF in projects/blogs (CVE-2025-59541)
+
+Chamilo 1.11.x allows a teacher to inject a CSRF using the blogs tool in courses.
+
+Reported by: Prakhar Porwal (@prakhar0x01)
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/46d60597af923b5f5a7ae2190db7b6f70dd0fde8
+
+### Issue "#209" - 2025-09-06 - Moderate impact, Low risk - Stored XSS in learning paths (CVE-2025-59542)
+
+Chamilo 1.11.x allows a teacher to store XSS into the learning path title.
+
+Reported by: Prakhar Porwal (@prakhar0x01)
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/ba58b26ddad82749bf2b54dfdaed805f3e07c7d4
+
+### Issue "#208" - 2025-08-25 - Moderate impact, Low risk - Stored XSS in course description (CVE-2025-59543)
+
+Chamilo 1.11.x allows a teacher to store XSS into the course description.
+
+Reported by: Prakhar Porwal (@prakhar0x01)
+
+Fixes to 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/pull/6662/changes/b21663fdf79cfd5cdba4d217133f296037d83670
+- https://github.com/chamilo/chamilo-lms/pull/6662/changes/3534fec909991a49267461e9e13738e433eca51f
+
+
+### Issue "#207" - 2025-08-14 - Moderate impact, Low risk - Stored XSS in skills (CVE-2025-55289)
+
+Chamilo 1.11.x allows admin or invited users to store XSS through skills argumentation.
+
+Reported by: Dishant Singh
+
+Fixes for 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/a6ce8fb3dc88525c1fcfc1a1e24dacb4ea033684
+
+
+### Issue "#206" - 2025-08-10 - Moderate impact, Moderate risk - Improper neytralization of input (XSS) (CVE-2025-55208)
+
+Chamilo 1.11.x allows authenticated users to generate XSS through SVG images
+
+Reported by: Dishant Singh
+
+Fix for Chamilo 1.11.* up to 1.11.32:
+- upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/5b9a68bbdb93a03f01d16aadcfb44a3d8488566c
+
+
+### Issue "#205" - 2025-08-08 - Low impact, Moderate risk - Missing authorization (CVE-2025-59544)
+
+Chamilo 1.11.x (up to 1.11.32) allows a user to change the name of another user's personal categories of courses.
+
+Reported by: Maheshkumar Darji, Bulwarkers Websecurity
+
+Fix for Chamilo 1.11.* up to 1.11.32:
+- Upgrade to 1.11.34 or apply:
+- https://github.com/chamilo/chamilo-lms/commit/71c35dedcfd4d1ea2fec4d77cdd29c32f5dc668c
+- https://github.com/chamilo/chamilo-lms/commit/8c74517a460f412c3e6c44368b0838ebcd031419
+- https://github.com/chamilo/chamilo-lms/commit/7b5bcc771179d47feebe042afeac0e2702a084ff
+- https://github.com/chamilo/chamilo-lms/commit/9c9a73170faad500ff4619c812d32cd7b1148bd8
 
 ### Issue "#204" - 2025-06-24 - Low impact, Low risk - Client-side open redirect / request forgery
 
