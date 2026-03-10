@@ -10,7 +10,10 @@ To be added
 
 The endpoint now is very easy to get to: simply use your Chamilo portal's URL and add "/api" to the end of the root URL.
 For example: https://2.chamilo.org/api
+
 If the technical documentation provided on the endpoint (through a web browser) is not enough, at the bottom of that page, you will find links to other formats of documentation or practice links.
+
+Seeing the /api page requires either `.env` to define `APP_ENABLE_API_ENTRYPOINT=true`, or alternatively to define `APP_ENV='dev'` (which has considerable efficiency and security implications - not recommended!).
 
 # Authentication
 
