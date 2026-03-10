@@ -1,12 +1,23 @@
-# Authentication methods
+# External Authentication Configuration
 
-Chamilo 2 supports a number of authentication methods, which have to be defined (given the high security requirements of this feature) inside the config/authentication.yaml file. This file can be updated in more recent versions of Chamilo through the template authentication.dist.yaml.
+Chamilo 2 supports multiple external authentication methods configured through the `config/authentication.yaml` file. A template file `authentication.dist.yaml` is provided as a starting point in recent versions.
 
-The authentication.yaml file uses the [YAML](https://yaml.org/) syntax and parameters specific to each authentication method, so it might be a little tricky to configure. This page intends to reduce this difficulty by explaining all settings.
+This file uses [YAML](https://yaml.org/) syntax. Each entry within the `authentication` block corresponds to an access URL and contains the enabled authentication methods along with their required parameters.
 
-Each entry within the `authentication` block corresponds to an access URL (for example, `default`) and contains the enabled authentication methods, along with their requred parameters.
+**Table of contents**
 
-## 🧾 General structure
+- [General structure](#general-structure)
+- [Authentication priority](#authentication-priority)
+- [OAuth2 - Generic](#oauth2-generic)
+- [OAuth2 - Facebook](#oauth2-facebook)
+- [OAuth2 - Keycloak](#oauth2-keycloak)
+- [OAuth2 - Azure (Microsoft Entra ID)](#oauth2-azure)
+- [LDAP](#ldap)
+- [SCIM (User provisioning)](#scim-user-provisioning)
+
+---
+
+## General structure
 
 ```yaml
 parameters:
@@ -15,182 +26,290 @@ parameters:
       <auth_method>:
         <provider_name>:
           <config_key>: <value>
-          <config_key>: <value>
 ```
 
-* `<access_url_id>`: Access URL ID ( i.e. `default`, `2`, `3`).
-* `<auth_method>`: Authentication method type (currently only `oauth2`).
-* `<provider_name>`: Name of the specific provider (`generic`, `facebook`, `keycloak`, `azure`).
-* `<config_key>` and `<value>`: Provider-specific configuration keys and values.
+| Placeholder | Description | Examples |
+|---|---|---|
+| `<access_url_id>` | Access URL ID | `default`, `2`, `3` |
+| `<auth_method>` | Authentication method type | `oauth2`, `ldap`, `scim` |
+| `<provider_name>` | Provider name (OAuth2 only) | `generic`, `facebook`, `keycloak`, `azure` |
+| `<config_key>` | Provider-specific configuration key | See each method below |
 
-## 🛡️ Available authentication methods
+## Authentication priority
 
-> All authentication methods include a `force_as_login_method` configuration key. When set to `true, this method becomes the exclusive authentication method for the user.
-Chamilo checks LDAP first, then enabled OAuth providers
+When multiple methods are enabled, Chamilo checks them in the following order:
 
-### 🔗 oauth2.generic
+1. **LDAP** (if enabled and `force_as_login_method` is `true`)
+2. **OAuth2 providers** (in the order they appear in the configuration)
 
-Generic OAuth2 authentication compatible with any provider that implements the OAuth2 protocol (i.e., Google, GitLab).
+> All authentication methods support the `force_as_login_method` key. When set to `true`, that method becomes the exclusive authentication method for the access URL.
 
-> Note: This is the equivalent of the OAuth2 plugin configuration from Chamilo v1.11.*.
+---
 
-Key | Type | Required | Description
----|---|---|---
-`enabled` | boolean | Yes | Enables or disables this method
-`title` | string | Yes | Display name for this method
-`client_id` | string | Yes | OAuth2 client ID
-`client_secret` | string | Yes | OAuth2 client secret
-`provider_options.urlAuthorize` | Yes | string | The OAuth2 server URL to request authorization
-`provider_options.urlAccessToken` | string | Yes | The OAuth2 server URL to request an access token
-`provider_options.urlResourceOwnerDetails` | string | Yes | The OAuth2 server URL returning the identified user information as a JSON array
-`provider_options.responseResourceOwnerId` | string | No | The array key to the user's OAuth2 identifier value (i.e. `id`). Default value: `sub`
-`provider_options.accessTokenMethod` | string | No | 
-`provider_options.accessTokenResourceOwnerId` | string | No | 
-`provider_options.scopeSeparator` |string  | No | Default value: `,`
-`provider_options.responseError` | string | No | Default value: `error`
-`provider_options.responseCode` | string | No |
-`provider_options.scopes` | array | No | Defaul value: `['openid']`
-`provider_options.pkceMethod` | string | No | 
-`allow_create_new_users` | boolean | No | Automatically creates new users if not found
-`allow_update_user_info` | boolean | No | Updates user information from the provider
-`resource_owner_username_field` | string | No | Key from the provider's user data to set the username
-`resource_owner_firstname_field` | string | Yes | Key from the provider's user data to set the first name
-`resource_owner_lastname_field` | string | Yes | Key from the provider's user data to set the last name
-`resource_owner_email_field` | string | Yes | Key from the provider's user data to set the e-mail
-`resource_owner_status_field` | string | No | The value for this key should be one of these integers: `1` (course manager / teacher), `3` (session administrator), `4` (DRH), `5` (student), `6` (anonymous)
-`resource_owner_teacher_status_field` | string | No | If this value matches the value obtained from the `resource_owner_status_field` key, the user will have the role of Course Manager / Teacher
-`resource_owner_sessadmin_status_field` | string | No | If this value matches the value obtained from the Response Resource Owner status key, the user will have the role of Session Administrator
-`resource_owner_hr_status_field` | string | No | If this value matches the value obtained from the Response Resource Owner status key, the user will have the role of HRM
-`resource_owner_student_status_field` | string | No | If this value matches the value obtained from the Response Resource Owner status key, the user will have the role of Student
-`resource_owner_anon_status_field` | string | No | If this value matches the value obtained from the Response Resource Owner status key, the user will have the role of Anonymous
-`resource_owner_urls_field` | string | No | The fetched values should be found in table access_url columns id or url. Example: `data.0.domaines.*.url`. `*` will be replaced by `0`, then `1`, then `2` and so on while it matches. There can be more than one `*` in this key expression. It means the URLs would be found at <pre>$jsonArray["data"]["domaines"][0]["url"]</pre><pre>$jsonArray["data"]["domaines"][1]["url"]</pre><pre>$jsonArray["data"]["domaines"][2]["url"]</pre>
+## OAuth2: Generic
 
-### 🔵 oauth2.facebook
+Generic OAuth2 authentication compatible with any provider that implements the OAuth2 protocol (e.g., Google, GitLab).
 
-Enables login with Facebook. Requires a registered app at Meta for Developers.
+> This is the equivalent of the OAuth2 plugin configuration from Chamilo v1.11.*.
 
-Key | Type | Required | Description
--- | -- | -- | --
-`enabled` | boolean | Yes | Enables or disables this method
-`title` | string | Yes | Display name for this method
-`client_id` | string | Yes | Facebook App ID.
-`client_secret` | string | Yes | Facebook App secret.
-`graph_api_version` | string | No | Check current stable version [here](https://developers.facebook.com/docs/graph-api/changelog#versiones-disponibles-de-la-api-graph). Default value: `v20.0`
+### Basic settings
 
-### 🧱 oauth2.keycloak
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | Yes | Enables or disables this method |
+| `title` | string | Yes | Display name shown on the login page |
+| `client_id` | string | Yes | OAuth2 client ID |
+| `client_secret` | string | Yes | OAuth2 client secret |
+| `allow_create_new_users` | boolean | No | Automatically creates new users if not found in Chamilo |
+| `allow_update_user_info` | boolean | No | Updates user information from the provider on each login |
+
+### Provider options
+
+These keys are nested under `provider_options`.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `urlAuthorize` | string | Yes | URL to request authorization |
+| `urlAccessToken` | string | Yes | URL to request an access token |
+| `urlResourceOwnerDetails` | string | Yes | URL returning the authenticated user's information as JSON |
+| `responseResourceOwnerId` | string | No | JSON key for the user's unique identifier. Default: `sub` |
+| `accessTokenMethod` | string | No | HTTP method for the access token request |
+| `accessTokenResourceOwnerId` | string | No | Key for the resource owner ID in the access token response |
+| `scopeSeparator` | string | No | Character used to separate scopes. Default: `,` |
+| `responseError` | string | No | JSON key for error messages. Default: `error` |
+| `responseCode` | string | No | JSON key for error codes |
+| `scopes` | array | No | OAuth2 scopes to request. Default: `['openid']` |
+| `pkceMethod` | string | No | PKCE method (e.g., `S256`) |
+
+### User field mapping
+
+These keys map the provider's JSON response fields to Chamilo user attributes.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `resource_owner_username_field` | string | No | Field to use as username |
+| `resource_owner_firstname_field` | string | Yes | Field to use as first name |
+| `resource_owner_lastname_field` | string | Yes | Field to use as last name |
+| `resource_owner_email_field` | string | Yes | Field to use as e-mail |
+
+### Role mapping
+
+These keys control how the provider's response determines the user's role in Chamilo.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `resource_owner_status_field` | string | No | JSON key containing the user's role identifier |
+| `resource_owner_teacher_status_field` | string | No | Value that maps to **Course Manager / Teacher** (role `1`) |
+| `resource_owner_sessadmin_status_field` | string | No | Value that maps to **Session Administrator** (role `3`) |
+| `resource_owner_hr_status_field` | string | No | Value that maps to **HRM** (role `4`) |
+| `resource_owner_student_status_field` | string | No | Value that maps to **Student** (role `5`) |
+| `resource_owner_anon_status_field` | string | No | Value that maps to **Anonymous** (role `6`) |
+
+### Access URL mapping
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `resource_owner_urls_field` | string | No | JSON path expression to extract access URLs. Values should match `access_url.id` or `access_url.url` in Chamilo. |
+
+The `*` wildcard iterates over array indices. For example, `data.0.domaines.*.url` resolves to:
+
+```
+$jsonArray["data"][0]["domaines"][0]["url"]
+$jsonArray["data"][0]["domaines"][1]["url"]
+$jsonArray["data"][0]["domaines"][2]["url"]
+...
+```
+
+---
+
+## OAuth2: Facebook
+
+Enables login with Facebook. Requires a registered app at [Meta for Developers](https://developers.facebook.com/).
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | Yes | Enables or disables this method |
+| `title` | string | Yes | Display name shown on the login page |
+| `client_id` | string | Yes | Facebook App ID |
+| `client_secret` | string | Yes | Facebook App secret |
+| `graph_api_version` | string | No | Graph API version. See [available versions](https://developers.facebook.com/docs/graph-api/changelog). Default: `v20.0` |
+
+---
+
+## OAuth2: Keycloak
 
 Authentication using a Keycloak server (OpenID Connect compatible).
 
-Key | Type | Required | Description
--- | -- | -- | --
-`enabled` | boolean | Yes | Enables or disables this method
-`title` | string | Yes | Display name for this method
-`client_id` | string | Yes | Client ID registered in Keycloak
-`client_secret` | string | Yes | Client secret
-`auth_server_url` | string | Yes | Base URL of the Keycloak server
-`realm` | string | Yes | Realm name
-`version` | string | No | Keycloak version compatibility
-`encryptionAlgorithm` | string | No | Encryption algorithm, i.e. RS256
-`encryptionKeyPath` | string | No | Encryption key path, i.e. ../key.pem
-`encryptionKey` | string | No | Encryption key, i.e. contents of key or certificate
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | Yes | Enables or disables this method |
+| `title` | string | Yes | Display name shown on the login page |
+| `client_id` | string | Yes | Client ID registered in Keycloak |
+| `client_secret` | string | Yes | Client secret |
+| `auth_server_url` | string | Yes | Base URL of the Keycloak server |
+| `realm` | string | Yes | Realm name |
+| `version` | string | No | Keycloak version compatibility |
+| `encryptionAlgorithm` | string | No | Encryption algorithm (e.g., `RS256`) |
+| `encryptionKeyPath` | string | No | Path to the encryption key file (e.g., `../key.pem`) |
+| `encryptionKey` | string | No | Encryption key or certificate contents |
 
-### ☁️ oauth2.azure
+---
 
-Authentication via Microsoft Entra ID (Azure AD).
+## OAuth2: Azure
 
-Key | Type | Required | Description
--- | -- | -- | --
-`enabled` | boolean | Yes | Enables or disables this method
-`title` | string | Yes | Display name for this method
-`client_id` | string | Yes | Azure client ID
-`client_secret` | string | Yes | The shared client secret if you don't use a certificate
-`url_api` | string | Yes |Microsoft Graph API base URL, i.e. `https://graph.microsoft.com`
-`tenant` | string | No | Azure Tenant ID (required to run synchronization commands) Default value: `common`
-`force_logout` | boolean | No | If true, shows a button to force logout session from Azure
-`provisioning` | boolean | No |If true, automatically create new users (as students) from Azure when they are not in Chamilo
-`update_users` | boolean | No |If true, allows user data to be updated at the start of the session
-`group_id.admin` | string | No |The group ID can be found in the user group details (i.e. `ae134eef-cbd4-4a32-ba99-49898a1314b6`). If empty, no user will be automatically created as admin
-`group_id.session_admin` | string | No |The group ID for session admins. If empty, no user will be automatically created as session admin
-`group_id.teacher` | string | No |The group ID for teachers. If empty, no user will be automatically created as teacher
-`existing_user_verification_order` | string | No |This value indicates the order in which the user will be searched in Chamilo to verify its existence. By default is `1, 2, 3`. Where `1` is for the `organisationemail` extra field (Azure `mail`), `2` is for the `azure_id` extra field (Azure `mailNickname`), `3` is for the `azure_uid` extra field (Azure `id`)
-`deactivate_nonexisting_users` | boolean | No | Compare registered users in Chamilo with those in Azure and deactivate accounts in Chamilo that do not exist in Azure
-`script_users_delta` | boolean | No | Get newly created, updated, or deleted users without having to perform a full read of the entire user collection..
-`script_usergroups_delta` | boolean | No | Get newly created, updated, or deleted groups, including group membership changes, without having to perform a full read of the entire group collection
-`group_filter_regex` | string | No | Regular expression to filter groups (only matches will be synchronized), e.g. `.*-FIL-.*` `.*-PAR-.*` `.*(FIL|PAR).*` `^(FIL|PAR).*`
-`client_certificate_private_key` | string | No | The contents of the client certificate private key, i.i. `-----BEGIN RSA PRIVATE KEY-----\nMIIEog...G82ARGuI=\n-----END RSA PRIVATE KEY-----`
-`client_certificate_thumbprint` | string | No | The hexadecimal thumbprint of the client certificate, i.e. `B4A94A83092455AC4D3AC827F02B61646EAAC43D`
-`url_login` | string | No | Domain to build login URL. Default value: `https://login.microsoftonline.com/`
-`path_authorize` | string | No | Oauth path to authorize against
-`path_token` | string | No | Oauth path to retrieve a token
-`scope` | Array | No | Oauth scope send with the request
-`resource` | string | No | Oauth resource field
-`auth_with_resource` | string | No | Send resource field with auth-request
-`api_version` | string | No | The API version to run against. Defaul value: `1.6`
-`default_end_point_version` | string | No | The endpoint version to run against. Default value: `1.0`
- 
-### 🟦 ldap
+Authentication via Microsoft Entra ID (formerly Azure AD).
 
-Authentication that adheres to the LDAP protocol.
+### Connection settings
 
-Key | Type | Required | Description
--- | -- | -- | --
-`enabled` | boolean | Yes | Enables or disables this method
-`title` | string | Yes | Display name for this method
-`force_as_login_method` | boolean | No | Forces LDAP to be the primary login method for the access URL
-`connection_string` | string | Yes | LDAP connection URL (e.g., `ldap://localhost:389` or `ldaps://localhost:636`)
-`protocol_version` | int | Yes |LDAP protocol version. Defaul value: `3`
-`referrals` | boolean | No | Specifies whether to automatically follow referrals returned by the LDAP server 
-`dn_string` | string | No | DN template used to bind users directly (e.g., if the user have DN string in the form uid=jdoe,dc=chamilo,dc=org, then the `dn_string` will be uid={user_identifier},dc=chamilo,dc=org). Default value: `{user_identifier}`
-`query_string` | string | No | Optional LDAP query template for searching users instead of direct bind
-`base_dn` | string | No | Base DN from which LDAP searches will start
-`search_dn` | string | No | DN used to bind for search operations (service account)
-`search_password` | string | No | Password of the service account used for LDAP searches (e.g., `CN=admin,dc=chamilo,dc=org`)
-`filter` | string | No | Optional additional LDAP filter (e.g., `(objectClass=person)`)
-`uid_key` | string | No | LDAP attribute used as the unique identifier (e.g., uid, sAMAccountName, etc.). Default value: `uid`
-`password_attribute` | string | No | LDAP attribute where the user's password is stored (commonly `userPassword`)
-`data_correspondence.firstname` | string | Yes | Mapping between Chamilo user's firstname and LDAP attribute
-`data_correspondence.lastname` | string | Yes | Mapping between Chamilo user's lastname and LDAP attribute
-`data_correspondence.email` | string | Yes | Mapping between Chamilo user's email and LDAP attribute
-`data_correspondence.locale` | string | No | Mapping between Chamilo user's locale and LDAP attribute
-`data_correspondence.role` | string | No | Mapping between Chamilo user's role and LDAP attribute
-`data_correspondence.phone` | string | No | Mapping between Chamilo user's phone and LDAP attribute
-`data_correspondence.active` | string | No | Mapping between Chamilo user's active and LDAP attribute
-`data_correspondence.admin` | string | No | Mapping between Chamilo user's admin and LDAP attribute
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | Yes | Enables or disables this method |
+| `title` | string | Yes | Display name shown on the login page |
+| `client_id` | string | Yes | Azure application (client) ID |
+| `client_secret` | string | Yes | Shared client secret (not needed if using a certificate) |
+| `url_api` | string | Yes | Microsoft Graph API base URL (e.g., `https://graph.microsoft.com`) |
+| `tenant` | string | No | Azure Tenant ID. Required for synchronization commands. Default: `common` |
+| `url_login` | string | No | Login domain. Default: `https://login.microsoftonline.com/` |
+| `path_authorize` | string | No | OAuth authorization path |
+| `path_token` | string | No | OAuth token path |
+| `scope` | array | No | OAuth scopes sent with the request |
+| `resource` | string | No | OAuth resource field |
+| `auth_with_resource` | string | No | Send the resource field with the auth request |
+| `api_version` | string | No | API version. Default: `1.6` |
+| `default_end_point_version` | string | No | Endpoint version. Default: `1.0` |
 
-### 🔄 SCIM
+### Certificate authentication
 
-SCIM (System for Cross-domain Identity Management) integration is used for automated user provisioning and synchronization from external identity providers.
+Use these instead of `client_secret` to authenticate with a client certificate.
 
-SCIM is **not an interactive login method**. It is designed to create, update, and deactivate users programmatically via the SCIM protocol.
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `client_certificate_private_key` | string | No | Contents of the private key (PEM format) |
+| `client_certificate_thumbprint` | string | No | Hexadecimal thumbprint of the certificate (e.g., `B4A94A83092455AC4D3AC827F02B61646EAAC43D`) |
 
-| Key           | Type    | Required | Description                                                                        |
-|---------------|---------|----------|------------------------------------------------------------------------------------|
-| `enabled`     | boolean | Yes      | Enables or disables this method                                                    |
-| `auth_source` | string  | No       | The authentication source associated with managed users. Default value: `platform` |
+### User provisioning and synchronization
 
-#### SCIM v2 API Endpoints
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `provisioning` | boolean | No | Automatically create new users (as students) from Azure when not found in Chamilo |
+| `update_users` | boolean | No | Update user data from Azure at the start of each session |
+| `force_logout` | boolean | No | Show a button to force logout from the Azure session |
+| `deactivate_nonexisting_users` | boolean | No | Deactivate Chamilo accounts that no longer exist in Azure |
+| `script_users_delta` | boolean | No | Sync only newly created, updated, or deleted users (delta sync instead of full read) |
+| `script_usergroups_delta` | boolean | No | Sync only changed groups and memberships (delta sync instead of full read) |
 
-SCIM requests are authenticated using a **static token** defined in the application environment (`.env` file).
+### Group-based role mapping
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `group_id.admin` | string | No | Azure group ID for platform administrators |
+| `group_id.session_admin` | string | No | Azure group ID for session administrators |
+| `group_id.teacher` | string | No | Azure group ID for teachers |
+| `group_filter_regex` | string | No | Regex to filter which groups are synchronized (e.g., `.*(FIL\|PAR).*`) |
+
+### User verification
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `existing_user_verification_order` | string | No | Order for matching Azure users to Chamilo accounts. Default: `1, 2, 3` |
+
+The verification order values are:
+
+| Order | Chamilo extra field | Azure attribute |
+|---|---|---|
+| `1` | `organisationemail` | `mail` |
+| `2` | `azure_id` | `mailNickname` |
+| `3` | `azure_uid` | `id` |
+
+---
+
+## LDAP
+
+Authentication using the LDAP protocol (compatible with Active Directory, OpenLDAP, etc.).
+
+### Connection settings
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | Yes | Enables or disables this method |
+| `title` | string | Yes | Display name for this method |
+| `force_as_login_method` | boolean | No | Forces LDAP as the exclusive login method for this access URL |
+| `connection_string` | string | Yes | LDAP server URL (e.g., `ldap://localhost:389` or `ldaps://localhost:636`) |
+| `protocol_version` | int | Yes | LDAP protocol version. Default: `3` |
+| `referrals` | boolean | No | Automatically follow referrals returned by the LDAP server |
+
+### Bind and search settings
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `dn_string` | string | No | DN template for direct user bind (e.g., `uid={user_identifier},dc=chamilo,dc=org`). Default: `{user_identifier}` |
+| `query_string` | string | No | LDAP query template for searching users (alternative to direct bind) |
+| `base_dn` | string | No | Base DN from which searches start |
+| `search_dn` | string | No | Service account DN used for search operations |
+| `search_password` | string | No | Service account password (e.g., `CN=admin,dc=chamilo,dc=org`) |
+| `filter` | string | No | Additional LDAP filter (e.g., `(objectClass=person)`) |
+| `uid_key` | string | No | Attribute used as the unique identifier (e.g., `uid`, `sAMAccountName`). Default: `uid` |
+| `password_attribute` | string | No | Attribute storing the user's password (e.g., `userPassword`) |
+
+### User attribute mapping
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `data_correspondence.firstname` | string | Yes | LDAP attribute for the user's first name |
+| `data_correspondence.lastname` | string | Yes | LDAP attribute for the user's last name |
+| `data_correspondence.email` | string | Yes | LDAP attribute for the user's email |
+| `data_correspondence.locale` | string | No | LDAP attribute for the user's locale |
+| `data_correspondence.role` | string | No | LDAP attribute for the user's role |
+| `data_correspondence.phone` | string | No | LDAP attribute for the user's phone |
+| `data_correspondence.active` | string | No | LDAP attribute for the user's active status |
+| `data_correspondence.admin` | string | No | LDAP attribute for the user's admin status |
+
+---
+
+## SCIM (User provisioning)
+
+SCIM (System for Cross-domain Identity Management) is used for automated user provisioning and synchronization from external identity providers.
+
+> SCIM is **not an interactive login method**. It creates, updates, and deactivates users programmatically.
+
+### Configuration
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | Yes | Enables or disables SCIM provisioning |
+| `auth_source` | string | No | Authentication source for managed users. Default: `platform` |
+
+### Authentication
+
+SCIM requests are authenticated using a static token defined in the `.env` file:
 
 ```
 SCIM_TOKEN=your-secure-random-token
 ```
 
-📦 Resource Types
+### API Endpoints (SCIM v2)
 
-- `GET /scim/v2/ResourceTypes`
-- `GET /scim/v2/ResourceTypes/{resourceType}`
+**Resource Types**
 
-🧬 Schemas
+| Method | Endpoint |
+|---|---|
+| `GET` | `/scim/v2/ResourceTypes` |
+| `GET` | `/scim/v2/ResourceTypes/{resourceType}` |
 
-- `GET /scim/v2/Schemas`
-- `GET /scim/v2/Schemas/{schemaId}`
+**Schemas**
 
-👤 Users
+| Method | Endpoint |
+|---|---|
+| `GET` | `/scim/v2/Schemas` |
+| `GET` | `/scim/v2/Schemas/{schemaId}` |
 
-- `GET    /scim/v2/Users`
-- `POST   /scim/v2/Users`
-- `GET    /scim/v2/Users/{uuid}`
-- `PUT    /scim/v2/Users/{uuid}`
-- `PATCH  /scim/v2/Users/{uuid}`
-- `DELETE /scim/v2/Users/{uuid}`
+**Users**
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/scim/v2/Users` | List all users |
+| `POST` | `/scim/v2/Users` | Create a user |
+| `GET` | `/scim/v2/Users/{uuid}` | Get a specific user |
+| `PUT` | `/scim/v2/Users/{uuid}` | Replace a user |
+| `PATCH` | `/scim/v2/Users/{uuid}` | Update a user |
+| `DELETE` | `/scim/v2/Users/{uuid}` | Delete a user |
