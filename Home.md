@@ -40,6 +40,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Message queue]], emails, etc
 - [[Password Management 2]]
 - [[Permissions]]
+- [Web Services API v3](webservices-api-latest)
 
 #### Procedures
 - [[c_item_property to nodes conversion]]
