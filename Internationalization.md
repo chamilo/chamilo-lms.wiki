@@ -107,7 +107,15 @@ If the template has to be shown in the language of a specific user (for example,
 ```
 (examples extracted from [this template](https://github.com/chamilo/chamilo-lms/blob/master/src/CoreBundle/Resources/views/Mailer/Legacy/content_registration_platform.html.twig))
 
-As you can see, this form only supports *one* variable element (as '%s' is used as an identifier).
+If you use *several* placeholders in one term, this would play out like this:
+```
+                <div class="text-sm text-gray-600">
+                    {% if show_unlinked %}
+                        {{ 'Showing %d of approximately %d result(s) for %s.'|trans({'%d': visible_total, '%d': estimated_total, '%s': query}) }}
+                    {% else %}
+```
+
+You can see here we used several different placeholders (%d for numbers, %s for strings) and gave them in the right order in the parameters to the "trans" helper. This does not solve everything, as some languages might require another *order* of placeholders, but we're halfway there (we would need named placeholders).
 
 ### Combining front-end terms with self-contained back-end translations
 
