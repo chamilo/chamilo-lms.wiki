@@ -2,47 +2,55 @@
 
 Chamilo LMS has a great track record for fixing reported security issues, working together with security actors, publishing fixes prior to the official publication of the vulnerabilities on official sites.
 
-So far, in the history of the project (since late 2009), all (but two) vulnerabilities have been fixed less than 168h (7 days) after they were reported to us, and the process of code revision by packagers before inclusion (no unchecked plugin) has always been followed, making it the most secure open source e-learning platform to date.
+Up to 2024 (since late 2009), all (but two) vulnerabilities have been fixed less than 168h (7 days) after they were reported to us, and the process of code revision by packagers before inclusion (no unchecked plugin) has always been followed, making it the most secure open source e-learning platform to date.
 
 You can see a graphical representation of the reports and fixes here (with corresponding links to check details): http://www.cvedetails.com/product/26528/Chamilo-Chamilo-Lms.html?vendor_id=12983 (navigate and check other LMSes to compare their security track record).
 
-If you consider using another LMS, please (for your own sake) check its security track (sometimes, [months can pass before fixes are provided publicly](http://securitytracker.com/id/1029437)).
+If you consider using another LMS, please (for your own sake) check its security track record (sometimes, [months can pass before fixes are provided publicly](http://securitytracker.com/id/1029437)).
 
-Check [[Secure Development Policy]] for more info.
+Also, check our [[Secure Development Policy]] for more info.
 
 ## Security flaws reporting procedure
 
-If you have found a new security flaw in Chamilo, please use the Security tab here on Github to report it confidentially: https://github.com/chamilo/chamilo-lms/security/advisories/new. We will respond quickly to these (usually within 72h), so if you don't receive an answer, please consider it might not have been received and send it again.
+If you have found a new security flaw in Chamilo, please use the [Security tab on Github](https://github.com/chamilo/chamilo-lms/security/advisories/new) to report it confidentially. We will respond quickly to these (usually within 72h), so if you don't receive an answer, please consider it might not have been received and send us a ping signal.
 
-In the worst case, open an issue in this issues tracking system to call for our attention, but please *do not publish the flaw* until a patch has been developed.
+In the worst case, open an issue in this issues tracking system to call for our attention, but please *do not publish details of the vulnerability* until a patch has been developed.
 
 Before publishing a vulnerability, we will remove all Proof of Concept or Exploit demonstration, but we are indeed interested in seeing them in the advisories for testing purposes.
 
-Due to strong budget limitations (BeezNest is a small company), we do not engage in any type of bounty/reward offer. We do recognize the enormous value that vulnerability reports represent for the Chamilo software users, though, and will happily publish the sources of all confirmed vulnerability reports on this public page (whether they come with a CVE or not), but publishing them and giving them a high priority in our contributors schedule while continuing to release Chamilo entirely for free and as free software is the best we can do at this time. Thank you for your understanding.
+Due to strong budget limitations (BeezNest is a small company), we do not engage in any type of bounty/reward offer. We do recognize the enormous value that vulnerability reports represent for the Chamilo software users, though, and will happily publish the origin/sources of all confirmed vulnerability reports on this public page (whether they come with a CVE or not), but publishing them and giving them a high priority in our contributors schedule while continuing to release Chamilo entirely for free and as free software is the best we can do at this time. Thank you for your understanding.
 
 ## Security flaws fixing procedure
 
-Security matters to us. A lot. So when we receive a security flaw report, we will treat it very quickly (usually in a matter of 1 to 7 calendar days).
+Security matters to us. A lot. 
+So when we receive a security flaw report, we will treat it quickly (usually in a matter of 1 to 7 calendar days).
+
 Our procedure is as follows:
 
-- we report these issues in a private part of this issue tracker (Security Advisories)
-- one of us (developers) will be put in charge of providing a patch
-- the developers will publish the patch in our source code repository (that's the first publication)
-- the developers will ask the reporter to confirm our patch fixes the vulnerability
-- if relevant credits information has been sent to us, we will add this information to the code and/or the commit message
+- we report or analyze these issues in a private part of this issue tracker (Security Advisories)
+- one of us (developer team member) will be put in charge of providing a patch
+- the developer will publish the patch in our source code repository (that's the first publication)
+- the developer will ask the reporter/white-hat to confirm our patch fixes the vulnerability
+- if the relevant credit information has been sent to us, we will add this information to the code and/or the commit message
 
 ## Security flaws publication procedure
 
 This follows the reporting events above.
 
-- we will prepare (and publish below) a full report (excluding PoC) and the corresponding patch to secure your platform. We will also provide the patch in the form of a zip to unzip into your Chamilo directory for the latest stable version
-- if you don't use the latest version, you will have to upgrade first or apply the patch by yourself in your version
-- if the security flaw has been passed to a security reporting authority, we will send them an e-mail
+- we will prepare/review (and publish below) a full report (excluding PoC) and the corresponding patch to secure your platform. We might also provide the patch in the form of a zip to unzip into your Chamilo directory for the latest stable version
+- if you don't use the latest version, you will have to upgrade first or apply the patch by yourself in your version. This can usually be done through git (cherry-pick one or more commits)
 - we will ask for a "release + 60 days delay" before publishing details of the exploit: we will hurry to publish a new stable version (usually within 30 days of your report) that includes the fixes to the vulnerabilities reported, then we ask for a 60 calendar days period from the date of release for you to release details of the exploit. This is because, contrary to other software, Chamilo is mostly managed by teachers around the world, which do that on their spare time *and* might have a lack of understanding of the impact of vulnerabilities on their systems. As such, they usually take a very long time to update (most of the times several years) despite our super-easy update process (just overwriting files).
 
 We use Github's Security Advisories mechanism to request CVEs.
 
 ## Reported flaws
+
+### List no longer updated, check Security tab
+
+The following is *important*: As of March 15th 2026, the list below is suspended and [Github's advisories](https://github.com/chamilo/chamilo-lms/security/advisories) will be the single source of truth.
+
+This changes removes a considerable strain on our small team by not having to maintain 2 lists at the same time, while also benefitting from much more structured advisories.
+
 
 ### Issue "#213" - 2026-01-25 - Critical impact, High risk - Unauthenticated SQL injection (CVE-2026-28430)
 
