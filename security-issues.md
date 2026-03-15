@@ -44,7 +44,7 @@ We use Github's Security Advisories mechanism to request CVEs.
 
 ## Reported flaws
 
-### Issue "#213" - 2026-01-25 - Critical impact, High risk - Unauthenticated SQL injection (CVE requested)
+### Issue "#213" - 2026-01-25 - Critical impact, High risk - Unauthenticated SQL injection (CVE-2026-28430)
 
 Chamilo 1.11.x allows an unauthenticated user to inject SQL through request parameters crafting.
 
@@ -54,7 +54,7 @@ Fixes to 1.11.* up to 1.11.32:
 - upgrade to 1.11.34 or apply:
 - https://github.com/chamilo/chamilo-lms/commit/df9002f99cd8ab7feeb62c64660cf4339b54bd0c (removal of 3 lines - can be applied manually)
 
-### Issue "#212" - 2026-01-14 - High impact, High risk - Authenticated RCE in personal file upload (CVE requested)
+### Issue "#212" - 2026-01-14 - High impact, High risk - Authenticated RCE in personal file upload (CVE-2026-29041)
 
 Chamilo 1.11.x allows an authenticated user to upload malicious PHP files.
 
