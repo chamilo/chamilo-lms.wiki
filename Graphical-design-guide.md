@@ -114,6 +114,7 @@ The following table presents the visual differences between those and the classe
 |           | save (even if during edition) | green | success | ch-button-create |
 | Read      | export | blue | primary | ch-button-read |
 |           | view (lists, details) | blue | primary | ch-button-read |
+|           | search | blue | primary | ch-button-read |
 | Update    | edit | orange | secondary | ch-button-update |
 |           | enable | green | success | ch-button-create |
 |           | move | orange | secondary | ch-button-update |
