@@ -106,7 +106,7 @@ Some additional buttons may not have to do with resources. For example, on a scr
 
 The following table presents the visual differences between those and the classes to be used:
 
-| Category of action | Action | Description | tailwind.config.js color | Class |
+| Category of action | Action | Description | tailwind.config.js color | Class in legacy code |
 |------|------|------|--------|--------|
 | Create | add | green | success | ch-button-create |
 |           | import | green | success | ch-button-create |
