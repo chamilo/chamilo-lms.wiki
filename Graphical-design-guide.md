@@ -120,11 +120,39 @@ The following table presents the visual differences between those and the classe
 |           | move | orange | secondary | ch-button-update |
 |           | configure | orange | secondary | ch-button-update |
 |           | disable | red | secondary | ch-button-destroy |
-| Delete    | delete | red | error | ch-button-destroy |
+| Delete    | delete | red | danger | ch-button-destroy |
 | Accept    | accept | green | success | ch-button-accept |
-| Reject    | reject | red | error | ch-button-reject |
-| Cancel    | cancel | gray | plain | ch-button-cancel |
+| Reject    | reject | red | danger | ch-button-reject |
+| Cancel    | cancel | gray | danger (text) | ch-button-cancel |
 
+In the case of cancel buttons, and for the `<BaseButton>` element, we use the "text" attribute (on a line, on its own) to fade the button a little, like so:
+```
+          <BaseButton
+            icon="close"
+            text
+            :label="t('Cancel')"
+            type="danger"
+            @click="showCreateModal = false"
+          />
+          <BaseButton
+            icon="check"
+            :label="t('Save')"
+            :disabled="createLoading"
+            type="success"
+            @click="handleCreateUser"
+          />
+```
+
+This example will render like:
+
+<img width="245" height="80" alt="cancel-save" src="https://github.com/user-attachments/assets/7ee8cb70-17d3-4c32-9dcc-0812707bab80" />
+
+
+`<BaseButton>` elements are preferred to `<button>` and more developed, but require an extra 
+`import BaseButton from "../../components/basecomponents/BaseButton.vue"`
+in the `<script>` section of the .vue file.
+
+In contrast with `<button>` which require icon to be set with the complete mdi name (i.e. `icon="mdi mdi-magnify"`), `<BaseButton> elements use the short icon handle defined in the ChamiloIcons.js base component (i.e. `icon="save"`).
 
 ### Icons
 
