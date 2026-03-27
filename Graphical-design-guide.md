@@ -86,9 +86,9 @@ We use DejaVu Sans for its permissive license (see https://commons.wikimedia.org
 
 As design language, we are separating actions (add, edit, delete, move, configure, grade, export, import, save, enable, disable, ...) from links (to reporting pages, to tools, to specific areas of the interface) and descriptions (showing an indication of what an object is).
 
-- actions should be shown as text or icons, or both, on top of coloured buttons
+- actions should be shown as: (1) text or icons, or both, on top of coloured buttons, or (2) if already part of an "Actions" column (in a table), only as icon with the proper "title" attribute for when hovering the icon
 - links should be shown as simple icons, or text, or both
-- descriptions should be shown as a non-clickable icon. When icons are used to show tooltip documentation, these icons can be clicked/tapped to trigger the display of the tooltip
+- descriptions/attributes/states should be shown as a non-clickable icon. When icons are used to show tooltip documentation, these icons can be clicked/tapped to trigger the display of the tooltip
 
 No non-action link should be shown on top o a button. Buttons are for actions only.
 
