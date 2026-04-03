@@ -41,6 +41,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Password Management 2]]
 - [[Permissions]]
 - [Web Services API v3](webservices-api-latest)
+- [[Plugin development]]
 
 #### Procedures
 - [[c_item_property to nodes conversion]]
