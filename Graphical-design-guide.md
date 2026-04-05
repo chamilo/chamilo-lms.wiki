@@ -112,6 +112,7 @@ The following table presents the visual differences between those and the classe
 |           | import | green | success | ch-button-create |
 |           | grade | green | success | ch-button-create |
 |           | save/send (even if during edition) | green | success | ch-button-create |
+|           | copy | green | success | |
 | Read      | export | blue | primary | ch-button-read |
 |           | view/preview (lists, details) | blue | primary | ch-button-read |
 |           | search | blue | primary | ch-button-read |
