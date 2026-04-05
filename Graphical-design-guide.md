@@ -110,6 +110,7 @@ The following table presents the visual differences between those and the classe
 |------|------|------|--------|--------|
 | Create | add/create | green | success | ch-button-create |
 |           | import | green | success | ch-button-create |
+|           | upload | green | success | ch-button-create |
 |           | grade | green | success | ch-button-create |
 |           | save/send (even if during edition) | green | success | ch-button-create |
 |           | copy | green | success | |
