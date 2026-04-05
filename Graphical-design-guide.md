@@ -108,7 +108,7 @@ The following table presents the visual differences between those and the classe
 
 | Category of action | Action | Description | tailwind.config.js color | Class in legacy code |
 |------|------|------|--------|--------|
-| Create | add | green | success | ch-button-create |
+| Create | add/create | green | success | ch-button-create |
 |           | import | green | success | ch-button-create |
 |           | grade | green | success | ch-button-create |
 |           | save/send (even if during edition) | green | success | ch-button-create |
