@@ -171,6 +171,7 @@ their parameters might still change in the future (to improve understandability 
   * [[add_courses_session|Rest-WebServices#add_courses_session]]
   * [[add_session_course_coaches|Rest-WebServices#add_session_course_coaches]]
   * [[create_session_from_model|Rest-WebServices#create_session_from_model]]
+  * [[delete_session|Rest-WebServices#delete_session]]
   * [[get_session_from_extra_field|Rest-WebServices#get_session_from_extra_field]]
   * [[get_session_info_from_extra_field|Rest-WebServices#get_session_info_from_extra_field]]
   * [[get_sessions|Rest-WebServices#get_sessions]]
@@ -5515,6 +5516,44 @@ $apiKey = authenticate();
 //Creating a new session Test Session
 $sessionId = createSession($apiKey);
 echo 'ID of new session: '.$sessionId;
+```
+
+## delete_session
+
+Delete a session and all data associated with it. Requires administrator permissions.
+
+| Key             | Value                                                     |
+|:----------------|:----------------------------------------------------------|
+| action          | `delete_session`                                          |
+| username        | _Your username, i.e. `jperry`_                            |
+| api_key         | _The apiKey you received from the call to `authenticate`_ |
+| session_id      | (int, required) Internal ID of the session to delete.     |
+
+Response:
+
+| Key     | Value                                                                            |
+|:--------|:---------------------------------------------------------------------------------|
+| status  | `true` on success, `false` on failure.                                           |
+| message | Translated confirmation message including the session name, or an error message. |
+
+cURL example:
+
+```bash
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+  --form 'action=delete_session' \
+  --form 'username={username}' \
+  --form 'api_key={api_key}' \
+  --form 'session_id=3'
+```
+
+```json
+{
+    "error": false,
+    "data": {
+        "status": true,
+        "message": "Supprim\u00e9s: lang"
+    }
+}
 ```
 
 ## subscribe_course_to_session_from_extra_field
