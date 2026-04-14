@@ -79,7 +79,11 @@ their parameters might still change in the future (to improve understandability 
 * Mandatory
   * [[authenticate|Rest-WebServices#authenticate]]
 * User-related
+  * [[check_conditional_login|Rest-WebServices#check_conditional_login]]
   * [[delete_user|Rest-WebServices#delete_user]]
+  * [[delete_user_message|Rest-WebServices#delete_user_message]]
+  * [[get_count_new_messages|Rest-WebServices#get_count_new_messages]]
+  * [[get_legal_conditions|Rest-WebServices#get_legal_conditions]]
   * [[get_user_api_key|Rest-WebServices#get_user_api_key]]
   * [[get_user_last_connexion|Rest-WebServices#get_user_last_connexion]]
   * [[get_user_total_connexion_time|Rest-WebServices#get_user_total_connexion_time]]
@@ -87,22 +91,32 @@ their parameters might still change in the future (to improve understandability 
   * [[get_users|Rest-WebServices#get_users]]
   * [[get_user_info_from_username|Rest-WebServices#get_user_info_from_username]]
   * [[get_users_api_keys|Rest-WebServices#get_users_api_keys]]
+  * [[logout|Rest-WebServices#logout]]
   * [[message_users|Rest-WebServices#message_users]]
   * [[save_user|Rest-WebServices#save_user]]
   * [[save_user_get_apikey|Rest-WebServices#save_user_get_apikey]]
+  * [[save_user_json|Rest-WebServices#save_user_json]]
   * [[save_user_message|Rest-WebServices#save_user_message]]
+  * [[set_message_read|Rest-WebServices#set_message_read]]
   * [[subscribe_user_to_course|Rest-WebServices#subscribe_user_to_course]]
+  * [[subscribe_user_to_course_password|Rest-WebServices#subscribe_user_to_course_password]]
   * [[unsubscribe_user_from_course|Rest-WebServices#unsubscribe_user_from_course]]
+  * [[update_condition_accepted|Rest-WebServices#update_condition_accepted]]
   * [[update_user_apikey|Rest-WebServices#update_user_apikey]]
   * [[update_user_from_username|Rest-WebServices#update_user_from_username]]
-  * [[username_exist|Rest-WebServices#username_exist]]
+  * [[update_user_pause_training|Rest-WebServices#update_user_pause_training]]
   * [[user_message_read|Rest-WebServices#user_message_read]]
   * [[user_message_unread|Rest-WebServices#user_message_unread]]
   * [[user_messages|Rest-WebServices#user_messages]]
+  * [[user_messages_received|Rest-WebServices#user_messages_received]]
+  * [[user_messages_sent|Rest-WebServices#user_messages_sent]]
   * [[user_courses|Rest-WebServices#user_courses]]
   * [[user_courses_by_dates|Rest-WebServices#user_courses_by_dates]]
   * [[user_profile|Rest-WebServices#user_profile]]
+  * [[username_exist|Rest-WebServices#username_exist]]
   * [[users_profiles_by_extra_field|Rest-WebServices#users_profiles_by_extra_field]]
+  * [[view_message|Rest-WebServices#view_message]]
+  * [[view_user_profile|Rest-WebServices#view_user_profile]]
 * Content-related
   * [[course_agenda|Rest-WebServices#course_agenda]]
   * [[course_announcement|Rest-WebServices#course_announcement]]
@@ -113,18 +127,38 @@ their parameters might still change in the future (to improve understandability 
   * [[course_forumcategories|Rest-WebServices#course_forumcategories]]
   * [[course_forum|Rest-WebServices#course_forum]]
   * [[course_forumthread|Rest-WebServices#course_forumthread]]
+  * [[course_gradebook|Rest-WebServices#course_gradebook]]
   * [[course_learnpaths|Rest-WebServices#course_learnpaths]]
   * [[course_learnpath|Rest-WebServices#course_learnpath]]
+  * [[course_links|Rest-WebServices#course_links]]
+  * [[course_lp_progress|Rest-WebServices#course_lp_progress]]
   * [[course_notebooks|Rest-WebServices#course_notebooks]]
+  * [[course_works|Rest-WebServices#course_works]]
+  * [[delete_work_corrections|Rest-WebServices#delete_work_corrections]]
+  * [[delete_work_student_item|Rest-WebServices#delete_work_student_item]]
+  * [[download_forum_attachment|Rest-WebServices#download_forum_attachment]]
+  * [[download_work|Rest-WebServices#download_work]]
+  * [[download_work_comment_attachment|Rest-WebServices#download_work_comment_attachment]]
+  * [[download_work_folder|Rest-WebServices#download_work_folder]]
   * [[get_course_quiz_mdl_compat|Rest-WebServices#get_course_quiz_mdl_compat]]
-  * [[get_test_updates_list|Rest-WebServices#get_test_updates_list]]
   * [[get_test_average_results_list|Rest-WebServices#get_test_average_results_list]]
+  * [[get_test_updates_list|Rest-WebServices#get_test_updates_list]]
+  * [[get_work_list|Rest-WebServices#get_work_list]]
+  * [[get_work_student_list|Rest-WebServices#get_work_student_list]]
+  * [[get_work_students_without_publications|Rest-WebServices#get_work_students_without_publications]]
+  * [[get_work_users|Rest-WebServices#get_work_users]]
+  * [[put_course_work_visibility|Rest-WebServices#put_course_work_visibility]]
   * [[save_course_notebook|Rest-WebServices#save_course_notebook]]
   * [[save_forum_post|Rest-WebServices#save_forum_post]]
   * [[save_forum_thread|Rest-WebServices#save_forum_thread]]
+  * [[set_thread_notify|Rest-WebServices#set_thread_notify]]
+  * [[view_course_home|Rest-WebServices#view_course_home]]
+  * [[view_document_in_frame|Rest-WebServices#view_document_in_frame]]
+  * [[view_quiz_tool|Rest-WebServices#view_quiz_tool]]
+  * [[view_survey_tool|Rest-WebServices#view_survey_tool]]
 * Course-related
   * [[course_details_by_code|Rest-WebServices#course_details_by_code]]
-  * [[course_info|Rest-WebServices#course_info]] 
+  * [[course_info|Rest-WebServices#course_info]]
   * [[courses_details_by_extra_field|Rest-WebServices#courses_details_by_extra_field]]
   * [[delete_course|Rest-WebServices#delete_course]]
   * [[get_courses|Rest-WebServices#get_courses]]
@@ -133,19 +167,22 @@ their parameters might still change in the future (to improve understandability 
   * [[save_course|Rest-WebServices#save_course]]
   * [[view_my_courses|Rest-WebServices#view_my_courses]]
 * Session-related
-  * [[get_sessions|Rest-WebServices#get_sessions]]
   * [[add_courses_session|Rest-WebServices#add_courses_session]]
-  * [[subscribe_users_to_session / add_users_session|Rest-WebServices#subscribe_users_to_session]]
-  * [[get_users_subscribed_to_session|Rest-WebServices#get_users_subscribed_to_session]]
-  * [[unsubscribe_users_from_session|Rest-WebServices#unsubscribe_users_from_session]]
+  * [[add_session_course_coaches|Rest-WebServices#add_session_course_coaches]]
   * [[create_session_from_model|Rest-WebServices#create_session_from_model]]
   * [[get_session_from_extra_field|Rest-WebServices#get_session_from_extra_field]]
   * [[get_session_info_from_extra_field|Rest-WebServices#get_session_info_from_extra_field]]
+  * [[get_sessions|Rest-WebServices#get_sessions]]
+  * [[get_users_subscribed_to_session|Rest-WebServices#get_users_subscribed_to_session]]
   * [[save_session|Rest-WebServices#save_session]]
+  * [[subscribe_course_to_session_from_extra_field|Rest-WebServices#subscribe_course_to_session_from_extra_field]]
+  * [[subscribe_user_to_session_from_extra_field|Rest-WebServices#subscribe_user_to_session_from_extra_field]]
   * [[subscribe_user_to_session_from_username|Rest-WebServices#subscribe_user_to_session_from_username]]
+  * [[subscribe_users_to_session / add_users_session|Rest-WebServices#subscribe_users_to_session]]
+  * [[unsubscribe_users_from_session|Rest-WebServices#unsubscribe_users_from_session]]
   * [[update_session|Rest-WebServices#update_session]]
+  * [[update_session_from_extra_field|Rest-WebServices#update_session_from_extra_field]]
   * [[user_sessions|Rest-WebServices#user_sessions]]
-  * [[add_session_course_coaches|Rest-WebServices#add_session_course_coaches]]
 * Usergroup-related (social groups, classes)
   * [[get_groups|Rest-WebServices#get_groups]] to get a list of all groups
   * [[group_exists|Rest-WebServices#group_exists]] to check whether a group name already exists
@@ -291,108 +328,747 @@ echo 'user API Key: '.$apiKey;
 
 ```
 
-## gcm_id
+## check_conditional_login
 
-Google Cloud Messaging was the name of the Google service allowing for notifications to be sent to the user's mobile
-app. Send your GCM registration ID to save it in Chamilo. This is only useful for mobile devices and should be ignored
-otherwise.
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
 
-Call:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>action</td>
-		<td>gcm_id</td>
-	</tr>
-	<tr>
-		<td>username</td>
-		<td>Your username, i.e. <i>jperry</i></td>
-	</tr>
-	<tr>
-		<td>api_key</td>
-		<td>The apiKey you received from the call to <i>authenticate</i></td>
-	</tr>
-	<tr>
-		<td>registration_id</td>
-		<td></td>
-	</tr>
-</table>
+## delete_user
 
-Response:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>status</td>
-		<td>true</td>
-	</tr>
-</table>
-
-## user_messages
-
-Get the internal messages received on the platform (as the current user)
+Delete a user and all results related to this user. Very dangerous service to use!
 
 Call:
 <table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>action</td>
-		<td>user_messages</td>
-	</tr>
-	<tr>
-		<td>username</td>
-		<td>Your username, i.e. <i>jperry</i></td>
-	</tr>
-	<tr>
-		<td>api_key</td>
-		<td>The apiKey you received from the call to <i>authenticate</i></td>
-	</tr>
-	<tr>
-		<td>last (POST)</td>
-		<td>The ID of the last user message that was read. Defaults to 0 to start from the first message.</td>
-	</tr>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_user</td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>user_id</td><td>Internal user_id</td></tr>
 </table>
 
-Response:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>data</td>
-		<td>An array of messages details. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L194">corresponding code</a></td>
-	</tr>
-</table>
+## delete_user_message
 
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## get_count_new_messages
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## get_legal_conditions
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## get_user_api_key
+
+Get the api key for a specific user.
+It requires to be enabled by a configuration setting in `configuration.php` file.
+```php
+$_configuration['webservice_enable_adminonly_api'] = true;
+```
+
+**Request:**
+
+| Key      | Value                                                         |
+|:---------|:--------------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                                |
+| api_key  | _The apiKey you received from the call to authenticate._      |
+| action   | `get_user_api_key`                                            |
+| user     | _The user username to get the api key for._                   |
+| force    | _(Optional) Force generation of apiKey when user has no one._ |
+
+```
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_api_key&user=fapple'
+```
+
+**Successful response:**
+
+|  Key  | Value                 | 
+|:-----:|:----------------------|
+| error | `false`               |
+| data  | _An array of results_ |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+|    id    | _The user id_       |
+| username | _The user username_ |
+| api_key  | _The user api key_  |
+
+Example
 ```json
 {
-  "error": false,
-  "data": []
+    "error": false,
+    "data": {
+        "id": "6",
+        "username": "fapple",
+        "api_key": "fe5be67b12345671d9a0da9af6f4fcd5"
+    }
 }
 ```
 
-Curl Example:
+## get_user_info_from_username
+
+Get information about a user given by username. Include (visible-to-self) extra fields if the request is made by a account with teacher role.
+Available in 1.11 from v1.11.30.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_user_info_from_username</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>loginname (POST)</td><td>Required: username of the user you want info on.</td></tr>
+</table>
+
+cURL example:
+```bash
+curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --form 'api_key={USER_API_KEY}' \
+  --form 'username={USERNAME}' \
+  --form 'action=get_user_info_from_username' \
+  --form 'loginname=amartin'
+```
+```json
+{
+    "error": false,
+    "data": {
+        "id": 46,
+        "firstname": "Angel",
+        "lastname": "Martin",
+        "email": "amartin@example.com",
+        "username": "amartin",
+        "active": "1",
+        "extra": [
+            {
+                "variable": "skype",
+                "display_text": "Skype",
+                "value": "amartin"
+            },
+            {
+                "variable": "linkedin_url",
+                "display_text": "LinkedInUrl",
+                "value": ""
+            }
+        ]
+    }
+}
+```
+
+## get_user_last_connexion
+
+Get the last connexion date for a specific user.
+
+**Request:**
+
+| Key      | Value                                                               |
+|:---------|:--------------------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                                      |
+| api_key  | _The apiKey you received from the call to authenticate._            |
+| action   | `get_user_last_connexion`                                           |
+| user     | _The user username to get the last connexion date for._             |
 
 ```
-curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=user_messages' \
---form 'username={USERNAME}' \
---form 'api_key={api_key}'
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_last_connexion&user=fapple'
 ```
+
+**Successful response:**
+
+|  Key  | Value                 | 
+|:-----:|:----------------------|
+| error | `false`               |
+| data  | _An array of results_ |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+|    id    | _The user id_       |
+| username | _The user username_ |
+| last_connexion_date  | _The user last connexion date_ |
+
+Example
+```json
+{
+    "error": false,
+    "data": {
+        "id": "6",
+        "username": "fapple",
+        "last_connexion_date": "Mon 02 april 2021"
+    }
+}
+```
+
+## get_user_progress_and_time_in_session
+
+Get the average progress and time spent in all the courses on a specific session for a specific user.
+Only available since version 1.11.30
+
+**Request:**
+
+| Key         | Value                                                         |
+|:------------|:--------------------------------------------------------------|
+| username    | _Your username, i.e. `jperry`_                                |
+| api_key     | _The apiKey you received from the call to authenticate._      |
+| action      | `get_user_progress_and_time_in_session`                       |
+| user_id     | _The user's user_id to get the progress and time for._        |
+| session_id  | _The session's id for whoch to get the progress and time._    |
+
+```
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_progress_and_time_in_session&user_id=61&session_id=56'
+```
+
+**Successful response:**
+
+|  Key  | Value                 | 
+|:-----:|:----------------------|
+| error | `false`               |
+| data  | _An array of results_ |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+| userAverageCoursesTime | _The average time spent by the user_ |
+| userAverageProgress | _The average progress of the user_ |
+
+Example
+```json
+{
+    "error": false,
+    "data": {
+        "userAverageCoursesTime": 77,
+        "userAverageProgress": 50
+    }
+}
+```
+
+## get_user_total_connexion_time
+
+Get the total connexion time on platform for a specific user.
+
+**Request:**
+
+| Key      | Value                                                         |
+|:---------|:--------------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                                |
+| api_key  | _The apiKey you received from the call to authenticate._      |
+| action   | `get_user_total_connexion_time`                               |
+| user     | _The user username to get the last connexion date for._       |
+
+```
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_total_connexion_time&user=fapple'
+```
+
+**Successful response:**
+
+|  Key  | Value                 | 
+|:-----:|:----------------------|
+| error | `false`               |
+| data  | _An array of results_ |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+|    id    | _The user id_       |
+| username | _The user username_ |
+| total_connexion_time  | _The user total connexion time_ |
+
+Example
+```json
+{
+    "error": false,
+    "data": {
+        "id": "6",
+        "username": "fapple",
+        "last_connexion_date": "02:26:32"
+    }
+}
+```
+
+## get_users
+
+Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if
+you prefer). From v1.11.24, providing '*' as status will return all users.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_users</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>status (POST)</td><td>Required: role of users you want.</td></tr>
+<tr><td>id_campus (POST)</td><td>Optional: Internal (int) ID of the URL if in multi-URL setup</td></tr>
+<tr><td>extra_fields (POST)</td><td>Optional: Comma-separated list of profile fields (available since 1.11.20)</td></tr>
+</table>
+
+Example
+
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_users&username={USERNAME}&api_key={API_KEY}&status=5&extra_fields=timezone,skype'
+```
+
+Response example:
+```
+    "error": false,
+    "data": [
+        {
+            "id": "43135",
+            "firstname": "Martin",
+            "lastname": "McFly",
+            "email": "martin@example.com",
+            "username": "martin",
+            "active": 1,
+            "timezone": "",
+            "skype": ""
+        }
+    ]
+```
+Note: "username" is only available since 1.11.20.
+Note: "active" is only available since a few days *after* 1.11.20 in the Git version.
+
+## get_users_api_keys
+
+Get all api keys for this webservice from all user in platform.
+It requires to be enabled by a configuration setting in `configuration.php` file.
+```php
+$_configuration['webservice_enable_adminonly_api'] = true;
+```
+
+**Request:**
+
+| Key      | Value                                                          |
+|:---------|:---------------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                                 |
+| api_key  | _The apiKey you received from the call to authenticate._       |
+| action   | `get_users_api_keys`                                           |
+| page     | _(Optional) Current position in pagination. Default is 1._     |
+| per_page | _(Optional) Number of items per page. Default is 30._          |
+| force    | _(Optional) Force generation of apiKey when users has no one._ |
+| url_id   | _(Optional) URL id to filter by. Default is `null`._           |
+
+Example
+
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_users_api_keys'
+```
+
+**Successful response:**
+
+|  Key  | Value                           | 
+|:-----:|:--------------------------------|
+| error | `false`                         |
+| data  | _An array of paginated results_ |
+
+|  Key   | Value                                 | 
+|:------:|:--------------------------------------|
+| total  | _Total number of items_               |
+|  list  | _An array of items_                   |
+| length | _Number of items in the current page_ |
+|  next  | _(Optional) URL to the next page_     |
+
+|   Key    | Value               |
+|:--------:|:--------------------|
+|    id    | _The user id_       |
+| username | _The user username_ |
+| api_key  | _The user api key_  |
+
+Example
+```json
+{
+    "error": false,
+    "data": {
+        "total": 68,
+        "list": [
+            {
+                "id": "1",
+                "username": "admin",
+                "api_key": "dc5be67b57217631d9a0da9af6f4fab5"
+            },
+            {
+                "id": "30",
+                "username": "jcotton",
+                "api_key": null
+            }
+        ],
+        "length": 30,
+        "next": "\/main\/webservices\/api\/v2.php?api_key=dc5be67b57217631d9a0da9af6f4fab5&username=admin&page=2&per_page=30"
+    }
+}
+```
+
+## logout
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## message_users
+
+Get users to whom the current user is allowed to send internal messages.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>message_users</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>q (REQUEST)</td><td>A query string to filter users on</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of [id => ..., name => ...] with details about users we can contact</td></tr>
+</table>
+
+## save_user
+
+Create a new user.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_user</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>firstname (POST)</td><td></td></tr>
+<tr><td>lastname (POST)</td><td></td></tr>
+<tr><td>auth_source (POST)</td><td>Defaults to "platform"</td></tr>
+<tr><td>status (POST)</td><td>See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">corresponding code</a></td><tr><td>email</td><td></td></tr>
+<tr><td>loginname (POST)</td><td>The desired username</td></tr>
+<tr><td>password (POST)</td><td></td></tr>
+<tr><td>original_user_id_name (POST)</td><td>If this user exists in the calling system, Chamilo can keep it as a field named with a given key. This is the name of the key.</td></tr>
+<tr><td>original_user_id_value (POST)</td><td>This is the value of the user ID in the external system (see previous line)</td></tr>
+<tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
+<tr><td>language (POST)</td><td>The English name of the language of the user (english, french, spanish, etc) as a string</td></tr>
+<tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
+<tr><td>official_code (POST)</td><td>(Available since version 1.11.30) Optional: The official code</td></tr>
+<tr><td>expiration_date (POST)</td><td></td></tr>
+<tr><td>send_mail (POST) (from 1.11.28)</td><td>Optional: Whether to send an e-mail to the newly created user (use "1") or not (use "0"). Default is 0 (not sending e-mail).</td></tr>
+<tr><td>check_email_duplicates (POST) (from 1.11.28)</td><td>Optional: Reject creation if this e-mail is already in use in the database.</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>The user ID (in an array) if successful. 0 (in an array) otherwise</td></tr>
+</table>
 
 Code example in PHP:
 
 ```php
+<?php
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
 
+use GuzzleHttp\Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL='https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername='USERNAME';
+$webservicePassword='PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @throws Exception
+ *
+ * @return string
+ */
+function authenticate() {
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : ' . $jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @throws Exception
+ *
+ * @return int
+ */
+function createUser($apiKey)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'save_user',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                // data for new user
+                'firstname' => 'Test User',
+                'lastname' => 'Chamilo',
+                'status' => 5, // student
+                'email' => 'testuser@example.com',
+                'loginname' => 'restuser',
+                'password' => 'restuser',
+                'original_user_id_name' => 'myplatform_user_id', // field to identify the user in the external system
+                'original_user_id_value' => '1234', // ID for the user in the external system
+                'extra' => [
+                    [
+                        'field_name' => 'age',
+                        'field_value' => 29,
+                    ],
+                ],
+                'language' => 'english',
+                //'phone' => '',
+                //'expiration_date' => '',
+                //'send_mail' => 1,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('User not created because : ' . $jsonResponse->message);
+    }
+    return $jsonResponse->data[0];
+}
+
+$apiKey = authenticate();
+
+//Creating a new user restuser
+$userId = createUser($apiKey);
+echo 'ID of new user: '.$userId;
+```
+
+## save_user_get_apikey
+
+Create a user and assign its api_key.
+
+It receives same data as in `save_user` but the response include the API key created for the user.
+
+Response:
+
+```json
+{
+  "error": false,
+  "data": {
+    "id": 67,
+    "api_key": "1df0fec7392170874b5dfaacb8d311d5"
+  }
+}
+```
+
+## save_user_json
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## save_user_message
+
+Send an internal message from the current user.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_user_message</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>receivers (POST)</td><td>Array of internal user IDs for the users we want to send the message to</td></tr>
+<tr><td>subject (POST)</td><td>(string)</td></tr>
+<tr><td>text (POST)</td><td>(string)</td></tr>
+<tr><td>only_local (POST)</td><td>(Available since version 1.11.30) 0/1: Whether to notify the user (by e-mail) by default the user is notified, set it to 1 for the mail notification of new message not to be sent.</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array with the 'sent' index (currently always true)</td></tr>
+</table>
+
+## set_message_read
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## subscribe_user_to_course
+
+Subscribe a given user to a given course.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>subscribe_user_to_course</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course_id (POST)</td><td>Internal (int) ID of the course to subscribe to</td></tr>
+<tr><td>course_code (POST)</td><td>Optional: Code (string) of the course (retrieved from the course ID if not provided)</td></tr>
+<tr><td>user_id (POST)</td><td>Internal (int) ID of the user to subscribe</td></tr>
+<tr><td>status (POST)</td><td> Optional int value. 5 = student, 1 = teacher, Default value is 5.</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
+</table>
+
+## subscribe_user_to_course_password
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## unsubscribe_user_from_course
+
+Unsubscribe a given user to a given course.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>subscribe_user_to_course</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course_id (POST)</td><td>Internal (int) ID of the course to subscribe to</td></tr>
+<tr><td>course_code (POST)</td><td>Optional: Code (string) of the course (retrieved from the course ID if not provided)</td></tr>
+<tr><td>user_id (POST)</td><td>Internal (int) ID of the user to subscribe</td></tr>
+</table>
+
+## update_condition_accepted
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## update_user_apikey
+
+Update the API key for a user.
+
+Make a POST request.
+
+|       Key       | Value                                                   |
+|:---------------:|:--------------------------------------------------------|
+|     action      | `update_user_apikey`                                    |
+|    username     | _Your username, i.e. jperry_                            |
+|     api_key     | _The apiKey you received from the call to authenticate_ |
+|     user_id     | _The ID of the user whose api key will be changed_      |
+| current_api_key | _The current api_key for the user $user_id_             |
+
+Example:
+
+```
+POST http://localhost/main/webservices/api/v2.php
+Content-Type: application/x-www-form-urlencoded
+
+action=update_user_apikey&username=bbaggins&api_key=48c1ca6928e505b704fd16a3583911a8&user_id=12&current_api_key=48c1ca6928e505b704fd16a3583911a8
+```
+
+```json
+{
+  "error": false,
+  "data": {
+    "api_key": "7453f314754fadcbbabf36b7c33a207b"
+  }
+}
+```
+
+## update_user_from_username
+
+Update a user based on username (loginName).
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>update_user_from_username</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>loginName (POST)</td><td>username of the user to be updated</td></tr>
+<tr><td>firstname (POST)</td><td>Optional</td></tr>
+<tr><td>lastname (POST)</td><td>Optional</td></tr>
+<tr><td>status (POST)</td><td>Optional See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">corresponding code</a></td>
+<tr><td>email (POST)</td><td>Optional</td></tr>
+<tr><td>address (POST)</td><td>Optional</td></tr>
+<tr><td>roles (POST)</td><td>Optional</td></tr>
+<tr><td>profile_completed (POST)</td><td>Optional: To enable or disable</td></tr>
+<tr><td>auth_source (POST)</td><td>Optional: Platform is the platform type set by default</td></tr>
+<tr><td>official_code (POST)</td><td>Optional: Code with which the user is displayed</td></tr>
+<tr><td>picture_uri (POST)</td><td>Optional: uri address of the profile picture</td></tr>
+<tr><td>creator_id (POST)</td><td>Optional</td></tr>
+<tr><td>competences (POST)</td><td>Optional</td></tr>
+<tr><td>diplomas (POST)</td><td>Optional</td></tr>
+<tr><td>openarea (POST)</td><td>Optional</td></tr>
+<tr><td>teach (POST)</td><td>Optional</td></tr>
+<tr><td>productions (POST)</td><td>Optional</td></tr>
+<tr><td>active (POST)</td><td>Optional: To enable or disable the user's ability to log in (0 or 1)</td></tr>
+<tr><td>openid (POST)</td><td>Optional</td></tr>
+<tr><td>theme (POST)</td><td>Optional</td></tr>
+<tr><td>hr_dept_id (POST)</td><td>Optional</td></tr>
+<tr><td>language (POST)</td><td>Optional: The English name of the language of the user (english, french, spanish, etc) as a string</td></tr>
+<tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
+<tr><td>expiration_date (POST)</td><td>Optional: Set the expiration date of the account. Format  yyyy-mm-dd hh:ii:ss</td></tr>
+<tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
+<tr><td>enabled (POST)</td><td>Deprecated: do not use</td></tr>
+<tr><td>new_login_name (POST) (from 1.11.28)</td><td>Optional: new username for the user to be updated (WARNING: this requires keeping track of the update on the calling system, as username used as unique identifier in other web services)</td></tr>
+</table>
+
+Successful response:
+
+```json
+{
+  "error": false,
+  "data": [
+    true
+  ]
+}
+```
+
+Bad answer with an illegal field:
+
+```json
+{
+  "error": true,
+  "message": "Unsupported update. 'username_canonical'"
+}
+
+```
+
+Curl example:<br>
+`
+curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ `
+<br>`--form 'action=update_user_from_username' `
+<br>`--form 'username=jperry' \ `
+<br>`--form 'api_key={api_key}' \ `
+<br>`--form 'loginName=mlanoix' \ `
+<br>`--form 'firstname=new firstname' \ `
+<br>`--form 'lastname=new lastname' \ `
+<br>`--form 'status=1' \ `
+<br>`--form 'email=new_email@test.com' \ `
+<br>`--form 'active=1' \ `
+<br>`--form 'address=new address' \ `
+<br>`--form 'profile_completed=1' \ `
+<br>`--form 'official_code=new_official_code' \ `
+<br>`--form 'expiration_date=2026-10-06 00:00:00' \ `
+<br>`--form 'teach=teach as'
+`
+Code example in PHP:
+
+```php
 <?php
 /**
  * Test example to user API v2.php
@@ -422,7 +1098,8 @@ function authenticate()
     global $webservicePassword;
     $client = new Client([
         'base_uri' => $webserviceURL,
-        ]);
+
+    ]);
 
     $response = $client->post('v2.php', [
         'form_params' => [
@@ -452,20 +1129,210 @@ function authenticate()
  * @throws Exception
  *
  */
-function getUserMessages($apiKey)
+function updateUserFromUsername($apiKey)
 {
     global $webserviceURL;
     global $webserviceUsername;
     $client = new Client([
         'base_uri' => $webserviceURL,
-        ]);
+
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            // data for the user who makes the request
+            'action' => 'update_user_from_username',
+            'username' => $webserviceUsername,
+            'api_key' => $apiKey,
+            // data for the user to be updated
+            'loginName' => 'TestUser',
+            'firstname' => 'Test User',
+            'lastname' => 'Chamilo',
+            'status' => 5, // student
+            'email' => 'testuser@example.com',
+            'active' => 1,
+            'extra' => [
+                [
+                    'field_name' => 'age', // The "age" user extra field needs to already be created on Chamilo
+                    'field_value' => 35,
+                ],
+            ],
+            'language' => 'english',
+            'expiration_date' => '2025-12-31 23:59:59',
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('User not updated because : '.$jsonResponse->message);
+    }
+    return $jsonResponse->data[0];
+}
+
+
+$apiKey = authenticate();
+
+//update user TestUser
+if (updateUserFromUsername($apiKey)){
+    echo 'User updated successfully';
+}
+
+
+```
+
+## update_user_pause_training
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## user_courses
+
+Get a list of courses of the user calling this service.
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>user_courses</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+        <tr>
+		<td>user_id</td>
+		<td>Optional search the user id instead by username</td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>An array of courses. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
+	</tr>
+</table>
+
+```json
+
+{
+  "error": false,
+  "data": [
+    {
+      "id": 1,
+      "title": "Course Tittle",
+      "code": "COURSE_CODE",
+      "directory": "CourseDirectory",
+      "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
+      "teachers": "Teacher",
+      "isSpecial": false
+    }
+  ]
+}
+
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=user_courses' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}'
+```
+
+Code example in PHP:
+
+```php
+<?php
+
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function getUserCourses($apiKey)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+]);
 
     $response = $client->post(
         'v2.php',
         [
             'form_params' => [
                 // data for the user who makes the request
-                'action' => 'user_messages',
+                'action' => 'user_courses',
                 'username' => $webserviceUsername,
                 'api_key' => $apiKey,
             ],
@@ -477,10 +1344,10 @@ function getUserMessages($apiKey)
     }
 
     $content = $response->getBody()->getContents();
-    $jsonResponse = json_decode($content,true);
+    $jsonResponse = json_decode($content, true);
 
     if ($jsonResponse['error']) {
-        throw new Exception('Can not get user_messages : '.$jsonResponse['message']);
+        throw new Exception('Can not make user_courses : '.$jsonResponse['message']);
     }
     return $jsonResponse['data'];
 }
@@ -488,9 +1355,120 @@ function getUserMessages($apiKey)
 $apiKey = authenticate();
 
 
-//Read user mesages
-$userMessages = getUserMessages($apiKey);
-echo json_encode($userMessages);
+//Get a list of courses of the user calling this service.
+$userCourses = getUserCourses($apiKey);
+echo json_encode($userCourses);
+
+
+```
+
+## user_courses_by_dates
+
+Get a list of courses of the user between two dates.
+Returns a list of courses, visible tests and taken tests.
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>user_courses_by_dates</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+    <tr>
+        <td>user_id</td>
+        <td>The ID of the user whose courses will be searched</td>
+    </tr>
+        <tr>
+                <td>start_date</td>
+                <td>The date from which to start looking (YYYY-MM-DD format)</td>
+        </tr>
+        <tr>
+                <td>end_date</td>
+                <td>The date until which to look (YYYY-MM-DD format)</td>
+        </tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>An array of courses. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
+	</tr>
+</table>
+
+```json
+
+{
+  "error": false,
+  "data": [
+   {
+      "course_code":"BIGUPLOAD002",
+      "course_title":"BIGUPLOAD 002",
+      "visible_tests":[
+         {
+            "0":"quiz001",
+            "1":0,
+            "id":"83",
+            "url":"http:\/\/my.chamilo118.com\/main\/exercise\/overview.php?cidReq=BIGUPLOAD002&id_session=0&gidReq=0&&exerciseId=83",
+            "name":"quiz001"
+         },
+         {
+            "0":"quiz002",
+            "1":0,
+            "id":"84",
+            "url":"http:\/\/my.chamilo118.com\/main\/exercise\/overview.php?cidReq=BIGUPLOAD002&id_session=0&gidReq=0&&exerciseId=84",
+            "name":"quiz002"
+         }
+      ],
+      "taken_tests":[
+         
+      ]
+   },
+   {
+      "course_code":"BIGUPLOAD003",
+      "course_title":"BIGUPLOAD003",
+      "visible_tests":[
+         {
+            "0":"quiz001",
+            "1":0,
+            "id":"79",
+            "url":"http:\/\/my.chamilo118.com\/main\/exercise\/overview.php?cidReq=BIGUPLOAD003&id_session=0&gidReq=0&&exerciseId=79",
+            "name":"quiz001"
+         }
+      ],
+      "taken_tests":[
+         
+      ]
+   }
+  ]
+}
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=user_courses_by_dates' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'user_id=70' \
+--form 'start_date=2011-01-01' \
+--form 'end_date=2022-10-07'
 
 ```
 
@@ -838,9 +1816,9 @@ echo json_encode($userMessagesUnread);
 
 ```
 
-## user_courses
+## user_messages
 
-Get a list of courses of the user calling this service.
+Get the internal messages received on the platform (as the current user)
 
 Call:
 <table>
@@ -850,19 +1828,19 @@ Call:
 	</tr>
 	<tr>
 		<td>action</td>
-		<td>user_courses</td>
+		<td>user_messages</td>
 	</tr>
 	<tr>
 		<td>username</td>
 		<td>Your username, i.e. <i>jperry</i></td>
 	</tr>
-        <tr>
-		<td>user_id</td>
-		<td>Optional search the user id instead by username</td>
-	</tr>
 	<tr>
 		<td>api_key</td>
 		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>last (POST)</td>
+		<td>The ID of the last user message that was read. Defaults to 0 to start from the first message.</td>
 	</tr>
 </table>
 
@@ -874,34 +1852,22 @@ Response:
 	</tr>
 	<tr>
 		<td>data</td>
-		<td>An array of courses. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
+		<td>An array of messages details. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L194">corresponding code</a></td>
 	</tr>
 </table>
 
 ```json
-
 {
   "error": false,
-  "data": [
-    {
-      "id": 1,
-      "title": "Course Tittle",
-      "code": "COURSE_CODE",
-      "directory": "CourseDirectory",
-      "urlPicture": "http://YOURCHAMILO/main/img/session_default.png",
-      "teachers": "Teacher",
-      "isSpecial": false
-    }
-  ]
+  "data": []
 }
-
 ```
 
 Curl Example:
 
 ```
 curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=user_courses' \
+--form 'action=user_messages' \
 --form 'username={USERNAME}' \
 --form 'api_key={api_key}'
 ```
@@ -909,8 +1875,8 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 Code example in PHP:
 
 ```php
-<?php
 
+<?php
 /**
  * Test example to user API v2.php
  *
@@ -921,9 +1887,10 @@ Code example in PHP:
 use GuzzleHttp\Client as Client;
 
 // set your URL, username and password here to use it for all webservices in this test file.
-$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
-$webserviceUsername = 'USERNAME';
-$webservicePassword = 'PASSWORD';
+$webserviceURL='https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername='USERNAME';
+$webservicePassword='PASSWORD';
+
 /**
  * Make a request to get the API key for admin user.
  *
@@ -938,7 +1905,7 @@ function authenticate()
     global $webservicePassword;
     $client = new Client([
         'base_uri' => $webserviceURL,
-]);
+        ]);
 
     $response = $client->post('v2.php', [
         'form_params' => [
@@ -968,20 +1935,186 @@ function authenticate()
  * @throws Exception
  *
  */
-function getUserCourses($apiKey)
+function getUserMessages($apiKey)
 {
     global $webserviceURL;
     global $webserviceUsername;
     $client = new Client([
         'base_uri' => $webserviceURL,
-]);
+        ]);
 
     $response = $client->post(
         'v2.php',
         [
             'form_params' => [
                 // data for the user who makes the request
-                'action' => 'user_courses',
+                'action' => 'user_messages',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content,true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('Can not get user_messages : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'];
+}
+
+$apiKey = authenticate();
+
+
+//Read user mesages
+$userMessages = getUserMessages($apiKey);
+echo json_encode($userMessages);
+
+```
+
+## user_messages_received
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## user_messages_sent
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## user_profile
+
+Get information about your user profile (not the right service to get information from another user).
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>user_profile</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of user profile information. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L702">corresponding code</a></td></tr>
+</table>
+
+```json
+{
+  "error": false,
+  "data": {
+    "pictureUri": "http://YOURCHAMILO/main/img/unknown.jpg",
+    "id": 1,
+    "status": 1,
+    "fullName": "lastname, firstname",
+    "username": "admin",
+    "officialCode": "ADMIN",
+    "phone": "(000) 001 02 03",
+    "extra": [
+      {
+        "display_text": "Skype",
+        "value": "",
+        "variable": "skype"
+      },
+      {
+        "display_text": "LinkedInUrl",
+        "value": "",
+        "variable": "linkedin_url"
+      }
+    ]
+  }
+}
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=user_profile' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' 
+```
+
+Php Example:
+
+```php
+<?php
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function getUserProfile($apiKey)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'user_profile',
                 'username' => $webserviceUsername,
                 'api_key' => $apiKey,
             ],
@@ -996,7 +2129,7 @@ function getUserCourses($apiKey)
     $jsonResponse = json_decode($content, true);
 
     if ($jsonResponse['error']) {
-        throw new Exception('Can not make user_courses : '.$jsonResponse['message']);
+        throw new Exception('cant get user profile because : '.$jsonResponse['message']);
     }
     return $jsonResponse['data'];
 }
@@ -1004,17 +2137,15 @@ function getUserCourses($apiKey)
 $apiKey = authenticate();
 
 
-//Get a list of courses of the user calling this service.
-$userCourses = getUserCourses($apiKey);
-echo json_encode($userCourses);
-
+//Get the list of calendar events from inside the given course.
+$userProfile = getUserProfile($apiKey);
+echo json_encode($userProfile);
 
 ```
 
-## user_courses_by_dates
+## username_exist
 
-Get a list of courses of the user between two dates.
-Returns a list of courses, visible tests and taken tests.
+Return if a username already exist
 
 Call:
 <table>
@@ -1024,7 +2155,7 @@ Call:
 	</tr>
 	<tr>
 		<td>action</td>
-		<td>user_courses_by_dates</td>
+		<td>username_exist</td>
 	</tr>
 	<tr>
 		<td>username</td>
@@ -1034,18 +2165,10 @@ Call:
 		<td>api_key</td>
 		<td>The apiKey you received from the call to <i>authenticate</i></td>
 	</tr>
-    <tr>
-        <td>user_id</td>
-        <td>The ID of the user whose courses will be searched</td>
-    </tr>
-        <tr>
-                <td>start_date</td>
-                <td>The date from which to start looking (YYYY-MM-DD format)</td>
-        </tr>
-        <tr>
-                <td>end_date</td>
-                <td>The date until which to look (YYYY-MM-DD format)</td>
-        </tr>
+	<tr>
+		<td>loginname (POST)</td>
+		<td>Username we want to know if it exist</td>
+	</tr>
 </table>
 
 Response:
@@ -1056,68 +2179,136 @@ Response:
 	</tr>
 	<tr>
 		<td>data</td>
-		<td>An array of courses. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
+		<td>Boolean true if loginname exist</td>
 	</tr>
 </table>
 
 ```json
-
-{
-  "error": false,
-  "data": [
-   {
-      "course_code":"BIGUPLOAD002",
-      "course_title":"BIGUPLOAD 002",
-      "visible_tests":[
-         {
-            "0":"quiz001",
-            "1":0,
-            "id":"83",
-            "url":"http:\/\/my.chamilo118.com\/main\/exercise\/overview.php?cidReq=BIGUPLOAD002&id_session=0&gidReq=0&&exerciseId=83",
-            "name":"quiz001"
-         },
-         {
-            "0":"quiz002",
-            "1":0,
-            "id":"84",
-            "url":"http:\/\/my.chamilo118.com\/main\/exercise\/overview.php?cidReq=BIGUPLOAD002&id_session=0&gidReq=0&&exerciseId=84",
-            "name":"quiz002"
-         }
-      ],
-      "taken_tests":[
-         
-      ]
-   },
-   {
-      "course_code":"BIGUPLOAD003",
-      "course_title":"BIGUPLOAD003",
-      "visible_tests":[
-         {
-            "0":"quiz001",
-            "1":0,
-            "id":"79",
-            "url":"http:\/\/my.chamilo118.com\/main\/exercise\/overview.php?cidReq=BIGUPLOAD003&id_session=0&gidReq=0&&exerciseId=79",
-            "name":"quiz001"
-         }
-      ],
-      "taken_tests":[
-         
-      ]
-   }
-  ]
-}
 ```
 
 Curl Example:
 
 ```
 curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=user_courses_by_dates' \
+--form 'action=username_exist' \
 --form 'username={USERNAME}' \
 --form 'api_key={api_key}' \
---form 'user_id=70' \
---form 'start_date=2011-01-01' \
---form 'end_date=2022-10-07'
+--form 'loginname={loginname}' 
+```
+
+Php Example:
+
+```php
+<?php
+
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+
+    ]);
+
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function getUserNameExist($apiKey, $loginname)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+
+    ]);
+
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'username_exist',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                'loginname' => $loginname,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('cant get user profile because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'][0];
+}
+
+$apiKey = authenticate();
+
+
+//Return if a username already exist
+$userNameExist = getUserNameExist($apiKey, 'admin');
+if ($userNameExist == true) {
+    echo "User name exist";
+} else {
+    echo "User doesnt name exist";
+
+}
+
 
 ```
 
@@ -1211,508 +2402,44 @@ curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' 
 
 ```
 
-## courses_details_by_extra_field
+## view_message
 
-Get the list of courses from extra field included count of visible exercises.
-Returns a list of courses.
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## view_user_profile
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## course_agenda
+
+Get the list of calendar events from inside the given course.
 
 Call:
 <table>
-    <tr>
-        <th>Key</th>
-        <th>Value</th>
-    </tr>
-    <tr>
-        <td>action</td>
-        <td>courses_details_by_extra_field</td>
-    </tr>
-    <tr>
-        <td>username</td>
-        <td>Your username, i.e. <i>jperry</i></td>
-    </tr>
-    <tr>
-        <td>api_key</td>
-        <td>The apiKey you received from the call to <i>authenticate</i></td>
-    </tr>
-    <tr>
-        <td>field_name</td>
-        <td>Your extra field variable</td>
-    </tr>
-    <tr>
-        <td>field_value</td>
-        <td>Your extra field value</td>
-    </tr>
-</table>
-
-Response:
-<table>
-    <tr>
-        <th>Key</th>
-        <th>Value</th>
-    </tr>
-    <tr>
-        <td>data</td>
-        <td>An array of courses include the count of visible exercises. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
-    </tr>
-</table>
-
-```json
-
-{
-"error": false,
-"data": [
- {
-   "24":{
-      "id":"AVANCEDELECCIONNOGUARDADA",
-      "real_id":"24",
-      "code":"AVANCEDELECCIONNOGUARDADA",
-      "name":"CURSO 02 - PROYECTO 001",
-      "title":"CURSO 02 - PROYECTO 001",
-      "official_code":"AVANCEDELECCIONNOGUARDADA",
-      "visual_code":"AVANCEDELECCIONNOGUARDADA",
-      "sysCode":"AVANCEDELECCIONNOGUARDADA",
-      "path":"AVANCEDELECCIONNOGUARDADA",
-      "directory":"AVANCEDELECCIONNOGUARDADA",
-      "creation_date":"2021-10-18 19:17:48",
-      "titular":null,
-      "tutor_name":null,
-      "language":"english",
-      "extLink":{
-         "url":"http:\/\/",
-         "name":""
-      },
-      "categoryCode":null,
-      "category_code":null,
-      "categoryName":null,
-      "visibility":"2",
-      "subscribe_allowed":"1",
-      "subscribe":"1",
-      "unsubscribe":"0",
-      "course_language":"english",
-      "activate_legal":false,
-      "legal":null,
-      "show_score":"1",
-      "department_name":"",
-      "department_url":"http:\/\/",
-      "registration_code":null,
-      "disk_quota":"100034150",
-      "course_public_url":"http:\/\/{YOUR_CHAMILO}\/courses\/AVANCEDELECCIONNOGUARDADA\/index.php",
-      "course_sys_path":"\/var\/www\/{YOUR_CHAMILO}\/app\/courses\/AVANCEDELECCIONNOGUARDADA\/",
-      "add_teachers_to_sessions_courses":"0",
-      "course_image_source":"",
-      "course_image":"http:\/\/{YOUR_CHAMILO}\/main\/img\/icons\/48\/course.png",
-      "course_image_large_source":"",
-      "course_image_large":"http:\/\/{YOUR_CHAMILO}\/main\/img\/session_default.png",
-      "count_visible_tests":0
-   },
-   "70":{
-      "id":"BIGUPLOAD002",
-      "real_id":"70",
-      "code":"BIGUPLOAD002",
-      "name":"BIGUPLOAD 002",
-      "title":"BIGUPLOAD 002",
-      "official_code":"BIGUPLOAD002",
-      "visual_code":"BIGUPLOAD002",
-      "sysCode":"BIGUPLOAD002",
-      "path":"BIGUPLOAD002",
-      "directory":"BIGUPLOAD002",
-      "creation_date":"2022-04-05 17:26:10",
-      "titular":null,
-      "tutor_name":null,
-      "language":"english",
-      "extLink":{
-         "url":"http:\/\/",
-         "name":""
-      },
-      "categoryCode":null,
-      "category_code":null,
-      "categoryName":null,
-      "visibility":"2",
-      "subscribe_allowed":"1",
-      "subscribe":"1",
-      "unsubscribe":"0",
-      "course_language":"english",
-      "activate_legal":false,
-      "legal":null,
-      "show_score":"1",
-      "department_name":"",
-      "department_url":"http:\/\/",
-      "registration_code":null,
-      "disk_quota":"100034150",
-      "course_public_url":"http:\/\/{YOUR_CHAMILO}\/courses\/BIGUPLOAD002\/index.php",
-      "course_sys_path":"\/var\/www\/{YOUR_CHAMILO}\/app\/courses\/BIGUPLOAD002\/",
-      "add_teachers_to_sessions_courses":"0",
-      "course_image_source":"",
-      "course_image":"http:\/\/{YOUR_CHAMILO}\/main\/img\/icons\/48\/course.png",
-      "course_image_large_source":"",
-      "course_image_large":"http:\/\/{YOUR_CHAMILO}\/main\/img\/session_default.png",
-      "count_visible_tests":2
-   },
- }
-]
-}
-```
-
-Curl Example:
-
-```
-curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=courses_details_by_extra_field' \
---form 'username={USERNAME}' \
---form 'api_key={api_key}' \
---form 'user_id=71' \
---form 'field_name=proyecto' \
---form 'field_value=001'
-
-```
-
-## get_users_api_keys
-
-Get all api keys for this webservice from all user in platform.
-It requires to be enabled by a configuration setting in `configuration.php` file.
-```php
-$_configuration['webservice_enable_adminonly_api'] = true;
-```
-
-**Request:**
-
-| Key      | Value                                                          |
-|:---------|:---------------------------------------------------------------|
-| username | _Your username, i.e. `jperry`_                                 |
-| api_key  | _The apiKey you received from the call to authenticate._       |
-| action   | `get_users_api_keys'                                           |
-| page     | _(Optional) Current position in pagination. Default is 1._     |
-| per_page | _(Optional) Number of items per page. Default is 30._          |
-| force    | _(Optional) Force generation of apiKey when users has no one._ |
-| url_id   | _(Optional) URL id to filter by. Default is `null`._           |
-
-Example
-
-``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_users_api_keys'
-```
-
-**Successful response:**
-
-|  Key  | Value                           | 
-|:-----:|:--------------------------------|
-| error | `false`                         |
-| data  | _An array of paginated results_ |
-
-|  Key   | Value                                 | 
-|:------:|:--------------------------------------|
-| total  | _Total number of items_               |
-|  list  | _An array of items_                   |
-| length | _Number of items in the current page_ |
-|  next  | _(Optional) URL to the next page_     |
-
-|   Key    | Value               |
-|:--------:|:--------------------|
-|    id    | _The user id_       |
-| username | _The user username_ |
-| api_key  | _The user api key_  |
-
-Example
-```json
-{
-    "error": false,
-    "data": {
-        "total": 68,
-        "list": [
-            {
-                "id": "1",
-                "username": "admin",
-                "api_key": "dc5be67b57217631d9a0da9af6f4fab5"
-            },
-            {
-                "id": "30",
-                "username": "jcotton",
-                "api_key": null
-            }
-        ],
-        "length": 30,
-        "next": "\/main\/webservices\/api\/v2.php?api_key=dc5be67b57217631d9a0da9af6f4fab5&username=admin&page=2&per_page=30"
-    }
-}
-```
-
-## get_user_api_key
-
-Get the api key for a specific user.
-It requires to be enabled by a configuration setting in `configuration.php` file.
-```php
-$_configuration['webservice_enable_adminonly_api'] = true;
-```
-
-**Request:**
-
-| Key      | Value                                                         |
-|:---------|:--------------------------------------------------------------|
-| username | _Your username, i.e. `jperry`_                                |
-| api_key  | _The apiKey you received from the call to authenticate._      |
-| action   | `get_user_api_key'                                            |
-| user     | _The user username to get the api key for._                   |
-| force    | _(Optional) Force generation of apiKey when user has no one._ |
-
-```
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_api_key&user=fapple'
-```
-
-**Successful response:**
-
-|  Key  | Value                 | 
-|:-----:|:----------------------|
-| error | `false`               |
-| data  | _An array of results_ |
-
-|   Key    | Value               |
-|:--------:|:--------------------|
-|    id    | _The user id_       |
-| username | _The user username_ |
-| api_key  | _The user api key_  |
-
-Example
-```json
-{
-    "error": false,
-    "data": {
-        "id": "6",
-        "username": "fapple",
-        "api_key": "fe5be67b12345671d9a0da9af6f4fcd5"
-    }
-}
-```
-
-## get_user_last_connexion
-
-Get the last connexion date for a specific user.
-
-**Request:**
-
-| Key      | Value                                                         |
-|:---------|:--------------------------------------------------------------|
-| username | _Your username, i.e. `jperry`_                                |
-| api_key  | _The apiKey you received from the call to authenticate._      |
-| action   | `get_user_last_connexion'                                            |
-| user     | _The user username to get the last connexion date for._       |
-
-```
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_last_connexion&user=fapple'
-```
-
-**Successful response:**
-
-|  Key  | Value                 | 
-|:-----:|:----------------------|
-| error | `false`               |
-| data  | _An array of results_ |
-
-|   Key    | Value               |
-|:--------:|:--------------------|
-|    id    | _The user id_       |
-| username | _The user username_ |
-| last_connexion_date  | _The user last connexion date_ |
-
-Example
-```json
-{
-    "error": false,
-    "data": {
-        "id": "6",
-        "username": "fapple",
-        "last_connexion_date": "Mon 02 april 2021"
-    }
-}
-```
-
-## get_user_total_connexion_time
-
-Get the total connexion time on platform for a specific user.
-
-**Request:**
-
-| Key      | Value                                                         |
-|:---------|:--------------------------------------------------------------|
-| username | _Your username, i.e. `jperry`_                                |
-| api_key  | _The apiKey you received from the call to authenticate._      |
-| action   | `get_user_total_connexion_time'                                            |
-| user     | _The user username to get the last connexion date for._       |
-
-```
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_total_connexion_time&user=fapple'
-```
-
-**Successful response:**
-
-|  Key  | Value                 | 
-|:-----:|:----------------------|
-| error | `false`               |
-| data  | _An array of results_ |
-
-|   Key    | Value               |
-|:--------:|:--------------------|
-|    id    | _The user id_       |
-| username | _The user username_ |
-| total_connexion_time  | _The user total connexion time_ |
-
-Example
-```json
-{
-    "error": false,
-    "data": {
-        "id": "6",
-        "username": "fapple",
-        "last_connexion_date": "02:26:32"
-    }
-}
-```
-
-## get_user_progress_and_time_in_session
-
-Get the average progress and time spent in all the courses on a specific session for a specific user.
-Only available since version 1.11.30
-
-**Request:**
-
-| Key         | Value                                                         |
-|:------------|:--------------------------------------------------------------|
-| username    | _Your username, i.e. `jperry`_                                |
-| api_key     | _The apiKey you received from the call to authenticate._      |
-| action      | `get_user_progress_and_time_in_session'                       |
-| user_id     | _The user's user_id to get the progress and time for._        |
-| session_id  | _The session's id for whoch to get the progress and time._    |
-
-```
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?api_key={API_KEY}&username={USERNAME}&action=get_user_progress_and_time_in_session&user_id=61&session_id=56'
-```
-
-**Successful response:**
-
-|  Key  | Value                 | 
-|:-----:|:----------------------|
-| error | `false`               |
-| data  | _An array of results_ |
-
-|   Key    | Value               |
-|:--------:|:--------------------|
-| userAverageCoursesTime | _The average time spent by the user_ |
-| userAverageProgress | _The average progress of the user_ |
-
-Example
-```json
-{
-    "error": false,
-    "data": {
-        "userAverageCoursesTime": 77,
-        "userAverageProgress": 50
-    }
-}
-```
-
-## view_my_courses
-
-It allows the user to view his courses list in "My Courses" page .
-
-**Request**
-
-Method: GET
-
-| Key      | Value                                                    |
-|:---------|:---------------------------------------------------------|
-| username | _Your username, i.e. `jperry`_                           |
-| api_key  | _The apiKey you received from the call to authenticate._ |
-| action   | `view_my_courses'                                        |
-
-**Response**
-
-302 Redirect.
-
-## course_details_by_code
-
-Get course information that matches your search term. This request works for platform administrators and teachers.
-
-Call:
-<table>
-    <tr>
-        <th>Key</th>
-        <th>Value</th>
-    </tr>
-    <tr>
-        <td>username</td>
-        <td>Your username, i.e. <code>jperry</code></td>
-    </tr>
-    <tr>
-        <td>api_key</td>
-        <td>The apiKey you received from the call to <i>authenticate</i></td>
-    </tr>
-    <tr>
-        <td>action</td>
-        <td>`course_details_by_code`</td>
-    </tr>
-    <tr>
-        <td>q</td>
-        <td>Search tern. 3 chars as minimum</td>
-    </tr>
-    <tr>
-        <td>session_id</td>
-        <td>Optional: the internal ID of the session from which we want the info</td>
-    </tr>
-</table>
-
-cURL example:
-```bash
-curl -G 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
-  --data-urlencode 'api_key={USER_API_KEY}' \
-  --data-urlencode 'username={USERNAME}' \
-  --data-urlencode 'action=course_details_by_code' \
-  --data-urlencode 'q=eng'
-```
-```json
-{
-  "error": false,
-  "data": [
-    {
-      "id": 2,
-      "title": "English for beginners",
-      "code": "INGLES",
-      "directory": "INGLES",
-      "urlPicture": null,
-      "teachers": "Jean Dupont"
-    }
-  ]
-}
-```
-
-## course_info
-
-Get information about one course in particular
-
-Call:
-<table>
-    <tr>
-        <th>Key</th>
-        <th>Value</th>
-    </tr>
-    <tr>
-        <td>action</td>
-        <td>course_info</td>
-    </tr>
-    <tr>
-        <td>username</td>
-        <td>Your username, i.e. <i>jperry</i></td>
-    </tr>
-    <tr>
-        <td>api_key</td>
-        <td>The apiKey you received from the call to <i>authenticate</i></td>
-    </tr>
-    <tr>
-        <td>course</td>
-        <td>The internal course ID of a course in Chamilo (which you can get through user_courses, for example)</td>
-    </tr>
-    <tr>
-        <td>session</td>
-        <td>Optional: the internal ID of the session from which we want the info (the available tools, mainly)</td>
-    </tr>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>course_agenda</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session</td>
+	</tr>
 </table>
 
 Response:
@@ -1723,77 +2450,14 @@ Response:
 	</tr>
 	<tr>
 		<td>data</td>
-		<td>An array of courses information. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L263">corresponding code</a></td>
+		<td>An array of events. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L501">corresponding code</a></td>
 	</tr>
 </table>
 
 ```json
 {
   "error": false,
-  "data": {
-    "id": 1,
-    "title": "English for beginners",
-    "code": "ENGLISH101",
-    "directory": "ENGLISH101",
-    "urlPicture": null,
-    "teachers": "TEACHER",
-    "tools": [
-      {
-        "type": "course_description"
-      },
-      {
-        "type": "calendar_event"
-      },
-      {
-        "type": "document"
-      },
-      {
-        "type": "learnpath"
-      },
-      {
-        "type": "link"
-      },
-      {
-        "type": "quiz"
-      },
-      {
-        "type": "announcement"
-      },
-      {
-        "type": "forum"
-      },
-      {
-        "type": "dropbox"
-      },
-      {
-        "type": "user"
-      },
-      {
-        "type": "group"
-      },
-      {
-        "type": "chat"
-      },
-      {
-        "type": "student_publication"
-      },
-      {
-        "type": "survey"
-      },
-      {
-        "type": "wiki"
-      },
-      {
-        "type": "gradebook"
-      },
-      {
-        "type": "glossary"
-      },
-      {
-        "type": "notebook"
-      }
-    ]
-  }
+  "data": []
 }
 ```
 
@@ -1801,17 +2465,16 @@ Curl Example:
 
 ```
 curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=course_info' \
+--form 'action=course_agenda' \
 --form 'username={USERNAME}' \
 --form 'api_key={api_key}' \
---form 'course=1'
+--form 'course=1' 
 ```
 
-Code example in PHP:
+Php Example:
 
 ```php
 <?php
-
 /**
  * Test example to user API v2.php
  *
@@ -1825,7 +2488,6 @@ use GuzzleHttp\Client as Client;
 $webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
 $webserviceUsername = 'USERNAME';
 $webservicePassword = 'PASSWORD';
-
 /**
  * Make a request to get the API key for admin user.
  *
@@ -1870,7 +2532,7 @@ function authenticate()
  * @throws Exception
  *
  */
-function getCourseInfo($apiKey, $courseId)
+function getCourseAgenda($apiKey, $courseId)
 {
     global $webserviceURL;
     global $webserviceUsername;
@@ -1883,10 +2545,10 @@ function getCourseInfo($apiKey, $courseId)
         [
             'form_params' => [
                 // data for the user who makes the request
-                'action' => 'course_info',
+                'action' => 'course_agenda',
                 'username' => $webserviceUsername,
                 'api_key' => $apiKey,
-                'course' => $courseId,
+                'course' => $courseId
             ],
         ]
     );
@@ -1899,7 +2561,7 @@ function getCourseInfo($apiKey, $courseId)
     $jsonResponse = json_decode($content, true);
 
     if ($jsonResponse['error']) {
-        throw new Exception('Can not make course_info : '.$jsonResponse['message']);
+        throw new Exception('cant get course agenda because : '.$jsonResponse['message']);
     }
     return $jsonResponse['data'];
 }
@@ -1907,9 +2569,246 @@ function getCourseInfo($apiKey, $courseId)
 $apiKey = authenticate();
 
 
-//Get information about one course in particular
-$courseInfo = getCourseInfo($apiKey,1);
-echo json_encode($courseInfo);
+//Get the list of calendar events from inside the given course.
+$courseAgenda = getCourseAgenda($apiKey,1);
+echo json_encode($courseAgenda);
+ 
+```
+
+## course_announcement
+
+Get one specific course announcement
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>course_announcement</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session</td>
+	</tr>
+	<tr>
+		<td>announcement (POST)</td>
+		<td>Internal ID of the announcement</td>
+	</tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>An array of information about the announcement. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L441">corresponding code</a></td>
+	</tr>
+</table>
+
+```json
+
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=course_announcement' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'course=1' \
+--form 'announcement=1'
+```
+
+Code example in PHP:
+
+```php
+<?php
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function getCourseAnnouncement($apiKey, $courseId, $announcementId)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'course_announcement',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                'course' => $courseId,
+                'announcement ' => $announcementId,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('Can not make course_announcement : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'];
+}
+
+$apiKey = authenticate();
+
+
+//Get one specific course announcement
+$courseAnnouncement = getCourseAnnouncement($apiKey,1,1);
+echo json_encode($courseAnnouncement);
+
+```
+
+## course_announcements
+
+Get the announcements published in the given course.
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>course_announcements</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session from which we want the documents</td>
+	</tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>An array of announcements. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L408">corresponding code</a></td>
+	</tr>
+</table>
+
+```json
+{
+  "error": false,
+  "data": []
+}
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=course_announcements' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'course=1'
+```
+
+Code example in PHP:
+
+```php
+<?php
+
 
 ```
 
@@ -2259,9 +3158,7 @@ echo json_encode($courseDescription);
 
 ```
 
-## course_announcements
-
-Get the announcements published in the given course.
+## course_exercises
 
 Call:
 <table>
@@ -2271,76 +3168,7 @@ Call:
 	</tr>
 	<tr>
 		<td>action</td>
-		<td>course_announcements</td>
-	</tr>
-	<tr>
-		<td>username</td>
-		<td>Your username, i.e. <i>jperry</i></td>
-	</tr>
-	<tr>
-		<td>api_key</td>
-		<td>The apiKey you received from the call to <i>authenticate</i></td>
-	</tr>
-	<tr>
-		<td>course</td>
-		<td>Internal ID of the course in Chamilo</td>
-	</tr>
-	<tr>
-		<td>session</td>
-		<td>Optional: the internal ID of the session from which we want the documents</td>
-	</tr>
-</table>
-
-Response:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>data</td>
-		<td>An array of announcements. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L408">corresponding code</a></td>
-	</tr>
-</table>
-
-```json
-{
-  "error": false,
-  "data": []
-}
-```
-
-Curl Example:
-
-```
-curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=course_announcements' \
---form 'username={USERNAME}' \
---form 'api_key={api_key}' \
---form 'course=1'
-```
-
-Code example in PHP:
-
-```php
-<?php
-
-
-```
-
-## course_announcement
-
-Get one specific course announcement
-
-Call:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>action</td>
-		<td>course_announcement</td>
+		<td>course_exercises</td>
 	</tr>
 	<tr>
 		<td>username</td>
@@ -2358,10 +3186,10 @@ Call:
 		<td>session</td>
 		<td>Optional: the internal ID of the session</td>
 	</tr>
-	<tr>
-		<td>announcement (POST)</td>
-		<td>Internal ID of the announcement</td>
-	</tr>
+        <tr>
+		<td>fields</td>
+		<td>Optional array of extra field names. If provided, the service will return the values for the given fields in an item called "extra_" and the name of the field. Note that this will first search for that extra field in the exercise, but if not found, it will also look for that extra field in the course (in which the exercise is found).</td>
+        </tr>
 </table>
 
 Response:
@@ -2372,178 +3200,48 @@ Response:
 	</tr>
 	<tr>
 		<td>data</td>
-		<td>An array of information about the announcement. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L441">corresponding code</a></td>
-	</tr>
-</table>
-
-```json
-
-```
-
-Curl Example:
-
-```
-curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=course_announcement' \
---form 'username={USERNAME}' \
---form 'api_key={api_key}' \
---form 'course=1' \
---form 'announcement=1'
-```
-
-Code example in PHP:
-
-```php
-<?php
-/**
- * Test example to user API v2.php
- *
- * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of createUser() below to suit your needs.
- */
-
-use GuzzleHttp\Client as Client;
-
-// set your URL, username and password here to use it for all webservices in this test file.
-$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
-$webserviceUsername = 'USERNAME';
-$webservicePassword = 'PASSWORD';
-/**
- * Make a request to get the API key for admin user.
- *
- * @return string
- * @throws Exception
- *
- */
-function authenticate()
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    global $webservicePassword;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-    ]);
-
-    $response = $client->post('v2.php', [
-        'form_params' => [
-            'action' => 'authenticate',
-            'username' => $webserviceUsername,
-            'password' => $webservicePassword,
-        ],
-    ]);
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : '.$jsonResponse->message);
-    }
-
-    return $jsonResponse->data->apiKey;
-}
-
-/**
- * @param $apiKey
- *
- * @return int
- * @throws Exception
- *
- */
-function getCourseAnnouncement($apiKey, $courseId, $announcementId)
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-    ]);
-
-    $response = $client->post(
-        'v2.php',
-        [
-            'form_params' => [
-                // data for the user who makes the request
-                'action' => 'course_announcement',
-                'username' => $webserviceUsername,
-                'api_key' => $apiKey,
-                'course' => $courseId,
-                'announcement ' => $announcementId,
-            ],
-        ]
-    );
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $content = $response->getBody()->getContents();
-    $jsonResponse = json_decode($content, true);
-
-    if ($jsonResponse['error']) {
-        throw new Exception('Can not make course_announcement : '.$jsonResponse['message']);
-    }
-    return $jsonResponse['data'];
-}
-
-$apiKey = authenticate();
-
-
-//Get one specific course announcement
-$courseAnnouncement = getCourseAnnouncement($apiKey,1,1);
-echo json_encode($courseAnnouncement);
-
-```
-
-## course_agenda
-
-Get the list of calendar events from inside the given course.
-
-Call:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>action</td>
-		<td>course_agenda</td>
-	</tr>
-	<tr>
-		<td>username</td>
-		<td>Your username, i.e. <i>jperry</i></td>
-	</tr>
-	<tr>
-		<td>api_key</td>
-		<td>The apiKey you received from the call to <i>authenticate</i></td>
-	</tr>
-	<tr>
-		<td>course</td>
-		<td>Internal ID of the course in Chamilo</td>
-	</tr>
-	<tr>
-		<td>session</td>
-		<td>Optional: the internal ID of the session</td>
-	</tr>
-</table>
-
-Response:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>data</td>
-		<td>An array of events. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L501">corresponding code</a></td>
+		<td>A list of exercises (including non active ones, check the 'active' field).</td>
 	</tr>
 </table>
 
 ```json
 {
-  "error": false,
-  "data": []
+    "error": false,
+    "data": {
+        "283": {
+            "iid": "283",
+            "c_id": "111",
+            "id": "283",
+            "title": "FINAL TEST",
+            "description": "",
+            "sound": "",
+            "type": "2",
+            "random": "0",
+            "random_answers": "0",
+            "active": "0",
+            "results_disabled": "0",
+            "access_condition": null,
+            "max_attempt": "0",
+            "start_time": null,
+            "end_time": null,
+            "feedback_type": "0",
+            "expired_time": "0",
+            "session_id": null,
+            "propagate_neg": "0",
+            "save_correct_answers": "0",
+            "review_answers": "0",
+            "random_by_category": "0",
+            "text_when_finished": "",
+            "display_category_name": "0",
+            "pass_percentage": "70",
+            "question_selection_type": "1",
+            "hide_question_title": "0",
+            "hide_attempts_table": "0",
+            "extra_client": "ZARA",
+            "created_by": "jdoe",
+            "updated_by": "jdoe"
+        }
+    }
 }
 ```
 
@@ -2551,293 +3249,10 @@ Curl Example:
 
 ```
 curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=course_agenda' \
---form 'username={USERNAME}' \
---form 'api_key={api_key}' \
---form 'course=1' 
-```
-
-Php Example:
-
-```php
-<?php
-/**
- * Test example to user API v2.php
- *
- * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of createUser() below to suit your needs.
- */
-
-use GuzzleHttp\Client as Client;
-
-// set your URL, username and password here to use it for all webservices in this test file.
-$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
-$webserviceUsername = 'USERNAME';
-$webservicePassword = 'PASSWORD';
-/**
- * Make a request to get the API key for admin user.
- *
- * @return string
- * @throws Exception
- *
- */
-function authenticate()
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    global $webservicePassword;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-    ]);
-
-    $response = $client->post('v2.php', [
-        'form_params' => [
-            'action' => 'authenticate',
-            'username' => $webserviceUsername,
-            'password' => $webservicePassword,
-        ],
-    ]);
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : '.$jsonResponse->message);
-    }
-
-    return $jsonResponse->data->apiKey;
-}
-
-/**
- * @param $apiKey
- *
- * @return int
- * @throws Exception
- *
- */
-function getCourseAgenda($apiKey, $courseId)
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-    ]);
-
-    $response = $client->post(
-        'v2.php',
-        [
-            'form_params' => [
-                // data for the user who makes the request
-                'action' => 'course_agenda',
-                'username' => $webserviceUsername,
-                'api_key' => $apiKey,
-                'course' => $courseId
-            ],
-        ]
-    );
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $content = $response->getBody()->getContents();
-    $jsonResponse = json_decode($content, true);
-
-    if ($jsonResponse['error']) {
-        throw new Exception('cant get course agenda because : '.$jsonResponse['message']);
-    }
-    return $jsonResponse['data'];
-}
-
-$apiKey = authenticate();
-
-
-//Get the list of calendar events from inside the given course.
-$courseAgenda = getCourseAgenda($apiKey,1);
-echo json_encode($courseAgenda);
- 
-```
-
-## course_notebooks
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>course_notebooks</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
-<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of notebooks. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L529">corresponding code</a></td></tr>
-</table>
-
-## course_forumcategories
-
-Call:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>action</td>
-		<td>course_forumcategories</td>
-	</tr>
-	<tr>
-		<td>username</td>
-		<td>Your username, i.e. <i>jperry</i></td>
-	</tr>
-	<tr>
-		<td>api_key</td>
-		<td>The apiKey you received from the call to <i>authenticate</i></td>
-	</tr>
-	<tr>
-		<td>course</td>
-		<td>Internal ID of the course in Chamilo</td>
-	</tr>
-	<tr>
-		<td>session</td>
-		<td>Optional: the internal ID of the session</td>
-	</tr>
-</table>
-
-Response:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>data</td>
-		<td>A list of forum categories. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L601">corresponding code</a></td>
-	</tr>
-</table>
-
-```json
-```
-
-Curl Example:
-
-```
-curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=course_forumcategories' \
+--form 'action=course_exercises' \
 --form 'username={USERNAME}' \
 --form 'api_key={api_key}'   \
 --form 'course={courseId}' 
-```
-
-Php Example:
-
-```php
-<?php
-
-/**
- * Test example to user API v2.php
- *
- * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of createUser() below to suit your needs.
- */
-
-use GuzzleHttp\Client as Client;
-
-// set your URL, username and password here to use it for all webservices in this test file.
-$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
-$webserviceUsername = 'USERNAME';
-$webservicePassword = 'PASSWORD';
-
-/**
- * Make a request to get the API key for admin user.
- *
- * @return string
- * @throws Exception
- *
- */
-function authenticate()
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    global $webservicePassword;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-    ]);
-
-    $response = $client->post('v2.php', [
-        'form_params' => [
-            'action' => 'authenticate',
-            'username' => $webserviceUsername,
-            'password' => $webservicePassword,
-        ],
-    ]);
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : '.$jsonResponse->message);
-    }
-
-    return $jsonResponse->data->apiKey;
-}
-
-/**
- * @param $apiKey
- * @param $courseId
- *
- * @return array
- * @throws Exception
- */
-function getCourseForumCategories($apiKey, $courseId)
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-    ]);
-
-    $response = $client->post(
-        'v2.php',
-        [
-            'form_params' => [
-                // data for the user who makes the request
-                'action' => 'course_forumcategories',
-                'username' => $webserviceUsername,
-                'api_key' => $apiKey,
-                'course' => $courseId,
-            ],
-        ]
-    );
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $content = $response->getBody()->getContents();
-    $jsonResponse = json_decode($content, true);
-
-    if ($jsonResponse['error']) {
-        throw new Exception('cant get course documents because : '.$jsonResponse['message']);
-    }
-    return $jsonResponse['data'];
-}
-
-$apiKey = authenticate();
-
-
-//A list of forum categories
-$courseForumCategories = getCourseForumCategories($apiKey,1);
-echo json_encode($courseForumCategories);
-
 ```
 
 ## course_forum
@@ -3006,6 +3421,167 @@ $apiKey = authenticate();
 //Get details about a specific forum.
 $courseForum = getCourseForum($apiKey,1,1);
 echo json_encode($courseForum);
+
+```
+
+## course_forumcategories
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>course_forumcategories</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>course</td>
+		<td>Internal ID of the course in Chamilo</td>
+	</tr>
+	<tr>
+		<td>session</td>
+		<td>Optional: the internal ID of the session</td>
+	</tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>A list of forum categories. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L601">corresponding code</a></td>
+	</tr>
+</table>
+
+```json
+```
+
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=course_forumcategories' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}'   \
+--form 'course={courseId}' 
+```
+
+Php Example:
+
+```php
+<?php
+
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername = 'USERNAME';
+$webservicePassword = 'PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ * @param $courseId
+ *
+ * @return array
+ * @throws Exception
+ */
+function getCourseForumCategories($apiKey, $courseId)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'course_forumcategories',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                'course' => $courseId,
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $content = $response->getBody()->getContents();
+    $jsonResponse = json_decode($content, true);
+
+    if ($jsonResponse['error']) {
+        throw new Exception('cant get course documents because : '.$jsonResponse['message']);
+    }
+    return $jsonResponse['data'];
+}
+
+$apiKey = authenticate();
+
+
+//A list of forum categories
+$courseForumCategories = getCourseForumCategories($apiKey,1);
+echo json_encode($courseForumCategories);
 
 ```
 
@@ -3194,101 +3770,6 @@ $courseForumThread = getCourseForumThread($apiKey,1,1,1);
 echo json_encode($courseForumThread);
 
 ```
-## course_exercises
-
-Call:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>action</td>
-		<td>course_exercises</td>
-	</tr>
-	<tr>
-		<td>username</td>
-		<td>Your username, i.e. <i>jperry</i></td>
-	</tr>
-	<tr>
-		<td>api_key</td>
-		<td>The apiKey you received from the call to <i>authenticate</i></td>
-	</tr>
-	<tr>
-		<td>course</td>
-		<td>Internal ID of the course in Chamilo</td>
-	</tr>
-	<tr>
-		<td>session</td>
-		<td>Optional: the internal ID of the session</td>
-	</tr>
-        <tr>
-		<td>fields</td>
-		<td>Optional array of extra field names. If provided, the service will return the values for the given fields in an item called "extra_" and the name of the field. Note that this will first search for that extra field in the exercise, but if not found, it will also look for that extra field in the course (in which the exercise is found).</td>
-        </tr>
-</table>
-
-Response:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>data</td>
-		<td>A list of exercises (including non active ones, check the 'active' field).</td>
-	</tr>
-</table>
-
-```json
-{
-    "error": false,
-    "data": {
-        "283": {
-            "iid": "283",
-            "c_id": "111",
-            "id": "283",
-            "title": "FINAL TEST",
-            "description": "",
-            "sound": "",
-            "type": "2",
-            "random": "0",
-            "random_answers": "0",
-            "active": "0",
-            "results_disabled": "0",
-            "access_condition": null,
-            "max_attempt": "0",
-            "start_time": null,
-            "end_time": null,
-            "feedback_type": "0",
-            "expired_time": "0",
-            "session_id": null,
-            "propagate_neg": "0",
-            "save_correct_answers": "0",
-            "review_answers": "0",
-            "random_by_category": "0",
-            "text_when_finished": "",
-            "display_category_name": "0",
-            "pass_percentage": "70",
-            "question_selection_type": "1",
-            "hide_question_title": "0",
-            "hide_attempts_table": "0",
-            "extra_client": "ZARA",
-            "created_by": "jdoe",
-            "updated_by": "jdoe"
-        }
-}
-```
-
-Curl Example:
-
-```
-curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=course_exercises' \
---form 'username={USERNAME}' \
---form 'api_key={api_key}'   \
---form 'course={courseId}' 
-```
 
 ## course_gradebook
 
@@ -3422,46 +3903,522 @@ curl -G 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
 }
 ```
 
+## course_learnpath
 
-## user_profile
-
-Get information about your user profile (not the right service to get information from another user).
+Get redirected to a specific learning path (through a _Location_ header).
 
 Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>user_profile</td></tr>
+<tr><td>action</td><td>course_learnpath</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+<tr><td>lp_id (REQUEST)</td><td>Internal ID of the learning path. If not defined, defaults to "1" (which doesn't really make sense for now)</td></tr>
+</table>
+
+Response:
+This service redirects the caller to the learning path (web).
+
+## course_learnpaths
+
+Get a list of learning paths inside a specific course.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>course_learnpaths</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of user profile information. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L702">corresponding code</a></td></tr>
+<tr><td>data</td><td>A list of learning paths categories from the course, containing lists of learning paths. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L811">corresponding code</a></td></tr>
+</table>
+
+## course_links
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## course_lp_progress
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## course_notebooks
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>course_notebooks</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of notebooks. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L529">corresponding code</a></td></tr>
+</table>
+
+## course_works
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## delete_work_corrections
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## delete_work_student_item
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## download_forum_attachment
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## download_work
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## download_work_comment_attachment
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## download_work_folder
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## get_course_quiz_mdl_compat
+
+This service roughly matches what the call to MDL's API core_course_get_contents function returns.
+
+Call:
+
+Method: POST
+
+| Key | Value |
+|-----|-------|
+|action|get_course_quiz_mdl_compat|
+|username|Your username, i.e. jperry|
+|api_key|The apiKey you received from the call to authenticate|
+|course|The course ID|
+|session|Optional. The session ID|
+
+Response:
+
+Array of modules like MDL. Example:
+
+```json
+[
+  {
+    "id": 2,
+    "name": "Tests",
+    "visible": 1,
+    "summary": "",
+    "summaryformat": 1,
+    "section": 1,
+    "hiddenbynumsections": 0,
+    "uservisible": true,
+    "modules": [
+      {
+        "id": 2,
+        "url": "http://localhost/mdl/mod/quiz/view.php?id=2",
+        "name": "Quiz One",
+        "instance": 1,
+        "visible": 1,
+        "uservisible": true,
+        "visibleoncoursepage": 1,
+        "modicon": "http://localhost/mde/theme/image.php/boost/quiz/1589385181/icon",
+        "modname": "quiz",
+        "modplural": "Tests",
+        "availability": null,
+        "indent": 0,
+        "onclick": "",
+        "afterlink": null,
+        "customdata": "",
+        "noviewlink": false,
+        "completion": 1,
+        "completiondata": {
+          "state": 0,
+          "timecompleted": 0,
+          "overrideby": null,
+          "valueused": false
+        }
+      }
+    ]
+  }
+]
+```
+
+## get_test_average_results_list
+
+Get tests result data.
+
+Not suport for sessions.
+
+By default, we give a pass grade if the score is greater than 50%.
+
+Call:
+
+Method: POST
+
+| Key | Value |
+|-----|-------|
+|action|get_test_average_results_list|
+|ids| (array) A comma-separated list of numerical c_quiz.iid|
+|fields| (array) Optional. A comma-separated list of extra fields that should be returned for each quiz. Extra fields will be returned as a list of fields prefixed by "extra_".|
+|api_key|The apiKey you received from the call to authenticate|
+
+Response:
+
+List of test results data:
+
+
+```json
+
+{
+  "error": false,
+  "data": [
+    {
+      "id": 4,
+      "title": "aiken",
+      "created_by": "jdoe",
+      "updated_by": "jdoe",
+      "type": "ExerciseAtTheEndOfTheTest",
+      "completion": 0,
+      "completion_method": "Success on users count",
+      "number_of_last_attempts": 1,
+      "average_score_in_percent": 0,
+      "extra_client": "",
+      "extra_country": ""
+    }
+  ]
+}
+
+```
+
+## get_test_updates_list
+
+Get all tests with last user attempt and his datetime
+
+Call:
+
+Method: POST
+
+| Key | Value |
+|-----|-------|
+|action|get_test_updates_list|
+|api_key|The apiKey you received from the call to authenticate|
+|fields|Optional array of extra field names. If provided, the service will return the values for the given fields in an item called "extra_" and the name of the field. Note that this will first search for that extra field in the exercise, but if not found, it will also look for that extra field in the course (in which the exercise is found).|
+
+Response:
+
+Note that extra fields are returned with an `extra_` prefix, and that `created_by` and `updated_by` provide the username of the user who created or modified the test.
+
+List of tests:
+
+
+```json
+
+{
+  "error": false,
+  "data": [
+    {
+      "id": "4",
+      "title": "aiken",
+      "last_attempt_time": "2022-10-07 08:12:15",
+      "last_attempt_username": "admin",
+      "c_id": "11",
+      "extra_client": "ZARA",
+      "created_by": "jdoe",
+      "updated_by": "jdoe"
+    }
+  ]
+}
+
+```
+
+## get_work_list
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## get_work_student_list
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## get_work_students_without_publications
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## get_work_users
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## put_course_work_visibility
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## save_course_notebook
+
+Add a notebook entry in the given course/session
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_course_notebook</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+<tr><td>title (POST)</td><td>The title of the personal notebook entry</td></tr>
+<tr><td>text (POST)</td><td>Contents of the personal notebook entry</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added notebook</td></tr>
+</table>
+
+## save_forum_post
+
+Add a forum post to a given forum (sessions not supported at this time).
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_forum_post</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>title (POST)</td><td>The title for the new forum post</td></tr>
+<tr><td>text (POST)</td><td>The post text itself</td></tr>
+<tr><td>thread (POST)</td><td>(int)</td></tr>
+<tr><td>forum (POST)</td><td>(int)</td></tr>
+<tr><td>parent (POST)</td><td>(int)</td></tr>
+<tr><td>notify (POST)</td><td>(int)</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added post</td></tr>
+</table>
+
+## save_forum_thread
+
+Add a forum thread in the given forum.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>save_forum_thread</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
+<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+<tr><td>title (POST)</td><td>The title of the thread</td></tr>
+<tr><td>text (POST)</td><td>The text of the thread</td></tr>
+<tr><td>forum (POST)</td><td>Internal (int) ID of the forum</td></tr>
+<tr><td>notify (POST)</td><td>0/1: Whether to notify the user (by e-mail) of any subsequent change to the thread</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added thread</td></tr>
+</table>
+
+## set_thread_notify
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## view_course_home
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## view_document_in_frame
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## view_quiz_tool
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## view_survey_tool
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## course_details_by_code
+
+Get course information that matches your search term. This request works for platform administrators and teachers.
+
+Call:
+<table>
+    <tr>
+        <th>Key</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>username</td>
+        <td>Your username, i.e. <code>jperry</code></td>
+    </tr>
+    <tr>
+        <td>api_key</td>
+        <td>The apiKey you received from the call to <i>authenticate</i></td>
+    </tr>
+    <tr>
+        <td>action</td>
+        <td>`course_details_by_code`</td>
+    </tr>
+    <tr>
+        <td>q</td>
+        <td>Search tern. 3 chars as minimum</td>
+    </tr>
+    <tr>
+        <td>session_id</td>
+        <td>Optional: the internal ID of the session from which we want the info</td>
+    </tr>
+</table>
+
+cURL example:
+```bash
+curl -G 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --data-urlencode 'api_key={USER_API_KEY}' \
+  --data-urlencode 'username={USERNAME}' \
+  --data-urlencode 'action=course_details_by_code' \
+  --data-urlencode 'q=eng'
+```
+```json
+{
+  "error": false,
+  "data": [
+    {
+      "id": 2,
+      "title": "English for beginners",
+      "code": "INGLES",
+      "directory": "INGLES",
+      "urlPicture": null,
+      "teachers": "Jean Dupont"
+    }
+  ]
+}
+```
+
+## course_info
+
+Get information about one course in particular
+
+Call:
+<table>
+    <tr>
+        <th>Key</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>action</td>
+        <td>course_info</td>
+    </tr>
+    <tr>
+        <td>username</td>
+        <td>Your username, i.e. <i>jperry</i></td>
+    </tr>
+    <tr>
+        <td>api_key</td>
+        <td>The apiKey you received from the call to <i>authenticate</i></td>
+    </tr>
+    <tr>
+        <td>course</td>
+        <td>The internal course ID of a course in Chamilo (which you can get through user_courses, for example)</td>
+    </tr>
+    <tr>
+        <td>session</td>
+        <td>Optional: the internal ID of the session from which we want the info (the available tools, mainly)</td>
+    </tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>data</td>
+		<td>An array of courses information. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L263">corresponding code</a></td>
+	</tr>
 </table>
 
 ```json
 {
   "error": false,
   "data": {
-    "pictureUri": "http://YOURCHAMILO/main/img/unknown.jpg",
     "id": 1,
-    "status": 1,
-    "fullName": "lastname, firstname",
-    "username": "admin",
-    "officialCode": "ADMIN",
-    "phone": "(000) 001 02 03",
-    "extra": [
+    "title": "English for beginners",
+    "code": "ENGLISH101",
+    "directory": "ENGLISH101",
+    "urlPicture": null,
+    "teachers": "TEACHER",
+    "tools": [
       {
-        "display_text": "Skype",
-        "value": "",
-        "variable": "skype"
+        "type": "course_description"
       },
       {
-        "display_text": "LinkedInUrl",
-        "value": "",
-        "variable": "linkedin_url"
+        "type": "calendar_event"
+      },
+      {
+        "type": "document"
+      },
+      {
+        "type": "learnpath"
+      },
+      {
+        "type": "link"
+      },
+      {
+        "type": "quiz"
+      },
+      {
+        "type": "announcement"
+      },
+      {
+        "type": "forum"
+      },
+      {
+        "type": "dropbox"
+      },
+      {
+        "type": "user"
+      },
+      {
+        "type": "group"
+      },
+      {
+        "type": "chat"
+      },
+      {
+        "type": "student_publication"
+      },
+      {
+        "type": "survey"
+      },
+      {
+        "type": "wiki"
+      },
+      {
+        "type": "gradebook"
+      },
+      {
+        "type": "glossary"
+      },
+      {
+        "type": "notebook"
       }
     ]
   }
@@ -3472,15 +4429,17 @@ Curl Example:
 
 ```
 curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=user_profile' \
+--form 'action=course_info' \
 --form 'username={USERNAME}' \
---form 'api_key={api_key}' 
+--form 'api_key={api_key}' \
+--form 'course=1'
 ```
 
-Php Example:
+Code example in PHP:
 
 ```php
 <?php
+
 /**
  * Test example to user API v2.php
  *
@@ -3539,7 +4498,7 @@ function authenticate()
  * @throws Exception
  *
  */
-function getUserProfile($apiKey)
+function getCourseInfo($apiKey, $courseId)
 {
     global $webserviceURL;
     global $webserviceUsername;
@@ -3552,9 +4511,10 @@ function getUserProfile($apiKey)
         [
             'form_params' => [
                 // data for the user who makes the request
-                'action' => 'user_profile',
+                'action' => 'course_info',
                 'username' => $webserviceUsername,
                 'api_key' => $apiKey,
+                'course' => $courseId,
             ],
         ]
     );
@@ -3567,7 +4527,7 @@ function getUserProfile($apiKey)
     $jsonResponse = json_decode($content, true);
 
     if ($jsonResponse['error']) {
-        throw new Exception('cant get user profile because : '.$jsonResponse['message']);
+        throw new Exception('Can not make course_info : '.$jsonResponse['message']);
     }
     return $jsonResponse['data'];
 }
@@ -3575,49 +4535,281 @@ function getUserProfile($apiKey)
 $apiKey = authenticate();
 
 
-//Get the list of calendar events from inside the given course.
-$userProfile = getUserProfile($apiKey);
-echo json_encode($userProfile);
+//Get information about one course in particular
+$courseInfo = getCourseInfo($apiKey,1);
+echo json_encode($courseInfo);
 
 ```
 
-## course_learnpaths
+## courses_details_by_extra_field
 
-Get a list of learning paths inside a specific course.
+Get the list of courses from extra field included count of visible exercises.
+Returns a list of courses.
 
 Call:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>course_learnpaths</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
-<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
+    <tr>
+        <th>Key</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>action</td>
+        <td>courses_details_by_extra_field</td>
+    </tr>
+    <tr>
+        <td>username</td>
+        <td>Your username, i.e. <i>jperry</i></td>
+    </tr>
+    <tr>
+        <td>api_key</td>
+        <td>The apiKey you received from the call to <i>authenticate</i></td>
+    </tr>
+    <tr>
+        <td>field_name</td>
+        <td>Your extra field variable</td>
+    </tr>
+    <tr>
+        <td>field_value</td>
+        <td>Your extra field value</td>
+    </tr>
 </table>
 
 Response:
 <table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>A list of learning paths categories from the course, containing lists of learning paths. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L811">corresponding code</a></td></tr>
+    <tr>
+        <th>Key</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>data</td>
+        <td>An array of courses include the count of visible exercises. See <a href="https://github.com/chamilo/chamilo-lms/blob/9a19398aeedf6a8f9df09103e800d317102cb351/main/inc/lib/webservices/Rest.php#L235">corresponding code</a></td>
+    </tr>
 </table>
 
-## course_learnpath
+```json
+{
+  "error": false,
+  "data": [
+    {
+      "24":{
+        "id":"AVANCEDELECCIONNOGUARDADA",
+        "real_id":"24",
+        "code":"AVANCEDELECCIONNOGUARDADA",
+        "name":"CURSO 02 - PROYECTO 001",
+        "title":"CURSO 02 - PROYECTO 001",
+        "official_code":"AVANCEDELECCIONNOGUARDADA",
+        "visual_code":"AVANCEDELECCIONNOGUARDADA",
+        "sysCode":"AVANCEDELECCIONNOGUARDADA",
+        "path":"AVANCEDELECCIONNOGUARDADA",
+        "directory":"AVANCEDELECCIONNOGUARDADA",
+        "creation_date":"2021-10-18 19:17:48",
+        "titular":null,
+        "tutor_name":null,
+        "language":"english",
+        "extLink":{
+           "url":"http:\/\/",
+           "name":""
+        },
+        "categoryCode":null,
+        "category_code":null,
+        "categoryName":null,
+        "visibility":"2",
+        "subscribe_allowed":"1",
+        "subscribe":"1",
+        "unsubscribe":"0",
+        "course_language":"english",
+        "activate_legal":false,
+        "legal":null,
+        "show_score":"1",
+        "department_name":"",
+        "department_url":"http:\/\/",
+        "registration_code":null,
+        "disk_quota":"100034150",
+        "course_public_url":"http:\/\/{YOUR_CHAMILO}\/courses\/AVANCEDELECCIONNOGUARDADA\/index.php",
+        "course_sys_path":"\/var\/www\/{YOUR_CHAMILO}\/app\/courses\/AVANCEDELECCIONNOGUARDADA\/",
+        "add_teachers_to_sessions_courses":"0",
+        "course_image_source":"",
+        "course_image":"http:\/\/{YOUR_CHAMILO}\/main\/img\/icons\/48\/course.png",
+        "course_image_large_source":"",
+        "course_image_large":"http:\/\/{YOUR_CHAMILO}\/main\/img\/session_default.png",
+        "count_visible_tests":0
+      },
+      "70":{
+        "id":"BIGUPLOAD002",
+        "real_id":"70",
+        "code":"BIGUPLOAD002",
+        "name":"BIGUPLOAD 002",
+        "title":"BIGUPLOAD 002",
+        "official_code":"BIGUPLOAD002",
+        "visual_code":"BIGUPLOAD002",
+        "sysCode":"BIGUPLOAD002",
+        "path":"BIGUPLOAD002",
+        "directory":"BIGUPLOAD002",
+        "creation_date":"2022-04-05 17:26:10",
+        "titular":null,
+        "tutor_name":null,
+        "language":"english",
+        "extLink":{
+           "url":"http:\/\/",
+           "name":""
+        },
+        "categoryCode":null,
+        "category_code":null,
+        "categoryName":null,
+        "visibility":"2",
+        "subscribe_allowed":"1",
+        "subscribe":"1",
+        "unsubscribe":"0",
+        "course_language":"english",
+        "activate_legal":false,
+        "legal":null,
+        "show_score":"1",
+        "department_name":"",
+        "department_url":"http:\/\/",
+        "registration_code":null,
+        "disk_quota":"100034150",
+        "course_public_url":"http:\/\/{YOUR_CHAMILO}\/courses\/BIGUPLOAD002\/index.php",
+        "course_sys_path":"\/var\/www\/{YOUR_CHAMILO}\/app\/courses\/BIGUPLOAD002\/",
+        "add_teachers_to_sessions_courses":"0",
+        "course_image_source":"",
+        "course_image":"http:\/\/{YOUR_CHAMILO}\/main\/img\/icons\/48\/course.png",
+        "course_image_large_source":"",
+        "course_image_large":"http:\/\/{YOUR_CHAMILO}\/main\/img\/session_default.png",
+        "count_visible_tests":2
+      }
+    }
+  ]
+}
+```
 
-Get redirected to a specific learning path (through a _Location_ header).
+Curl Example:
+
+```
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+--form 'action=courses_details_by_extra_field' \
+--form 'username={USERNAME}' \
+--form 'api_key={api_key}' \
+--form 'user_id=71' \
+--form 'field_name=proyecto' \
+--form 'field_value=001'
+
+```
+
+## delete_course
+
+Delete a course. Very dangerous service to use!
 
 Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>course_learnpath</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>action</td><td>delete_course</td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
-<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-<tr><td>lp_id (REQUEST)</td><td>Internal ID of the learning path. If not defined, defaults to "1" (which doesn't really make sense for now)</td></tr>
+<tr><td>course_id</td><td>Course id</td></tr>
+<tr><td>course_code</td><td>Or course code (optional)</td></tr>
 </table>
 
+## get_courses
+
+Get a list of all the courses of the given URL (if multi-URL setup).
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_courses</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
+</table>
+
+Response example:
+```
+{
+    "error": false,
+    "data": [
+        {
+            "id": "13",
+            "room_id": null,
+            "title": "Business Intelligence 3",
+            "code": "BI3",
+            "directory": "BI3",
+            "course_language": "english",
+            "description": "Course Description",
+            "category_code": "PC",
+            "visibility": "2",
+            "show_score": "1",
+            "tutor_name": null,
+            "visual_code": "BI3",
+            "department_name": null,
+            "department_url": "",
+            "disk_quota": "100000000",
+            "last_visit": "2022-12-27 22:48:54",
+            "last_edit": "2022-12-27 14:21:27",
+            "creation_date": "2022-12-27 14:21:27",
+            "expiration_date": "2023-12-27 14:21:27",
+            "subscribe": "1",
+            "unsubscribe": "0",
+            "registration_code": null,
+            "legal": null,
+            "activate_legal": null,
+            "add_teachers_to_sessions_courses": null,
+            "course_type_id": null,
+            "real_id": "13"
+        }
+    ]
+}
+```
+
+## get_courses_from_extra_field
+
+Get a list of all the courses of the given URL (if multi-URL setup) that matches an extra field value.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_courses</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>extra_field_variable</td><td>Your extra field variable</td></tr>
+<tr><td>extra_field_value</td><td>Your extra field value</td></tr>
+<tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
+</table>
+
+## get_users_subscribed_to_course
+
+Get subscribed users
+
+Call:
+
+Method: POST
+
+| Key | Value |
+|-----|-------|
+|action|get_users_subscribed_to_course|
+|course| (int) Course id |
+|api_key|The apiKey you received from the call to authenticate|
+
 Response:
-This service redirects the caller to the learning path (web).
+
+List of users:
+
+Where status_rel: 1 = teacher 5 = student
+
+```json
+
+{
+  "error": false,
+  "data": [
+    {
+      "user_id": "16",
+      "username": "acalabaza",
+      "firstname": "Aldo",
+      "lastname": "Calabaza",
+      "status_rel": "5"
+    }
+  ]
+}
+
+```
 
 ## save_course
 
@@ -3678,39 +4870,66 @@ Response:
 }
 ```
 
-## save_user
+## view_my_courses
 
-Create a new user.
+It allows the user to view his courses list in "My Courses" page .
+
+**Request**
+
+Method: GET
+
+| Key      | Value                                                    |
+|:---------|:---------------------------------------------------------|
+| username | _Your username, i.e. `jperry`_                           |
+| api_key  | _The apiKey you received from the call to authenticate._ |
+| action   | `view_my_courses`                                        |
+
+**Response**
+
+302 Redirect.
+
+## add_courses_session
+
+Add some courses to the given session. Warning: courses not given in the list and already present in the session will
+be *removed* from the session (with possibly dramatic consequences).
 
 Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>save_user</td></tr>
+<tr><td>action</td><td>add_courses_session</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>firstname (POST)</td><td></td></tr>
-<tr><td>lastname (POST)</td><td></td></tr>
-<tr><td>auth_source (POST)</td><td>Defaults to "platform"</td></tr>
-<tr><td>status (POST)</td><td>See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">corresponding code</a></td><tr><td>email</td><td></td></tr>
-<tr><td>loginname (POST)</td><td>The desired username</td></tr>
-<tr><td>password (POST)</td><td></td></tr>
-<tr><td>original_user_id_name (POST)</td><td>If this user exists in the calling system, Chamilo can keep it as a field named with a given key. This is the name of the key.</td></tr>
-<tr><td>original_user_id_value (POST)</td><td>This is the value of the user ID in the external system (see previous line)</td></tr>
-<tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
-<tr><td>language (POST)</td><td>The English name of the language of the user (english, french, spanish, etc) as a string</td></tr>
-<tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
-<tr><td>official_code (POST)</td><td>(Available since version 1.11.30) Optional: The official code</td></tr>
-<tr><td>expiration_date (POST)</td><td></td></tr>
-<tr><td>send_mail (POST) (from 1.11.28)</td><td>Optional: Whether to send an e-mail to the newly created user (use "1") or not (use "0"). Default is 0 (not sending e-mail).</td></tr>
-<tr><td>check_email_duplicates (POST) (from 1.11.28)</td><td>Optional: Reject creation if this e-mail is already in use in the database.</td></tr>
-</tr>
+<tr><td>id_session (POST)</td><td>The internal (int) ID of the session to add the courses to</td></tr>
+<tr><td>list_courses (POST)</td><td>An array of internal course IDs that we want to add to the session.</td></tr>
+<tr><td>import_assignments (POST)</td><td>Import the course base assignments into the session or not. (int value 1 or 0)</td></tr>
 </table>
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>The user ID (in an array) if successful. 0 (in an array) otherwise</td></tr>
+<tr><td>data</td><td>An array of results. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
 </table>
+
+```json
+{
+  "error": false,
+  "data": {
+    "status": true,
+    "message": "Update successful"
+  }
+}
+```
+
+Curl example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=add_courses_session' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_session=1' \ ` <br>
+` --form 'list_courses[]=1' \ ` <br>
+` --form 'list_courses[]=2' \ ` <br>
+` --form 'list_courses[]=3' \ ` <br>
+` --form 'import_assignments=1'`
 
 Code example in PHP:
 
@@ -3720,7 +4939,7 @@ Code example in PHP:
  * Test example to user API v2.php
  *
  * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of createUser() below to suit your needs.
+ * Change URL on the first lines of addCoursesToSession() below to suit your needs.
  */
 
 use GuzzleHttp\Client;
@@ -3773,7 +4992,7 @@ function authenticate() {
  *
  * @return int
  */
-function createUser($apiKey)
+function addCoursesToSession($apiKey)
 {
     global $webserviceURL;
     global $webserviceUsername;
@@ -3786,28 +5005,19 @@ function createUser($apiKey)
         [
             'form_params' => [
                 // data for the user who makes the request
-                'action' => 'save_user',
+                'action' => 'add_courses_session',
                 'username' => $webserviceUsername,
                 'api_key' => $apiKey,
-                // data for new user
-                'firstname' => 'Test User',
-                'lastname' => 'Chamilo',
-                'status' => 5, // student
-                'email' => 'testuser@example.com',
-                'loginname' => 'restuser',
-                'password' => 'restuser',
-                'original_user_id_name' => 'myplatform_user_id', // field to identify the user in the external system
-                'original_user_id_value' => '1234', // ID for the user in the external system
-                'extra' => [
+                // data for courses and session
+                'id_session' => 1,
+                'import_assignments' => 1,
+                'list_courses' => [
                     [
-                        'field_name' => 'age',
-                        'field_value' => 29,
+                        '1',
+                        '2',
+                        '3',
                     ],
                 ],
-                'language' => 'english',
-                //'phone' => '',
-                //'expiration_date' => '',
-                //'send_mail' => 1,
             ],
         ]
     );
@@ -3819,191 +5029,269 @@ function createUser($apiKey)
     $jsonResponse = json_decode($response->getBody()->getContents());
 
     if ($jsonResponse->error) {
-        throw new Exception('User not created because : ' . $jsonResponse->message);
+        throw new Exception('Courses not added because : ' . $jsonResponse->message);
     }
     return $jsonResponse->data[0];
 }
 
 $apiKey = authenticate();
 
-//Creating a new user restuser
-$userId = createUser($apiKey);
-echo 'ID of new user: '.$userId;
+//adding courses with id 1, 2, 3 to session with id 1
+if (addCoursesToSession($apiKey){
+    {echo 'Courses successfully added';}
+}
 ```
 
-## save_user_get_apikey
+## add_session_course_coaches
 
-Create a user and assign its api_key.
+Add coaches to a course in a session.
 
-It receives same data as in `save_user` but the response include the API key created for the user.
+Call:
+
+| Key        | Value                                                   |
+|------------|---------------------------------------------------------|
+| api_key    | The apiKey you received from the call to `authenticate` |
+| username   | Your username, i.e. `jperry`                            |
+| action     | `add_session_course_coaches`                            |
+| id_session | The internal (int) ID of the session                    |
+| course_id  | The internal (int) ID of the course                     |
+| coach_id   | Array of user IDs to be added as course coaches         |
+
+cURL example:
+```bash
+curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --form 'api_key={USER_API_KEY}' \
+  --form 'username={USERNAME}' \
+  --form 'action=add_session_course_coaches' \
+  --form 'id_session=1' \
+  --form 'course_id=1' \
+  --form 'coach_id[]=9' \
+  --form 'coach_id[]=7'
+```
+Response:
+```json
+{
+    "error": false,
+    "data": []
+}
+```
+
+## create_session_from_model
+
+Creating a new session based on a model and updating indicated fields
+
+Call:
+Http method: POST
+
+Key | Value
+:----:|-------
+action | create_session_from_model
+username | Your username, i.e. _jperry_
+api_key | The apiKey you received from the call to _authenticate_
+modelSessionId | Internal (int) ID of the session to use as a model
+sessionName | Name of the new session
+startDate | Starting date of the new session
+endDate | Ending date of the new session
+extraFields | (optional) An array of extra fields to be set for the new session like extrafields[extraFieldName]=extraFieldValue
+duplicateAgendaContent | (optional) A boolean, it allows duplicate the agenda events from the model session course in the new session with its relative dates
+
+```curl
+curl --location --request POST 'http://localhost/main/webservices/api/v2.php' \
+--form 'action=create_session_from_model' \
+--form 'username=admin' \
+--form 'api_key=dc5be67b57217631d9a0da9af6f4fab5' \
+--form 'model_session_id=3' \
+--form 'sessionName=A new session' \
+--form 'startDate=2021-12-22 22:00:00' \
+--form 'endDate=2022-01-22 22:00:00'
+```
 
 Response:
 
 ```json
 {
   "error": false,
-  "data": {
-    "id": 67,
-    "api_key": "1df0fec7392170874b5dfaacb8d311d5"
-  }
+  "data": [
+    1
+  ]
 }
 ```
 
-## update_user_apikey
+`data`: Array with new session id
 
-Update the API key for a user.
+## get_session_from_extra_field
 
-Make a POST request.
+Get the internal session ID of the corresponding session.
 
-| Key   | Value|
-|:---------:|:-------------|
-| action |  `update_user_apikey` |
-|username |    _Your username, i.e. jperry_  |
-| api_key | _The apiKey you received from the call to authenticate_ |
-|user_id| _The ID of the user whose api key will be changed_ |
-|current_api_key| _The current api_key for the user $user_id_ |
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_session_from_extra_field</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>field_name (POST)</td><td>Name of the extra field to search the session on</td></tr>
+<tr><td>field_value (POST)</td><td>value that will be searched for</td></tr>
+</table>
 
-Example:
-
+```curl
+curl --location --request POST 'http://localhost/main/webservices/api/v2.php' \
+--form 'action=get_session_from_extra_field' \
+--form 'username=admin' \
+--form 'api_key=dc5be67b57217631d9a0da9af6f4fab5' \
+--form 'field_name=external_session_id' \
+--form 'field_value=23' \
 ```
-POST http://localhost/main/webservices/api/v2.php
-Content-Type: application/x-www-form-urlencoded
 
-action=update_user_apikey&username=bbaggins&api_key=48c1ca6928e505b704fd16a3583911a8&user_id=12&current_api_key=48c1ca6928e505b704fd16a3583911a8
+Response:
 ```
+{
+    "error": false,
+    "data": [
+        4
+    ]
+}
+```
+
+## get_session_info_from_extra_field
+
+Get the internal session details of the corresponding session.
+Available from v1.11.30.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_session_info_from_extra_field</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>field_name (POST)</td><td>Name of the extra field to search the session on</td></tr>
+<tr><td>field_value (POST)</td><td>value that will be searched for</td></tr>
+</table>
+
+cURL example:
+```bash
+curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --form 'username={USERNAME}' \
+  --form 'api_key={USER_API_KEY}' \
+  --form 'action=get_session_info_from_extra_field' \
+  --form 'field_name=external_session_id' \
+  --form 'field_value=23'
+```
+```json
+{
+    "error": false,
+    "data": [
+        {
+            "id": 4,
+            "name": "All English",
+            "access_start_date": "2022-12-27 13:43:00",
+            "access_end_date": "2023-04-29 22:00:00",
+            "extra_fields": [
+                {
+                    "value": "23",
+                    "variable": "external_session_id",
+                    "display_text": "External session id"
+                }
+            ]
+        }
+    ]
+}
+```
+
+## get_sessions
+
+Get a list of sessions. Optionally filtered by URL ID
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_sessions</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_campus (POST)</td><td>Optional: The internal (int) ID of the URL, if using multi-URL mode</td></tr>
+</table>
+
+Example request (Postman):
+
+
+![get_sessions](https://github.com/chamilo/chamilo-lms/assets/609839/518face4-1e04-4759-a8c2-b5cbb44bd970)
+
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array of results</td></tr>
+</table>
 
 ```json
 {
   "error": false,
-  "data": {
-    "api_key": "7453f314754fadcbbabf36b7c33a207b"
-  }
+  "data": [
+    {
+      "id": "1",
+      "name": "First session",
+      "access_start_date": "2022-09-01 14:00:00",
+      "access_end_date": "2023-01-31 22:45:00"
+    }
+  ]
 }
 ```
 
-## subscribe_user_to_course
+Curl example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=get_sessions' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_campus=1' \ `
 
-Subscribe a given user to a given course.
+## get_users_subscribed_to_session
+
+Get the list of users subscribed to the given session.
 
 Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>subscribe_user_to_course</td></tr>
+<tr><td>action</td><td>get_users_subscribed_to_session</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course_id (POST)</td><td>Internal (int) ID of the course to subscribe to</td></tr>
-<tr><td>course_code (POST)</td><td>Optional: Code (string) of the course (retrieved from the course ID if not provided)</td></tr>
-<tr><td>user_id (POST)</td><td>Internal (int) ID of the user to subscribe</td></tr>
-<tr><td>status (POST)</td><td> Optional int value. 5 = student, 1 = teacher, Default value is 5.</td></tr>
+<tr><td>id_session (POST)</td><td>The internal (int) ID of the session</td></tr>
+<tr><td>move_info (POST)</td><td>Optional: 0 or 1, whether we want information about users having moved between sessions at some point (a special, little used, extra feature of Chamilo)</td></tr>
 </table>
+
+Example request (Postman):
+
+![get_users_subscribed_to_session](https://github.com/chamilo/chamilo-lms/assets/609839/2af99c65-eeaf-4d9b-a190-c17615d9a115)
 
 Response:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
+<tr><td>data</td><td>An array of user cards where:<br>- status is mostly 0<br>- moved_to is a session ID where the user has moved<br>-moved_status is a number representing the state of the move<br>- moved_at is a datetime of the move</td></tr>
 </table>
 
-## unsubscribe_user_from_course
+```json
+{
+  "error": false,
+  "data": [
+    {
+      "user_id": "1",
+      "username": "mmcfly",
+      "firstname": "Marty",
+      "lastname": "McFly",
+      "status": "0",
+      "moved_to": null,
+      "moved_status": null,
+      "moved_at": null
+    }
+  ]
+}
+```
 
-Unsubscribe a given user to a given course.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>subscribe_user_to_course</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course_id (POST)</td><td>Internal (int) ID of the course to subscribe to</td></tr>
-<tr><td>course_code (POST)</td><td>Optional: Code (string) of the course (retrieved from the course ID if not provided)</td></tr>
-<tr><td>user_id (POST)</td><td>Internal (int) ID of the user to subscribe</td></tr>
-</table>
-
-## add_campus
-
-Add an additional URL to a multi-URL setup.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>add_campus</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>url (POST)</td><td>The desired URL for the new... URL</td></tr>
-<tr><td>description (POST)</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
-<tr><td>active (POST)</td><td>0 to create the new URL as "dormant", 1 to create it and make it active straight away</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array containing a success status and an 'id_campus' field with the ID of the new URL. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
-</table>
-
-## edit_campus
-
-Edit the information for one existing URL in a multi-URL setup.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>edit_campus</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id (POST)</td><td>The internal (int) ID of the URL</td></tr>
-<tr><td>url (POST)</td><td>The new URL</td></tr>
-<tr><td>description (POST)</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
-<tr><td>active (POST)</td><td>0 to make the URL "dormant", 1 to make it active</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
-</table>
-
-## delete_campus
-
-Delete an existing URL in a multi-URL setup. Very dangerous service to use!
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>delete_campus</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id (POST)</td><td>The internal ID of the URL</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array with 'status' and 'message' entries. Status = boolean true on success, false on failure.</td></tr>
-</table>
-
-## delete_course
-
-Delete a course. Very dangerous service to use!
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>delete_course</td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course_id</td><td>Course id</td></tr>
-<tr><td>course_code</td><td>Or course code (optional)</td></tr>
-</table>
-
-## delete_user
-
-Delete a user and all results related to this user. Very dangerous service to use!
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>delete_user</td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>user_id</td><td>Internal user_id</td></tr>
-</table>
+Curl example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=get_users_subscribed_to_session' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_session=1' \ ` <br>
+` --form 'move_info=1'`
 
 ## save_session
 
@@ -4169,6 +5457,239 @@ $apiKey = authenticate();
 $sessionId = createSession($apiKey);
 echo 'ID of new session: '.$sessionId;
 ```
+
+## subscribe_course_to_session_from_extra_field
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## subscribe_user_to_session_from_extra_field
+
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
+
+## subscribe_user_to_session_from_username
+
+Subscribe user based on username (loginName) to the given session.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>subscribe_user_to_session_from_username</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>sessionId (POST)</td><td>Internal (int) ID of the session to subscribe the user to</td></tr>
+<tr><td>loginName (POST)</td><td>username of the user to be added to the session</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array with boolean indicating the success or not</td></tr>
+</table>
+
+## subscribe_users_to_session
+
+Subscribe a list of users to the given session.
+
+`subscribe_users_to_session` name only available since 1.11.20, was previously `add_users_session` (still supported)
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_users_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_session (POST)</td><td>Internal (int) ID of the session to add users to</td></tr>
+<tr><td>list_users (POST)</td><td>An array of users (int) IDs</td></tr>
+</table>
+
+Example request (Postman):
+
+![subscribe_users_to_session](https://github.com/chamilo/chamilo-lms/assets/609839/98c075e0-2aee-4438-8492-83ab7beaf14d)
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array with status (currently only returns true)</td></tr>
+</table>
+
+```json
+{
+  "error": false,
+  "data": {
+    "status": true,
+    "message": "Users added"
+  }
+}
+
+```
+
+Curl request example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=add_users_session' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_session=1' \ ` <br>
+` --form 'list_users[]=2' \ ` <br>
+` --form 'list_users[]=3' \ ` <br>
+` --form 'list_users[]=4'`
+
+PHP code request example:
+
+```php
+<?php
+/**
+ * Test example to user API v2.php
+ *
+ * Using Guzzle' HTTP client to call the API endpoint and make requests.
+ * Change URL on the first lines of createUser() below to suit your needs.
+ */
+
+use GuzzleHttp\Client as Client;
+
+// set your URL, username and password here to use it for all webservices in this test file.
+$webserviceURL='https://YOURCHAMILO/main/webservices/api/';
+$webserviceUsername='USERNAME';
+$webservicePassword='PASSWORD';
+
+/**
+ * Make a request to get the API key for admin user.
+ *
+ * @return string
+ * @throws Exception
+ *
+ */
+function authenticate()
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    global $webservicePassword;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+
+    ]);
+
+    $response = $client->post('v2.php', [
+        'form_params' => [
+            'action' => 'authenticate',
+            'username' => $webserviceUsername,
+            'password' => $webservicePassword,
+        ],
+    ]);
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Authentication failed because : '.$jsonResponse->message);
+    }
+
+    return $jsonResponse->data->apiKey;
+}
+
+/**
+ * @param $apiKey
+ *
+ * @return int
+ * @throws Exception
+ *
+ */
+function addUsersToSession($apiKey)
+{
+    global $webserviceURL;
+    global $webserviceUsername;
+    $client = new Client([
+        'base_uri' => $webserviceURL,
+
+    ]);
+
+    $response = $client->post(
+        'v2.php',
+        [
+            'form_params' => [
+                // data for the user who makes the request
+                'action' => 'add_users_session',
+                'username' => $webserviceUsername,
+                'api_key' => $apiKey,
+                // data for users and session
+                'id_session' => 1,
+                'list_users' => [
+                    '5',
+                    '6',
+                    '7',
+                ],
+            ],
+        ]
+    );
+
+    if ($response->getStatusCode() !== 200) {
+        throw new Exception('Entry denied with code : '.$response->getStatusCode());
+    }
+
+    $jsonResponse = json_decode($response->getBody()->getContents());
+
+    if ($jsonResponse->error) {
+        throw new Exception('Users not assigned to session because : '.$jsonResponse->message);
+    }
+    return $jsonResponse->data[0];
+}
+
+$apiKey = authenticate();
+
+//adding users with id 5, 6, 7 to session with id 1
+if (addUsersToSession($apiKey)) {
+    echo 'Users successfully added';
+}
+
+
+```
+
+## unsubscribe_users_from_session
+
+Unsubscribe users from the given session.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>get_users_subscribed_to_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id_session (POST)</td><td>The internal (int) ID of the session</td></tr>
+<tr><td>list_users (POST)</td><td>Array of user IDs to be removed from the session</td></tr>
+</table>
+
+Example request (Postman):
+
+![unsubscribe_users_from_session](https://github.com/chamilo/chamilo-lms/assets/609839/ca5d6f20-6a68-46a0-b6d3-1efbfe2e43f9)
+
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array containing a status and a message</td></tr>
+</table>
+
+```json
+{
+  "error": false,
+  "data": {
+      "status": true,
+      "message": "User is now unsubscribed"
+    }
+}
+```
+
+Curl request example:<br>
+`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
+` --form 'action=unsubscribe_users_from_session' \ ` <br>
+` --form 'username=jperry' \ ` <br>
+` --form 'api_key={api_key}' \ ` <br>
+` --form 'id_session=1' \ ` <br>
+` --form 'list_users[]=2' \ ` <br>
+` --form 'list_users[]=3' \ ` <br>
+` --form 'list_users[]=4'`
 
 ## update_session
 
@@ -4350,647 +5871,9 @@ $sessionId = updateSession($apiKey);
 echo 'ID of updated session: '.$sessionId;
 ```
 
-## get_users
+## update_session_from_extra_field
 
-Get a list of users' id, firstname, lastname and e-mail. Filtered by status (you must provide a status, or "role", if
-you prefer). From v1.11.24, providing '*' as status will return all users.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_users</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>status (POST)</td><td>Required: role of users you want.</td></tr>
-<tr><td>id_campus (POST)</td><td>Optional: Internal (int) ID of the URL if in multi-URL setup</td></tr>
-<tr><td>extra_fields (POST)</td><td>Optional: Comma-separated list of profile fields (available since 1.11.20)</td></tr>
-</table>
-
-Example
-
-``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_users&username={USERNAME}&api_key={API_KEY}&status=5&extra_fields=timezone,skype'
-```
-
-Response example:
-```
-    "error": false,
-    "data": [
-        {
-            "id": "43135",
-            "firstname": "Martin",
-            "lastname": "McFly",
-            "email": "martin@example.com",
-            "username": "martin",
-            "active": 1,
-            "timezone": "",
-            "skype": ""
-        }
-    ]
-```
-Note: "username" is only available since 1.11.20.
-Note: "active" is only available since a few days *after* 1.11.20 in the Git version.
-
-## get_user_info_from_username
-
-Get information about a user given by username. Include (visible-to-self) extra fields if the request is made by a account with teacher role.
-Available in 1.11 from v1.11.30.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_user_info_from_username</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>loginname (POST)</td><td>Required: username of the user you want info on.</td></tr>
-</table>
-
-cURL example:
-```bash
-curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
-  --form 'api_key={USER_API_KEY}' \
-  --form 'username={USERNAME}' \
-  --form 'action=get_user_info_from_username' \
-  --form 'loginname=amartin'
-```
-```json
-{
-    "error": false,
-    "data": {
-        "id": 46,
-        "firstname": "Angel",
-        "lastname": "Martin",
-        "email": "amartin@example.com",
-        "username": "amartin",
-        "active": "1",
-        "extra": [
-            {
-                "variable": "skype",
-                "display_text": "Skype",
-                "value": "amartin"
-            },
-            {
-                "variable": "linkedin_url",
-                "display_text": "LinkedInUrl",
-                "value": ""
-            }
-        ]
-    }
-}
-```
-
-## get_courses
-
-Get a list of all the courses of the given URL (if multi-URL setup).
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_courses</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
-</table>
-
-Response example:
-```
-{
-    "error": false,
-    "data": [
-        {
-            "id": "13",
-            "room_id": null,
-            "title": "Business Intelligence 3",
-            "code": "BI3",
-            "directory": "BI3",
-            "course_language": "english",
-            "description": "Course Description",
-            "category_code": "PC",
-            "visibility": "2",
-            "show_score": "1",
-            "tutor_name": null,
-            "visual_code": "BI3",
-            "department_name": null,
-            "department_url": "",
-            "disk_quota": "100000000",
-            "last_visit": "2022-12-27 22:48:54",
-            "last_edit": "2022-12-27 14:21:27",
-            "creation_date": "2022-12-27 14:21:27",
-            "expiration_date": "2023-12-27 14:21:27",
-            "subscribe": "1",
-            "unsubscribe": "0",
-            "registration_code": null,
-            "legal": null,
-            "activate_legal": null,
-            "add_teachers_to_sessions_courses": null,
-            "course_type_id": null,
-            "real_id": "13"
-        }
-    ]
-}
-```
-
-
-## get_courses_from_extra_field
-
-Get a list of all the courses of the given URL (if multi-URL setup) that matches an extra field value.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_courses</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>extra_field_variable</td><td>Your extra field variable</td></tr>
-<tr><td>extra_field_value</td><td>Your extra field value</td></tr>
-<tr><td>id_campus (POST)</td><td>Internal (int) ID of the URL (use "1" if you don't know)</td></tr>
-</table>
-
-## get_sessions
-
-Get a list of sessions. Optionally filtered by URL ID
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_sessions</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_campus (POST)</td><td>Optional: The internal (int) ID of the URL, if using multi-URL mode</td></tr>
-</table>
-
-Example request (Postman):
-
-
-![get_sessions](https://github.com/chamilo/chamilo-lms/assets/609839/518face4-1e04-4759-a8c2-b5cbb44bd970)
-
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of results</td></tr>
-</table>
-
-```json
-{
-  "error": false,
-  "data": [
-    {
-      "id": "1",
-      "name": "First session",
-      "access_start_date": "2022-09-01 14:00:00",
-      "access_end_date": "2023-01-31 22:45:00",
-    },
-    {
-      ...
-    }
-  ]
-}
-```
-
-Curl example:<br>
-`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
-` --form 'action=get_sessions' \ ` <br>
-` --form 'username=jperry' \ ` <br>
-` --form 'api_key={api_key}' \ ` <br>
-` --form 'id_campus=1' \ `
-
-## add_courses_session
-
-Add some courses to the given session. Warning: courses not given in the list and already present in the session will
-be *removed* from the session (with possibly dramatic consequences).
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>add_courses_session</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_session (POST)</td><td>The internal (int) ID of the session to add the courses to</td></tr>
-<tr><td>list_courses (POST)</td><td>An array of internal course IDs that we want to add to the session.</td></tr>
-<tr><td>import_assignments (POST)</td><td>Import the course base assignments into the session or not. (int value 1 or 0)</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of results. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
-</table>
-
-```json
-{
-  "error": false,
-  "data": {
-    "status": true,
-    "message": "Update successful"
-  }
-}
-```
-
-Curl example:<br>
-`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
-` --form 'action=add_courses_session' \ ` <br>
-` --form 'username=jperry' \ ` <br>
-` --form 'api_key={api_key}' \ ` <br>
-` --form 'id_session=1' \ ` <br>
-` --form 'list_courses[]=1' \ ` <br>
-` --form 'list_courses[]=2' \ ` <br>
-` --form 'list_courses[]=3' \ ` <br>
-` --form 'import_assignments=1'`
-
-Code example in PHP:
-
-```php
-<?php
-/**
- * Test example to user API v2.php
- *
- * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of addCoursesToSession() below to suit your needs.
- */
-
-use GuzzleHttp\Client;
-
-// set your URL, username and password here to use it for all webservices in this test file.
-$webserviceURL='https://YOURCHAMILO/main/webservices/api/';
-$webserviceUsername='USERNAME';
-$webservicePassword='PASSWORD';
-
-/**
- * Make a request to get the API key for admin user.
- *
- * @throws Exception
- *
- * @return string
- */
-function authenticate() {
-    global $webserviceURL;
-    global $webserviceUsername;
-    global $webservicePassword;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-    ]);
-
-    $response = $client->post('v2.php', [
-        'form_params' => [
-            'action' => 'authenticate',
-            'username' => $webserviceUsername,
-            'password' => $webservicePassword,
-        ],
-    ]);
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : ' . $jsonResponse->message);
-    }
-
-    return $jsonResponse->data->apiKey;
-}
-
-/**
- * @param $apiKey
- *
- * @throws Exception
- *
- * @return int
- */
-function addCoursesToSession($apiKey)
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-    ]);
-
-    $response = $client->post(
-        'v2.php',
-        [
-            'form_params' => [
-                // data for the user who makes the request
-                'action' => 'add_courses_session',
-                'username' => $webserviceUsername,
-                'api_key' => $apiKey,
-                // data for courses and session
-                'id_session' => 1,
-                'import_assignments' => 1,
-                'list_courses' => [
-                    [
-                        '1',
-                        '2',
-                        '3',
-                    ],
-                ],
-            ],
-        ]
-    );
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : ' . $response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('Courses not added because : ' . $jsonResponse->message);
-    }
-    return $jsonResponse->data[0];
-}
-
-$apiKey = authenticate();
-
-//adding courses with id 1, 2, 3 to session with id 1
-if (addCoursesToSession($apiKey){
-    {echo 'Courses successfully added';}
-}
-```
-
-## subscribe_users_to_session
-
-Subscribe a list of users to the given session.
-
-`subscribe_users_to_session` name only available since 1.11.20, was previously `add_users_session` (still supported)
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>add_users_session</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_session (POST)</td><td>Internal (int) ID of the session to add users to</td></tr>
-<tr><td>list_users (POST)</td><td>An array of users (int) IDs</td></tr>
-</table>
-
-Example request (Postman):
-
-![subscribe_users_to_session](https://github.com/chamilo/chamilo-lms/assets/609839/98c075e0-2aee-4438-8492-83ab7beaf14d)
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array with status (currently only returns true)</td></tr>
-</table>
-
-```json
-{
-  "error": false,
-  "data": {
-    "status": true,
-    "message": "Users added"
-  }
-}
-
-```
-
-Curl request example:<br>
-`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
-` --form 'action=add_users_session' \ ` <br>
-` --form 'username=jperry' \ ` <br>
-` --form 'api_key={api_key}' \ ` <br>
-` --form 'id_session=1' \ ` <br>
-` --form 'list_users[]=2' \ ` <br>
-` --form 'list_users[]=3' \ ` <br>
-` --form 'list_users[]=4'`
-
-PHP code request example:
-
-```php
-<?php
-/**
- * Test example to user API v2.php
- *
- * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of createUser() below to suit your needs.
- */
-
-use GuzzleHttp\Client as Client;
-
-// set your URL, username and password here to use it for all webservices in this test file.
-$webserviceURL='https://YOURCHAMILO/main/webservices/api/';
-$webserviceUsername='USERNAME';
-$webservicePassword='PASSWORD';
-
-/**
- * Make a request to get the API key for admin user.
- *
- * @return string
- * @throws Exception
- *
- */
-function authenticate()
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    global $webservicePassword;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-
-    ]);
-
-    $response = $client->post('v2.php', [
-        'form_params' => [
-            'action' => 'authenticate',
-            'username' => $webserviceUsername,
-            'password' => $webservicePassword,
-        ],
-    ]);
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : '.$jsonResponse->message);
-    }
-
-    return $jsonResponse->data->apiKey;
-}
-
-/**
- * @param $apiKey
- *
- * @return int
- * @throws Exception
- *
- */
-function addUsersToSession($apiKey)
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-
-    ]);
-
-    $response = $client->post(
-        'v2.php',
-        [
-            'form_params' => [
-                // data for the user who makes the request
-                'action' => 'add_users_session',
-                'username' => $webserviceUsername,
-                'api_key' => $apiKey,
-                // data for users and session
-                'id_session' => 1,
-                'list_users' => [
-                    '5',
-                    '6',
-                    '7',
-                ],
-            ],
-        ]
-    );
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('Users not assigned to session because : '.$jsonResponse->message);
-    }
-    return $jsonResponse->data[0];
-}
-
-$apiKey = authenticate();
-
-//adding users with id 5, 6, 7 to session with id 1
-if (addUsersToSession($apiKey)) {
-    echo 'Users successfully added';
-}
-
-
-```
-
-## get_users_subscribed_to_session
-
-Get the list of users subscribed to the given session.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_users_subscribed_to_session</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_session (POST)</td><td>The internal (int) ID of the session</td></tr>
-<tr><td>move_info (POST)</td><td>Optional: 0 or 1, whether we want information about users having moved between sessions at some point (a special, little used, extra feature of Chamilo)</td></tr>
-</table>
-
-Example request (Postman):
-
-![get_users_subscribed_to_session](https://github.com/chamilo/chamilo-lms/assets/609839/2af99c65-eeaf-4d9b-a190-c17615d9a115)
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of user cards where:<br>- status is mostly 0<br>- moved_to is a session ID where the user has moved<br>-moved_status is a number representing the state of the move<br>- moved_at is a datetime of the move</td></tr>
-</table>
-
-```json
-{
-  "error": false,
-  "data": [
-    {
-      "user_id": "1",
-      "username": "mmcfly",
-      "firstname": "Marty",
-      "lastname": "McFly",
-      "status": "0",
-      "moved_to": null,
-      "moved_status": null,
-      "moved_at": null
-    },
-    {
-      ...
-    }
-  ]
-}
-```
-
-Curl example:<br>
-`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
-` --form 'action=get_users_subscribed_to_session' \ ` <br>
-` --form 'username=jperry' \ ` <br>
-` --form 'api_key={api_key}' \ ` <br>
-` --form 'id_session=1' \ ` <br>
-` --form 'move_info=1'`
-
-## unsubscribe_users_from_session
-
-Unsubscribe users from the given session.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_users_subscribed_to_session</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id_session (POST)</td><td>The internal (int) ID of the session</td></tr>
-<tr><td>list_users (POST)</td><td>Array of user IDs to be removed from the session</td></tr>
-</table>
-
-Example request (Postman):
-
-![unsubscribe_users_from_session](https://github.com/chamilo/chamilo-lms/assets/609839/ca5d6f20-6a68-46a0-b6d3-1efbfe2e43f9)
-
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array containing a status and a message</td></tr>
-</table>
-
-```json
-{
-  "error": false,
-  "data": {
-      "status": true,
-      "message": "User is now unsubscribed"
-    }
-}
-```
-
-Curl request example:<br>
-`curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ ` <br>
-` --form 'action=unsubscribe_users_from_session' \ ` <br>
-` --form 'username=jperry' \ ` <br>
-` --form 'api_key={api_key}' \ ` <br>
-` --form 'id_session=1' \ ` <br>
-` --form 'list_users[]=2' \ ` <br>
-` --form 'list_users[]=3' \ ` <br>
-` --form 'list_users[]=4'`
-
-
-## save_forum_post
-
-Add a forum post to a given forum (sessions not supported at this time).
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>save_forum_post</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>title (POST)</td><td>The title for the new forum post</td></tr>
-<tr><td>text (POST)</td><td>The post text itself</td></tr>
-<tr><td>thread (POST)</td><td>(int)</td></tr>
-<tr><td>forum (POST)</td><td>(int)</td></tr>
-<tr><td>parent (POST)</td><td>(int)</td></tr>
-<tr><td>notify (POST)</td><td>(int)</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added post</td></tr>
-</table>
+_(Documentation pending — see [v2.php](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/webservices/api/v2.php) for implementation details.)_
 
 ## user_sessions
 
@@ -5190,882 +6073,6 @@ echo json_encode($userSessions);
 
 ```
 
-## add_session_course_coaches
-
-Add coaches to a course in a session.
-
-Call:
-
-| Key        | Value                                                   |
-|------------|---------------------------------------------------------|
-| api_key    | The apiKey you received from the call to `authenticate` |
-| username   | Your username, i.e. `jperry`                            |
-| action     | `add_session_course_coaches`                            |
-| id_session | The internal (int) ID of the session                    |
-| course_id  | The internal (int) ID of the course                     |
-| coach_id   | Array of user IDs to be added as course coaches         |
-
-cURL example:
-```bash
-curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
-  --form 'api_key={USER_API_KEY}' \
-  --form 'username={USERNAME}' \
-  --form 'action=add_session_course_coaches' \
-  --form 'id_session=1' \
-  --form 'course_id=1' \
-  --form 'coach_id[]=9' \
-  --form 'coach_id[]=7'
-```
-```json
-{
-    "error": false,
-    "data": []
-}
-```
-
-## save_user_message
-
-Send an internal message from the current user.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>save_user_message</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>receivers (POST)</td><td>Array of internal user IDs for the users we want to send the message to</td></tr>
-<tr><td>subject (POST)</td><td>(string)</td></tr>
-<tr><td>text (POST)</td><td>(string)</td></tr>
-<tr><td>only_local (POST)</td><td>(Available since version 1.11.30) 0/1: Whether to notify the user (by e-mail) by default the user is notified, set it to 1 for the mail notification of new message not to be sent.</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array with the 'sent' index (currently always true)</td></tr>
-</table>
-
-## message_users
-
-Get users to whom the current user is allowed to send internal messages.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>message_users</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>q (REQUEST)</td><td>A query string to filter users on</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array of [id => ..., name => ...] with details about users we can contact</td></tr>
-</table>
-
-## save_course_notebook
-
-Add a notebook entry in the given course/session
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>save_course_notebook</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
-<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-<tr><td>title (POST)</td><td>The title of the personal notebook entry</td></tr>
-<tr><td>text (POST)</td><td>Contents of the personal notebook entry</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added notebook</td></tr>
-</table>
-
-## save_forum_thread
-
-Add a forum thread in the given forum.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>save_forum_thread</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>course</td><td>Internal ID of the course in Chamilo</td></tr>
-<tr><td>session</td><td>Optional: the internal ID of the session</td></tr>
-<tr><td>title (POST)</td><td>The title of the thread</td></tr>
-<tr><td>text (POST)</td><td>The text of the thread</td></tr>
-<tr><td>forum (POST)</td><td>Internal (int) ID of the forum</td></tr>
-<tr><td>notify (POST)</td><td>0/1: Whether to notify the user (by e-mail) of any subsequent change to the thread</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>An array containing the index 'registered' with the ID (iid) of the added thread</td></tr>
-</table>
-
-## create_session_from_model
-
-Creating a new session based on a model and updating indicated fields
-
-Call:
-Http method: POST
-
-Key | Value
-:----:|-------
-action | create_session_from_model
-username | Your username, i.e. _jperry_
-api_key | The apiKey you received from the call to _authenticate_
-modelSessionId | Internal (int) ID of the session to use as a model
-sessionName | Name of the new session
-startDate | Starting date of the new session
-endDate | Ending date of the new session
-extraFields | (optional) An array of extra fields to be set for the new session like extrafields[extraFieldName]=extraFieldValue
-duplicateAgendaContent | (optional) A boolean, it allows duplicate the agenda events from the model session course in the new session with its relative dates
-
-```curl
-curl --location --request POST 'http://localhost/main/webservices/api/v2.php' \
---form 'action=create_session_from_model' \
---form 'username=admin' \
---form 'api_key=dc5be67b57217631d9a0da9af6f4fab5' \
---form 'model_session_id=3' \
---form 'sessionName=A new session' \
---form 'startDate=2021-12-22 22:00:00' \
---form 'endDate=2022-01-22 22:00:00'
-```
-
-Response:
-
-```json
-{
-  "error": false,
-  "data": [
-    1
-  ]
-}
-```
-
-`data`: Array with new session id
-
-## subscribe_user_to_session_from_username
-
-Subscribe user based on username (loginName) to the given session.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>subscribe_user_to_session_from_username</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>sessionId (POST)</td><td>Internal (int) ID of the session to subscribe the user to</td></tr>
-<tr><td>loginName (POST)</td><td>username of the user to be added to the session</td></tr>
-</table>
-
-Response:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>data</td><td>Array with boolean indicating the success or not</td></tr>
-</table>
-
-## get_session_from_extra_field
-
-Get the internal session ID of the corresponding session.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_session_from_extra_field</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>field_name (POST)</td><td>Name of the extra field to search the session on</td></tr>
-<tr><td>field_value (POST)</td><td>value that will be searched for</td></tr>
-</table>
-
-```curl
-curl --location --request POST 'http://localhost/main/webservices/api/v2.php' \
---form 'action=get_session_from_extra_field' \
---form 'username=admin' \
---form 'api_key=dc5be67b57217631d9a0da9af6f4fab5' \
---form 'field_name=external_session_id' \
---form 'field_value=23' \
-```
-
-Response:
-```
-{
-    "error": false,
-    "data": [
-        4
-    ]
-}
-```
-
-## get_session_info_from_extra_field
-
-Get the internal session details of the corresponding session.
-Available from v1.11.30.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_session_info_from_extra_field</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>field_name (POST)</td><td>Name of the extra field to search the session on</td></tr>
-<tr><td>field_value (POST)</td><td>value that will be searched for</td></tr>
-</table>
-
-cURL example:
-```bash
-curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
-  --form 'username={USERNAME}' \
-  --form 'api_key={USER_API_KEY}' \
-  --form 'action=get_session_info_from_extra_field' \
-  --form 'field_name=external_session_id' \
-  --form 'field_value=23'
-```
-```json
-{
-    "error": false,
-    "data": [
-        {
-            "id": 4,
-            "name": "All English",
-            "access_start_date": "2022-12-27 13:43:00",
-            "access_end_date": "2023-04-29 22:00:00",
-            "extra_fields": [
-                {
-                    "value": "23",
-                    "variable": "external_session_id",
-                    "display_text": "External session id"
-                }
-            ]
-        }
-    ]
-}
-```
-
-
-## update_user_from_username
-
-Update a user based on username (loginName).
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>update_user_from_username</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>loginName (POST)</td><td>username of the user to be updated</td></tr>
-<tr><td>firstname (POST)</td><td>Optional</td></tr>
-<tr><td>lastname (POST)</td><td>Optional</td></tr>
-<tr><td>status (POST)</td><td>Optional See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L28">corresponding code</a></td>
-<tr><td>email (POST)</td><td>Optional</td></tr>
-<tr><td>address (POST)</td><td>Optional</td></tr>
-<tr><td>roles (POST)</td><td>Optional</td></tr>
-<tr><td>profile_completed (POST)</td><td>Optional: To enable or disable</td></tr>
-<tr><td>auth_source (POST)</td><td>Optional: Platform is the platform type set by default</td></tr>
-<tr><td>official_code (POST)</td><td>Optional: Code with which the user is displayed</td></tr>
-<tr><td>picture_uri (POST)</td><td>Optional: uri address of the profile picture</td></tr>
-<tr><td>creator_id (POST)</td><td>Optional</td></tr>
-<tr><td>competences (POST)</td><td>Optional</td></tr>
-<tr><td>diplomas (POST)</td><td>Optional</td></tr>
-<tr><td>openarea (POST)</td><td>Optional</td></tr>
-<tr><td>teach (POST)</td><td>Optional</td></tr>
-<tr><td>productions (POST)</td><td>Optional</td></tr>
-<tr><td>active (POST)</td><td>Optional: To enable or disable the user's ability to log in (0 or 1)</td></tr>
-<tr><td>openid (POST)</td><td>Optional</td></tr>
-<tr><td>theme (POST)</td><td>Optional</td></tr>
-<tr><td>hr_dept_id (POST)</td><td>Optional</td></tr>
-<tr><td>language (POST)</td><td>Optional: The English name of the language of the user (english, french, spanish, etc) as a string</td></tr>
-<tr><td>phone (POST)</td><td>Optional: The phone number</td></tr>
-<tr><td>expiration_date (POST)</td><td>Optional: Set the expiration date of the account. Format  yyyy-mm-dd hh:ii:ss</td></tr>
-<tr><td>extra (POST)</td><td>Optional: An array of extra fields ('field_name' => ..., 'field_value' => ...)</td></tr>
-<tr><td>enabled (POST)</td><td>Deprecated: do not use</td></tr>
-<tr><td>new_login_name (POST) (from 1.11.28)</td><td>Optional: new username for the user to be updated (WARNING: this requires keeping track of the update on the calling system, as username used as unique identifier in other web services)</td></tr>
-</table>
-
-Successful response:
-
-```json
-{
-  "error": false,
-  "data": [
-    true
-  ]
-}
-```
-
-Bad answer with an illegal field:
-
-```json
-{
-  "error": true,
-  "message": "Unsupported update. 'username_canonical'"
-}
-
-```
-
-Curl example:<br>
-`
-curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ `
-<br>`--form 'action=update_user_from_username' `
-<br>`--form 'username=jperry' \ `
-<br>`--form 'api_key={api_key}' \ `
-<br>`--form 'loginName=mlanoix' \ `
-<br>`--form 'firstname=new firstname' \ `
-<br>`--form 'lastname=new lastname' \ `
-<br>`--form 'status=1' \ `
-<br>`--form 'email=new_email@test.com' \ `
-<br>`--form 'active=1' \ `
-<br>`--form 'address=new address' \ `
-<br>`--form 'profile_completed=1' \ `
-<br>`--form 'official_code=new_official_code' \ `
-<br>`--form 'expiration_date=2026-10-06 00:00:00' \ `
-<br>`--form 'teach=teach as'
-`
-Code example in PHP:
-
-```php
-<?php
-/**
- * Test example to user API v2.php
- *
- * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of createUser() below to suit your needs.
- */
-
-use GuzzleHttp\Client as Client;
-
-// set your URL, username and password here to use it for all webservices in this test file.
-$webserviceURL='https://YOURCHAMILO/main/webservices/api/';
-$webserviceUsername='USERNAME';
-$webservicePassword='PASSWORD';
-
-/**
- * Make a request to get the API key for admin user.
- *
- * @return string
- * @throws Exception
- *
- */
-function authenticate()
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    global $webservicePassword;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-
-    ]);
-
-    $response = $client->post('v2.php', [
-        'form_params' => [
-            'action' => 'authenticate',
-            'username' => $webserviceUsername,
-            'password' => $webservicePassword,
-        ],
-    ]);
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : '.$jsonResponse->message);
-    }
-
-    return $jsonResponse->data->apiKey;
-}
-
-/**
- * @param $apiKey
- *
- * @return int
- * @throws Exception
- *
- */
-function updateUserFromUsername($apiKey)
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-
-    ]);
-
-    $response = $client->post('v2.php', [
-        'form_params' => [
-            // data for the user who makes the request
-            'action' => 'update_user_from_username',
-            'username' => $webserviceUsername,
-            'api_key' => $apiKey,
-            // data for the user to be updated
-            'loginName' => 'TestUser',
-            'firstname' => 'Test User',
-            'lastname' => 'Chamilo',
-            'status' => 5, // student
-            'email' => 'testuser@example.com',
-            'active' => 1,
-            'extra' => [
-                [
-                    'field_name' => 'age', // The "age" user extra field needs to already be created on Chamilo
-                    'field_value' => 35,
-                ],
-            ],
-            'language' => 'english',
-            'expiration_date' => '2025-12-31 23:59:59',
-        ],
-    ]);
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('User not updated because : '.$jsonResponse->message);
-    }
-    return $jsonResponse->data[0];
-}
-
-
-$apiKey = authenticate();
-
-//update user TestUser
-if (updateUserFromUsername($apiKey)){
-    echo 'User updated successfully';
-}
-
-
-```
-
-## username_exist
-
-Return if a username already exist
-
-Call:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>action</td>
-		<td>username_exist</td>
-	</tr>
-	<tr>
-		<td>username</td>
-		<td>Your username, i.e. <i>jperry</i></td>
-	</tr>
-	<tr>
-		<td>api_key</td>
-		<td>The apiKey you received from the call to <i>authenticate</i></td>
-	</tr>
-	<tr>
-		<td>loginname (POST)</td>
-		<td>Username we want to know if it exist</td>
-	</tr>
-</table>
-
-Response:
-<table>
-	<tr>
-		<th>Key</th>
-		<th>Value</th>
-	</tr>
-	<tr>
-		<td>data</td>
-		<td>Boolean true if loginname exist</td>
-	</tr>
-</table>
-
-```json
-```
-
-Curl Example:
-
-```
-curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
---form 'action=username_exist' \
---form 'username={USERNAME}' \
---form 'api_key={api_key}' \
---form 'loginname={loginname}' 
-```
-
-Php Example:
-
-```php
-<?php
-
-/**
- * Test example to user API v2.php
- *
- * Using Guzzle' HTTP client to call the API endpoint and make requests.
- * Change URL on the first lines of createUser() below to suit your needs.
- */
-
-use GuzzleHttp\Client as Client;
-
-// set your URL, username and password here to use it for all webservices in this test file.
-$webserviceURL = 'https://YOURCHAMILO/main/webservices/api/';
-$webserviceUsername = 'USERNAME';
-$webservicePassword = 'PASSWORD';
-
-/**
- * Make a request to get the API key for admin user.
- *
- * @return string
- * @throws Exception
- *
- */
-function authenticate()
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    global $webservicePassword;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-
-    ]);
-
-
-    $response = $client->post('v2.php', [
-        'form_params' => [
-            'action' => 'authenticate',
-            'username' => $webserviceUsername,
-            'password' => $webservicePassword,
-        ],
-    ]);
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $jsonResponse = json_decode($response->getBody()->getContents());
-
-    if ($jsonResponse->error) {
-        throw new Exception('Authentication failed because : '.$jsonResponse->message);
-    }
-
-    return $jsonResponse->data->apiKey;
-}
-
-/**
- * @param $apiKey
- *
- * @return int
- * @throws Exception
- *
- */
-function getUserNameExist($apiKey, $loginname)
-{
-    global $webserviceURL;
-    global $webserviceUsername;
-    $client = new Client([
-        'base_uri' => $webserviceURL,
-
-    ]);
-
-
-    $response = $client->post(
-        'v2.php',
-        [
-            'form_params' => [
-                // data for the user who makes the request
-                'action' => 'username_exist',
-                'username' => $webserviceUsername,
-                'api_key' => $apiKey,
-                'loginname' => $loginname,
-            ],
-        ]
-    );
-
-    if ($response->getStatusCode() !== 200) {
-        throw new Exception('Entry denied with code : '.$response->getStatusCode());
-    }
-
-    $content = $response->getBody()->getContents();
-    $jsonResponse = json_decode($content, true);
-
-    if ($jsonResponse['error']) {
-        throw new Exception('cant get user profile because : '.$jsonResponse['message']);
-    }
-    return $jsonResponse['data'][0];
-}
-
-$apiKey = authenticate();
-
-
-//Return if a username already exist
-$userNameExist = getUserNameExist($apiKey, 'admin');
-if ($userNameExist == true) {
-    echo "User name exist";
-} else {
-    echo "User doesnt name exist";
-
-}
-
-
-```
-
-## get_course_quiz_mdl_compat
-
-This service roughly matches what the call to MDL's API core_course_get_contents function returns.
-
-Call:
-
-Method: POST
-
-| Key | Value |
-|-----|-------|
-|action|get_course_quiz_mdl_compat|
-|username|Your username, i.e. jperry|
-|api_key|The apiKey you received from the call to authenticate|
-|course|The course ID|
-|session|Optional. The session ID|
-
-Response:
-
-Array of modules like MDL. Example:
-
-```json
-[
-  {
-    "id": 2,
-    "name": "Tests",
-    "visible": 1,
-    "summary": "",
-    "summaryformat": 1,
-    "section": 1,
-    "hiddenbynumsections": 0,
-    "uservisible": true,
-    "modules": [
-      {
-        "id": 2,
-        "url": "http://localhost/mdl/mod/quiz/view.php?id=2",
-        "name": "Quiz One",
-        "instance": 1,
-        "visible": 1,
-        "uservisible": true,
-        "visibleoncoursepage": 1,
-        "modicon": "http://localhost/mde/theme/image.php/boost/quiz/1589385181/icon",
-        "modname": "quiz",
-        "modplural": "Tests",
-        "availability": null,
-        "indent": 0,
-        "onclick": "",
-        "afterlink": null,
-        "customdata": "",
-        "noviewlink": false,
-        "completion": 1,
-        "completiondata": {
-          "state": 0,
-          "timecompleted": 0,
-          "overrideby": null,
-          "valueused": false
-        }
-      }
-    ]
-  }
-]
-```
-
-## get_users_subscribed_to_course
-
-Get subscribed users
-
-Call:
-
-Method: POST
-
-| Key | Value |
-|-----|-------|
-|action|get_users_subscribed_to_course|
-|course| (int) Course id |
-|api_key|The apiKey you received from the call to authenticate|
-
-Response:
-
-List of users:
-
-Where status_rel: 1 = teacher 5 = student
-
-```json
-
-{
-  "error": false,
-  "data": [
-    {
-      "user_id": "16",
-      "username": "acalabaza",
-      "firstname": "Aldo",
-      "lastname": "Calabaza",
-      "status_rel": "5"
-    }
-  ]
-}
-
-```
-
-## get_test_updates_list
-
-Get all tests with last user attempt and his datetime
-
-Call:
-
-Method: POST
-
-| Key | Value |
-|-----|-------|
-|action|get_test_updates_list|
-|api_key|The apiKey you received from the call to authenticate|
-|fields|Optional array of extra field names. If provided, the service will return the values for the given fields in an item called "extra_" and the name of the field. Note that this will first search for that extra field in the exercise, but if not found, it will also look for that extra field in the course (in which the exercise is found).|
-
-Response:
-
-Note that extra fields are returned with an `extra_` prefix, and that `created_by` and `updated_by` provide the username of the user who created or modified the test.
-
-List of tests:
-
-
-```json
-
-{
-  "error": false,
-  "data": [
-    {
-      "id": "4",
-      "title": "aiken",
-      "last_attempt_time": "2022-10-07 08:12:15",
-      "last_attempt_username": "admin",
-      "c_id": "11",
-      "extra_client": "ZARA",
-      "created_by": "jdoe",
-      "updated_by": "jdoe"
-    }
-  ]
-}
-
-```
-
-## get_test_average_results_list
-
-Get tests result data.
-
-Not suport for sessions.
-
-By default, we give a pass grade if the score is greater than 50%.
-
-Call:
-
-Method: POST
-
-| Key | Value |
-|-----|-------|
-|action|get_test_average_results_list|
-|ids| (array) A comma-separated list of numerical c_quiz.iid|
-|fields| (array) Optional. A comma-separated list of extra fields that should be returned for each quiz. Extra fields will be returned as a list of fields prefixed by "extra_".|
-|api_key|The apiKey you received from the call to authenticate|
-
-Response:
-
-List of test results data:
-
-
-```json
-
-{
-  "error": false,
-  "data": [
-    {
-      "id": 4,
-      "title": "aiken",
-      "created_by": "jdoe",
-      "updated_by": "jdoe",
-      "type": "ExerciseAtTheEndOfTheTest",
-      "completion": 0,
-      "completion_method": "Success on users count",
-      "number_of_last_attempts": 1,
-      "average_score_in_percent": 0,
-      "extra_client": "",
-      "extra_country": ""
-    }
-  ]
-}
-
-```
-## get_groups
-
-Get a list of groups' id, name, description, type and visibility/openness. Filtered by type (you must provide a type: 'class' is 0 and 'social' is 1). From v1.11.26, providing '*' as status will return all users.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_groups</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>type (POST)</td><td>Required: type of group you want.</td></tr>
-</table>
-
-cURL example:
-
-``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_groups&username={USERNAME}&api_key={API_KEY}&type=0'
-```
-
-Response example:
-```
-    "error": false,
-    "data": [
-        {
-            "id": "2",
-            "name": "Class 1",
-            "description": "",
-            "visibility": "2",
-            "type": "0",
-            "type_name": "class",
-            "visibility_name": "closed"
-        }
-    ]
-```
-`type_name` and `visibility_name` are just literals provided to better understand `type` and `visibility` values.
-
-## group_exists
-
-Check if a group with the given name already exists.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>group_exists</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>name (POST)</td><td>Required: the name of the group you want to check.</td></tr>
-</table>
-
-cURL example:
-``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=group_exists&username={USERNAME}&api_key={API_KEY}&name=My%20class'
-```
-
-Response example (encapsulated boolean in "data"):
-```
-    "error": false,
-    "data": [
-        false
-    ]
-```
-
 ## add_group
 
 Creates a new group based on a name, description, type (0 for class, 1 for social group) and visibilty (1 for open to subscriptions, 2 for closed).
@@ -6095,6 +6102,92 @@ Response example (encapsulated boolean in "data"):
     ]
 ```
 
+## add_group_sub_course
+
+Subscribe a course to the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_group_sub_course</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>course_id (POST)</td><td>Required: the id of the user.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group_sub_course&username={USERNAME}&api_key={API_KEY}&group_id=4&course_id=23'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        [
+            23
+        ]
+    ]
+```
+
+## add_group_sub_session
+
+Subscribe a session to the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_group_sub_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>session_id (POST)</td><td>Required: the id of the user.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group_sub_session&username={USERNAME}&api_key={API_KEY}&group_id=4&session_id=23&relation_type=2'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        [
+            4
+        ]
+    ]
+```
+
+## add_group_sub_user
+
+Subscribe a user to the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_group_sub_user</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>user_id (POST)</td><td>Required: the id of the user.</td></tr>
+<tr><td>relation_type (POST)</td><td>Required: the type of relationship (1: group admin, 2: simple "reader" (student)).</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group_sub_user&username={USERNAME}&api_key={API_KEY}&group_id=4&user_id=23&relation_type=2'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        true
+    ]
+```
+
 ## delete_group
 
 Delete the group of the given ID. If options are not specifically set against this in Chamilo's configuration.php file, this will also unsubscribe users of the group from all courses and sessions the group was subscribed to.
@@ -6121,41 +6214,89 @@ Response example (encapsulated boolean in "data"):
     ]
 ```
 
-## get_group_sub_users
+## delete_group_sub_course
 
-Get a list of users subscribed to the given group.
+Unsubscribe a course from the given group.
 
 Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>get_group_sub_users</td></tr>
+<tr><td>action</td><td>delete_group_sub_course</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>id (POST)</td><td>Required: the id of the group you want to get the list from.</td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>course_id (POST)</td><td>Required: the id of the course.</td></tr>
 </table>
 
 cURL example:
 ``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_group_sub_users&username={USERNAME}&api_key={API_KEY}&id=4'
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group_sub_course&username={USERNAME}&api_key={API_KEY}&group_id=4&course_id=23'
 ```
 
 Response example (encapsulated boolean in "data"):
 ```
     "error": false,
-    "data": {
-        "20": {
-            "id": "20",
-            "firstname": "Angelica",
-            "lastname": "Baggins",
-            "relation_type": "0"
-        },
-        "12": {
-            "id": "12",
-            "firstname": "Bilbo",
-            "lastname": "Baggins",
-            "relation_type": "0"
-        }
-    }
+    "data": [
+        [
+            23
+        ]
+    ]
+```
+
+## delete_group_sub_session
+
+Unsubscribe a session from the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_group_sub_session</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>session_id (POST)</td><td>Required: the id of the session.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group_sub_session&username={USERNAME}&api_key={API_KEY}&group_id=4&session_id=23'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        [
+            23
+        ]
+    ]
+```
+
+## delete_group_sub_user
+
+Unsubscribe a user from the given group.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_group_sub_user</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
+<tr><td>user_id (POST)</td><td>Required: the id of the user.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group_sub_user&username={USERNAME}&api_key={API_KEY}&group_id=4&user_id=23'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        {}
+    ]
 ```
 
 ## get_group_sub_courses
@@ -6250,176 +6391,78 @@ Response example (encapsulated boolean in "data"):
     }
 ```
 
-## add_group_sub_user
+## get_group_sub_users
 
-Subscribe a user to the given group.
+Get a list of users subscribed to the given group.
 
 Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>add_group_sub_user</td></tr>
+<tr><td>action</td><td>get_group_sub_users</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
-<tr><td>user_id (POST)</td><td>Required: the id of the user.</td></tr>
-<tr><td>relation_type (POST)</td><td>Required: the type of relationship (1: group admin, 2: simple "reader" (student)).</td></tr>
+<tr><td>id (POST)</td><td>Required: the id of the group you want to get the list from.</td></tr>
 </table>
 
 cURL example:
 ``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group_sub_user&username={USERNAME}&api_key={API_KEY}&group_id=4&user_id=23&relation_type=2'
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_group_sub_users&username={USERNAME}&api_key={API_KEY}&id=4'
 ```
 
 Response example (encapsulated boolean in "data"):
 ```
     "error": false,
-    "data": [
-        true
-    ]
+    "data": {
+        "20": {
+            "id": "20",
+            "firstname": "Angelica",
+            "lastname": "Baggins",
+            "relation_type": "0"
+        },
+        "12": {
+            "id": "12",
+            "firstname": "Bilbo",
+            "lastname": "Baggins",
+            "relation_type": "0"
+        }
+    }
 ```
 
-## add_group_sub_course
+## get_groups
 
-Subscribe a course to the given group.
+Get a list of groups' id, name, description, type and visibility/openness. Filtered by type (you must provide a type: 'class' is 0 and 'social' is 1). From v1.11.26, providing '*' as status will return all users.
 
 Call:
 <table>
 <tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>add_group_sub_course</td></tr>
+<tr><td>action</td><td>get_groups</td></tr>
 <tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
 <tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
-<tr><td>course_id (POST)</td><td>Required: the id of the user.</td></tr>
+<tr><td>type (POST)</td><td>Required: type of group you want.</td></tr>
 </table>
 
 cURL example:
+
 ``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group_sub_course&username={USERNAME}&api_key={API_KEY}&group_id=4&course_id=23'
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=get_groups&username={USERNAME}&api_key={API_KEY}&type=0'
 ```
 
-Response example (encapsulated boolean in "data"):
+Response example:
 ```
     "error": false,
     "data": [
-        [
-            23
-        ]
+        {
+            "id": "2",
+            "name": "Class 1",
+            "description": "",
+            "visibility": "2",
+            "type": "0",
+            "type_name": "class",
+            "visibility_name": "closed"
+        }
     ]
 ```
-
-## add_group_sub_session
-
-Subscribe a session to the given group.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>add_group_sub_session</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
-<tr><td>session_id (POST)</td><td>Required: the id of the user.</td></tr>
-</table>
-
-cURL example:
-``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=add_group_sub_session&username={USERNAME}&api_key={API_KEY}&group_id=4&session_id=23&relation_type=2'
-```
-
-Response example (encapsulated boolean in "data"):
-```
-    "error": false,
-    "data": [
-        [
-            4
-        ]
-    ]
-```
-
-## delete_group_sub_user
-
-Unsubscribe a user from the given group.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>delete_group_sub_user</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
-<tr><td>user_id (POST)</td><td>Required: the id of the user.</td></tr>
-</table>
-
-cURL example:
-``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group_sub_user&username={USERNAME}&api_key={API_KEY}&group_id=4&user_id=23'
-```
-
-Response example (encapsulated boolean in "data"):
-```
-    "error": false,
-    "data": [
-        {}
-    ]
-```
-
-## delete_group_sub_course
-
-Unsubscribe a course from the given group.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>delete_group_sub_course</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
-<tr><td>course_id (POST)</td><td>Required: the id of the course.</td></tr>
-</table>
-
-cURL example:
-``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group_sub_course&username={USERNAME}&api_key={API_KEY}&group_id=4&course_id=23'
-```
-
-Response example (encapsulated boolean in "data"):
-```
-    "error": false,
-    "data": [
-        [
-            23
-        ]
-    ]
-```
-
-## delete_group_sub_session
-
-Unsubscribe a session from the given group.
-
-Call:
-<table>
-<tr><th>Key</th><th>Value</th></tr>
-<tr><td>action</td><td>delete_group_sub_session</td></tr>
-<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
-<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
-<tr><td>group_id (POST)</td><td>Required: the id of the group.</td></tr>
-<tr><td>session_id (POST)</td><td>Required: the id of the session.</td></tr>
-</table>
-
-cURL example:
-``` 
-curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=delete_group_sub_session&username={USERNAME}&api_key={API_KEY}&group_id=4&session_id=23'
-```
-
-Response example (encapsulated boolean in "data"):
-```
-    "error": false,
-    "data": [
-        [
-            23
-        ]
-    ]
-```
+`type_name` and `visibility_name` are just literals provided to better understand `type` and `visibility` values.
 
 ## get_user_sub_group
 
@@ -6451,6 +6494,136 @@ Response example:
         ]
     }
 ```
+
+## group_exists
+
+Check if a group with the given name already exists.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>group_exists</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>name (POST)</td><td>Required: the name of the group you want to check.</td></tr>
+</table>
+
+cURL example:
+``` 
+curl --location 'https://{CHAMILO_ URL}/main/webservices/api/v2.php?action=group_exists&username={USERNAME}&api_key={API_KEY}&name=My%20class'
+```
+
+Response example (encapsulated boolean in "data"):
+```
+    "error": false,
+    "data": [
+        false
+    ]
+```
+
+## add_campus
+
+Add an additional URL to a multi-URL setup.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>add_campus</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>url (POST)</td><td>The desired URL for the new... URL</td></tr>
+<tr><td>description (POST)</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
+<tr><td>active (POST)</td><td>0 to create the new URL as "dormant", 1 to create it and make it active straight away</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array containing a success status and an 'id_campus' field with the ID of the new URL. See <a href="https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/webservices/Rest.php#L1180">corresponding code</a></td></tr>
+</table>
+
+## delete_campus
+
+Delete an existing URL in a multi-URL setup. Very dangerous service to use!
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>delete_campus</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id (POST)</td><td>The internal ID of the URL</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>An array with 'status' and 'message' entries. Status = boolean true on success, false on failure.</td></tr>
+</table>
+
+## edit_campus
+
+Edit the information for one existing URL in a multi-URL setup.
+
+Call:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>action</td><td>edit_campus</td></tr>
+<tr><td>username</td><td>Your username, i.e. <i>jperry</i></td></tr>
+<tr><td>api_key</td><td>The apiKey you received from the call to <i>authenticate</i></td></tr>
+<tr><td>id (POST)</td><td>The internal (int) ID of the URL</td></tr>
+<tr><td>url (POST)</td><td>The new URL</td></tr>
+<tr><td>description (POST)</td><td>A description to be shown in the administration panel for multi-URL management</td></tr>
+<tr><td>active (POST)</td><td>0 to make the URL "dormant", 1 to make it active</td></tr>
+</table>
+
+Response:
+<table>
+<tr><th>Key</th><th>Value</th></tr>
+<tr><td>data</td><td>Array containing the boolean value <i>true</i> on success, <i>false</i> on failure</td></tr>
+</table>
+
+## gcm_id
+
+Google Cloud Messaging was the name of the Google service allowing for notifications to be sent to the user's mobile
+app. Send your GCM registration ID to save it in Chamilo. This is only useful for mobile devices and should be ignored
+otherwise.
+
+Call:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>action</td>
+		<td>gcm_id</td>
+	</tr>
+	<tr>
+		<td>username</td>
+		<td>Your username, i.e. <i>jperry</i></td>
+	</tr>
+	<tr>
+		<td>api_key</td>
+		<td>The apiKey you received from the call to <i>authenticate</i></td>
+	</tr>
+	<tr>
+		<td>registration_id</td>
+		<td></td>
+	</tr>
+</table>
+
+Response:
+<table>
+	<tr>
+		<th>Key</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td>status</td>
+		<td>true</td>
+	</tr>
+</table>
 
 ## get_audit_items
 
@@ -6503,9 +6676,6 @@ Response example (encapsulated boolean in "data"):
     ]
 }
 ```
-
-
-
 # Document versions
 
 | Date | API Version | Chamilo version after which it was modified | Commit |
