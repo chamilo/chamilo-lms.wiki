@@ -165,6 +165,7 @@ their parameters might still change in the future (to improve understandability 
   * [[get_courses_from_extra_field|Rest-WebServices#get_courses_from_extra_field]]
   * [[get_users_subscribed_to_course|Rest-WebServices#get_users_subscribed_to_course]]
   * [[save_course|Rest-WebServices#save_course]]
+  * [[update_course|Rest-WebServices#update_course]]
   * [[view_my_courses|Rest-WebServices#view_my_courses]]
 * Session-related
   * [[add_courses_session|Rest-WebServices#add_courses_session]]
@@ -4870,6 +4871,64 @@ Response:
 }
 ```
 
+## update_course
+
+Update an existing course. Requires administrator permissions.
+
+Call:
+
+| Key             | Value                                                                                                                                                     |
+|:----------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| action          | `update_course`                                                                                                                                           |
+| username        | Your username, i.e. `jperry`                                                                                                                              |
+| api_key         | The apiKey you received from the call to `authenticate`                                                                                                   |
+| course_id       | (int) Internal ID of the course. Required if `course_code` is not provided.                                                                               |
+| course_code     | (string) Course code. Required if `course_id` is not provided.                                                                                            |
+| title           | (optional, string) New title of the course.                                                                                                               |
+| language        | (optional, string) Course language, e.g. `english`, `french`, `spanish`.                                                                                  |
+| visibility      | (optional, int) Visibility status from 0 to 4. See [corresponding code](https://github.com/chamilo/chamilo-lms/blob/1.11.x/main/inc/lib/api.lib.php#L61). |
+| disk_quota      | (optional, int) Maximum size for course documents, in _bytes_.                                                                                            |
+| category_code   | (optional, string) Course category code.                                                                                                                  |
+| department_name | (optional, string) Department name.                                                                                                                       |
+| department_url  | (optional, string) Department URL.                                                                                                                        |
+| subscribe       | (optional, int) Whether self-subscription is allowed: `1` = yes, `0` = no.                                                                                |
+| unsubscribe     | (optional, int) Whether self-unsubscription is allowed: `1` = yes, `0` = no.                                                                              |
+| extra_ABC       | (optional) Where `ABC` is the name of an extra field variable.                                                                                            |
+
+Response:
+
+| Key          | Value                              |
+|:-------------|:-----------------------------------|
+| message      | Translated confirmation message.   |
+| id           | Internal ID of the updated course. |
+| course_code  | Course code of the updated course. |
+| course_title | Title of the updated course.       |
+
+cURL example:
+
+```bash
+curl --location --request POST 'http://YOURCHAMILO/main/webservices/api/v2.php' \
+  --form 'action=update_course' \
+  --form 'username={USERNAME}' \
+  --form 'api_key={api_key}' \
+  --form 'course_code={COURSE CODE}' \
+  --form 'title=Edited by API' \
+  --form 'category_code=PCSKILL21' \
+  --form 'extra_foo=bar'
+```
+
+```
+{
+    "error": false,
+    "data": {
+        "message": "Mise \u00e0 jour enregistr\u00e9e",
+        "id": "14",
+        "code_course": "000976MX",
+        "title_course": "Edited by API"
+    }
+}
+```
+
 ## view_my_courses
 
 It allows the user to view his courses list in "My Courses" page .
@@ -6680,6 +6739,7 @@ Response example (encapsulated boolean in "data"):
 
 | Date | API Version | Chamilo version after which it was modified | Commit |
 |------|-------------|-----------------|--------|
+| 20260414 | v2.11 | v1.11.x | Added update_course endpoint; reordered and completed documentation for 36 previously undocumented endpoints |
 | 20250306 | v2.10 | v1.11.30 | Added official_code parameter to the save_user [0dd652811e00108115811e5f4e540470db3ffe62](https://github.com/chamilo/chamilo-lms/commit/0dd652811e00108115811e5f4e540470db3ffe62)  |
 | 20250305 | v2.9 | v1.11.30 | Added get_user_progress_and_time_in_session [1ec72a419f48a8e5c27d2095c83ea0ffee2e043c](https://github.com/chamilo/chamilo-lms/commit/1ec72a419f48a8e5c27d2095c83ea0ffee2e043c)  |
 | 20250206 | v2.8 | v1.11.30 | Added only_local option to save_user_message [0786df76a53455b0712a4605df11b1de27e6379e](https://github.com/chamilo/chamilo-lms/commit/0786df76a53455b0712a4605df11b1de27e6379e)  |
