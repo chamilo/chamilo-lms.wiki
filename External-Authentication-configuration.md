@@ -4,7 +4,7 @@ Chamilo 2 supports multiple external authentication methods configured through t
 
 This file uses [YAML](https://yaml.org/) syntax. Each entry within the `authentication` block corresponds to an access URL and contains the enabled authentication methods along with their required parameters.
 
-Note that most of the authentication methods below require a change in this file + a cache clean-up so that the option will appear on the login page or wherever it needs to appear. Please note clearing the cache on a production server will have a lasting effect of potentially several minutes during which no one will be able to load a page. This action should thus be taken at a time of low usage or during an official maintenance window. Cleaning the cache can be done with `php bin/console cache:clear` on the command line, or using the visual option in Administration > System > Clean temporary files.
+Note that most of the authentication methods below require a change in this file + a cache clean-up so that the new authentication option will appear on the login page (or wherever it needs to appear). Also, clearing the cache on a production server will have a lasting effect of potentially several minutes during which page loading speed will be awful. This action should thus be taken at a time of low usage or during an official maintenance window. Cleaning the cache can be done with `php bin/console cache:clear` on the command line (followed by `php bin/console cache:warmup`), or using the visual option in Administration > System > Clean temporary files.
 
 **Table of contents**
 
