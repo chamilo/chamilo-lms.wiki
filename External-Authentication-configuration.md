@@ -225,6 +225,71 @@ The verification order values are:
 
 ---
 
+### How user lookup works on login
+
+Each time a user authenticates via Entra ID, Chamilo runs the following lookup sequence to find the matching account. The first match wins.
+
+**Step 1 — Extra field lookup (configurable order)**
+
+Chamilo checks the three extra fields in the order defined by `existing_user_verification_order` (default: `1, 2, 3`):
+
+| Check | Chamilo extra field | Matched against                |
+|-------|---------------------|--------------------------------|
+| 1     | `organisationemail` | `mail` from Entra ID           |
+| 2     | `azure_id`          | `mailNickname` from Entra ID   |
+| 3     | `azure_uid`         | `id` (object ID) from Entra ID |
+
+**Step 2 — Email fallback (case-insensitive)**
+
+If no extra field match is found, Chamilo searches for a user whose `email` matches the Entra ID `mail` attribute, ignoring case differences (e.g. `Angel@empresa.com` matches `angel@empresa.com`).
+
+**Step 3 — Username fallback (case-insensitive)**
+
+If the email lookup also fails, Chamilo searches for a user whose `username` matches the Entra ID `userPrincipalName` attribute, also case-insensitively.
+
+> **Why case-insensitive fallbacks matter:** Entra ID typically sends names and addresses with standard casing (e.g. first letter capitalized), while existing Chamilo accounts may have been created in all-lowercase. Without case-insensitive matching, the lookup fails and Chamilo attempts to create a duplicate account, which triggers a unique-constraint error on the `username` column.
+
+**If no user is found**
+
+- If `provisioning: true` → a new Chamilo account is created as a student using the data from Entra ID.
+- If `provisioning: false` → the login is rejected with an error.
+
+---
+
+### What data is synchronized on login
+
+When a user is found (or just created), the following fields are written from Entra ID into the Chamilo account:
+
+| Chamilo field              | Entra ID source                                                           |
+|----------------------------|---------------------------------------------------------------------------|
+| First name                 | `givenName`                                                               |
+| Last name                  | `surname`                                                                 |
+| Email                      | `mail`                                                                    |
+| Username                   | `userPrincipalName`                                                       |
+| Phone                      | `telephoneNumber` → `businessPhones[0]` → `mobilePhone` (first available) |
+| Active status              | `accountEnabled`                                                          |
+| Extra: `organisationemail` | `mail`                                                                    |
+| Extra: `azure_id`          | `mailNickname`                                                            |
+| Extra: `azure_uid`         | `id` (object ID)                                                          |
+
+The role is always set to **Student** during synchronization. Group-based role promotion (admin, teacher, session admin) happens separately via the group sync commands.
+
+> If `update_users: false`, existing users are returned as-is and none of the above fields are updated.
+
+**User language**
+
+The `preferredLanguage` attribute from Entra ID (e.g. `fr-BE`, `nl-BE`) is resolved to the closest available Chamilo language using the following fallback chain:
+
+1. Exact match (`fr_BE`)
+2. Short 2-letter code (`fr`)
+3. Canonical variant — same letters for language and country (`fr_FR`)
+4. Any available language with the same prefix (`fr_*`)
+5. If nothing matches → platform default language
+
+If Entra ID sends no language, the user's existing language in Chamilo is preserved.
+
+---
+
 ## LDAP
 
 Authentication using the LDAP protocol (compatible with Active Directory, OpenLDAP, etc.).
