@@ -11,6 +11,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Chamilo Development Principles]]
 - [[Secure Development Policy]]
 - [[Security Issues|security-issues]]
+- [[Supported versions]]
 
 ### Chamilo 1.*
 - [[Chamilo Developer's Starting Guide for v1.*]]
@@ -49,7 +50,6 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 
 
 ## Extra
-- [[Supported versions]]
 - [[Release procedure]]
 - [[Release cycle]]
 - [[Translations management]]
