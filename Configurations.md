@@ -13,6 +13,53 @@ Some settings, however, have been kept away from the web interface and inside co
 For example, settings bound to the limits of users/courses/sessions that can be created on a portal have remained in files.
 Database settings (username/password/port/host) have also been kept in a file.
 
+## config/settings_overrides.yaml
+
+The `config/settings_overrides.yaml` file lets you override any platform setting — those normally managed through the web interface at `/admin/settings/{namespace}` — directly from a configuration file, without touching the database. Overrides defined here take unconditional precedence over whatever value is stored in the database, and cannot be changed from the admin interface while the override is in place.
+
+The file is created from `config/settings_overrides.dist.yaml` as a template. It is **not** tracked by version control, so it must be created manually on each installation when overrides are needed.
+
+### Structure
+
+```yaml
+parameters:
+    settings_overrides:
+        default:                          # Applied to every access URL that has no specific entry below
+            skill.allow_skills_tool: 'false'
+            skill.openbadges_backpack: 'http://localhost:8080/openbadges/backpack'
+
+        1:                                # Applied only to the access URL whose database ID is 1
+            skill.allow_skills_tool: 'true'
+```
+
+The keys under `settings_overrides` are:
+
+| Key         | Meaning                                                     |
+|-------------|-------------------------------------------------------------|
+| `default`   | Applies to every access URL that has no more specific entry |
+| `1`, `2`, … | Applies only to the access URL with that database ID        |
+
+Each setting key uses the `category.variable` format — the same namespace and variable name visible in the admin interface URL (`/admin/settings/skill` → category `skill`, variable `allow_skills_tool`).
+
+Values must always be **strings** (use `'true'`/`'false'` for booleans).
+
+### Resolution order
+
+When `SettingsManager::getSetting()` is called, overrides are checked **before** any database query:
+
+1. **URL-specific entry** — if the current access URL has an entry for the setting, that value is returned immediately.
+2. **`default` entry** — used as a fallback when no URL-specific entry exists.
+3. **Database value** — only reached when no override is present in the file at all.
+
+Using the example above, the effective result would be:
+- Access URL 1 → `skill.allow_skills_tool = 'true'` (URL-specific entry wins)
+- Any other URL → `skill.allow_skills_tool = 'false'` (falls back to `default`)
+
+### When to use
+
+- **Lock a setting** so it cannot be changed from the web interface, regardless of what is saved in the database.
+- **Different values per access URL** in a multi-URL installation, without database changes.
+
 ## config/configuration.php
 
 So you will still find config/configuration.php (instead of app/config/configuration.php) in Chamilo 2. Only that it's been stripped off most of its content.
