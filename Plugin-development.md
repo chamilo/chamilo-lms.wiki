@@ -212,6 +212,33 @@ Settings are stored in the `access_url_rel_plugin` table (JSON `configuration` c
 
 Help text for a field is loaded automatically if a translation key `{field_name}_help` exists in the plugin's language files.
 
+### Overriding settings from a file
+
+In addition to the database-stored configuration, plugin settings can be overridden using `config/plugin.yaml`. Values defined there take unconditional precedence over whatever is saved in the database, and cannot be changed from the admin interface while the override is active.
+
+The file is not tracked by version control. Create it manually when needed, using `config/plugin.yaml` as the file name (there is no `.dist` template for plugins).
+
+```yaml
+parameters:
+    plugin_settings:
+        default:                    # Applies to every access URL
+            bbb:                    # Plugin name (lowercase, as returned by get_name())
+                host: 'https://bbb.example.com'
+                salt: 'prod-secret'
+
+        2:                          # Applies only to the access URL with database ID = 2
+            bbb:
+                host: 'https://bbb-staging.example.com'
+```
+
+Resolution order when `Plugin::get($name)` is called:
+
+1. **URL-specific override** (matched by access URL ID) — checked first
+2. **`default` override** — fallback when no URL-specific entry exists
+3. **Database value** (`access_url_rel_plugin.configuration`) — used when no override is present
+
+The plugin name key must match exactly what `Plugin::get_name()` returns, which strips the `Plugin` suffix from the class name (e.g., `BigBlueButtonPlugin` → `bbb` if the class is `BbbPlugin`).
+
 ---
 
 ## Installation and uninstallation
