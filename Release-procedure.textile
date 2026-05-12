@@ -52,9 +52,8 @@ cd chamilo
 vim .env.dist # change APP_ENV from 'dev' to 'prod' and APP_DEBUG from '1' to '0'
 composer install
 yarn install && yarn build
-touch .env #empty file
-sudo chmod -R 0777 var/ config/ .env
-rm -rf tests
+sudo chmod -R 0777 var/ config/
+rm -rf tests .env # Delete .env if exists as it could overwrite an active .env configuration file on update
 cd ..
 tar zcf chamilo2.0.0-alpha.1.tar.gz chamilo
 zip -r -9 chamilo2.0.0-alpha.1.zip chamilo
