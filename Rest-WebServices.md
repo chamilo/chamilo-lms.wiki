@@ -173,6 +173,7 @@ their parameters might still change in the future (to improve understandability 
   * [[create_session_from_model|Rest-WebServices#create_session_from_model]]
   * [[delete_session|Rest-WebServices#delete_session]]
   * [[get_session_from_extra_field|Rest-WebServices#get_session_from_extra_field]]
+  * [[get_session_info|Rest-WebServices#get_session_info]]
   * [[get_session_info_from_extra_field|Rest-WebServices#get_session_info_from_extra_field]]
   * [[get_sessions|Rest-WebServices#get_sessions]]
   * [[get_users_subscribed_to_session|Rest-WebServices#get_users_subscribed_to_session]]
@@ -5209,6 +5210,46 @@ Response:
     "data": [
         4
     ]
+}
+```
+
+## get_session_info
+
+Get the internal session details of the corresponding session.
+Available from v1.11.38.
+
+|   Key    | Value                                                   |
+|:--------:|---------------------------------------------------------|
+|  action  | `session_info`                                          |
+| username | Your username, i.e. _jperry_                            |
+| api_key  | The apiKey you received from the call to _authenticate_ |
+| session  | The internal (int) ID of the session                    |
+
+cURL example:
+
+```bash
+curl --location --request POST 'http://{YOUR_CHAMILO}/main/webservices/api/v2.php' \
+  --form 'username=admin' \
+  --form 'api_key=bb23085b472ce06afe212f1e09c4605e' \
+  --form 'action=session_info' \
+  --form 'session=1'
+```
+```json
+{
+    "error": false,
+    "data": {
+        "id": 1,
+        "name": "session 01",
+        "access_start_date": "2025-04-24 21:55:00",
+        "access_end_date": null,
+        "extra_fields": [
+            {
+                "value": "bar baz",
+                "variable": "foobar",
+                "display_text": "Foo Bar"
+            }
+        ]
+    }
 }
 ```
 
