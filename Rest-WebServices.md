@@ -176,6 +176,7 @@ their parameters might still change in the future (to improve understandability 
   * [[get_session_info|Rest-WebServices#get_session_info]]
   * [[get_session_info_from_extra_field|Rest-WebServices#get_session_info_from_extra_field]]
   * [[get_sessions|Rest-WebServices#get_sessions]]
+  * [[get_course_sessions|Rest-WebServices#get_course_sessions]]
   * [[get_users_subscribed_to_session|Rest-WebServices#get_users_subscribed_to_session]]
   * [[save_session|Rest-WebServices#save_session]]
   * [[subscribe_course_to_session_from_extra_field|Rest-WebServices#subscribe_course_to_session_from_extra_field]]
@@ -5343,6 +5344,54 @@ Curl example:<br>
 ` --form 'username=jperry' \ ` <br>
 ` --form 'api_key={api_key}' \ ` <br>
 ` --form 'id_campus=1' \ `
+
+## get_course_sessions
+
+Get the list of sessions to which a given course belongs.
+
+Call:
+
+| Key           | Value                                                   |
+|---------------|---------------------------------------------------------|
+| action        | get_course_sessions                                     |
+| username      | Your username, i.e. *jperry*                            |
+| api_key       | The apiKey you received from the call to *authenticate* |
+| course (POST) | The internal (int) ID of the course                     |
+
+Response:
+
+| Key  | Value                                                                                                                                                                                 |
+|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| data | An array of sessions where each item includes its *id*, *name*, *access_start_date*, *access_end_date* and an *extra_fields* array (each with *value*, *variable* and *display_text*) |
+
+Curl example:
+```bash
+curl --location --request POST '{your_chamilo_url}/main/webservices/api/v2.php' \ 
+  --form 'action=get_course_sessions' \ 
+  --form 'username=jperry' \ 
+  --form 'api_key={api_key}' \ 
+  --form 'course=10'
+```
+```json
+{
+  "error": false,
+  "data": [
+    {
+      "id": 1,
+      "name": "ses 01",
+      "access_start_date": "2025-04-24 21:55:00",
+      "access_end_date": null,
+      "extra_fields": [
+        {
+          "value": "bar baz",
+          "variable": "foobar",
+          "display_text": "Foo Bar"
+        }
+      ]
+    }
+  ]
+}
+```
 
 ## get_users_subscribed_to_session
 
