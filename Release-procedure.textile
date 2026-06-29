@@ -55,8 +55,8 @@ yarn install && yarn build
 sudo chmod -R 0777 var/ config/
 rm -rf tests .env # Delete .env if exists as it could overwrite an active .env configuration file on update
 cd ..
-tar zcf chamilo2.0.0-alpha.1.tar.gz chamilo
-zip -r -9 chamilo2.0.0-alpha.1.zip chamilo
+tar zcf chamilo-2.0.3.tar.gz chamilo
+zip -r -9 chamilo-2.0.3.zip chamilo
 ```
 
 h3. Release date
