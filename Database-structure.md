@@ -4,7 +4,7 @@ The images below are also available as .dia files in the same directories. Dia f
 ## Chamilo 2.x
 
 * Schema: https://github.com/chamilo/chamilo-lms/blob/master/tests/history/2.0/chamilo-2.0-db.webp
-* [[2.x data dictionary]] (in progress)
+* [[2.x data dictionary]]
 
 ## Chamilo 1.11
 
