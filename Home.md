@@ -35,6 +35,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Code annotation types]]
 - [[Coding conventions v2]]
 - [[Configurations]]
+- [Data dictionary](2.x-data-dictionary)
 - [[Graphical design guide]]
 - [[Internationalization]]
 - [[Technical design decisions]]
