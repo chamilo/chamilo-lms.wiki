@@ -48,6 +48,8 @@ To add a new term to the interface, you would need to:
 * add it to new term to assets/locales/en.json
 * php bin/console chamilo:update_vue_translations
 
+As of July '26, using tests/scripts/lang/sync_json_translations.php might be more reliable than chamilo:update_vue_translations (more complete, avoids stale cache versions)
+
 There is a way to avoid adding terms manually, using npx, but we don't use it frequently:
 
 `npx vue-i18n-extract report --vueFiles './assets/vue/**/*.?(js|vue)' --languageFiles './assets/locales/en.json'`
