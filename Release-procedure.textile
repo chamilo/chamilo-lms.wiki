@@ -53,7 +53,8 @@ vim .env.dist # change APP_ENV from 'dev' to 'prod' and APP_DEBUG from '1' to '0
 composer install
 yarn install && yarn build
 sudo chmod -R 0777 var/ config/
-rm -rf tests .env # Delete .env if exists as it could overwrite an active .env configuration file on update
+# Delete .env if exists as it could overwrite an active .env configuration file on update. node_modules is only necessary for yarn, then can be removed
+rm -rf tests .env node_modules
 cd ..
 tar zcf chamilo-2.0.3.tar.gz chamilo
 zip -r -9 chamilo-2.0.3.zip chamilo
