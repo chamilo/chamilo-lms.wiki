@@ -26,7 +26,7 @@ This is the technical wiki of Chamilo, meaning if you're looking for more user-s
 - [[Session expiry time]]
 - [Web services](webservices)
 
-### Chamilo 2.*
+### Chamilo 2.* and 3.*
 - [[Chamilo Developer's Starting Guide for v2]]
 - [[Authentication methods|External-Authentication-configuration]]
 - [[Clean-up choices for v1 to v2]]
