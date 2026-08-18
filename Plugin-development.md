@@ -381,7 +381,11 @@ class MyEntityRepository extends ServiceEntityRepository
 
 ## Symfony integration (Event Subscribers)
 
-The `PluginEventSubscriberPass` compiler pass scans `public/plugin/*/src/` looking for files whose name ends in `EventSubscriber.php` and automatically registers them as Symfony services tagged with `kernel.event_subscriber`.
+The `PluginEventSubscriberPass` compiler pass scans `public/plugin/` recursively looking for files whose name ends in `EventSubscriber.php` and automatically registers them as Symfony services tagged with `kernel.event_subscriber`, autowired (so constructor dependencies are injected).
+
+**The class must be in the global namespace.** The pass resolves it from the file name alone (`class_exists('MyPluginEventSubscriber')`), so a subscriber that declares a namespace is silently skipped — no error, it simply never fires. The file name must also match the class name.
+
+**Run `composer dump-autoload` after adding one.** `public/plugin` is a `classmap` entry, so until the map is regenerated the pass cannot see the class.
 
 ```php
 <?php
@@ -389,21 +393,19 @@ The `PluginEventSubscriberPass` compiler pass scans `public/plugin/*/src/` looki
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\MyPlugin\EventSubscriber;
-
 use Chamilo\CoreBundle\Event\CourseCreatedEvent;
 use Chamilo\CoreBundle\Event\Events;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
-readonly class MyPluginEventSubscriber implements EventSubscriberInterface
+class MyPluginEventSubscriber implements EventSubscriberInterface
 {
-    private \MyPluginPlugin $plugin;
+    private MyPluginPlugin $plugin;
 
     public function __construct(
-        private EntityManagerInterface $entityManager,
+        private readonly EntityManagerInterface $entityManager,
     ) {
-        $this->plugin = \MyPluginPlugin::create();
+        $this->plugin = MyPluginPlugin::create();
     }
 
     public static function getSubscribedEvents(): array
@@ -415,8 +417,8 @@ readonly class MyPluginEventSubscriber implements EventSubscriberInterface
 
     public function onCourseCreated(CourseCreatedEvent $event): void
     {
-        // Always check that the plugin is active
-        if (!$this->plugin->isEnabled(true)) {
+        // Check that the plugin is active
+        if (!$this->plugin->isEnabled()) {
             return;
         }
 
@@ -424,6 +426,12 @@ readonly class MyPluginEventSubscriber implements EventSubscriberInterface
         // plugin logic...
     }
 }
+```
+
+Verify the registration with:
+
+```bash
+php bin/console debug:event-dispatcher chamilo.event.course_created
 ```
 
 ### Available events
@@ -436,12 +444,15 @@ Events are defined in `src/CoreBundle/Event/Events.php`.
 |----------|------------|
 | `Events::USER_CREATED` | When a user is created |
 | `Events::USER_UPDATED` | When a user is updated |
+| `Events::USER_DELETED` | Before and after a user is deleted |
 
 **Courses and sessions**
 
 | Constant | When fired |
 |----------|------------|
 | `Events::COURSE_CREATED` | When a course is created |
+| `Events::COURSE_DELETED` | Before a course is deleted |
+| `Events::SESSION_DELETED` | Before a session is deleted |
 | `Events::SESSION_RESUBSCRIPTION` | When a user is re-subscribed to a session |
 
 **Authentication**
@@ -510,6 +521,44 @@ Events are defined in `src/CoreBundle/Event/Events.php`.
 | Constant | When fired |
 |----------|------------|
 | `Events::ADMIN_BLOCK_DISPLAYED` | When an administration panel block is rendered |
+
+### Cleaning up plugin data on deletion
+
+`COURSE_DELETED`, `SESSION_DELETED` and `USER_DELETED` are how a plugin removes the rows it keeps
+against a course, session or user. Three rules apply to those listeners specifically:
+
+- **Act on `AbstractEvent::TYPE_PRE`.** The event is dispatched before the row is removed, which is
+  the only moment when a foreign key still resolves and the data is still readable. `USER_DELETED`
+  is also dispatched as `TYPE_POST`, so the type check is not optional there.
+- **Guard on *installed*, not on `isEnabled()`.** Rows outlive the plugin being deactivated, or being
+  enabled on a different access URL, and their foreign key blocks the deletion either way:
+  `AppPlugin::getInstance()->isInstalled($this->plugin->get_name())`.
+- **On `USER_DELETED`, check `$event->isHardDelete()`.** A soft delete keeps the user restorable, so
+  its data must survive.
+
+```php
+public function onUserDeleted(UserDeletedEvent $event): void
+{
+    if (AbstractEvent::TYPE_PRE !== $event->getType() || !$event->isHardDelete()) {
+        return;
+    }
+
+    $userId = $event->getUser()?->getId();
+
+    if (empty($userId) || !AppPlugin::getInstance()->isInstalled($this->plugin->get_name())) {
+        return;
+    }
+
+    Database::getManager()->getConnection()->executeStatement(
+        'DELETE FROM my_plugin_table WHERE user_id = :userId',
+        ['userId' => $userId]
+    );
+}
+```
+
+`public/plugin/StudentFollowUp/src/EventSubscriber/StudentFollowUpUserDeletedEventSubscriber.php`
+is the reference for users; the `Bbb`, `BuyCourses` and `EmbedRegistry` plugins carry the course and
+session equivalents.
 
 ---
 
@@ -645,9 +694,6 @@ Override these methods in the plugin class to react to platform events:
 | `performActionsAfterConfigure()` | After the plugin configuration form is saved |
 | `course_settings_updated(array $values)` | After course-level settings are saved (requires `$course_settings_callback = true`) |
 | `validateCourseSetting(string $variable)` | To validate a course setting value (return `false` to reject) |
-| `doWhenDeletingUser(int $userId)` | When a user is deleted — clean up user-related plugin data |
-| `doWhenDeletingCourse(int $courseId)` | When a course is deleted — clean up course-related plugin data |
-| `doWhenDeletingSession(int $sessionId)` | When a session is deleted — clean up session-related plugin data |
 
 ```php
 public function performActionsAfterConfigure(): static
@@ -658,13 +704,13 @@ public function performActionsAfterConfigure(): static
 
     return $this;
 }
-
-public function doWhenDeletingUser(int $userId): void
-{
-    $em = Database::getManager();
-    // remove plugin records linked to this user
-}
 ```
+
+> **Removed:** `doWhenDeletingUser()`, `doWhenDeletingCourse()` and `doWhenDeletingSession()`, along
+> with the `AppPlugin::performActionsWhenDeletingItem()` trigger that called them. Overriding them
+> now does nothing. Use the `USER_DELETED`, `COURSE_DELETED` and `SESSION_DELETED` events instead —
+> see [Cleaning up plugin data on deletion](#cleaning-up-plugin-data-on-deletion) under
+> [Symfony integration](#symfony-integration-event-subscribers).
 
 ---
 
@@ -738,5 +784,6 @@ class SomeService
 - [ ] Create Doctrine entities in `src/Entity/` (if applicable)
 - [ ] Create an event subscriber in `src/EventSubscriber/` (if applicable)
 - [ ] Add translations in `lang/en_US.php` (minimum)
-- [ ] Override lifecycle hooks as needed (`doWhenDeletingUser`, `performActionsAfterConfigure`, etc.)
+- [ ] Override lifecycle hooks as needed (`performActionsAfterConfigure`, `validateCourseSetting`, etc.)
+- [ ] Subscribe to `USER_DELETED` / `COURSE_DELETED` / `SESSION_DELETED` (if the plugin stores rows keyed on a user, course or session)
 - [ ] Test installation from **Administration > Plugins**
