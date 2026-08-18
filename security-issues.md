@@ -1,9 +1,3 @@
-## Warning: The list below is no longer maintained, check Github's Security above
-
-The following is important: As of March 15th 2026, the list below is suspended and [Github's advisories](https://github.com/chamilo/chamilo-lms/security/advisories) will be the single source of truth.
-
-This changes removes a considerable strain on our small team by not having to maintain 2 lists at the same time, while also benefitting from much more structured advisories.
-
 ## Security track record
 
 Chamilo LMS has a great track record for fixing reported security issues, working together with security actors, publishing fixes prior to the official publication of the vulnerabilities on official sites.

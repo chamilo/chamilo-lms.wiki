@@ -1,10 +1,10 @@
 Only major versions of Chamilo (1.9, 1.10, 1.11, 2.0, etc) contain database structure changes, so there's only one diagram per major version.
 The images below are also available as .dia files in the same directories. Dia files can be edited with the Dia editor and are initially created from a SQL file with the command line tool dia2sql.
 
-## Chamilo 2.0
+## Chamilo 2.x
 
 * Schema: https://github.com/chamilo/chamilo-lms/blob/master/tests/history/2.0/chamilo-2.0-db.webp
-* [[2.0 data dictionary]] (in progress)
+* [[2.x data dictionary]]
 
 ## Chamilo 1.11
 
