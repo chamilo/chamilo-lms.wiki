@@ -56,7 +56,7 @@ composer install # try with --no-dev occasionally
 yarn install && NODE_OPTIONS="--max-old-space-size=4096" yarn build
 sudo chmod -R 0777 var/ config/
 # Delete .env if exists as it could overwrite an active .env configuration file on update. node_modules is only necessary for yarn, then can be removed
-rm -rf tests .env node_modules
+rm -rf tests .env node_modules var/cache/de*
 cd ..
 tar zcf chamilo-2.0.3.tar.gz chamilo
 zip -r -9 chamilo-2.0.3.zip chamilo
