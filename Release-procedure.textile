@@ -158,20 +158,20 @@ Once all the technical steps above have been completed, you are ready to setup t
 Build a virtual machine (Ubuntu server 20.04 or something like that) and execute the following commands as root.
 
 ```
-apt update && apt -y upgrade && apt install apache2 libapache2-mod-php mariadb-client mariadb-server php-dev php-gd php-curl php-intl php-mysql php-mbstring php-zip php-xml php-cli php-apcu git unzip && mysql_secure_installation
-mysql -u root
-grant all privileges on chamilo.* to chamilo@localhost identified by 'chamilo';
-exit
+sudo apt install -y apache2 libapache2-mod-php mariadb-client mariadb-server php-{apcu,bcmath,cli,curl,dev,gd,intl,ldap,mbstring,mysql,redis,soap,xml,zip} unzip curl certbot
+mysql -e "CREATE USER chamilo@localhost IDENTIFIED BY 'chamilo';"
+mysql -e "GRANT ALL PRIVILEGES ON chamilo.* TO chamilo@localhost;"
 cd /var/www/ && rm html/index.html && git clone --single-branch --depth 1 -b master https://github.com/chamilo/chamilo-lms html
 cd /root/ && mkdir composer && cd composer && php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && php composer-setup.php && php -r "unlink('composer-setup.php');" && mv composer.phar /usr/local/bin/composer && cd .. && rm -rf composer
 cd /var/www/html && git checkout tags/v2.0.0-beta.1
 ;; long process here
 touch .env
 chown -R www-data: var config .env
+a2enmod rewrite
 vim /etc/apache2/sites-available/000-default.conf
 ;; Add the following block anywhere inside the vhost block:
 RewriteEngine on
-<Directory /var/www/html>
+<Directory /var/www/html/public>
     Options Indexes FollowSymLinks MultiViews
     Require all granted
     AllowOverride All
