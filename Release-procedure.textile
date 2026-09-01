@@ -2,7 +2,7 @@ Note: To know more about *when* we decide to release, please check the [[Release
 
 This page is meant as a checklist for the packager.
 
-h1. Chamilo 2
+h1. Chamilo 2 & 3
 
 h2. Steps to release
 
