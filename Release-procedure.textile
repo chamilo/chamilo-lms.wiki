@@ -22,8 +22,8 @@ h3. Version numbering
 Version number specification: "SemVer":http://semver.org/
 
 Making sure the correct version number *and stability* is used in:
-* the various readmes, installation guides, ...
-* main/install/version.php
+* the various readmes, installation guides, ... (see public/documentation/ and .md files at the root)
+* version.php
 
 h3. Language files
 
