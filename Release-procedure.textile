@@ -74,7 +74,7 @@ vim ../latest-stable.json
 # edit filename and SHA256
 minisign -S -m chamilo-3.0.0.zip
 # use .minipass
-mv chamilo-3.0.3.zip.minisig ../sign/
+mv chamilo-3.0.0.zip.minisig ../sign/
 ```
 
 h3. Release date
