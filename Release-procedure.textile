@@ -54,11 +54,11 @@ sed -i "s/APP_DEBUG='1'/APP_DEBUG='0'/" .env.dist
 sed -i "s/APP_ENV=dev/APP_ENV=prod/" public/main/install/index.php
 sed -i "s/APP_DEBUG=1/APP_DEBUG=0/" public/main/install/index.php
 # cp .env.dist .env # creating .env temporarily for composer to work (deprecated?)
-composer install # try with --no-dev occasionally
+composer install
 yarn install && NODE_OPTIONS="--max-old-space-size=4096" yarn build
-sudo chmod -R 0777 var/ config/
 # Delete .env if exists as it could overwrite an active .env configuration file on update. node_modules is only necessary for yarn, then can be removed, .git is nice to have for later git updates, but it is quite incompressible, and even with --depth=1 and zipped, it still weighs about 80MB. .github is just a CI folder. Even though it's very lightweight, there's no need for it in a distributed package.
 rm -rf tests .env node_modules .git .github
+sudo chmod -R 0777 var/ config/
 # And then the signing procedure (on the right release server)
 vim UPDATE-METADATA.json
 {
@@ -66,15 +66,15 @@ vim UPDATE-METADATA.json
   "remove": []
 }
 # ...or the list of files to be removed in "remove", like "config/packages/old-file.yaml", one per line
-zip -r -9 chamilo-2.0.3.zip *
-mv chamilo-2.0.3.zip {docroot}/assets
+zip -r -9 chamilo-3.0.0.zip *
+mv chamilo-3.0.0.zip {docroot}/assets
 cd {docroot}/assets
-sha256sum chamilo-2.0.3.zip
+sha256sum chamilo-3.0.0.zip
 vim ../latest-stable.json
 # edit filename and SHA256
-minisign -S -m chamilo-2.0.3.zip
+minisign -S -m chamilo-3.0.0.zip
 # use .minipass
-mv chamilo-2.0.3.zip.minisig ../sign/
+mv chamilo-3.0.3.zip.minisig ../sign/
 ```
 
 h3. Release date
@@ -84,28 +84,28 @@ Try not to *officially* announce a release on a Monday or a Friday. Monday is th
 h3. Git tagging
 
 bc. git tag (to see all tags)
-git tag -a v2.0.0-alpha.1 -m "Tagging 2.0.0 code - creating Alpha 1"
+git tag -a v3.0.1-alpha.1 -m "Tagging 3.0.1 code - creating Alpha 1"
 
 Tags in git are local, so if you don't push them, they won't be on the server
 
-bc. git push origin v2.0.0-alpha.1
+bc. git push origin v3.0.1-alpha.1
 
 h4. Deleting a tag
 
-bc. git tag -d v2.0.0-alpha.1
-git push origin :refs/tags/v2.0.0-alpha.1
+bc. git tag -d v3.0.1-alpha.1
+git push origin :refs/tags/v3.0.1-alpha.1
 
 h4. Renaming a tag
 
 bc. git tag NEW OLD
-git tag v2.0.0 CHAMILO_2_0_0_STABLE
-git push origin v2.0.0
-git push origin :refs/tags/CHAMILO_2_0_0
+git tag v3.0.1 CHAMILO_3_0_1_STABLE
+git push origin v3.0.1
+git push origin :refs/tags/CHAMILO_3_0_1
 
 h3. Github releases
 
 Once you have tagged your release and pushed the tag, you'll have to take another extra step to officialize this tag as a release on Github.
-Go to https://github.com/chamilo/chamilo-lms/releases/new and select your tag (i.e. v2.0.0) then set a title (i.e. 2.0.0) and save.
+Go to https://github.com/chamilo/chamilo-lms/releases/new and select your tag (i.e. v3.0.1) then set a title (i.e. 3.0.1) and save.
 If this is not a stable release, tick the box at the end of this small form ("This is a pre-release").
 
 Ideally, the description of your release will contain the same text as your changelog introduction for this version, and the new features available.
@@ -121,7 +121,7 @@ As an example, composer.json has a "config" section near the end. You should add
     "config": {
         "component-dir": "web/assets",
         "platfom": {
-            "php": "5.6"
+            "php": "8.3"
         }
     }
 ```
@@ -170,7 +170,7 @@ Although not public, the following link might be useful as well: https://support
 h3. Testing / packaging procedure
 
 Once all the technical steps above have been completed, you are ready to setup the environment to test and package Chamilo.
-Build a virtual machine (Ubuntu server 20.04 or something like that) and execute the following commands as root.
+Build a virtual machine (Ubuntu server 26.04 or something like that) and execute the following commands as root.
 
 ```
 sudo apt install -y apache2 libapache2-mod-php mariadb-client mariadb-server php-{apcu,bcmath,cli,curl,dev,gd,intl,ldap,mbstring,mysql,redis,soap,xml,zip} unzip curl certbot
@@ -178,7 +178,7 @@ mysql -e "CREATE USER chamilo@localhost IDENTIFIED BY 'chamilo';"
 mysql -e "GRANT ALL PRIVILEGES ON chamilo.* TO chamilo@localhost;"
 cd /var/www/ && rm html/index.html && git clone --single-branch --depth 1 -b master https://github.com/chamilo/chamilo-lms html
 cd /root/ && mkdir composer && cd composer && php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && php composer-setup.php && php -r "unlink('composer-setup.php');" && mv composer.phar /usr/local/bin/composer && cd .. && rm -rf composer
-cd /var/www/html && git checkout tags/v2.0.0-beta.1
+cd /var/www/html && git checkout tags/v3.0.1-alpha.1
 ;; long process here
 touch .env
 chown -R www-data: var config .env
