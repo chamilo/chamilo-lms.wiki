@@ -11,7 +11,7 @@ h3. Quality assurance
 Before preparing the release, a few things have to be taken care of:
 * Updated changelog
 * Updated installation guide
-* WAI/WCAG AAA level approval (https://achecks.org/achecker/ -> options: check AAA)
+* WAI/WCAG AAA level approval ("AChecker":https://achecks.org/achecker/ -> options: check AAA)
 ** Optionally, WAI/ATAG and WAI/ARIA checks
 *** "ATAG":http://www.w3.org/WAI/intro/atag.php
 *** "ARIA":https://www.w3.org/WAI/intro/aria
