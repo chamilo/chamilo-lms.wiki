@@ -46,6 +46,42 @@ When multiple methods are enabled, Chamilo checks them in the following order:
 
 > All authentication methods support the `force_as_login_method` key. When set to `true`, that method becomes the exclusive authentication method for the access URL.
 
+## Automatic redirect to an OAuth2 provider
+
+`force_as_login_method` keeps the login page and reduces it to one button. An OAuth2 provider may go one step further with `force_redirect: true`: an anonymous browser navigation then reaches the provider on its own, and no login page appears. This is the port of the `force_redirect` setting of the v1.11.x oauth2 plugin.
+
+```yaml
+parameters:
+    authentication:
+        default:
+            oauth2:
+                keycloak:
+                    enabled: true
+                    force_redirect: true
+                    skip_force_redirect_in: ['/catalogue']
+```
+
+Rules of the redirect:
+
+* Only one provider forces it. If several declare it, the first enabled one wins.
+* LDAP cannot declare it, because it authenticates through the local login form.
+* Only a page the browser displays moves. An API, SCIM, MCP or XHR call, a subresource, a download and any write stay where they are.
+* The provider handshake (`/connect/...`) and `/logout` are always exempt, so the visitor never enters a loop.
+* A visitor with a session never moves, including the anonymous account of a public course.
+* Each fragment of `skip_force_redirect_in` keeps a public area open.
+
+### Escape hatch
+
+An unreachable provider would lock every account out. Append `skipForcedRedirect=1` to any URL to reach the local login form:
+
+```
+https://your-chamilo-url/login?skipForcedRedirect=1
+```
+
+The session keeps the choice, and it also cancels `force_as_login_method`, so every login method comes back on the page. `?skipForcedRedirect=0` hands the platform back to the provider.
+
+The parameter belongs to `force_redirect` alone. While no provider declares that key, the parameter has no effect, and `force_as_login_method` keeps its single button.
+
 ---
 
 ## OAuth2: Generic
@@ -64,6 +100,8 @@ Generic OAuth2 authentication compatible with any provider that implements the O
 | `client_secret` | string | Yes | OAuth2 client secret |
 | `allow_create_new_users` | boolean | No | Automatically creates new users if not found in Chamilo |
 | `allow_update_user_info` | boolean | No | Updates user information from the provider on each login |
+| `force_redirect` | boolean | No | Sends an anonymous visitor to this provider automatically, with no login page. See [Automatic redirect](#automatic-redirect-to-an-oauth2-provider) |
+| `skip_force_redirect_in` | array | No | URL fragments that `force_redirect` leaves alone, e.g. `['/catalogue']` |
 
 ### Provider options
 
