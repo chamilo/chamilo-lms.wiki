@@ -43,6 +43,32 @@ composer update -o
 ```
 Launch the composer update command using the lowest supported PHP version. This will increase the portability of the package.
 
+
+h3. Release date
+
+Try not to *officially* announce a release on a Monday or a Friday. Monday is the day the most people will come to you about something that doesn't work so you will be busy answering them, plus you might still be recovering from that crazy week-end. Friday doesn't give you any chance to fix something in a hurry if you missed something out.
+
+h3. Git tagging
+
+bc. git tag (to see all tags)
+git tag -a v3.0.1-alpha.1 -m "Tagging 3.0.1 code - creating Alpha 1"
+
+Tags in git are local, so if you don't push them, they won't be on the server
+
+bc. git push origin v3.0.1-alpha.1
+
+h4. Deleting a tag
+
+bc. git tag -d v3.0.1-alpha.1
+git push origin :refs/tags/v3.0.1-alpha.1
+
+h4. Renaming a tag
+
+bc. git tag NEW OLD
+git tag v3.0.1 CHAMILO_3_0_1_STABLE
+git push origin v3.0.1
+git push origin :refs/tags/CHAMILO_3_0_1
+
 h3. Compiling/Packaging
 
 Composer is launched during packaging, in a new pristine clone of the project:
@@ -71,31 +97,6 @@ minisign -S -m chamilo-3.0.0.zip
 # use .minipass
 mv chamilo-3.0.0.zip.minisig ../sign/
 ```
-
-h3. Release date
-
-Try not to *officially* announce a release on a Monday or a Friday. Monday is the day the most people will come to you about something that doesn't work so you will be busy answering them, plus you might still be recovering from that crazy week-end. Friday doesn't give you any chance to fix something in a hurry if you missed something out.
-
-h3. Git tagging
-
-bc. git tag (to see all tags)
-git tag -a v3.0.1-alpha.1 -m "Tagging 3.0.1 code - creating Alpha 1"
-
-Tags in git are local, so if you don't push them, they won't be on the server
-
-bc. git push origin v3.0.1-alpha.1
-
-h4. Deleting a tag
-
-bc. git tag -d v3.0.1-alpha.1
-git push origin :refs/tags/v3.0.1-alpha.1
-
-h4. Renaming a tag
-
-bc. git tag NEW OLD
-git tag v3.0.1 CHAMILO_3_0_1_STABLE
-git push origin v3.0.1
-git push origin :refs/tags/CHAMILO_3_0_1
 
 h3. Github releases
 
