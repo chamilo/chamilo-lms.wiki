@@ -61,6 +61,7 @@ rm -rf tests .env node_modules .git .github
 sudo chmod -R 0777 var/ config/
 # And then the signing procedure (on the right release server)
 zip -r -9 chamilo-3.0.0.zip * .*
+# Send to updates server
 mv chamilo-3.0.0.zip {docroot}/assets
 cd {docroot}/assets
 sha256sum chamilo-3.0.0.zip
