@@ -29,19 +29,17 @@ h3. Language files
 
 Don't forget to commit the latest language files from the Chamilo translation tool before checking the git code to create the release package.
 
-* download updated language files from https://translation.chamilo.org/
-* overwrite translations/messages.*.po with those
-* `php bin/console chamilo:update_vue_translations`
-* git commit -m "Language: Update language terms" assets/locales translations
-* git push origin master
-
-h3. Dependencies
-
-Before releasing, make sure you update `composer.lock` with the latest version of the dependencies:
 ```
-composer update -o
+cd tests/scripts/lang/
+php find_missing_terms.php --apply
+php ai_translate.php
+php sync_json_translations.php --apply
+cd ../../..
+git commit -m "Language: Update language terms" assets/locales translations
+git push origin master
 ```
-Launch the composer update command using the lowest supported PHP version. This will increase the portability of the package.
+
+Note: During development, launch the composer update command using the lowest supported PHP version. This will increase the portability of the package.
 
 
 h3. Release date
