@@ -123,7 +123,7 @@ As an example, composer.json has a "config" section near the end. You should add
 
 h3. Publish (STABLE versions only)
 
-* Update version in www.chamilo.org/version.txt (only on stable releases) - make sure it doesn't contain unnecessary blank spaces
+* Update version in version.chamilo.org/version.txt (only on stable releases) - make sure it doesn't contain unnecessary blank spaces
 * Update the milestones on https://github.com/chamilo/chamilo-lms/milestones
 
 h4. Promotion/Announcements
