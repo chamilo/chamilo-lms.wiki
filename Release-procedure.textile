@@ -187,6 +187,9 @@ RewriteEngine on
 </Directory>
 ^esc:wq
 systemctl restart apache2
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash -
+sudo apt-get install -y nodejs
+sudo corepack enable
 composer install && yarn install && NODE_OPTIONS="--max-old-space-size=4096" yarn build
 ;; load URL in browser
 ```
