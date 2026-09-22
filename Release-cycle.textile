@@ -2,18 +2,17 @@ h2. In short
 
 h3. Versioning
 
-* We release major and minor versions.
-* Major versions can contain database and files structure changes.
-* Minor versions cannot contain database or files structure changes. 
-* Major version usually contain numerous new features but due to their high variability of structure, they might bring new bugs too and definitely make upgrades more complex.
-* Minor versions mostly bring fixes between major versions. Upgrade from a major to a minor version or from a minor to another minor of the same major version is usually much easier (overwrite files... Done!).
+* We release major (1, 2, 3, 4, ...), minor (3.1, 3.2, ...) and patch (3.0.1, 3.0.2, ...) versions.
+* Major and minor versions can contain database and files structure changes (patch versions can't).
+* Major versions usually contain numerous new features but due to their high variability of structure, they might bring new bugs too and definitely make upgrades more complex.
+* Minor versions bring fixes, optimizations and small to medium-sized new features.
+* Patch versions mostly bring security patches and bugfixes between minor versions. Upgrade from a major to a minor version or from a minor to another minor of the same major version is usually much easier through command-line or web updates.
 
-We are currently working on 3-numbers version: 1.11.0, 1.11.2, 1.11.4
+We are currently working on 3-numbers versions: 3.0.0, 3.0.1, 3.1.0, etc
+
+Previously, we did not have the "patch version" concept and were stuck in version 1.* for about 16 years:
 * 1.11, or 1.11.0, is a MAJOR version.
 * 1.11.2, 1.11.4, 1.11.6 are MINOR versions.
-
-In the future, we will go back to 2-numbers versions: 2.0, 2.2, 2.4, 2.6...
-We only use even final numbers for the minor versions (2, 4, 6, 8, 10, ...) because it is a general agreement in versions numbering that even numbers add stability while odd numbers add new features (and so... some degree of unstability).
 
 h3. Release cycle
 
@@ -62,12 +61,12 @@ In short, for each version, we do this:
 
 Development (nightlies) => Alpha releases => Beta releases => Release Candidates => Stable Release
 
-Current expected dates for these phases for Chamilo 1.10 are:
+Current expected periods for these phases for Chamilo 4.0 are:
 * Dev: ...
-* Alpha: September-October 2013
-* Beta: October-November 2013
-* RC: December 2013
-* Stable: January 2014
+* Alpha: about 6 months into dev
+* Beta: about 3 months after Alpha 1
+* RC: about 3 months after Beta 1
+* Stable: about 1 month after RC 1
 
 Details below of what each step means...
 
@@ -81,12 +80,12 @@ Although not covering the entire Chamilo code, automated testing is run on a reg
 
 h4. Major versions
 
-Major versions are those with only 2 numbers (or 3 numbers ending with a 0), like 1.9.0, 1.10.0, 1.11.0. These include a lot of new features, database changes and file structure changes. These require cautious upgrade, careful staging and to keep a close watch on what's going on, but also come with a great load of improvements and are really worth the extra difficulty.
+Major versions are those with only 1 numbers (or 3 numbers ending with a .0.0), like 2.0.0, 3.0.0, 4.0.0. These include a lot of new features, database changes and file structure changes. These require cautious upgrade, careful staging and to keep a close watch on what's going on, but also come with a great load of improvements and are really worth the extra difficulty.
 
 h4. Minor versions
 
-Minor versions are those with 3 numbers that don't end with a single 0, like 1.9.2, 1.9.4, 1.9.6, 1.9.8, 1.10.2, etc.
-These versions are dead-easy to apply as upgrade, as *they don't include any database nor files structure changes*. This means that, to upgrade a 1.9.0 portal to 1.9.2, the only thing you need to do is to apply the new code on top of the old one. Done! (no migration, no database upgrade, nada).
+Minor versions are those with 2 numbers, like 3.1.0, 3.2.0, 3.3.0, etc.
+These versions are easy to apply as command-line or web upgrade, as they don't include many database nor files structure changes. This means that, to upgrade a 3.0.0 to 3.1.0, the only thing you need to do is to apply the new code on top of the old one. Done! (no migration, no database upgrade, nada).
 
 Between every two _versions_ of the software, there is a complete cycle of _releases_, which goes along the following...
 
