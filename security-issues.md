@@ -2,13 +2,24 @@
 
 Chamilo LMS has a great track record for fixing reported security issues, working together with security actors, publishing fixes prior to the official publication of the vulnerabilities on official sites.
 
-Up to 2024 (since late 2009), all (but two) vulnerabilities have been fixed less than 168h (7 days) after they were reported to us, and the process of code revision by packagers before inclusion (no unchecked plugin) has always been followed, making it the most secure open source e-learning platform to date.
+Up to 2026 (since late 2009), all (but two) vulnerabilities have been fixed less than 168h (7 days) after they were reported to us, and the process of code revision by packagers before inclusion (no unchecked plugin) has always been followed, making it the most secure open source e-learning platform to date.
 
 You can see a graphical representation of the reports and fixes here (with corresponding links to check details): http://www.cvedetails.com/product/26528/Chamilo-Chamilo-Lms.html?vendor_id=12983 (navigate and check other LMSes to compare their security track record).
+
+In 2026, with the advent of AI models capable of finding complex vulnerabilities, we have seen a surge in such detected vulnerabilities** and have continued to attend them regularly*** but we have taken more time to publish new releases**** that include these patches. To get the latest patches before the corresponding vulnerabilities are disclosed, make sure you track our Github repository for "Security"-prefixed commit messages, or go to a security-aware official Chamilo provider for support or hosting services.
+
+Since mid-2026, Github has also had issues following up on new security advisories, and there was (in August '26) a 2 months delay in obtaining a CVE ID, which is a requirement for us to publish the advisories we have received and attended.
 
 If you consider using another LMS, please (for your own sake) check its security track record (sometimes, [months can pass before fixes are provided publicly](http://securitytracker.com/id/1029437)).
 
 Also, check our [[Secure Development Policy]] for more info.
+
+** about the same number in one year as we had in the 15 years before then
+
+*** with a significant impact on our project running costs
+
+**** up to several months
+
 
 ## Security flaws reporting procedure
 
