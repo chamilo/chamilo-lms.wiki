@@ -8,7 +8,7 @@ You can see a graphical representation of the reports and fixes here (with corre
 
 In 2026, with the advent of AI models capable of finding complex vulnerabilities, we have seen a surge in such detected vulnerabilities** and have continued to attend them regularly*** but we have taken more time to publish new releases**** that include these patches. To get the latest patches before the corresponding vulnerabilities are disclosed, make sure you track our Github repository for "Security"-prefixed commit messages, or go to a security-aware official Chamilo provider for support or hosting services.
 
-Since mid-2026, Github has also had issues following up on new security advisories, and there was (in August '26) a 2 months delay in obtaining a CVE ID, which is a requirement for us to publish the advisories we have received and attended.
+Since mid-2026, Github has also had issues following up on new security advisories, and there was ([in August '26](https://github.com/orgs/community/discussions/199123)) a 2 months delay in obtaining a CVE ID, which is a requirement for us to publish the advisories we have received and attended.
 
 If you consider using another LMS, please (for your own sake) check its security track record (sometimes, [months can pass before fixes are provided publicly](http://securitytracker.com/id/1029437)).
 
